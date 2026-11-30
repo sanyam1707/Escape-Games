@@ -1,0 +1,65 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#16130b; --bg2:#231e13; --bg3:#362f1e;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e7358; --sand:#a2b0c3; --papyrus:#e8ecf3;/* muted / secondary text / main text */
+  --turq:#4d82cb; --accent:#4d82cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#a2b0c3;
+  --head:"Rajdhani",Georgia,serif; --body:"Barlow",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: BOTTOM BAR (Enigma Protocol). Small floating clock + score chips top-left, the goal as plain italic text, three labelled buttons in a bar along the bottom. Good for: mystery, study, noir, investigation. */
+:root{--dock:84px;--r-btn:10px;--r-pill:999px;--r-timer:999px;--btn-bg:linear-gradient(#2a2118,#15100a);--btn-bd:1.5px solid var(--edge2);--btn-sh:0 3px 8px rgba(0,0,0,.6);--bar-bg:none;--bar-bd:0;--hudh:46px}
+#bar{display:flex;justify-content:flex-start;gap:8px;padding:6px 10px 0;box-shadow:none}
+#timer{order:1;min-width:0;padding:3px 14px 3px;font-size:19px;border-radius:999px}
+#score{order:2}
+#btns{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;z-index:46}
+.ibtn{width:auto;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.ibtn .ico,.ibtn .hudico{position:static;width:26px;height:26px;max-width:none}
+.ibtn::after{content:attr(aria-label);font:600 10px var(--head);letter-spacing:.03em;text-transform:uppercase;color:var(--sand)}
+#objective{background:none;border:0;border-radius:0;text-align:left;margin:4px 12px 0;width:auto;max-width:none;font-weight:500;font-style:italic;font-size:15px;color:var(--papyrus);text-shadow:0 1px 4px #000,0 0 8px #000}
+#strip{margin-left:12px;margin-right:auto;background:none;border:0;padding:0}
+@media(max-height:480px){:root{--dock:0px}#objective{margin-right:104px}#strip{margin-right:104px}#btns{left:auto;right:8px;bottom:auto;top:56px;grid-template-columns:1fr}.ibtn{height:52px}}
+
+/* TAPS: glyph discs (Paradox Academy / Forbidden Game). A small dark disc with a thin coloured edge and a tiny icon inside: gold = read, teal = look closer, green = use, diamond = puzzle. Good for: academy, adventure, anything that likes clear icons. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:color-mix(in srgb,var(--bg) 78%,transparent);border:2px solid var(--gold);color:var(--gold);opacity:.95;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hs .ico{width:15px;height:15px}
+.hs.inspect>i{border-color:var(--turq);color:var(--turq);border-style:solid}.hs.use>i{border-color:#7dff9a;color:#7dff9a;border-style:dashed}
+.hs.panel>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:6px;border:2px solid var(--gold2)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: POINTED STICKER NAME + ROUND SKIP (Throne / Enigma / Otherworld). The name is a pointed label stuck across the bottom of the bust; Skip is a round 44px button inside the top-right corner. Good for: comics, spy, sci-fi, adventure with big busts. */
+#dlg #dBody{padding-right:54px}
+#dName{left:6px;top:auto;bottom:-12px;padding:4px 20px 3px 12px;border:0;border-radius:0;background:var(--gold);color:var(--bg);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);box-shadow:none;font:700 12px var(--head);letter-spacing:.12em;z-index:2}
+#dSkip{top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--bg2);border:2px solid var(--gold);color:var(--gold2);font:700 10px var(--head);letter-spacing:.04em}
+
+/* BOOK: TAPED NOTEPAD (Otherworld Files / Garden of Hidden Secrets). A ruled paper pad stuck up with two tape strips, slightly tilted; tabs are rounded sticky labels; every entry is a scrap with a dashed edge. Good for: kids, cosy, outdoors, field journals, investigators. */
+.book{transform:rotate(-.5deg);background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--mute) 40%,transparent) 27px 28px),color-mix(in srgb,var(--papyrus) 82%,var(--sand));color:var(--bg);border:3px solid var(--bg);border-radius:6px;overflow:visible}
+.book::before,.book::after{content:"";display:block!important;position:absolute;width:72px;height:22px;top:-12px;background:color-mix(in srgb,var(--gold2) 60%,transparent);z-index:3;border:0;border-radius:0;opacity:1}.book::before{left:22px;transform:rotate(-6deg)}.book::after{right:22px;left:auto;bottom:auto;transform:rotate(5deg)}
+.tabs{border-bottom:2px dashed var(--bg);padding-top:16px}.tab{border-radius:16px 2px 16px 2px;background:color-mix(in srgb,var(--gold) 55%,var(--papyrus));color:var(--bg);border:2px solid var(--bg)}.tab.on{background:var(--papyrus);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.4);border:1.5px dashed color-mix(in srgb,var(--bg) 55%,transparent);color:var(--bg);border-radius:4px;box-shadow:none}
+.book .irow h4,.book .irow p,.book .truth span,.book .note,.book .prow,.book .prow b,.book .empty{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 75%,var(--bg))}.book .truth span{font-style:italic}.book .prow{border-bottom:1px dashed var(--bg)}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Rajdhani";font-weight:400;font-style:normal;src:url(assets/fonts/rajdhani-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:700;font-style:normal;src:url(assets/fonts/rajdhani-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:700;font-style:normal;src:url(assets/fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:italic;src:url(assets/fonts/barlow-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+/* embryo rack eggs in the Incubation Order board */
+.egg{display:inline-block;width:22px;height:30px;margin:0 auto 2px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 35%),var(--c);border:2px solid rgba(0,0,0,.55);box-shadow:0 0 10px var(--c),inset 0 -4px 6px rgba(0,0,0,.35);vertical-align:middle}
+.opt .egg{display:block}

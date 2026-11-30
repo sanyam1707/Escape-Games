@@ -1,0 +1,18 @@
+/* strand: a sequencer panel. Steel rails, glowing bond bars, base chips in lab colours (A amber, T cyan, C green, G coral). Columns bob a little like a helix. */
+.sdleft{text-align:center;font:700 14px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);margin:2px 0 8px}
+.sdna{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;max-width:420px;margin:6px auto 10px;padding:18px 8px 6px;border-radius:12px;border:2px solid var(--edge2);background:linear-gradient(180deg,rgba(0,0,0,.5),color-mix(in srgb,var(--bg2) 80%,#000));box-shadow:inset 0 0 26px #000,0 0 14px color-mix(in srgb,var(--gold) 22%,transparent)}
+.sdna::before,.sdna::after{content:"";position:absolute;left:6px;right:6px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--edge3),var(--edge2),var(--edge3));box-shadow:0 1px 3px #000}
+.sdna::before{top:8px}.sdna::after{bottom:8px}
+.sdcol{display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateY(calc(sin(var(--i) * .95rad) * 6px));position:relative;z-index:1}
+.sdcol small{font:700 11px var(--head);color:var(--mute);margin-top:2px}
+.sdc{width:100%;min-width:0;max-width:52px;height:46px;border-radius:10px;border:2px solid var(--edge);background:#0b0f10;color:var(--papyrus);font:700 20px var(--head);padding:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 4px rgba(255,255,255,.08),0 2px 4px #000}
+.sdc.fixed:disabled{opacity:1;color:var(--papyrus)}
+.sdc.gap{border-style:dashed;color:var(--mute);background:rgba(0,0,0,.45)}
+.sdc.gap.sel{border-color:var(--gold);box-shadow:0 0 14px var(--gold),inset 0 0 8px color-mix(in srgb,var(--gold) 35%,transparent)}
+.sdc.bA,.sdkey.bA b{--bc:#f0b44c}.sdc.bT,.sdkey.bT b{--bc:#52c7d8}.sdc.bC,.sdkey.bC b{--bc:#7ed98a}.sdc.bG,.sdkey.bG b{--bc:#ef7a6a}
+.sdc.bA,.sdc.bT,.sdc.bC,.sdc.bG{color:#10140f;background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--bc) 55%,#fff),var(--bc) 55%,color-mix(in srgb,var(--bc) 60%,#000));border:2px solid color-mix(in srgb,var(--bc) 70%,#000)}
+.sdc.gap.sel.bA,.sdc.gap.sel.bT,.sdc.gap.sel.bC,.sdc.gap.sel.bG{border-color:var(--gold)}
+.sdbond{width:6px;height:16px;border-radius:3px;background:#1a2022;border:1px solid var(--edge3);transition:background .3s,box-shadow .3s}
+.sdbond.on{background:linear-gradient(var(--gold2),var(--gold));border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+.sdcol.bad .sdc{border-color:#d9776b}.sdcol.bad .sdbond{background:#7a2a24;border-color:#d9776b;box-shadow:none}
+.sdpad{display:flex;gap:8px;justify-content:center;margin:6px 0}.sdkey{flex:1;max-width:84px;min-height:50px;padding:6px}.sdkey b{font-size:24px;color:var(--bc);text-shadow:0 0 8px color-mix(in srgb,var(--bc) 55%,transparent)}

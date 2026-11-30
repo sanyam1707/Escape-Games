@@ -1,0 +1,56 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#170f0b; --bg2:#241812; --bg3:#38261d;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e6658; --sand:#a2b0c3; --papyrus:#e8ecf3;/* muted / secondary text / main text */
+  --turq:#4d82cb; --accent:#4d82cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#a2b0c3;
+  --head:Cinzel,Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: TITLE + DOCK (Legacy of Olympus / Hallowmere). The goal is a title block top-left, score and clock joined in one box top-right, and a capsule dock of three round bronze buttons with labels under them at the bottom. Good for: myth, temples, haunted halls, academies. */
+:root{--dock:104px;--r-btn:50%;--r-pill:6px;--r-timer:6px;--btn:56px;--icon-pad:10px;--btn-bg:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--edge2) 85%,#fff 18%),var(--edge3) 70%,var(--bg2));--btn-bd:3px solid var(--gold);--btn-sh:inset 0 2px 3px rgba(255,255,255,.3),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.6);--bar-bg:none;--bar-bd:0}
+#hud{display:grid;grid-template-columns:1fr auto auto;align-items:start;gap:6px 0;padding:8px 8px 0}
+#bar{display:contents}
+#objective{grid-column:1;grid-row:1;justify-self:stretch;margin:0 8px 0 0;width:auto;max-width:none;text-align:left;border:0;border-left:3px solid var(--gold);border-radius:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 85%,transparent),transparent);padding:4px 10px;font-size:14px;font-weight:600}
+#score{grid-column:2;grid-row:1;height:50px;flex-direction:column;justify-content:center;gap:0;border-radius:6px 0 0 6px;border-right:0;padding:0 12px}
+#score .ico,#score .hudico{display:none}
+#score::before{content:attr(title);font:600 9px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+#timer{grid-column:3;grid-row:1;height:50px;display:flex;align-items:center;border-radius:0 6px 6px 0;padding:0 12px;font-size:22px}
+#strip{grid-column:1/-1;grid-row:2;margin:0 auto}
+#holdchip{grid-column:1/-1}
+#btns{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);gap:22px;padding:8px 18px 8px;border-radius:999px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75));border:2px solid var(--edge2);z-index:46}
+.ibtn::after{content:attr(aria-label);position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);font:600 10px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--sand);white-space:nowrap}
+@media(max-height:480px){:root{--dock:0px}#btns{left:auto;right:8px;bottom:auto;top:62px;transform:none;flex-direction:column;padding:6px;border-radius:30px;gap:10px}.ibtn::after{display:none}}
+
+/* TAPS: rune tablets (Cursed Hunter). A small dark carved tablet with a metal rim; round for looking closer. Good for: gothic, occult, ancient stone, horror. */
+.hs.learn>i,.hs.use>i{width:26px;height:32px;left:-13px;top:-16px;border-radius:5px 5px 12px 12px;background:linear-gradient(#2a211a,#0e0a08);border:2px solid var(--edge2);color:var(--gold2);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 35%,transparent),inset 0 0 6px #000;opacity:.92}
+.hs.inspect>i{width:28px;height:28px;left:-14px;top:-14px;border-radius:50%;background:#0e0a08;border:2px solid var(--edge2);color:var(--gold2);opacity:.92}
+.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs .ico{width:14px;height:14px}
+.hs.panel>i{width:28px;height:28px;left:-14px;top:-14px;background:linear-gradient(#3a2a12,#120c06);border:2px solid var(--gold);border-radius:4px;transform:rotate(45deg) scale(var(--s,1))}.hs.panel>i .ico{transform:rotate(-45deg)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: INLINE NAME + FLOATING SKIP CHIP (Cursed Hunter / Paradox Academy / 13 Keys). No name tab: the name is the coloured first line of the text. Skip is a rounded chip floating above the top-right edge; the "tap" hint blinks bottom-right. Good for: gothic, academy, detective, dark fantasy. */
+#dName{position:static;display:block;margin:0 0 2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--gold);font:700 15px var(--head);letter-spacing:.09em;text-transform:uppercase}
+#dSkip{top:-44px;right:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--sand) 55%,transparent);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--sand);font:600 13px var(--head)}
+#dTap{animation:flick 1.8s infinite}
+
+/* BOOK: PAPER LEDGER (Cursed Hunter / Legacy of Olympus / Hollowmere). A light paper page with dark ink inside a double frame; tabs are dark leather tabs whose active one turns into the paper; notes have a coloured left edge. Good for: detective, gothic, myth, history. */
+.book{background:linear-gradient(180deg,color-mix(in srgb,var(--papyrus) 88%,var(--sand)),color-mix(in srgb,var(--papyrus) 70%,var(--sand)));color:var(--bg);border:3px solid var(--bg);outline:1px solid var(--gold);outline-offset:-8px;border-radius:6px}
+.tabs{background:var(--bg);border-bottom:0;padding-bottom:0}.tab{background:var(--bg3);color:var(--sand);border-color:var(--edge)}.tab.on{background:color-mix(in srgb,var(--papyrus) 88%,var(--sand));color:var(--bg);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.35);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);box-shadow:none}.book .irow{border-left:5px solid var(--turq)}.book .note,.book .truth{border-left:5px solid var(--gold)}
+.book .irow h4,.book .irow p,.book .truth span,.book .note{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 80%,var(--bg))}.book .prow{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}.book .prow b{color:var(--bg)}.book .empty{color:var(--bg)}
+
+/* ==/PRESETS== */

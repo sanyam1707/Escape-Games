@@ -1,0 +1,1528 @@
+{
+ "id": "thelostislandprotocol",
+ "title": "The Lost Island Protocol",
+ "tagline": "The storm is rising, the gates are open, and the last helicopter leaves in seven minutes.",
+ "modules": [
+  "choice",
+  "order",
+  "lab",
+  "stages",
+  "cowbull",
+  "strand"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "slot",
+  "toast": "ribbon",
+  "banner": "plaque",
+  "lives": 3,
+  "threat": true,
+  "musicVol": 0.04
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Amber",
+  "hint": "Hint",
+  "casebook": "Field Notes",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Secrets",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No secrets yet. Finish a room to uncover one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New secret in your field notes",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Isla Verdana, GenCore Biotech Park",
+  "heading": "The Lost Island Protocol",
+  "paras": [
+   "A tropical storm has cut the power on Isla Verdana, the dinosaur park run by GenCore Biotech. The paddock gates are open and something big is loose.",
+   "You are Dr. Nora Vale, a young paleontologist, and Jake Mercer, a park ranger. The Lost Island Protocol is the park's last-resort evacuation order. It needs the lab keys, the fence grid, and the launch code from the hatchery vault.",
+   "Reach the helicopter before the last flight leaves in seven minutes."
+  ],
+  "layout": "split",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around the park. Tap the small markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues are saved silently. Open your Field Notes to read them again.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Each room has one puzzle. Close it any time with the X. Wrong answers cost Amber points.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, and each costs 25 Amber. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "nora": {
+   "name": "Dr. Nora Vale",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#F2B35E",
+   "initial": "N"
+  },
+  "jake": {
+   "name": "Jake Mercer",
+   "pitch": 0.85,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#6FB7E8",
+   "initial": "J"
+  },
+  "warden": {
+   "name": "WARDEN",
+   "pitch": 0.95,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#9FD8C4",
+   "initial": "W"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C8D0DC",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "nora",
+   "text": "Jake, the whole park just went dark, and the paddock gates are open!",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_0.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "jake",
+   "text": "Then we run the Lost Island Protocol. Lab keys, fence grid, launch code. Seven minutes.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dialogue_1.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "nora",
+   "text": "Look around again, Jake. Something in this room is still waiting to be found.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_2.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "nora",
+   "text": "The Rotunda. Amber cases, a genome wall, and old Rex watching us.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dialogue_3.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "warden",
+   "text": "Attention. Main power is failing. The lab keys are sealed behind the genome lock.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dialogue_4.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "jake",
+   "text": "Strand sealed! The genome lock slides open and the lab keys drop out.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dialogue_5.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "nora",
+   "text": "GenCore was reading dinosaur DNA out of amber. This was never just a museum.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dialogue_6.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "nora",
+   "text": "Check your notes. Which base pairs with which? Then read the lab sheet rules for the rungs.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_7.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "jake",
+   "text": "That strand does not fit, Nora. Remember which bases pair up.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_8.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "nora",
+   "text": "Slow down. The lab sheet fixes rungs three and five.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_9.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "jake",
+   "text": "The control room. Every camera is dead except the raptor pen feeds.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dialogue_10.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "warden",
+   "text": "Fence grid offline. Enter the override code on the security terminal.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dialogue_11.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "nora",
+   "text": "The terminal takes the code! I can hear the fence grid humming again.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dialogue_12.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "jake",
+   "text": "The storm did not open those gates, Nora. Somebody unlocked them from this room.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_13.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "nora",
+   "text": "A technician failed three times. Their footprint guesses are in your notes. Compare the pips.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_14.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "jake",
+   "text": "Access denied. Check the failed attempts in your notes.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_15.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "nora",
+   "text": "Right place means the exact slot. Wrong place means the print belongs elsewhere.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_16.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "nora",
+   "text": "The raptor pen tunnel. Those claw marks are fresh. They have been testing the fence.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_17.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "jake",
+   "text": "Stay behind me. I will steer the cart to the gate switch.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dialogue_18.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "jake",
+   "text": "Gate switch hit! Power flows to the service door.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dialogue_19.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "nora",
+   "text": "Raptors learn a fence by touching it. They are smarter than GenCore admitted.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dialogue_20.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "jake",
+   "text": "The cart rolls until a wall stops it. Plan the stops and avoid the sparking fence squares.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_21.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "nora",
+   "text": "The cart tripped the fence! Reset it and try another route.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_22.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "jake",
+   "text": "Look for the wall that stops the cart before the sparks.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_23.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "jake",
+   "text": "The hatchery vault. Rows of embryos, and something huge hammering that door.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_24.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "warden",
+   "text": "Predator contact at the vault door. Launch console locked. Incubation order required.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_25.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "nora",
+   "text": "The console unlocks! Now we have to decide what happens to these embryos.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dialogue_26.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "jake",
+   "text": "Whatever we choose, we leave this island knowing the truth.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dialogue_27.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "nora",
+   "text": "Sort the racks by incubation days, shortest first. For the seal, remember the launch manual.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_28.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "jake",
+   "text": "The door just bent inward, Nora. Careful!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_29.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "nora",
+   "text": "Its claws are through the metal. We cannot afford another mistake.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_30.mp3"
+  },
+  {
+   "id": "r4.wrong.3",
+   "speaker": "jake",
+   "text": "It is right on top of us!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_31.mp3"
+  },
+  {
+   "id": "r1.f.amber",
+   "speaker": "nora",
+   "text": "Amber with an insect inside. GenCore pulled dinosaur blood from specimens like this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_32.mp3"
+  },
+  {
+   "id": "r1.f.manifest",
+   "speaker": "jake",
+   "text": "A hatchery manifest with incubation days. Keep it safe, Nora.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_33.mp3"
+  },
+  {
+   "id": "r1.f.badge",
+   "speaker": "jake",
+   "text": "A visitor badge. Somebody ran out of here in a hurry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_34.mp3"
+  },
+  {
+   "id": "r1.l.wall",
+   "speaker": "nora",
+   "text": "The wall shows how the bases pair up. I will note that.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_35.mp3"
+  },
+  {
+   "id": "r1.l.sheet",
+   "speaker": "jake",
+   "text": "A lab sheet with strand rules. This should narrow it down.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_36.mp3"
+  },
+  {
+   "id": "r2.f.radio",
+   "speaker": "jake",
+   "text": "A ranger radio. Only static, but the batteries still glow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_37.mp3"
+  },
+  {
+   "id": "r2.f.fuse",
+   "speaker": "jake",
+   "text": "A spare fuse from the storm kit. Something in here needs power.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_38.mp3"
+  },
+  {
+   "id": "r2.f.memo",
+   "speaker": "nora",
+   "text": "An incubation memo. GenCore tracked every egg in this park.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_39.mp3"
+  },
+  {
+   "id": "r2.u.fuse",
+   "speaker": "jake",
+   "text": "The fuse fits! The terminal wakes up and the screens flicker.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_40.mp3"
+  },
+  {
+   "id": "r2.l.screens",
+   "speaker": "nora",
+   "text": "The replay shows a tech failing the override. Those guesses are useful.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_41.mp3"
+  },
+  {
+   "id": "r2.l.grid",
+   "speaker": "jake",
+   "text": "One more failed attempt scratched on the fence grid board.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_42.mp3"
+  },
+  {
+   "id": "r3.f.remote",
+   "speaker": "jake",
+   "text": "A cart remote. With this I can steer the pen cart.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_43.mp3"
+  },
+  {
+   "id": "r3.f.gloves",
+   "speaker": "nora",
+   "text": "Insulated gloves. Handy, with electric fences all around.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_44.mp3"
+  },
+  {
+   "id": "r3.f.claw",
+   "speaker": "nora",
+   "text": "A raptor claw fragment. It is longer than my hand.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_45.mp3"
+  },
+  {
+   "id": "r3.l.claws",
+   "speaker": "nora",
+   "text": "These claw marks run in rows. Someone counted days on the wall.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_46.mp3"
+  },
+  {
+   "id": "r3.l.gate",
+   "speaker": "jake",
+   "text": "A feeding placard with incubation numbers. GenCore wrote everything down.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_47.mp3"
+  },
+  {
+   "id": "r4.f.case",
+   "speaker": "jake",
+   "text": "An embryo sample case, still cold. These are worth a fortune.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_48.mp3"
+  },
+  {
+   "id": "r4.f.drive",
+   "speaker": "nora",
+   "text": "A hatchery data drive. It holds every sequence GenCore ever made.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_49.mp3"
+  },
+  {
+   "id": "r4.f.key",
+   "speaker": "jake",
+   "text": "A launch keycard. This should wake the helicopter console.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_50.mp3"
+  },
+  {
+   "id": "r4.f.vial",
+   "speaker": "nora",
+   "text": "A cryo vial with a tiny embryo. It is alive in there.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_51.mp3"
+  },
+  {
+   "id": "r4.l.tags",
+   "speaker": "nora",
+   "text": "Rack tags. The console wants them in hatching order.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_52.mp3"
+  },
+  {
+   "id": "r4.l.manual",
+   "speaker": "jake",
+   "text": "The launch manual. It names the seal the console accepts.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_53.mp3"
+  },
+  {
+   "id": "r4.i.door",
+   "speaker": "jake",
+   "text": "Those gouges go right through the steel. Do not stand close.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dialogue_54.mp3"
+  },
+  {
+   "id": "end.t1",
+   "speaker": "jake",
+   "text": "We have the samples, Nora. Everything GenCore built fits in this case.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dialogue_55.mp3"
+  },
+  {
+   "id": "end.t2",
+   "speaker": "nora",
+   "text": "Or everything it could build again. I hope that was the right call.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_56.mp3"
+  },
+  {
+   "id": "ep.t.nora",
+   "speaker": "nora",
+   "text": "Epilogue. I study the embryos every night. They should have stayed in the amber.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dialogue_57.mp3"
+  },
+  {
+   "id": "ep.t.jake",
+   "speaker": "jake",
+   "text": "Epilogue. I still hear that door. Some things should not be carried off an island.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dialogue_58.mp3"
+  },
+  {
+   "id": "end.d1",
+   "speaker": "nora",
+   "text": "Wipe the drive and burn the racks. Nobody sells these animals again.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dialogue_59.mp3"
+  },
+  {
+   "id": "end.d2",
+   "speaker": "jake",
+   "text": "Done. Nothing left but the amber, Nora. Go, the helicopter is spinning up!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dialogue_60.mp3"
+  },
+  {
+   "id": "ep.d.nora",
+   "speaker": "nora",
+   "text": "Epilogue. I write the truth about Isla Verdana for every museum I can reach.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dialogue_61.mp3"
+  },
+  {
+   "id": "ep.d.jake",
+   "speaker": "jake",
+   "text": "Epilogue. I trade my ranger badge for a quiet life. No fences, no gates.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dialogue_62.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "warden",
+   "text": "Evacuation logged. Final map update: GenCore research site two, Isla Cinderra, power rising.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dialogue_63.mp3"
+  }
+ ],
+ "items": {
+  "amber_specimen": {
+   "name": "Amber Specimen",
+   "material": "Amber",
+   "text": "A polished chunk of amber with an ancient insect inside. The sort of sample GenCore used to read dinosaur DNA.",
+   "icon": "gem"
+  },
+  "hatchery_manifest": {
+   "name": "Hatchery Manifest",
+   "material": "Paper",
+   "text": "Rack tags and incubation days. Compsognathus rack: 35 days. Tyrannosaurus rack: 150 days.",
+   "icon": "paper"
+  },
+  "visitor_badge": {
+   "name": "Visitor Badge",
+   "material": "Plastic",
+   "text": "A muddy visitor badge on a lanyard. Whoever wore it left the Rotunda in a hurry.",
+   "icon": "box"
+  },
+  "ranger_radio": {
+   "name": "Ranger Radio",
+   "material": "Plastic",
+   "text": "A handheld radio. Only static now. The last call was about the raptor pen.",
+   "icon": "box"
+  },
+  "spare_fuse": {
+   "name": "Spare Fuse",
+   "material": "Ceramic",
+   "text": "A heavy storm-kit fuse. The dead server rack has an empty fuse slot.",
+   "icon": "box",
+   "usable": true
+  },
+  "incubation_memo": {
+   "name": "Incubation Memo",
+   "material": "Paper",
+   "text": "A wet memo. Dilophosaurus rack: 56 days of incubation.",
+   "icon": "paper"
+  },
+  "cart_remote": {
+   "name": "Cart Remote",
+   "material": "Plastic",
+   "text": "A rugged remote for the little maintenance carts that crawl through the pens.",
+   "icon": "box"
+  },
+  "insulated_gloves": {
+   "name": "Insulated Gloves",
+   "material": "Rubber",
+   "text": "Thick yellow gloves rated for electric fences. Nobody wants to test them.",
+   "icon": "box"
+  },
+  "claw_fragment": {
+   "name": "Claw Fragment",
+   "material": "Bone",
+   "text": "A curved raptor claw broken off at the base, longer than a hand.",
+   "icon": "box"
+  },
+  "sample_case": {
+   "name": "Embryo Sample Case",
+   "material": "Steel",
+   "text": "A cold steel case with foam slots for embryo tubes. GenCore meant to ship it off the island.",
+   "icon": "box"
+  },
+  "hatchery_drive": {
+   "name": "Hatchery Data Drive",
+   "material": "Metal",
+   "text": "Every dinosaur sequence GenCore ever made is stored on this drive.",
+   "icon": "box"
+  },
+  "launch_keycard": {
+   "name": "Launch Keycard",
+   "material": "Plastic",
+   "text": "A red keycard stamped LAUNCH. It wakes the helicopter console.",
+   "icon": "key"
+  },
+  "cryo_vial": {
+   "name": "Cryo Vial",
+   "material": "Glass",
+   "text": "A frosted vial with a tiny embryo curled inside the amber-coloured gel.",
+   "icon": "gem"
+  }
+ },
+ "truths": [
+  "The Rotunda was never only a museum. GenCore read dinosaur DNA out of amber to make animals it could sell.",
+  "The storm did not open the paddock gates. Someone unlocked them from the control room terminal first.",
+  "The raptors learn the fences by touch. GenCore knew, and hid it from the park reports.",
+  "The hatchery vault holds embryos that GenCore planned to ship off Isla Verdana before the storm."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "Amber Sequence",
+   "help": "Tap a gap, then tap a base to fill it. Complete both strands of the ladder, then seal it.",
+   "rungs": [
+    [
+     "A",
+     null
+    ],
+    [
+     null,
+     "T"
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     "T",
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     "C"
+    ],
+    [
+     "G",
+     null
+    ]
+   ],
+   "rules": [
+    {
+     "type": "kind",
+     "rung": 3,
+     "kind": "strong"
+    },
+    {
+     "type": "kind",
+     "rung": 5,
+     "kind": "strong"
+    },
+    {
+     "type": "count",
+     "strand": "top",
+     "base": "G",
+     "n": 2
+    }
+   ],
+   "confirm": "Seal the strand",
+   "clear": "Clear gaps",
+   "gapsLeft": "Gaps left",
+   "badPairs": "The sequencer rejects it. {n} rungs do not pair.",
+   "badRules": "Every rung pairs, but the lab sheet rules are broken."
+  },
+  "r2": {
+   "title": "Override Code",
+   "help": "Choose four different footprints for the override code. The terminal shows which prints sit in the right slot or the wrong slot.",
+   "symbols": [
+    "Rex",
+    "Raptor",
+    "Horn",
+    "Titan",
+    "Duck",
+    "Crest",
+    "Plate"
+   ],
+   "answer": [
+    "Raptor",
+    "Plate",
+    "Rex",
+    "Duck"
+   ],
+   "tries": 6,
+   "labels": {
+    "right": "Right print, right slot",
+    "wrong": "Right print, wrong slot"
+   },
+   "confirm": "Enter code",
+   "clear": "Clear",
+   "resetText": "Terminal locked out and reset. Check the failed attempts in your notes."
+  },
+  "r3": {
+   "skin": "pen",
+   "title": "Gyro-Cart Run",
+   "n": 6,
+   "start": [
+    5,
+    0
+   ],
+   "exit": [
+    0,
+    5
+   ],
+   "pits": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "vEdges": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "hEdges": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "solution": [
+    "down",
+    "left",
+    "down",
+    "right",
+    "up",
+    "left",
+    "down"
+   ],
+   "help": "Tilt the pen. The cart rolls until a wall stops it. Reach the gate switch without touching a sparking fence square.",
+   "tilts": "Tilts: {n}",
+   "reset": "Reset cart",
+   "pit": "Zap! The cart touched the fence and rolls back to the start.",
+   "win": "Click! The cart hits the gate switch.",
+   "dirs": {
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right"
+   }
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "order",
+     "title": "Incubation Order",
+     "phase": "Racks",
+     "help": "Set the embryo racks from the shortest incubation to the longest. Use the day counts in your notes.",
+     "items": [
+      {
+       "id": "rex",
+       "label": "<i class=\"egg\" style=\"--c:#e0a13c\"></i>Tyrannosaurus"
+      },
+      {
+       "id": "tri",
+       "label": "<i class=\"egg\" style=\"--c:#7fb5a0\"></i>Triceratops"
+      },
+      {
+       "id": "vel",
+       "label": "<i class=\"egg\" style=\"--c:#e0685a\"></i>Velociraptor"
+      },
+      {
+       "id": "comp",
+       "label": "<i class=\"egg\" style=\"--c:#9ec5e8\"></i>Compsognathus"
+      },
+      {
+       "id": "dilo",
+       "label": "<i class=\"egg\" style=\"--c:#c8a0e0\"></i>Dilophosaurus"
+      }
+     ],
+     "answer": [
+      "comp",
+      "dilo",
+      "vel",
+      "tri",
+      "rex"
+     ],
+     "confirm": "Set the racks",
+     "wrongText": "The racks refuse that order.",
+     "feedback": "The racks refuse that order. {n} of 5 racks sit in the right slot."
+    },
+    {
+     "panel": "choice",
+     "title": "Launch Seal",
+     "phase": "Seal",
+     "help": "The console needs one amber seal to authorise the launch. Which seal will it accept?",
+     "options": [
+      {
+       "label": "Cracked amber, the strand is broken"
+      },
+      {
+       "label": "Clear amber, the strand is intact"
+      },
+      {
+       "label": "Cloudy amber, full of air bubbles"
+      }
+     ],
+     "answer": 1,
+     "wrong": {
+      "0": "The console rejects it. The strand is damaged.",
+      "2": "The console rejects it. The sample is contaminated."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Visitor Center Rotunda",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Complete the DNA strand to open the genome lock.",
+   "objectiveReady": "The strand rules are clear. Use the sequencer.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The genome lock opens. You take the lab keys."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.amber",
+     "kind": "FIND",
+     "label": "Amber specimen",
+     "yaw": -169.2,
+     "pitch": -21.1,
+     "item": "amber_specimen",
+     "line": "r1.f.amber"
+    },
+    {
+     "id": "r1.f.manifest",
+     "kind": "FIND",
+     "label": "Hatchery manifest",
+     "yaw": -68.9,
+     "pitch": -25.2,
+     "item": "hatchery_manifest",
+     "line": "r1.f.manifest"
+    },
+    {
+     "id": "r1.f.badge",
+     "kind": "FIND",
+     "label": "Visitor badge",
+     "yaw": 164.1,
+     "pitch": -36.5,
+     "item": "visitor_badge",
+     "line": "r1.f.badge"
+    },
+    {
+     "id": "r1.l.wall",
+     "kind": "LEARN",
+     "label": "Genome wall",
+     "yaw": -151.7,
+     "pitch": 7.7,
+     "title": "Genome wall: how bases pair",
+     "text": "The genome wall shows how DNA zips together. The base A always joins T, and the base C always joins G.",
+     "line": "r1.l.wall"
+    },
+    {
+     "id": "r1.l.sheet",
+     "kind": "LEARN",
+     "label": "Lab sheet",
+     "yaw": 36.0,
+     "pitch": -38.1,
+     "title": "Lab sheet: the key strand",
+     "text": "Rungs 3 and 5 are strong rungs: each one is a C and G pair. The top strand holds exactly two G bases.",
+     "line": "r1.l.sheet"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Genome lock sequencer",
+     "yaw": -112.6,
+     "pitch": -0.5,
+     "panel": "strand",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.amber",
+      "r1.f.manifest",
+      "r1.f.badge",
+      "r1.l.wall",
+      "r1.l.sheet"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 119.1,
+    "pitch": -16.7,
+    "label": "Lab door"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Control Room",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Restore the fence grid with the override code.",
+   "objectiveReady": "The attempts are logged. Crack the code.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The terminal accepts the code. The fence grid hums back."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.radio",
+     "kind": "FIND",
+     "label": "Ranger radio",
+     "yaw": -22.6,
+     "pitch": -6.4,
+     "item": "ranger_radio",
+     "line": "r2.f.radio"
+    },
+    {
+     "id": "r2.f.fuse",
+     "kind": "FIND",
+     "label": "Spare fuse",
+     "yaw": 48.3,
+     "pitch": -30.3,
+     "item": "spare_fuse",
+     "line": "r2.f.fuse"
+    },
+    {
+     "id": "r2.f.memo",
+     "kind": "FIND",
+     "label": "Incubation memo",
+     "yaw": 77.1,
+     "pitch": -46.3,
+     "item": "incubation_memo",
+     "line": "r2.f.memo"
+    },
+    {
+     "id": "r2.u.fuse",
+     "kind": "USE",
+     "label": "Dead server rack",
+     "yaw": -77.7,
+     "pitch": 12.9,
+     "needs": "spare_fuse",
+     "line": "r2.u.fuse",
+     "after": [
+      "r2.f.fuse"
+     ]
+    },
+    {
+     "id": "r2.l.screens",
+     "kind": "LEARN",
+     "label": "Security monitors",
+     "yaw": -20.6,
+     "pitch": 24.4,
+     "title": "Camera replay: failed attempts 1 and 2",
+     "text": "A technician tried the override twice. Attempt 1: Raptor, Crest, Duck, Titan. One print in the right slot, one in the wrong slot. Attempt 2: Plate, Titan, Duck, Rex. None in the right slot, three in the wrong slot.",
+     "line": "r2.l.screens"
+    },
+    {
+     "id": "r2.l.grid",
+     "kind": "LEARN",
+     "label": "Fence grid board",
+     "yaw": 63.0,
+     "pitch": 12.9,
+     "title": "Fence grid board: failed attempt 3",
+     "text": "Scratched by the technician on the board: Attempt 3: Raptor, Plate, Rex, Horn. Three prints in the right slot.",
+     "line": "r2.l.grid"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Security terminal",
+     "yaw": 99.0,
+     "pitch": 3.9,
+     "panel": "cowbull",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.radio",
+      "r2.f.fuse",
+      "r2.f.memo",
+      "r2.u.fuse",
+      "r2.l.screens",
+      "r2.l.grid"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 137.6,
+    "pitch": -12.9,
+    "label": "Side door"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Raptor Pen Service Tunnel",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Steer the cart to the gate switch.",
+   "objectiveReady": "You know the pen. Take the controller.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The gate switch clicks. The service door powers up."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.remote",
+     "kind": "FIND",
+     "label": "Cart remote",
+     "yaw": -151.2,
+     "pitch": -30.9,
+     "item": "cart_remote",
+     "line": "r3.f.remote"
+    },
+    {
+     "id": "r3.f.gloves",
+     "kind": "FIND",
+     "label": "Insulated gloves",
+     "yaw": 140.1,
+     "pitch": -26.2,
+     "item": "insulated_gloves",
+     "line": "r3.f.gloves"
+    },
+    {
+     "id": "r3.f.claw",
+     "kind": "FIND",
+     "label": "Claw fragment",
+     "yaw": -54.0,
+     "pitch": -12.9,
+     "item": "claw_fragment",
+     "line": "r3.f.claw"
+    },
+    {
+     "id": "r3.l.claws",
+     "kind": "LEARN",
+     "label": "Claw marks",
+     "yaw": -36.0,
+     "pitch": 34.7,
+     "title": "Claw marks: raptor log",
+     "text": "Scratched in rows beside the claw marks: Velociraptor rack, 70 days of incubation.",
+     "line": "r3.l.claws"
+    },
+    {
+     "id": "r3.l.gate",
+     "kind": "LEARN",
+     "label": "Feeding gate placard",
+     "yaw": -92.6,
+     "pitch": 5.1,
+     "title": "Feeding gate placard",
+     "text": "Feeding placard: Triceratops rack, 98 days of incubation.",
+     "line": "r3.l.gate"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Gate controller",
+     "yaw": -166.6,
+     "pitch": 5.1,
+     "panel": "tilt",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.remote",
+      "r3.f.gloves",
+      "r3.f.claw",
+      "r3.l.claws",
+      "r3.l.gate"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -127.3,
+    "pitch": 3.9,
+    "label": "Service door"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Hatchery Vault",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Order the racks and authorise the launch seal.",
+   "objectiveReady": "The console is ready. Set the racks.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2",
+    "r4.wrong.3"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.case",
+     "kind": "FIND",
+     "label": "Embryo sample case",
+     "yaw": -120.9,
+     "pitch": -19.3,
+     "item": "sample_case",
+     "line": "r4.f.case"
+    },
+    {
+     "id": "r4.f.drive",
+     "kind": "FIND",
+     "label": "Hatchery data drive",
+     "yaw": -57.1,
+     "pitch": -9.0,
+     "item": "hatchery_drive",
+     "line": "r4.f.drive"
+    },
+    {
+     "id": "r4.f.key",
+     "kind": "FIND",
+     "label": "Launch keycard",
+     "yaw": 118.3,
+     "pitch": -11.6,
+     "item": "launch_keycard",
+     "line": "r4.f.key"
+    },
+    {
+     "id": "r4.f.vial",
+     "kind": "FIND",
+     "label": "Cryo vial",
+     "yaw": -145.3,
+     "pitch": 5.1,
+     "item": "cryo_vial",
+     "line": "r4.f.vial"
+    },
+    {
+     "id": "r4.l.tags",
+     "kind": "LEARN",
+     "label": "Rack tags",
+     "yaw": -164.1,
+     "pitch": 34.7,
+     "title": "Rack tags",
+     "text": "The console wants the five racks in hatching order: shortest incubation first, longest incubation last.",
+     "line": "r4.l.tags"
+    },
+    {
+     "id": "r4.l.manual",
+     "kind": "LEARN",
+     "label": "Launch manual",
+     "yaw": 172.8,
+     "pitch": 38.6,
+     "title": "Launch manual: the seal",
+     "text": "Launch manual: the console reads a living strand. Only intact amber passes. Cracked amber and cloudy amber are rejected.",
+     "line": "r4.l.manual"
+    },
+    {
+     "id": "r4.i.door",
+     "kind": "INSPECT",
+     "label": "Vault door",
+     "yaw": 0.0,
+     "pitch": 12.9,
+     "title": "The vault door",
+     "line": "r4.i.door",
+     "views": [
+      "<div class=\"insp\">The vault door is dented from outside. Three long gouges run through the steel.</div>",
+      "<div class=\"insp\">Wedged in the biggest gouge is a broken tooth, as long as a banana.</div>"
+     ],
+     "secret": "Etched inside the door frame: \"Specimen R-07 escaped containment. Do not tell the board.\" GenCore knew."
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Launch console",
+     "yaw": 66.9,
+     "pitch": 0.0,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.case",
+      "r4.f.drive",
+      "r4.f.key",
+      "r4.f.vial",
+      "r4.l.tags",
+      "r4.l.manual",
+      "r4.i.door"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The last seal glows green. The launch console wakes, and the helicopter engines roar to life above the vault.",
+  {
+   "choose": {
+    "prompt": "The embryo racks stand open. What will Nora and Jake do?",
+    "options": [
+     {
+      "label": "Take the embryo samples",
+      "fx": "seal",
+      "cinematic": [
+       "Nora locks the sample case and Jake carries it up the helipad stairs. The vault door finally gives way behind them.",
+       {
+        "say": [
+         "end.t1",
+         "end.t2"
+        ]
+       },
+       {
+        "say": [
+         "ep.t.nora",
+         "ep.t.jake"
+        ]
+       }
+      ],
+      "win": {
+       "title": "The Samples Escape",
+       "text": "You escaped Isla Verdana with the embryo samples. But the cold case in your hands feels wrong.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Destroy the samples and wipe the data",
+      "fx": "seal",
+      "cinematic": [
+       "Jake smashes the drive and Nora drains the cryo racks. The vault goes dark and quiet just as the door falls.",
+       {
+        "say": [
+         "end.d1",
+         "end.d2"
+        ]
+       },
+       {
+        "say": [
+         "ep.d.nora",
+         "ep.d.jake"
+        ]
+       }
+      ],
+      "win": {
+       "title": "The Island Stays Silent",
+       "text": "You escaped clean. Every embryo and every sequence on Isla Verdana is gone for good.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "The helicopter lifts off Isla Verdana.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Last Helicopter Leaves",
+   "text": "Seven minutes are gone. The rotors fade into the storm and you are left behind on Isla Verdana.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "The Predator Gets Through",
+   "text": "The vault door falls. The last thing you hear is the roar behind you.",
+   "button": "Try Again",
+   "fx": "blood"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "nora_calm",
+   "nora_cheerful",
+   "nora_determined",
+   "nora_worried",
+   "jake_calm",
+   "jake_cheerful",
+   "jake_determined",
+   "jake_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "amber_specimen",
+   "hatchery_manifest",
+   "visitor_badge",
+   "ranger_radio",
+   "spare_fuse",
+   "incubation_memo",
+   "cart_remote",
+   "insulated_gloves",
+   "claw_fragment",
+   "sample_case",
+   "hatchery_drive",
+   "launch_keycard",
+   "cryo_vial",
+   "warden_calm",
+   "warden_worried",
+   "warden_determined"
+  ],
+  "sheets": {
+   "nora_busts.png": "nora_calm nora_cheerful nora_determined nora_worried",
+   "jake_busts.png": "jake_calm jake_cheerful jake_determined jake_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "amber_specimen hatchery_manifest visitor_badge",
+   "items2.png": "ranger_radio spare_fuse incubation_memo",
+   "items3.png": "cart_remote insulated_gloves claw_fragment",
+   "items4.png": "sample_case hatchery_drive launch_keycard cryo_vial",
+   "warden_busts.png": "warden_calm warden_worried warden_determined"
+  },
+  "sizes": {}
+ },
+ "notes": "Puzzle families: science/riddle (Amber Sequence, strand), code/deduction (Override Code, cowbull), mechanical/action (Gyro-Cart Run, tilt), riddle+deduction (Incubation Order + Launch Seal, order + choice). Ending pair: three lives (threat effects, no counter) + two-way story choice (take samples / destroy samples, fx seal) with sequel hook.",
+ "glyphs": {
+  "Rex": "<path d=\"M24 42c-6 0-8-5-7-9M24 42c6 0 8-5 7-9\"/><path d=\"M17 33l-6-15M24 31V8M31 33l6-15\"/>",
+  "Raptor": "<path d=\"M18 42L14 18M30 42l4-24M24 44V30\"/><path d=\"M24 30c-9-4-11-14-4-22\"/>",
+  "Horn": "<circle cx=\"13\" cy=\"17\" r=\"4\"/><circle cx=\"22\" cy=\"11\" r=\"4\"/><circle cx=\"31\" cy=\"12\" r=\"4\"/><circle cx=\"38\" cy=\"20\" r=\"4\"/><path d=\"M12 30q4 12 14 12t12-10q0-6-6-6H18q-6 0-6 4z\"/>",
+  "Titan": "<circle cx=\"24\" cy=\"31\" r=\"12\"/><circle cx=\"11\" cy=\"16\" r=\"3\"/><circle cx=\"19\" cy=\"9\" r=\"3\"/><circle cx=\"29\" cy=\"9\" r=\"3\"/><circle cx=\"37\" cy=\"16\" r=\"3\"/>",
+  "Duck": "<path d=\"M9 24q0-10 6-10t6 10v8H9zM27 24q0-10 6-10t6 10v8H27z\"/><path d=\"M13 34h22l-5 9H18z\"/>",
+  "Crest": "<path d=\"M24 44V16M24 32L14 22M24 32l10-10\"/><path d=\"M12 8l5 5 7-8 7 8 5-5\"/>",
+  "Plate": "<ellipse cx=\"24\" cy=\"31\" rx=\"12\" ry=\"10\"/><path d=\"M11 15l5 6M20 8l3 9M29 8l-2 9M37 15l-5 6\"/>"
+ }
+}

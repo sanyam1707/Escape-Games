@@ -1,0 +1,1463 @@
+{
+ "id": "curseoftheblacktide",
+ "title": "Curse of the Black Tide",
+ "tagline": "Eight cursed medallions. One ghost fleet. Five minutes before the tide turns.",
+ "modules": [
+  "choice",
+  "lab",
+  "pour",
+  "duel",
+  "stages",
+  "gunfight"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "pop",
+  "toast": "plate",
+  "banner": "stamp",
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Doubloons",
+  "hint": "Hint",
+  "casebook": "Logbook",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Legends",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No legends yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Dead Man's Isle, one night before midnight",
+  "heading": "Curse of the Black Tide",
+  "paras": [
+   "Eight cursed medallions of the Black Tide lie buried on Dead Man's Isle. Whoever holds all eight rules the sea, and the dead crew of the ghost ship Drowned Widow obeys them.",
+   "Ghost Captain Silas Morrow's fog fleet rises at midnight, and he wants his medallions back. You are Captain Isla Rourke and shipwright Finn Calloway.",
+   "Chart the island, get ashore and face him in five minutes, before the tide turns."
+  ],
+  "layout": "center",
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues go into your Logbook. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it with the X. Wrong answers cost 10 Doubloons and a short wait.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, 25 Doubloons each. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "isla": {
+   "name": "Captain Isla Rourke",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#E8A34A",
+   "initial": "I"
+  },
+  "finn": {
+   "name": "Finn Calloway",
+   "pitch": 0.85,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#7FB5D8",
+   "initial": "F"
+  },
+  "morrow": {
+   "name": "Captain Silas Morrow",
+   "pitch": 0.6,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#6FE0B0",
+   "initial": "S"
+  },
+  "marta": {
+   "name": "Marta Keane",
+   "pitch": 1.0,
+   "rate": 0.95,
+   "gender": "f",
+   "color": "#D98C5F",
+   "initial": "M"
+  },
+  "pip": {
+   "name": "Pip",
+   "pitch": 1.5,
+   "rate": 1.15,
+   "gender": "f",
+   "color": "#E8584A",
+   "initial": "P"
+  },
+  "greaves": {
+   "name": "Mr. Greaves",
+   "pitch": 0.7,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#A9C4B8",
+   "initial": "G"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C9B58A",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "isla",
+   "text": "Finn, eight cursed medallions sleep on Dead Man's Isle, and Morrow's fog fleet rises at midnight.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "finn",
+   "text": "Then we chart the island, row ashore and beat him to the gold before the tide turns.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/open.2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "pip",
+   "text": "Squawk! Standing about again? Something in this room is still waiting to be found.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "isla",
+   "text": "The Salted Anchor. If anyone knows the way to Dead Man's Isle, it's Marta.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "marta",
+   "text": "Captain Rourke! Morrow's herald waits outside. He'll parley only over exactly four tots of rum.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "morrow",
+   "text": "Rum will not save you, little captain. The tide is already turning.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.tankard",
+   "speaker": "isla",
+   "text": "A tin tankard, still wet. Even ghosts get thirsty, it seems.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.tankard.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "finn",
+   "text": "A cellar key on a rum-stained string. Marta guards her best secrets down there.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.key.mp3"
+  },
+  {
+   "id": "r1.f.scrap",
+   "speaker": "isla",
+   "text": "A torn chart scrap with a black tide mark. That is Morrow's work, all right.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.scrap.mp3"
+  },
+  {
+   "id": "r1.l.flag",
+   "speaker": "finn",
+   "text": "Morrow's black flag. Whoever flies it answers to a dead man.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.flag.mp3"
+  },
+  {
+   "id": "r1.l.parley",
+   "speaker": "isla",
+   "text": "Parley terms: four tots from a three-tot cask and a five-tot cask. Tricky.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.parley.mp3"
+  },
+  {
+   "id": "r1.i.ship",
+   "speaker": "finn",
+   "text": "The Drowned Widow, sailing through fog without a breath of wind. That's no ordinary ship.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.i.ship.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "marta",
+   "text": "Fill the five-tot cask, pour it into the three-tot one, and see what remains.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "marta",
+   "text": "That's not four tots! The herald will laugh us off the dock.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "marta",
+   "text": "Count every pour. The casks only hold three and five.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.wrong.2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "finn",
+   "text": "Exactly four tots. The herald nods and the cellar door swings open.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "marta",
+   "text": "Go, quickly! The Sea Lark waits at the end of the dock.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "marta",
+   "text": "Chart the island first, Captain. Nobody finds the gold without a heading.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "finn",
+   "text": "The Sea Lark's cabin. Charts, compass, spyglass. Everything we need to find that island.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "morrow",
+   "text": "Chart all you like, Rourke. At midnight the sea belongs to me.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "pip",
+   "text": "Squawk! Two bearings, one island. Try not to sail into a whale, Captain.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.spyglass",
+   "speaker": "finn",
+   "text": "A brass spyglass. The lenses are clean, so someone has been watching the isle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.spyglass.mp3"
+  },
+  {
+   "id": "r2.f.compass",
+   "speaker": "isla",
+   "text": "The brass compass. It will fix our bearings on the chart.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.compass.mp3"
+  },
+  {
+   "id": "r2.f.scrolls",
+   "speaker": "finn",
+   "text": "Rolled charts, every one marked with a black tide circle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.scrolls.mp3"
+  },
+  {
+   "id": "r2.l.bearings",
+   "speaker": "isla",
+   "text": "The lookout's notes give two bearings, from Gull Rock and the Old Beacon.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.bearings.mp3"
+  },
+  {
+   "id": "r2.l.tides",
+   "speaker": "finn",
+   "text": "A tide table. Morrow is bound to the tide, but cold lead still wounds him.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.tides.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "pip",
+   "text": "Squawk! Draw a line from each landmark, then pin the spot where they cross.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "pip",
+   "text": "Squawk! Lines cross once, Captain. Try the crossing, not the coastline.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "isla",
+   "text": "Read the bearings again, Finn. Both lines must meet on the pin.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.wrong.2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "isla",
+   "text": "Dead Man's Isle, dead ahead! Finn, put the helm to port.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "morrow",
+   "text": "Row hard, little captain. My ship waits for you off the reef.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "pip",
+   "text": "Squawk! A ghost ship off the reef. I'll just wait here in the cabin.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "isla",
+   "text": "The Drowned Widow. The hold is cold as a grave and the lanterns burn green.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "greaves",
+   "text": "Welcome aboard, Captain Rourke. Nobody leaves the hold of the Widow.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "morrow",
+   "text": "Mister Greaves, show our guests how a dead man duels.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.lantern",
+   "speaker": "finn",
+   "text": "A ghost lantern. The green flame burns cold and never goes out.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.lantern.mp3"
+  },
+  {
+   "id": "r3.f.hilt",
+   "speaker": "isla",
+   "text": "A snapped cutlass hilt. Someone fought hard in this hold.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.hilt.mp3"
+  },
+  {
+   "id": "r3.f.purse",
+   "speaker": "finn",
+   "text": "A drowned coin purse. Black Tide doubloons, every one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.purse.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "isla",
+   "text": "The Widow's log: Morrow always shows his next move. Duck when he fires.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.log.mp3"
+  },
+  {
+   "id": "r3.l.rule",
+   "speaker": "finn",
+   "text": "A duelling rule carved in a barrel: leave your rival four, and he falls.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.rule.mp3"
+  },
+  {
+   "id": "r3.i.chains",
+   "speaker": "isla",
+   "text": "Chains as thick as an arm. They bound the crew to their posts.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.i.chains.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "pip",
+   "text": "Squawk! Leave Greaves a count of four after every one of your strikes.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "greaves",
+   "text": "Is that all, Captain? The last blow is mine, as always.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "pip",
+   "text": "Leave him four every time, Isla. Then he can't win.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.wrong.2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "isla",
+   "text": "Greaves falls with a rattle. The Widow's hold goes quiet.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "morrow",
+   "text": "You win a duel, not the war. Come to the cave, Rourke.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "finn",
+   "text": "The cave is just ashore. Eight medallions and one chest. Let's go.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3.discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "isla",
+   "text": "The medallion cave. Eight sockets, one cursed chest and the tide rising fast.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "morrow",
+   "text": "At last. Eight medallions, and the hands foolish enough to carry them.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "greaves",
+   "text": "The Captain's pistol never misses, little captain. Say your prayers.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.f.doubloon",
+   "speaker": "finn",
+   "text": "A cursed doubloon. It's cold to the touch, like Morrow's voice.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.doubloon.mp3"
+  },
+  {
+   "id": "r4.f.pistol",
+   "speaker": "isla",
+   "text": "A rusted flintlock, soaked through. Good for show, not for shooting.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.pistol.mp3"
+  },
+  {
+   "id": "r4.f.shell",
+   "speaker": "finn",
+   "text": "A conch shell humming with the sound of the Black Tide.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.shell.mp3"
+  },
+  {
+   "id": "r4.f.bottle",
+   "speaker": "isla",
+   "text": "A message in a bottle. Even drowned men wrote home.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.bottle.mp3"
+  },
+  {
+   "id": "r4.l.moon",
+   "speaker": "finn",
+   "text": "The wall says a pistol holds one shot. Shoot when he reloads.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.moon.mp3"
+  },
+  {
+   "id": "r4.l.chest",
+   "speaker": "isla",
+   "text": "The chest lid reads: the dead serve whoever holds the medallions.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.chest.mp3"
+  },
+  {
+   "id": "r4.i.sockets",
+   "speaker": "finn",
+   "text": "Eight sockets in a ring. Each one fits a different medallion.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.i.sockets.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "pip",
+   "text": "Squawk! Shoot when he reloads. Duck when he fires. Reload when you're empty.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "morrow",
+   "text": "Fumbling in the dark, Rourke? The tide climbs, and so does my crew.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "isla",
+   "text": "The sockets reject that. Follow the tide notes, Finn, one by one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.wrong.2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "isla",
+   "text": "Morrow falls, and the curse lets go of the chest.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "greaves",
+   "text": "Captain... forgive me. The Black Tide is lost.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.right.2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "finn",
+   "text": "Morrow's crew is free. Now the medallions go back where they belong.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.discuss.mp3"
+  },
+  {
+   "id": "end.m1",
+   "speaker": "morrow",
+   "text": "You win, Rourke... Free them, then. Let the sea keep its dead.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.m1.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "isla",
+   "text": "Back into the sea, Finn. All eight. The curse ends tonight.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "finn",
+   "text": "Then the Widow's crew can finally sail home, Isla.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/end.2.mp3"
+  },
+  {
+   "id": "ep.isla",
+   "speaker": "isla",
+   "text": "One cursed night, one broken curse, and not a medallion left to fight over.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/ep.isla.mp3"
+  },
+  {
+   "id": "ep.finn",
+   "speaker": "finn",
+   "text": "And one very pleased shipwright, Isla. Mostly because we're alive.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/ep.finn.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "pip",
+   "text": "Squawk! Captain... the chart still shows a ninth mark. A ninth medallion?",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.hook.mp3"
+  }
+ ],
+ "items": {
+  "tin_tankard": {
+   "name": "Tin Tankard",
+   "material": "Tin",
+   "text": "A dented tin tankard, still wet with rum.",
+   "icon": "box"
+  },
+  "cellar_key": {
+   "name": "Cellar Key",
+   "material": "Iron",
+   "text": "A heavy iron key on a rum-stained string. It opens the Salted Anchor cellar.",
+   "icon": "box"
+  },
+  "map_scrap": {
+   "name": "Map Scrap",
+   "material": "Paper",
+   "text": "A torn scrap of Morrow's chart with a black tide mark.",
+   "icon": "box"
+  },
+  "brass_spyglass": {
+   "name": "Brass Spyglass",
+   "material": "Brass",
+   "text": "A spyglass with clean lenses. Someone watched Dead Man's Isle through it.",
+   "icon": "box"
+  },
+  "brass_compass": {
+   "name": "Brass Compass",
+   "material": "Brass",
+   "text": "The captain's compass. Its needle points the way for your bearings on the chart.",
+   "icon": "box"
+  },
+  "rolled_charts": {
+   "name": "Rolled Charts",
+   "material": "Paper",
+   "text": "Sea charts tied with rope, each marked with a black tide circle.",
+   "icon": "box"
+  },
+  "ghost_lantern": {
+   "name": "Ghost Lantern",
+   "material": "Iron",
+   "text": "A lantern whose green flame burns cold. It never goes out.",
+   "icon": "box"
+  },
+  "cutlass_hilt": {
+   "name": "Cutlass Hilt",
+   "material": "Iron",
+   "text": "A snapped hilt with a brass guard. Its owner fought hard.",
+   "icon": "box"
+  },
+  "coin_purse": {
+   "name": "Coin Purse",
+   "material": "Leather",
+   "text": "A drowned purse of Black Tide doubloons.",
+   "icon": "box"
+  },
+  "cursed_doubloon": {
+   "name": "Cursed Doubloon",
+   "material": "Gold",
+   "text": "A skull-stamped doubloon, cold to the touch, with a faint green glow.",
+   "icon": "box"
+  },
+  "rusted_flintlock": {
+   "name": "Rusted Flintlock",
+   "material": "Iron",
+   "text": "A flintlock pistol, rusted solid by the sea.",
+   "icon": "box"
+  },
+  "conch_shell": {
+   "name": "Conch Shell",
+   "material": "Shell",
+   "text": "A spiral shell that hums with the sound of the Black Tide.",
+   "icon": "box"
+  },
+  "message_bottle": {
+   "name": "Message Bottle",
+   "material": "Glass",
+   "text": "A corked bottle holding a rolled message from a drowned sailor.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Morrow's herald will parley only over exactly four tots of rum, so the Salted Anchor's cellar is open to you.",
+  "Dead Man's Isle lies where the bearing lines from Gull Rock and the Old Beacon cross on the chart.",
+  "Mr. Greaves fights by a count: leave him four blows and the last blow is yours.",
+  "The ghost crew of the Drowned Widow obeys whoever holds the eight medallions of the Black Tide."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Measure exactly four tots. Fill, empty and pour between the casks, then confirm.",
+   "caps": [
+    3,
+    5
+   ],
+   "target": 4,
+   "names": [
+    "Small cask",
+    "Big cask"
+   ],
+   "movesLabel": "Pours",
+   "confirm": "Seal the measure",
+   "wrongText": "That is not four tots. The herald scoffs."
+  },
+  "r2": {
+   "title": "Chart the Island",
+   "cols": 9,
+   "rows": 9,
+   "landmarks": [
+    {
+     "id": "rock",
+     "name": "Gull Rock",
+     "cell": "B8",
+     "glyph": "G"
+    },
+    {
+     "id": "beacon",
+     "name": "Old Beacon",
+     "cell": "I5",
+     "glyph": "B"
+    }
+   ],
+   "marks": [
+    "E5",
+    "D6",
+    "F5",
+    "E4",
+    "G3"
+   ],
+   "answer": "E5",
+   "bearings": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "compassNames": {
+    "0": "N",
+    "45": "NE",
+    "90": "E",
+    "135": "SE",
+    "180": "S",
+    "225": "SW",
+    "270": "W",
+    "315": "NW"
+   },
+   "help": "Tap a landmark, then a bearing to draw a line. Cross two lines, then pin the island.",
+   "pickBearing": "Pick a bearing from {name}",
+   "erase": "Rub out lines",
+   "placePin": "Pin the island",
+   "pinHelp": "Tap a marked spot on the chart to set the pin.",
+   "needTwo": "Draw both lines first.",
+   "needPin": "Find the Brass Compass first.",
+   "notMark": "Pin only a marked spot.",
+   "noLine": "no line yet",
+   "lineFrom": "{name}: {deg} degrees",
+   "needItem": "brass_compass",
+   "markGlyph": "x",
+   "pinGlyph": "P",
+   "skin": "sea",
+   "rules": "Pin only on a marked spot, and only after both lines are drawn."
+  },
+  "r3": {
+   "help": "Thirteen blows lie between you and Greaves. Strike 1 to 3 each turn. Whoever lands the last blow wins.",
+   "total": 13,
+   "max": 3,
+   "opponent": "Mr. Greaves",
+   "labels": {
+    "left": "Blows left",
+    "cast": "Strike {n}",
+    "yours": "You strike {n}.",
+    "theirs": "{who} strikes {n}.",
+    "lose": "Greaves lands the last blow. The duel begins again."
+   }
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "choice",
+     "title": "The Curse",
+     "phase": "The curse",
+     "help": "The chest asks one question. Whom do the ghost crew obey?",
+     "options": [
+      {
+       "label": "Whoever holds the medallions"
+      },
+      {
+       "label": "The Drowned Widow's timbers"
+      },
+      {
+       "label": "The tide alone"
+      }
+     ],
+     "answer": 0,
+     "wrong": {
+      "1": "The chest stays shut. The timbers hold no power.",
+      "2": "The chest stays shut. The tide only obeys the moon."
+     }
+    },
+    {
+     "panel": "gunfight",
+     "title": "Pistol duel",
+     "phase": "The duel",
+     "help": "Each turn Morrow shows his next move. Shoot when he reloads. Duck when he fires. Reload when you are empty. The clock stops during the fight.",
+     "meHp": 3,
+     "foeHp": 3,
+     "me": "Isla",
+     "foe": "Captain Morrow",
+     "meImg": "assets/cut/isla_determined.png",
+     "foeImg": "assets/cut/morrow_determined.png"
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Salted Anchor Tavern",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Measure exactly the right amount of rum for the parley.",
+   "objectiveReady": "The casks are ready. Measure the parley rum.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The cellar door opens. The Sea Lark waits."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.tankard",
+     "kind": "FIND",
+     "label": "Tin tankard",
+     "yaw": -163.1,
+     "pitch": -23.2,
+     "item": "tin_tankard",
+     "line": "r1.f.tankard"
+    },
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Cellar key",
+     "yaw": -6.8,
+     "pitch": 0.5,
+     "item": "cellar_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.scrap",
+     "kind": "FIND",
+     "label": "Map scrap",
+     "yaw": 101.2,
+     "pitch": -40.1,
+     "item": "map_scrap",
+     "line": "r1.f.scrap"
+    },
+    {
+     "id": "r1.l.flag",
+     "kind": "LEARN",
+     "label": "Black flag",
+     "yaw": -87.8,
+     "pitch": 25.9,
+     "title": "Morrow's black flag",
+     "text": "The skull flag of Captain Silas Morrow. His fog fleet flies it when the tide turns at midnight.",
+     "line": "r1.l.flag"
+    },
+    {
+     "id": "r1.l.parley",
+     "kind": "LEARN",
+     "label": "Parley notice",
+     "yaw": 104.6,
+     "pitch": 25.9,
+     "title": "Parley terms",
+     "text": "The herald of the Drowned Widow will parley only over exactly four tots of rum, measured with a three-tot cask and a five-tot cask.",
+     "line": "r1.l.parley"
+    },
+    {
+     "id": "r1.i.ship",
+     "kind": "INSPECT",
+     "label": "Storm window",
+     "yaw": -141.8,
+     "pitch": 18.0,
+     "title": "The storm window",
+     "views": [
+      "<div class=\"insp\">Through the rain you see a tall ship with green lights and tattered sails, sailing without wind.</div>",
+      "<div class=\"insp\">Fog rolls off its hull, and the sea around it is black as ink.</div>"
+     ],
+     "secret": "Scratched into the sill: 'The Widow takes the tide at midnight.' Marta saw her first.",
+     "line": "r1.i.ship"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Rum casks",
+     "yaw": -83.2,
+     "pitch": -15.8,
+     "panel": "pour",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.tankard",
+      "r1.f.key",
+      "r1.f.scrap",
+      "r1.l.flag",
+      "r1.l.parley",
+      "r1.i.ship"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 33.8,
+    "pitch": 15.8,
+    "label": "To the dock"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Captain's Cabin, Sea Lark",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Chart Dead Man's Isle from two bearings.",
+   "objectiveReady": "The chart is ready. Fix the island.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "Dead Man's Isle is charted. The reef is ahead."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.spyglass",
+     "kind": "FIND",
+     "label": "Spyglass",
+     "yaw": -41.6,
+     "pitch": -20.3,
+     "item": "brass_spyglass",
+     "line": "r2.f.spyglass"
+    },
+    {
+     "id": "r2.f.compass",
+     "kind": "FIND",
+     "label": "Brass compass",
+     "yaw": 29.3,
+     "pitch": -27.4,
+     "item": "brass_compass",
+     "line": "r2.f.compass"
+    },
+    {
+     "id": "r2.f.scrolls",
+     "kind": "FIND",
+     "label": "Rolled charts",
+     "yaw": 91.1,
+     "pitch": 3.4,
+     "item": "rolled_charts",
+     "line": "r2.f.scrolls"
+    },
+    {
+     "id": "r2.l.bearings",
+     "kind": "LEARN",
+     "label": "Lookout's notes",
+     "yaw": -93.4,
+     "pitch": -5.6,
+     "title": "Lookout's notes: bearings",
+     "text": "From Gull Rock, Dead Man's Isle bears south-east, 135 degrees. From the Old Beacon, it bears due west, 270 degrees.",
+     "line": "r2.l.bearings"
+    },
+    {
+     "id": "r2.l.tides",
+     "kind": "LEARN",
+     "label": "Tide table",
+     "yaw": 47.2,
+     "pitch": -9.0,
+     "title": "Tide table: the ghost captain",
+     "text": "Morrow is bound to the tide, but cold lead still wounds the dead. Bring a flintlock to the cave.",
+     "line": "r2.l.tides"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Sea chart",
+     "yaw": 0.0,
+     "pitch": -32.6,
+     "panel": "triangulation",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.spyglass",
+      "r2.f.compass",
+      "r2.f.scrolls",
+      "r2.l.bearings",
+      "r2.l.tides"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 162.0,
+    "pitch": 4.5,
+    "label": "To the deck"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Hold of the Drowned Widow",
+   "accent": "#49d49a",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Beat Mr. Greaves in a duel of blades.",
+   "objectiveReady": "Greaves is waiting. Draw your cutlass.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The way to the shore is open."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.lantern",
+     "kind": "FIND",
+     "label": "Ghost lantern",
+     "yaw": 8.6,
+     "pitch": 9.9,
+     "item": "ghost_lantern",
+     "line": "r3.f.lantern"
+    },
+    {
+     "id": "r3.f.hilt",
+     "kind": "FIND",
+     "label": "Cutlass hilt",
+     "yaw": 96.8,
+     "pitch": -38.7,
+     "item": "cutlass_hilt",
+     "line": "r3.f.hilt"
+    },
+    {
+     "id": "r3.f.purse",
+     "kind": "FIND",
+     "label": "Coin purse",
+     "yaw": 153.0,
+     "pitch": -21.4,
+     "item": "coin_purse",
+     "line": "r3.f.purse"
+    },
+    {
+     "id": "r3.l.log",
+     "kind": "LEARN",
+     "label": "Widow's log",
+     "yaw": -92.2,
+     "pitch": -9.0,
+     "title": "The Widow's log: Morrow's pistol",
+     "text": "Morrow's pistol holds one shot, and he always shows his next move first. When he aims to fire, duck. When he reloads, shoot him.",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.l.rule",
+     "kind": "LEARN",
+     "label": "Carved barrel",
+     "yaw": 96.8,
+     "pitch": -9.0,
+     "title": "Greaves's duelling rule",
+     "text": "Thirteen blows, one to three each turn, last blow wins. Leave your rival a count of four after your strike, and he cannot win.",
+     "line": "r3.l.rule"
+    },
+    {
+     "id": "r3.i.chains",
+     "kind": "INSPECT",
+     "label": "Iron chains",
+     "yaw": 114.8,
+     "pitch": 9.0,
+     "title": "The chained post",
+     "views": [
+      "<div class=\"insp\">Chains as thick as an arm wind round the post. The links are crusted with green slime.</div>",
+      "<div class=\"insp\">At the foot of the post lie broken shackles, forced open from the inside.</div>"
+     ],
+     "secret": "Scratched on the post: 'We are bound to the hand that holds the medallions.'",
+     "line": "r3.i.chains"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Greaves",
+     "yaw": 47.2,
+     "pitch": 0.0,
+     "panel": "duel",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.lantern",
+      "r3.f.hilt",
+      "r3.f.purse",
+      "r3.l.log",
+      "r3.l.rule",
+      "r3.i.chains"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -54.0,
+    "pitch": 9.0,
+    "label": "To the shore"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Medallion Cave",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Answer the chest, then beat Captain Morrow.",
+   "objectiveReady": "The chest is ready. Face Captain Morrow.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.doubloon",
+     "kind": "FIND",
+     "label": "Cursed doubloon",
+     "yaw": -119.2,
+     "pitch": -54.0,
+     "item": "cursed_doubloon",
+     "line": "r4.f.doubloon"
+    },
+    {
+     "id": "r4.f.pistol",
+     "kind": "FIND",
+     "label": "Rusted flintlock",
+     "yaw": 163.1,
+     "pitch": -29.2,
+     "item": "rusted_flintlock",
+     "line": "r4.f.pistol"
+    },
+    {
+     "id": "r4.f.shell",
+     "kind": "FIND",
+     "label": "Conch shell",
+     "yaw": 96.8,
+     "pitch": -48.4,
+     "item": "conch_shell",
+     "line": "r4.f.shell"
+    },
+    {
+     "id": "r4.f.bottle",
+     "kind": "FIND",
+     "label": "Message bottle",
+     "yaw": -166.5,
+     "pitch": -27.0,
+     "item": "message_bottle",
+     "line": "r4.f.bottle"
+    },
+    {
+     "id": "r4.l.moon",
+     "kind": "LEARN",
+     "label": "Moon marks",
+     "yaw": -140.6,
+     "pitch": 29.2,
+     "title": "Wall marks: the pistol duel",
+     "text": "Every pistol holds one shot. Shoot when Morrow reloads, duck when he fires, and reload when your own pistol is empty.",
+     "line": "r4.l.moon"
+    },
+    {
+     "id": "r4.l.chest",
+     "kind": "LEARN",
+     "label": "Cursed chest",
+     "yaw": 0.0,
+     "pitch": -6.8,
+     "title": "The chest lid",
+     "text": "The dead serve whoever holds the medallions. Break the hold and the bond breaks with it.",
+     "line": "r4.l.chest"
+    },
+    {
+     "id": "r4.i.sockets",
+     "kind": "INSPECT",
+     "label": "Stone socket",
+     "yaw": -58.5,
+     "pitch": -25.9,
+     "title": "The sockets",
+     "views": [
+      "<div class=\"insp\">Eight sockets are cut in a ring round the chest, each one carved with a different sea symbol.</div>",
+      "<div class=\"insp\">The sockets are cold, and the tide is already lapping at the nearest ones.</div>"
+     ],
+     "secret": "Etched round one socket: 'First seal by the tide, second seal by the truth.'",
+     "line": "r4.i.sockets"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Cursed chest and Morrow",
+     "yaw": 1.1,
+     "pitch": -52.9,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.doubloon",
+      "r4.f.pistol",
+      "r4.f.shell",
+      "r4.f.bottle",
+      "r4.l.moon",
+      "r4.l.chest",
+      "r4.i.sockets"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The last shot rings out. Captain Morrow staggers, his fog fleet fades, and the eight medallions glow in the open chest.",
+  {
+   "say": [
+    "end.m1",
+    "end.1",
+    "end.2"
+   ]
+  },
+  "Isla and Finn cast the eight medallions into the black water. The curse breaks and the ghost crew sails on to rest.",
+  {
+   "say": [
+    "ep.isla",
+    "ep.finn",
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "bloom"
+  },
+  {
+   "win": {
+    "title": "The Curse Is Broken",
+    "text": "The Black Tide sinks with the medallions and the Drowned Widow's crew sails home at last. But the chart shows a ninth mark.",
+    "button": "Play Again"
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "Dead Man's Isle fades behind the Sea Lark.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Tide Drowns the Cave",
+   "text": "Five minutes are gone. The black tide floods the cave, the medallions sink and the ghost fleet rises over you.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "Morrow Wins the Duel",
+   "text": "The ghost captain's shot finds you. The black tide fills the cave and the medallions stay his.",
+   "button": "Try Again",
+   "fx": "blood"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "isla_calm",
+   "isla_cheerful",
+   "isla_determined",
+   "isla_worried",
+   "finn_calm",
+   "finn_cheerful",
+   "finn_determined",
+   "finn_worried",
+   "morrow_calm",
+   "morrow_determined",
+   "morrow_worried",
+   "marta_calm",
+   "marta_cheerful",
+   "marta_worried",
+   "pip_cheerful",
+   "pip_worried",
+   "greaves_calm",
+   "greaves_determined",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "tin_tankard",
+   "cellar_key",
+   "map_scrap",
+   "brass_spyglass",
+   "brass_compass",
+   "rolled_charts",
+   "ghost_lantern",
+   "cutlass_hilt",
+   "coin_purse",
+   "cursed_doubloon",
+   "rusted_flintlock",
+   "conch_shell",
+   "message_bottle"
+  ],
+  "sheets": {
+   "isla_busts.png": "isla_calm isla_cheerful isla_determined isla_worried",
+   "finn_busts.png": "finn_calm finn_cheerful finn_determined finn_worried",
+   "morrow_busts.png": "morrow_calm morrow_determined morrow_worried",
+   "marta_busts.png": "marta_calm marta_cheerful marta_worried",
+   "pip_busts.png": "pip_cheerful pip_worried",
+   "greaves_busts.png": "greaves_calm greaves_determined",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "tin_tankard cellar_key map_scrap",
+   "items2.png": "brass_spyglass brass_compass rolled_charts",
+   "items3.png": "ghost_lantern cutlass_hilt coin_purse",
+   "items4.png": "cursed_doubloon rusted_flintlock conch_shell message_bottle"
+  },
+  "sizes": {}
+ },
+ "notes": "Puzzle families: mechanical/measure (Rum Cask Measure, pour), navigation/deduction (Chart the Island, triangulation), fight (Duel of Blades, duel), riddle + action (The Curse question + Pistol Duel with Captain Morrow, choice + gunfight in stages). Final room structure: two-stage panel with a live boss fight (both sides have health, player can die; clock stops during the fight). Ending: single triumph, fx bloom, sequel hook (ninth medallion)."
+}

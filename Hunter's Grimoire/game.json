@@ -1,0 +1,1680 @@
+{
+ "id": "huntersgrimoire",
+ "title": "Hunter's Grimoire",
+ "tagline": "Four pages. One night. A demon who wants the book back.",
+ "modules": [
+  "gears",
+  "tumbler",
+  "alibi",
+  "order",
+  "gunfight",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "light",
+  "toast": "plate",
+  "banner": "caption",
+  "boss": {
+   "name": "Vesper Crowe"
+  },
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Embers",
+  "hint": "Hint",
+  "casebook": "Grimoire",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Pages",
+  "notes": "Lore you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No pages yet. Finish a room to recover one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your lore",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "A page returns to the Grimoire",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Marrow Creek, 11:55 pm",
+  "heading": "Hunter's Grimoire",
+  "paras": [
+   "Wren and Eli Calder inherit their missing father's Grimoire, the book of every monster he ever hunted.",
+   "The crossroads demon Vesper Crowe is tearing its pages out to free the Hollow King, sealed beneath Marrow Creek.",
+   "Recover four pages and close the Gate before the church bell tolls midnight."
+  ],
+  "layout": "dossier",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the markers to pick things up and read lore.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and lore go into the Grimoire. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it with the X. Wrong answers cost 10 Embers and a short wait.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, 25 Embers each. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "wren": {
+   "name": "Wren Calder",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#E0894F",
+   "initial": "W"
+  },
+  "eli": {
+   "name": "Eli Calder",
+   "pitch": 0.9,
+   "rate": 1.02,
+   "gender": "m",
+   "color": "#7FB3A0",
+   "initial": "E"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C9B8A8",
+   "initial": "!"
+  },
+  "vesper": {
+   "name": "Vesper Crowe",
+   "pitch": 0.6,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D9453A",
+   "initial": "V"
+  },
+  "gideon": {
+   "name": "Gideon Marsh",
+   "pitch": 0.75,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#C9A66B",
+   "initial": "G"
+  },
+  "ruth": {
+   "name": "Ruth Aldine",
+   "pitch": 1.25,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#A9C4E8",
+   "initial": "R"
+  },
+  "pruitt": {
+   "name": "Sheriff Pruitt",
+   "pitch": 0.8,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#8FB0D0",
+   "initial": "P"
+  },
+  "john": {
+   "name": "John Calder (tape)",
+   "pitch": 0.85,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#E8D9A8",
+   "initial": "J"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "wren",
+   "text": "Dad's Grimoire is missing four pages. Every one of them is a monster.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_0_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "eli",
+   "text": "Vesper took them. Gideon says we have until the bell tolls midnight.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_1_open_2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "gideon",
+   "text": "Salt, iron and nerve, kids. Start at the Aldine farm. Move fast.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_2_open_3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "wren",
+   "text": "Look again. Something in this room still wants to be found.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_3_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "wren",
+   "text": "Aldine Farmhouse. Dad wrote that Ruth never left after that night.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_4_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "vesper",
+   "text": "Scratched in the mirror: Welcome, Calders. Your father never finished his homework.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_5_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.poker",
+   "speaker": "eli",
+   "text": "Cold iron. Ghosts hate it. Dad kept one by every door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_6_r1_f_poker.mp3"
+  },
+  {
+   "id": "r1.f.locket",
+   "speaker": "ruth",
+   "text": "That locket was Samuel's. He gave it to me the night I died.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_7_r1_f_locket.mp3"
+  },
+  {
+   "id": "r1.f.salt",
+   "speaker": "gideon",
+   "text": "Salt, full tin. Whoever lived here knew what was coming for them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_8_r1_f_salt.mp3"
+  },
+  {
+   "id": "r1.l.diary",
+   "speaker": "ruth",
+   "text": "I wound that clock every night, waiting for his carriage. It never came.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_9_r1_l_diary.mp3"
+  },
+  {
+   "id": "r1.l.clip",
+   "speaker": "eli",
+   "text": "Ruth died when the clock struck twelve. The clock is the anchor.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_10_r1_l_clip.mp3"
+  },
+  {
+   "id": "r1.i.portrait",
+   "speaker": "wren",
+   "text": "Her wedding ring, hidden behind the frame. Keep it safe, she may want it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_11_r1_i_portrait.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "gideon",
+   "text": "Count the teeth, kid. The clock gear must turn once for every two winds.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_12_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "wren",
+   "text": "The gears grind. That layout is wrong.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_13_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "vesper",
+   "text": "Tick, tock. The ghost grows restless while you fumble.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_14_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "eli",
+   "text": "The pendulum is still. Ruth is quiet. That is page one.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_15_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "gideon",
+   "text": "Good work. The page is yours. Next stop, Saint Aldric Cemetery.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_16_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "wren",
+   "text": "One page down. Vesper knew exactly where Dad hid them.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_17_r1_discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "wren",
+   "text": "Saint Aldric. Dad's map marks the crypt as the second page.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_18_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "vesper",
+   "text": "Hello, little hunters. The dead here do not sleep as soundly as you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_19_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.lantern",
+   "speaker": "eli",
+   "text": "The gravedigger's lantern, still warm. Someone was here tonight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_20_r2_f_lantern.mp3"
+  },
+  {
+   "id": "r2.f.spade",
+   "speaker": "wren",
+   "text": "A rusty spade. Fresh earth by the grave. Not a good sign.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_21_r2_f_spade.mp3"
+  },
+  {
+   "id": "r2.f.rosary",
+   "speaker": "eli",
+   "text": "A rosary on the headstone. Whoever left it wanted it found.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_22_r2_f_rosary.mp3"
+  },
+  {
+   "id": "r2.l.stones",
+   "speaker": "wren",
+   "text": "Three Aldric graves, three death dates. That smells like a lock code.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_23_r2_l_stones.mp3"
+  },
+  {
+   "id": "r2.l.log",
+   "speaker": "gideon",
+   "text": "The caretaker kept the lock to the death dates. Old habit, deadly trick.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_24_r2_l_log.mp3"
+  },
+  {
+   "id": "r2.i.grave",
+   "speaker": "john",
+   "text": "J.C. Kids, if you hear this tape: listen, don't look. Locks sing when they're right.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_25_r2_i_grave.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "john",
+   "text": "Turn slowly, kids. Listen for the warm spot, then set the pin right there.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_26_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "wren",
+   "text": "Nothing clicked. We are guessing, not listening.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_27_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "vesper",
+   "text": "No click? Poor pups. The dead are laughing at you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_28_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "eli",
+   "text": "The crypt door groans open. Page two is on the altar.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_29_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "pruitt",
+   "text": "Freeze! That crypt was welded shut for fifty years. Explain yourselves, now.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_30_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "wren",
+   "text": "Pruitt will not believe us. We keep moving. The asylum is next.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_31_r2_discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "wren",
+   "text": "Blackwater Asylum. Something here has been wearing other people's faces.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_32_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "vesper",
+   "text": "Staff announcement: one of tonight's staff is not themselves. Guess well, hunters.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_33_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.f.uv",
+   "speaker": "eli",
+   "text": "A UV flashlight. Hidden ink and blood both glow under this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_34_r3_f_uv.mp3"
+  },
+  {
+   "id": "r3.f.opener",
+   "speaker": "wren",
+   "text": "A silver letter opener. Real silver. A skinwalker would hate this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_35_r3_f_opener.mp3"
+  },
+  {
+   "id": "r3.f.key",
+   "speaker": "gideon",
+   "text": "A file key under the wheelchair seat. Hale hid his notes well.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_36_r3_f_key.mp3"
+  },
+  {
+   "id": "r3.l.roster",
+   "speaker": "wren",
+   "text": "The night roster. Four names, four posts. Somebody lied about theirs.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_37_r3_l_roster.mp3"
+  },
+  {
+   "id": "r3.l.notes",
+   "speaker": "gideon",
+   "text": "Dr. Hale's secret notes. Match them to the roster and the liar shows.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_38_r3_l_notes.mp3"
+  },
+  {
+   "id": "r3.i.sigil",
+   "speaker": "wren",
+   "text": "Dad's hunter sigil, scratched in the door. He found the skinwalker here too.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_39_r3_i_sigil.mp3"
+  },
+  {
+   "id": "r3.u.wall",
+   "speaker": "eli",
+   "text": "The smear glows under UV. Hidden writing on the wall. Check the lore.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_40_r3_u_wall.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "gideon",
+   "text": "Cross out the impossible places first. The rest falls into line, kid.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_41_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "wren",
+   "text": "That puts someone in two places. Not possible.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_42_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "gideon",
+   "text": "Careful. A wrong accusation in here gets people killed.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_43_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "eli",
+   "text": "Burke! His face was never his own. The page is ours.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_44_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "vesper",
+   "text": "Burke's face suited me better. No matter. One page left, and I hold the door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_45_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "wren",
+   "text": "Vesper is toying with us. The bunker under the church is last.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_46_r3_discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "wren",
+   "text": "Dad's last hideout. The Gate is right through that red door.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_47_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "vesper",
+   "text": "Finally. I waited since your grandfather. Come, finish the ritual, little hunters.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_48_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "pruitt",
+   "text": "Calders! I followed you. What in God's name is standing in that circle?",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_49_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.f.water",
+   "speaker": "eli",
+   "text": "Holy water, blessed. Pour it and a demon bleeds.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_50_r4_f_water.mp3"
+  },
+  {
+   "id": "r4.f.shells",
+   "speaker": "wren",
+   "text": "Salt shells for the shotgun. Dad packed them himself, by hand.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_51_r4_f_shells.mp3"
+  },
+  {
+   "id": "r4.f.knife",
+   "speaker": "john",
+   "text": "That knife saved my life twice, kids. Keep it close.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_52_r4_f_knife.mp3"
+  },
+  {
+   "id": "r4.f.chalk",
+   "speaker": "wren",
+   "text": "Hunter's chalk. We draw the circle exactly as the page says.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_53_r4_f_chalk.mp3"
+  },
+  {
+   "id": "r4.l.page",
+   "speaker": "wren",
+   "text": "The banishing page. Salt, iron, water, a name, then fire.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_54_r4_l_page.mp3"
+  },
+  {
+   "id": "r4.l.contract",
+   "speaker": "ruth",
+   "text": "That contract is Vesper's. It binds the Hollow King to this town.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_55_r4_l_contract.mp3"
+  },
+  {
+   "id": "r4.i.gate",
+   "speaker": "eli",
+   "text": "A ring-shaped hollow in the Gate. Ruth's ring would fit it exactly.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_56_r4_i_gate.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "ruth",
+   "text": "The Grimoire page names the order. Then watch his move before you answer.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_57_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "wren",
+   "text": "Wrong sigil. The circle flickers. Think again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_58_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "vesper",
+   "text": "Wrong again. The Hollow King stirs while you fumble.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_59_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "eli",
+   "text": "The circle holds and he screams. Page four is ours.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_60_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "ruth",
+   "text": "Close the Gate, children. I will hold him a little longer.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_61_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "wren",
+   "text": "The Gate is still open. We finish this, together.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_62_r4_discuss.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "wren",
+   "text": "The Gate seals. The red light dies. The bell finally tolls midnight.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_63_end_1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "eli",
+   "text": "We did it, Wren. Four pages, one night, and Dad's book is whole.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_64_end_2.mp3"
+  },
+  {
+   "id": "end.v",
+   "speaker": "vesper",
+   "text": "Pages burn, little hunters. Stories do not. The Hollow King only sleeps.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_65_end_v.mp3"
+  },
+  {
+   "id": "end.g1",
+   "speaker": "ruth",
+   "text": "Thank you for my ring. Samuel is waiting for me now. Go in peace.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_66_end_g1.mp3"
+  },
+  {
+   "id": "end.john",
+   "speaker": "john",
+   "text": "If you hear this, you read chapter four. Come find me. Chapter five.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_67_end_john.mp3"
+  },
+  {
+   "id": "ep.wren",
+   "speaker": "wren",
+   "text": "Dad is out there. Now we know exactly where to look.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_68_ep_wren.mp3"
+  },
+  {
+   "id": "ep.eli",
+   "speaker": "eli",
+   "text": "Then we hit the road. Gideon, put the coffee on.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_69_ep_eli.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "narrator",
+   "text": "On the road ahead stands a figure with black eyes, holding a page nobody has seen.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_70_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "iron_poker": {
+   "name": "Iron Poker",
+   "material": "Iron",
+   "text": "A cold iron poker from the farmhouse hearth. Ghosts cannot cross it.",
+   "icon": "box"
+  },
+  "locket": {
+   "name": "Cracked Locket",
+   "material": "Silver",
+   "text": "A silver locket with a cracked portrait of a young man named Samuel.",
+   "icon": "box"
+  },
+  "salt_tin": {
+   "name": "Salt Tin",
+   "material": "Tin",
+   "text": "A full tin of coarse salt. The Aldines kept every window lined with it.",
+   "icon": "box"
+  },
+  "lantern": {
+   "name": "Gravedigger Lantern",
+   "material": "Brass",
+   "text": "A hand lantern. The oil is fresh, so someone visited tonight.",
+   "icon": "box"
+  },
+  "spade": {
+   "name": "Rusty Spade",
+   "material": "Iron",
+   "text": "A spade with fresh earth on the blade, left beside an open grave.",
+   "icon": "box"
+  },
+  "rosary": {
+   "name": "Black Rosary",
+   "material": "Wood",
+   "text": "A rosary of black beads, left on the headstone on purpose.",
+   "icon": "box"
+  },
+  "uv_light": {
+   "name": "UV Flashlight",
+   "material": "Plastic",
+   "text": "A UV torch. Hidden ink and monster blood glow under its violet light.",
+   "icon": "box",
+   "usable": true
+  },
+  "opener": {
+   "name": "Silver Letter Opener",
+   "material": "Silver",
+   "text": "A silver blade, no longer than a hand. A skinwalker flinches at silver.",
+   "icon": "box"
+  },
+  "file_key": {
+   "name": "Patient File Key",
+   "material": "Brass",
+   "text": "A small brass key taped under the wheelchair seat.",
+   "icon": "box"
+  },
+  "holy_water": {
+   "name": "Holy Water",
+   "material": "Glass",
+   "text": "A flask of blessed water. It burns demons and nothing else.",
+   "icon": "box"
+  },
+  "salt_shells": {
+   "name": "Salt Shells",
+   "material": "Brass",
+   "text": "Shotgun shells packed with rock salt, hand loaded by John Calder.",
+   "icon": "box"
+  },
+  "silver_knife": {
+   "name": "Silver Knife",
+   "material": "Silver",
+   "text": "Dad's silver hunting knife, the initials J.C. on the handle.",
+   "icon": "box"
+  },
+  "chalk": {
+   "name": "Hunter's Chalk",
+   "material": "Chalk",
+   "text": "Red chalk for drawing sigils on stone.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Page I: Ruth Aldine, bound to her clock. A ghost is tied to the hour and the thing she died by.",
+  "Page II: The Grave Lock. The dead keep their own locks, and they sing when set right.",
+  "Page III: The Skinwalker. It wears one face, but it cannot hide where it stood.",
+  "Page IV: The Gate. Salt to hold, iron to bind, water to cleanse, a true name, and fire."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Tap a spare gear, then a peg. Tap a placed gear to take it off. Each number on a dashed link is the two gears' teeth added.",
+   "goal": "The winder has 12 teeth. The clock gear must turn the same way, once for every two winder turns.",
+   "pegs": [
+    [
+     0,
+     20.7
+    ],
+    [
+     19.6,
+     14.7
+    ],
+    [
+     6.8,
+     12.1
+    ],
+    [
+     30.3,
+     1.5
+    ],
+    [
+     51.3,
+     0
+    ]
+   ],
+   "crank": 12,
+   "spares": [
+    10,
+    12,
+    18,
+    24,
+    16
+   ],
+   "end": 4,
+   "target": {
+    "teeth": 24,
+    "dir": 1
+   },
+   "endLabel": "Clock hand",
+   "showSums": true,
+   "sumLinks": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "r2": {
+   "title": "Crypt Lock",
+   "help": "Drag the dial or use the arrows. Listen: the meter warms near a click. Press Set on it.",
+   "size": 40,
+   "clicks": [
+    8,
+    23,
+    31
+   ],
+   "tolerance": 1,
+   "labels": [
+    "First pin",
+    "Second pin",
+    "Third pin"
+   ],
+   "meterLabel": "Listen",
+   "set": "Set pin",
+   "wrongText": "Nothing clicked there. Listen for the warm spot."
+  },
+  "r3": {
+   "title": "Who Is the Skinwalker?",
+   "help": "Tap a box: cross, then tick. Where was each person at midnight? The skinwalker stood in the Boiler Room, where the smear leads.",
+   "rows": [
+    "Dr. Hale",
+    "Nurse Voss",
+    "Orderly Burke",
+    "Patient Mills"
+   ],
+   "cols": [
+    "Ward A",
+    "Ward B",
+    "Boiler Room",
+    "Chapel"
+   ],
+   "icons": [
+    "H",
+    "V",
+    "B",
+    "M"
+   ],
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "rules": [
+    [
+     "not",
+     1,
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     "not",
+     0,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "not",
+     3,
+     [
+      0
+     ]
+    ],
+    [
+     "lt",
+     2,
+     0
+    ],
+    [
+     "adj",
+     3,
+     1
+    ],
+    [
+     "not",
+     2,
+     [
+      0
+     ]
+    ]
+   ],
+   "confirm": "Name the skinwalker",
+   "wrongText": "That does not fit the notes. Someone is in two places.",
+   "okText": "Orderly Burke. The face on his badge was never his own."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "order",
+     "title": "The Circle",
+     "phase": "The circle",
+     "help": "Place the five sigils in the order the Grimoire page teaches, then confirm.",
+     "items": [
+      {
+       "id": "water",
+       "label": "Holy water"
+      },
+      {
+       "id": "fire",
+       "label": "Fire"
+      },
+      {
+       "id": "salt",
+       "label": "Salt ring"
+      },
+      {
+       "id": "name",
+       "label": "True name"
+      },
+      {
+       "id": "iron",
+       "label": "Cold iron"
+      }
+     ],
+     "answer": [
+      "salt",
+      "iron",
+      "water",
+      "name",
+      "fire"
+     ],
+     "confirm": "Close the circle",
+     "wrongText": "The circle flickers and goes dark. Wrong order."
+    },
+    {
+     "panel": "gunfight",
+     "title": "Salt-shot duel",
+     "phase": "The duel",
+     "help": "Each turn Vesper shows his next move. Shoot when he gathers shadows. Duck when he lunges. Reload when you are empty. The clock stops during the fight.",
+     "meHp": 3,
+     "foeHp": 3,
+     "me": "Wren",
+     "foe": "Vesper Crowe",
+     "meImg": "assets/cut/wren_determined.png",
+     "foeImg": "assets/cut/vesper_determined.png",
+     "labels": {
+      "fire": "{who} snarls and raises a claw. He will STRIKE!",
+      "reloading": "{who} is gathering shadows. He cannot strike.",
+      "ducking": "{who} melts into the dark. Your shot would miss.",
+      "youHit": "Your salt shot hits {who}!",
+      "youMiss": "You fire, but {who} has vanished. A wasted shell.",
+      "youReload": "You pump the shotgun and load a salt shell.",
+      "youDuck": "You throw yourself behind the altar.",
+      "hitYou": "{who} rakes you with black claws!",
+      "dodged": "His claws rake the empty air.",
+      "trade": "You both strike! Your salt burns him, and he cuts you!",
+      "won": "{who} shrieks and bursts into smoke.",
+      "lost": "The darkness takes you. The duel is lost.",
+      "shootSub": "one shell",
+      "reloadSub": "load a shell",
+      "duckSub": "dodge his strike"
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Aldine Farmhouse",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Stop the grandfather clock: build the gear train.",
+   "objectiveReady": "You know the gearing. Stop the clock.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "Page I returns. The dining room door unlatches."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.poker",
+     "kind": "FIND",
+     "label": "Iron poker",
+     "yaw": 102,
+     "pitch": -36,
+     "item": "iron_poker",
+     "line": "r1.f.poker"
+    },
+    {
+     "id": "r1.f.locket",
+     "kind": "FIND",
+     "label": "Music box locket",
+     "yaw": -127,
+     "pitch": -20,
+     "item": "locket",
+     "line": "r1.f.locket"
+    },
+    {
+     "id": "r1.f.salt",
+     "kind": "FIND",
+     "label": "Salt tin",
+     "yaw": 112,
+     "pitch": -9,
+     "item": "salt_tin",
+     "line": "r1.f.salt"
+    },
+    {
+     "id": "r1.l.diary",
+     "kind": "LEARN",
+     "label": "Ruth's diary",
+     "yaw": -159,
+     "pitch": -21,
+     "title": "Ruth's diary",
+     "text": "\"I wind the clock each night at the hour he left. The winder turns once, and the little hand must follow it the same way, once for every two winds, or the hour never moves.\"",
+     "line": "r1.l.diary"
+    },
+    {
+     "id": "r1.l.clip",
+     "kind": "LEARN",
+     "label": "Old newspaper",
+     "yaw": 140,
+     "pitch": 16,
+     "title": "The newspaper clipping",
+     "text": "\"Ruth Aldine, 24, died at midnight in her own parlour. The grandfather clock stopped at that very moment and has never been wound since.\"",
+     "line": "r1.l.clip"
+    },
+    {
+     "id": "r1.i.portrait",
+     "kind": "INSPECT",
+     "label": "Old portrait",
+     "yaw": -28,
+     "pitch": 16,
+     "title": "The portrait",
+     "views": [
+      "<div class=\"insp\">A framed portrait of a young man in a soldier's coat. The frame sits a little crooked.</div>",
+      "<div class=\"insp\">Behind the frame, wedged in the wall: a tarnished wedding ring.</div>"
+     ],
+     "secret": "Engraved inside the ring: \"R. and S. Aldine, forever.\" The ghost is tied to it as much as to the clock.",
+     "line": "r1.i.portrait"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Grandfather clock",
+     "yaw": -52,
+     "pitch": 0,
+     "panel": "gears",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.poker",
+      "r1.f.locket",
+      "r1.f.salt",
+      "r1.l.diary",
+      "r1.l.clip",
+      "r1.i.portrait"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 6,
+    "pitch": 0,
+    "label": "Dining room"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Saint Aldric Cemetery",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Open the crypt: feel the lock pins.",
+   "objectiveReady": "You know the pin numbers. Open the crypt.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "Page II returns. The crypt path clears."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.lantern",
+     "kind": "FIND",
+     "label": "Hanging lantern",
+     "yaw": -137,
+     "pitch": 9,
+     "item": "lantern",
+     "line": "r2.f.lantern"
+    },
+    {
+     "id": "r2.f.spade",
+     "kind": "FIND",
+     "label": "Rusty spade",
+     "yaw": -111,
+     "pitch": -16,
+     "item": "spade",
+     "line": "r2.f.spade"
+    },
+    {
+     "id": "r2.f.rosary",
+     "kind": "FIND",
+     "label": "Black rosary",
+     "yaw": 118,
+     "pitch": -18,
+     "item": "rosary",
+     "line": "r2.f.rosary"
+    },
+    {
+     "id": "r2.l.stones",
+     "kind": "LEARN",
+     "label": "Aldric headstone",
+     "yaw": -45,
+     "pitch": -8,
+     "title": "The Aldric stones",
+     "text": "Three Aldrics lie here, and all died in one October: on the 8th, the 23rd and the 31st, in that order of burial.",
+     "line": "r2.l.stones"
+    },
+    {
+     "id": "r2.l.log",
+     "kind": "LEARN",
+     "label": "Caretaker slab",
+     "yaw": -38,
+     "pitch": -47,
+     "title": "The caretaker's log",
+     "text": "\"The crypt lock has 40 numbers, 0 to 39. I set each pin on the death date of the Aldrics, in the order they were laid to rest. Listen for the click.\"",
+     "line": "r2.l.log"
+    },
+    {
+     "id": "r2.i.grave",
+     "kind": "INSPECT",
+     "label": "Worn grave marker",
+     "yaw": -98,
+     "pitch": -10,
+     "title": "A worn marker",
+     "views": [
+      "<div class=\"insp\">A small grave marker, half buried in moss.</div>",
+      "<div class=\"insp\">Scratched low on the stone: J.C., and a tiny hunter sigil.</div>"
+     ],
+     "secret": "John Calder was here years ago. He left the sigil as a signal for any hunter who followed.",
+     "line": "r2.i.grave"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Crypt lock",
+     "yaw": 26,
+     "pitch": 10,
+     "panel": "tumbler",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.lantern",
+      "r2.f.spade",
+      "r2.f.rosary",
+      "r2.l.stones",
+      "r2.l.log",
+      "r2.i.grave"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 130,
+    "pitch": 16,
+    "label": "Toward the church"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Blackwater Asylum",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Name the skinwalker from the night roster.",
+   "objectiveReady": "You have the roster and the notes. Name them.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "Page III returns. The corridor lights flicker out."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.uv",
+     "kind": "FIND",
+     "label": "UV flashlight",
+     "yaw": -40,
+     "pitch": -6,
+     "item": "uv_light",
+     "line": "r3.f.uv"
+    },
+    {
+     "id": "r3.f.opener",
+     "kind": "FIND",
+     "label": "Letter opener",
+     "yaw": 9,
+     "pitch": -11,
+     "item": "opener",
+     "line": "r3.f.opener"
+    },
+    {
+     "id": "r3.f.key",
+     "kind": "FIND",
+     "label": "Patient file key",
+     "yaw": -65,
+     "pitch": -22,
+     "item": "file_key",
+     "line": "r3.f.key"
+    },
+    {
+     "id": "r3.l.roster",
+     "kind": "LEARN",
+     "label": "Night roster",
+     "yaw": 43,
+     "pitch": -43,
+     "title": "The night roster",
+     "text": "Posts run from the entrance: Ward A, Ward B, Boiler Room, Chapel. Nurse Voss was not in the Boiler Room or the Chapel. Dr. Hale was not in Ward A or Ward B. Patient Mills was not in Ward A.",
+     "line": "r3.l.roster"
+    },
+    {
+     "id": "r3.u.wall",
+     "kind": "USE",
+     "label": "Bloody smear",
+     "yaw": 50,
+     "pitch": -9,
+     "needs": "uv_light",
+     "line": "r3.u.wall"
+    },
+    {
+     "id": "r3.l.notes",
+     "kind": "LEARN",
+     "label": "Hidden writing",
+     "yaw": -22,
+     "pitch": 7,
+     "title": "Dr. Hale's hidden notes",
+     "text": "Written in the dark and revealed by UV: \"Burke's post is nearer the entrance than mine. Burke was not in Ward A. Mills was in the ward next door to Nurse Voss. Whoever stood in the Boiler Room is not what they seem.\"",
+     "line": "r3.l.notes",
+     "after": [
+      "r3.u.wall"
+     ]
+    },
+    {
+     "id": "r3.i.sigil",
+     "kind": "INSPECT",
+     "label": "Scratched door",
+     "yaw": 65,
+     "pitch": 4,
+     "title": "The scratched door",
+     "views": [
+      "<div class=\"insp\">A ward door, scratched with deep gouges.</div>",
+      "<div class=\"insp\">Among the gouges: a neat hunter sigil, the same one John Calder uses.</div>"
+     ],
+     "secret": "Dad cut this sigil to mark the skinwalker's hiding place years ago. He was one step behind it too.",
+     "line": "r3.i.sigil"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Staff roster board",
+     "yaw": 32,
+     "pitch": 11,
+     "panel": "alibi",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.uv",
+      "r3.f.opener",
+      "r3.f.key",
+      "r3.l.roster",
+      "r3.u.wall",
+      "r3.l.notes",
+      "r3.i.sigil"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 91,
+    "pitch": 7,
+    "label": "Toward the stairs"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Hunter's Bunker",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Banish Vesper: close the circle, then win the duel.",
+   "objectiveReady": "You know the rite. Close the circle.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.water",
+     "kind": "FIND",
+     "label": "Holy water jar",
+     "yaw": 174,
+     "pitch": 22,
+     "item": "holy_water",
+     "line": "r4.f.water"
+    },
+    {
+     "id": "r4.f.shells",
+     "kind": "FIND",
+     "label": "Salt shells",
+     "yaw": -106,
+     "pitch": 16,
+     "item": "salt_shells",
+     "line": "r4.f.shells"
+    },
+    {
+     "id": "r4.f.knife",
+     "kind": "FIND",
+     "label": "Silver knife",
+     "yaw": 56,
+     "pitch": -16,
+     "item": "silver_knife",
+     "line": "r4.f.knife"
+    },
+    {
+     "id": "r4.f.chalk",
+     "kind": "FIND",
+     "label": "Hunter's chalk",
+     "yaw": -98,
+     "pitch": -27,
+     "item": "chalk",
+     "line": "r4.f.chalk"
+    },
+    {
+     "id": "r4.l.page",
+     "kind": "LEARN",
+     "label": "Open Grimoire",
+     "yaw": 79,
+     "pitch": -7,
+     "title": "The banishing page",
+     "text": "\"First salt to hold the demon, then cold iron to bind it, then holy water to cleanse it, then speak its true name, and last of all, fire.\"",
+     "line": "r4.l.page"
+    },
+    {
+     "id": "r4.l.contract",
+     "kind": "LEARN",
+     "label": "Vesper's contract",
+     "yaw": 156,
+     "pitch": 25,
+     "title": "Vesper's contract",
+     "text": "A scroll sealed in black wax: \"Vesper Crowe holds the Hollow King beneath Marrow Creek, until the last Calder page is burned.\"",
+     "line": "r4.l.contract"
+    },
+    {
+     "id": "r4.i.gate",
+     "kind": "INSPECT",
+     "label": "Iron door",
+     "yaw": -2,
+     "pitch": 11,
+     "title": "The Gate",
+     "views": [
+      "<div class=\"insp\">A huge iron door, glowing red at the seams.</div>",
+      "<div class=\"insp\">In its centre is a small ring-shaped hollow, worn smooth by a thumb.</div>"
+     ],
+     "secret": "A wedding ring would fit the hollow exactly. A binding oath left here weakens whatever is behind the door.",
+     "line": "r4.i.gate"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Devil's trap circle",
+     "yaw": -3,
+     "pitch": -45,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.water",
+      "r4.f.shells",
+      "r4.f.knife",
+      "r4.f.chalk",
+      "r4.l.page",
+      "r4.l.contract",
+      "r4.i.gate"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The circle blazes, the shotgun roars, and Vesper is flung against the red door. The Gate shudders, then slams shut.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "say": [
+    "end.v"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r1.i.portrait"
+   },
+   "then": [
+    "Ruth's ring glows on the altar. Her ghost steps out of the dark, smiles once, and fades.",
+    {
+     "say": [
+      "end.g1"
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "end.john"
+   ]
+  },
+  {
+   "if": {
+    "scoreMin": 150,
+    "hintsMin": 2
+   },
+   "then": [
+    "The Grimoire is whole. A last page appears inside the cover, in Dad's handwriting: a map.",
+    {
+     "say": [
+      "ep.wren",
+      "ep.eli"
+     ]
+    },
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "gold"
+    },
+    {
+     "win": {
+      "title": "The Grimoire Is Whole",
+      "text": "The Gate is sealed and John Calder's trail lies open. The Calders drive into the dawn with a map, but a stranger holds a fifth chapter.",
+      "button": "Play Again"
+     }
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "scoreMin": 90
+     },
+     "then": [
+      "The Gate is sealed and the Grimoire is whole again, but Dad's last page is missing.",
+      {
+       "say": [
+        "ep.wren",
+        "ep.eli"
+       ]
+      },
+      {
+       "say": [
+        "end.hook"
+       ]
+      },
+      {
+       "fx": "bloom"
+      },
+      {
+       "win": {
+        "title": "The Gate Is Sealed",
+        "text": "Marrow Creek is safe tonight. John Calder is still lost, and a fifth chapter waits on the road.",
+        "button": "Play Again"
+       }
+      }
+     ],
+     "else": [
+      "The Gate is sealed, but at a cost. The page that would have led to Dad burns in the circle.",
+      {
+       "say": [
+        "ep.wren",
+        "ep.eli"
+       ]
+      },
+      {
+       "say": [
+        "end.hook"
+       ]
+      },
+      {
+       "fx": "sepia"
+      },
+      {
+       "win": {
+        "title": "Sealed at a Cost",
+        "text": "The Gate holds, but the trail to John Calder is ash. A black-eyed stranger holds the last page.",
+        "button": "Play Again"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "The Gate holds.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Midnight Tolls",
+   "text": "The church bell rings twelve. The Gate cracks open and the Hollow King wakes beneath Marrow Creek.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "Vesper's Claws",
+   "text": "The darkness takes the Calders. Vesper burns the last pages and the Hollow King walks free.",
+   "button": "Try Again",
+   "fx": "blood"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "wren_calm",
+   "wren_cheerful",
+   "wren_determined",
+   "wren_worried",
+   "eli_calm",
+   "eli_cheerful",
+   "eli_determined",
+   "eli_worried",
+   "vesper_calm",
+   "vesper_determined",
+   "gideon_calm",
+   "ruth_calm",
+   "pruitt_calm",
+   "john_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "iron_poker",
+   "locket",
+   "salt_tin",
+   "lantern",
+   "spade",
+   "rosary",
+   "uv_light",
+   "opener",
+   "file_key",
+   "holy_water",
+   "salt_shells",
+   "silver_knife",
+   "chalk"
+  ],
+  "sheets": {
+   "wren_busts.png": "wren_calm wren_cheerful wren_determined wren_worried",
+   "eli_busts.png": "eli_calm eli_cheerful eli_determined eli_worried",
+   "cast_busts.png": "vesper_calm vesper_determined gideon_calm ruth_calm pruitt_calm john_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "iron_poker locket salt_tin lantern",
+   "items2.png": "spade rosary uv_light",
+   "items3.png": "opener file_key holy_water",
+   "items4.png": "salt_shells silver_knife chalk"
+  },
+  "sizes": {}
+ }
+}

@@ -1,0 +1,20 @@
+/* gunfight: turn-based flintlock duel (health + ammo for both sides, the enemy's next move is shown, three big buttons) */
+.gfbars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}
+.gfside{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 8px;border:2px solid var(--edge2);border-radius:10px;background:rgba(0,0,0,.35)}
+.gfside img{width:40px;height:40px;object-fit:cover;object-position:50% 12%;border-radius:50%;border:2px solid var(--edge2);flex:none;background:#000}
+.gfside b{display:block;font:700 13px var(--head);color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfside.foe{flex-direction:row-reverse;text-align:right}.gfside.foe .gfpips{justify-content:flex-end}
+.gfpips{display:flex;gap:4px;margin-top:3px}.gfpips i{width:16px;height:10px;border-radius:2px;background:rgba(255,255,255,.12);border:1px solid var(--edge)}
+.gfpips i.me.on{background:linear-gradient(#7fe08a,#2e8f45);border-color:#9cf0a6}.gfpips i.foe.on{background:linear-gradient(#ff8f7a,#b32a1c);border-color:#ffb3a5}
+.gfammo{display:inline-block;margin-top:3px;font:700 11px var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.gfammo.on{color:var(--gold2)}
+.gfarena{position:relative;flex:none;height:min(40vh,270px);border:3px solid var(--edge2);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1b3a4d,#07121a 75%);box-shadow:inset 0 0 30px #000}
+.gfenemy{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;transition:transform .35s}.gfenemy img{height:96%;width:auto;max-width:90%;object-fit:contain;transition:filter .3s}
+.gfenemy.hit img{filter:brightness(1.5) saturate(.6)}
+.gfarena.foeduck .gfenemy{transform:translateY(34%)}
+.gfintent{position:absolute;left:8px;right:8px;top:8px;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.72);border:2px solid var(--edge2);font:700 15px var(--head);color:var(--papyrus)}
+.gfintent svg{width:30px;height:30px;flex:none}.gfintent.fire{border-color:#ff8f7a;color:#ffb3a5}.gfintent.reload{border-color:#7fe08a;color:#b7f2bf}.gfintent.duck{border-color:#8fc4ff;color:#bcdcff}
+.gfhurt{position:absolute;inset:0;background:rgba(200,30,20,.3);opacity:0;transition:opacity .5s;pointer-events:none}.gfhurt.on{opacity:1;transition:none}
+.gfarena.duckme::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:repeating-linear-gradient(90deg,#4a3322 0 14px,#33210f 14px 16px);border-top:4px solid #8a6038;box-shadow:0 -6px 14px rgba(0,0,0,.6)}
+.gflog{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px}
+.gfctl{gap:8px}.gfctl .btn{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px}.gfctl .btn b{font:700 16px var(--head)}.gfctl .btn small{font-size:11px;opacity:.85}
+@media (max-height:520px){.help:has(~ .gfbars){display:none}.stagebar:has(+ .stagebox .gfarena){display:none}.gfbars{margin:0 0 4px}.gfarena{height:clamp(104px,30vh,130px)}.gfintent{font-size:13px;padding:3px 8px;top:4px}.gfintent svg{width:22px;height:22px}.gflog{min-height:30px;font-size:13px}.gfctl .btn{min-height:46px}}

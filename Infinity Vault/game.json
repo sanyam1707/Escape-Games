@@ -1,0 +1,1510 @@
+{
+ "id": "infinityvault",
+ "title": "Infinity Vault",
+ "tagline": "Five minutes. One Eternity Shard. Your call.",
+ "modules": [
+  "choice",
+  "order",
+  "lab",
+  "stages",
+  "ricochet"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "light",
+  "toast": "pill",
+  "banner": "ribbon",
+  "fuse": {
+   "seconds": 60,
+   "label": "Vault sealing"
+  }
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Valor",
+  "hint": "Hint",
+  "casebook": "Dossier",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Intel",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No intel yet. Clear a room to learn something.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Vanguard Tower, beneath the city",
+  "heading": "The Last Eternity Shard",
+  "layout": "top",
+  "paras": [
+   "Six Eternity Shards hold the power of a universe. Conqueror Magnus Vorrak has taken five of them.",
+   "The sixth sleeps in the vault under Vanguard Tower, and his strike fleet is minutes away. You are Elias Kade and Captain Ryan Hale.",
+   "Reach the vault and decide the shard's fate before five minutes run out."
+  ],
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the small markers to search, read and use.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items you pick up and clues you read are saved in your Dossier.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Valor.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Valor. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "elias": {
+   "name": "Elias Kade",
+   "pitch": 1.15,
+   "rate": 1.08,
+   "gender": "m",
+   "color": "#ff7a59",
+   "initial": "E"
+  },
+  "hale": {
+   "name": "Captain Ryan Hale",
+   "pitch": 0.8,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#5b9dff",
+   "initial": "H"
+  },
+  "aegis": {
+   "name": "AEGIS",
+   "pitch": 1.0,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#62d8ff",
+   "initial": "A"
+  },
+  "vorrak": {
+   "name": "Conqueror Vorrak",
+   "pitch": 0.5,
+   "rate": 0.82,
+   "gender": "m",
+   "color": "#b57bff",
+   "initial": "V"
+  },
+  "guardian": {
+   "name": "First Guardian",
+   "pitch": 0.95,
+   "rate": 0.88,
+   "gender": "f",
+   "color": "#e6c36a",
+   "initial": "G"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#c8d0dc",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "elias",
+   "text": "AEGIS, tell me the fleet is still far away. Tell me something nice.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "hale",
+   "text": "Vorrak holds five shards, Elias. We hold the sixth, and we are not giving it up.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "aegis",
+   "text": "Sir, you have been standing still. The fleet has not.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "elias",
+   "text": "My workshop. The reactor ring is dead, and the vault lift needs its power.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "hale",
+   "text": "Then wake it up. I will watch the clock, you watch the cells.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.coupling",
+   "speaker": "elias",
+   "text": "An arc coupling. The reactor housing has an empty port just like this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_coupling.mp3"
+  },
+  {
+   "id": "r1.f.glove",
+   "speaker": "elias",
+   "text": "My old repulsor glove. Still warm. I always did overbuild.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_glove.mp3"
+  },
+  {
+   "id": "r1.f.tags",
+   "speaker": "hale",
+   "text": "My old dog tags. Strange place to leave them. Still, I will keep them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_tags.mp3"
+  },
+  {
+   "id": "r1.l.bays",
+   "speaker": "hale",
+   "text": "Every suit bay is dark. The reactor feeds them all, so it comes first.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_bays.mp3"
+  },
+  {
+   "id": "r1.l.holo",
+   "speaker": "elias",
+   "text": "The holo bench shows the cell logic. Flip one, and its neighbours flip too.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_holo.mp3"
+  },
+  {
+   "id": "r1.use",
+   "speaker": "elias",
+   "text": "Coupling seated. The reactor housing is open, now the cells themselves.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_use.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "elias",
+   "text": "Four, three, two... and the ring is back! Tower, you may now thank me.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "hale",
+   "text": "Power is back. The lift to the war room runs, so let us move.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "aegis",
+   "text": "Work row by row from the top. Press the cell below any dark one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "elias",
+   "text": "Wrong flip. Remember, every switch flips its neighbours as well.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "hale",
+   "text": "Slow down, Elias. Light the top row first, then work downwards.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "hale",
+   "text": "The war room. Four posts, four chairs. Vorrak wants us scattered.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "elias",
+   "text": "The roster wall says who goes where. We seat the team right, or the lock stays shut.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.tablet",
+   "speaker": "elias",
+   "text": "A tactical tablet. The city map is still on it, glowing.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_tablet.mp3"
+  },
+  {
+   "id": "r2.f.handset",
+   "speaker": "hale",
+   "text": "The hotline handset. Dead line, but it tells me this room matters.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_handset.mp3"
+  },
+  {
+   "id": "r2.f.badge",
+   "speaker": "hale",
+   "text": "A Vanguard badge. Everyone who sat here once stood for something.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_badge.mp3"
+  },
+  {
+   "id": "r2.l.wall",
+   "speaker": "hale",
+   "text": "The roster wall has marks beside two names. I should remember them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_wall.mp3"
+  },
+  {
+   "id": "r2.l.guard",
+   "speaker": "elias",
+   "text": "The statue plaque lists who must never sit together. Noted, then.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_guard.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "hale",
+   "text": "Hale, Bram, Mara, Elias. Seats are right, and the lock opens.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "elias",
+   "text": "Vorrak can scatter us, but not our team. On to the Gallery.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "aegis",
+   "text": "Check the Dossier. One clue puts Hale first, the other tells you who sits beside him.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "hale",
+   "text": "That is not the right seating. Read the roster clues again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "elias",
+   "text": "Think. Who sits where, going clockwise from Hale?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "elias",
+   "text": "The Containment Gallery. Every relic here was once somebody's worst day.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "hale",
+   "text": "Mirror walls and target discs. This was a guardian's test, so I will pass it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.f.crystal",
+   "speaker": "elias",
+   "text": "A cracked crystal from a case. Cracked from the inside, interesting.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_crystal.mp3"
+  },
+  {
+   "id": "r3.f.sigil",
+   "speaker": "hale",
+   "text": "A guardian sigil. Somebody swore an oath on this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_sigil.mp3"
+  },
+  {
+   "id": "r3.f.astro",
+   "speaker": "elias",
+   "text": "A gyro astrolabe. A very old way of navigating a very big universe.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_astro.mp3"
+  },
+  {
+   "id": "r3.l.order",
+   "speaker": "hale",
+   "text": "A drill card. It gives the order the discs must be struck in.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_order.mp3"
+  },
+  {
+   "id": "r3.l.mirror",
+   "speaker": "hale",
+   "text": "A gallery log. It tells me where the shield should bounce.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_mirror.mp3"
+  },
+  {
+   "id": "r3.i.terminal",
+   "speaker": "elias",
+   "text": "An archive terminal. Locked, but there is a seam in the casing.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_i_terminal.mp3"
+  },
+  {
+   "id": "r3.rec.1",
+   "speaker": "guardian",
+   "text": "If you hear this, the last shard is in danger. Know this: what I forged, I also wrote a way to unforge.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_rec_1.mp3"
+  },
+  {
+   "id": "r3.rec.2",
+   "speaker": "guardian",
+   "text": "Break the shard's seal, not its guard. Seal it forever and Vorrak will hunt it forever. Unmake its power, and none can.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_rec_2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "hale",
+   "text": "Crimson, Azure, Violet. The shield came back warm, and the vault door unlocks.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "elias",
+   "text": "Impressive, Cap. Seriously. Remind me to never stand in front of that thing.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "aegis",
+   "text": "Hale throws from the bottom. Use the right wall, then the ceiling, then the angled bar. Strongest throw.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "hale",
+   "text": "The shield missed the order. Watch where it flew, and adjust the angle.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "elias",
+   "text": "Close, Cap. Try another angle, or put more power behind it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "hale",
+   "text": "The Vault Core. The shard floats, and six sockets wait for the stones.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "elias",
+   "text": "And the blast doors are sealing. We have a minute before they lock for good.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.vorrak.1",
+   "speaker": "vorrak",
+   "text": "Open that door, Vanguard. Hand me the shard, and I may let your city stand.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_vorrak_1.mp3"
+  },
+  {
+   "id": "r4.f.key",
+   "speaker": "elias",
+   "text": "A vault keycard. Someone planned for the worst day, I like them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_key.mp3"
+  },
+  {
+   "id": "r4.f.lens",
+   "speaker": "elias",
+   "text": "A shard lens. Look through it and the stone seems to hum.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_lens.mp3"
+  },
+  {
+   "id": "r4.f.cuff",
+   "speaker": "hale",
+   "text": "A containment cuff. Built to hold a shard, or whoever wields it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_cuff.mp3"
+  },
+  {
+   "id": "r4.f.beacon",
+   "speaker": "elias",
+   "text": "A beacon core, still pulsing. Do not step on it, please.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_beacon.mp3"
+  },
+  {
+   "id": "r4.l.plaque",
+   "speaker": "hale",
+   "text": "The socket plate gives rules, not positions. I need both notes to solve it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_plaque.mp3"
+  },
+  {
+   "id": "r4.l.notes",
+   "speaker": "elias",
+   "text": "More rules. Put them together and only one order survives.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_notes.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "hale",
+   "text": "The six sockets burn. The shard is quiet, and the choice is ours.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "elias",
+   "text": "Vorrak is at the door, Cap. Seal it in or break it, what do we do?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "aegis",
+   "text": "Start with Verdant at an end, and Void just before it. Tide and Aurum are neighbours.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "elias",
+   "text": "Wrong order. The vault says how many are right. Use that, and the clues.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "hale",
+   "text": "Steady. Read the clues in your Dossier, one at a time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "end.v1",
+   "speaker": "vorrak",
+   "text": "Give me the shard, heroes. I have taken five of them, and I will take the sixth.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_v1.mp3"
+  },
+  {
+   "id": "end.n1",
+   "speaker": "hale",
+   "text": "The shard stays here, Vorrak. The vault is sealed, and so is your road.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_n1.mp3"
+  },
+  {
+   "id": "end.n2",
+   "speaker": "elias",
+   "text": "Door is locked, shard is home, and your fleet is turning around. Goodbye.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_n2.mp3"
+  },
+  {
+   "id": "end.g1",
+   "speaker": "guardian",
+   "text": "Break its seal, not its guard. Unmake the shard, and none will ever hunt it again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_g1.mp3"
+  },
+  {
+   "id": "end.g2",
+   "speaker": "elias",
+   "text": "The Guardian's message. Cap, we do not have to guard it. We can end it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_g2.mp3"
+  },
+  {
+   "id": "end.g3",
+   "speaker": "hale",
+   "text": "Then we end it, together. Elias, shatter the seal. I will hold the line.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_g3.mp3"
+  },
+  {
+   "id": "end.e1",
+   "speaker": "elias",
+   "text": "Next time, I build the vault myself. Only slightly bigger. Maybe with a snack bar.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_e1.mp3"
+  },
+  {
+   "id": "end.e2",
+   "speaker": "hale",
+   "text": "Rest now, Elias. Tomorrow we hunt the five shards Vorrak still holds.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_e2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "vorrak",
+   "text": "Five shards still burn in my hands, Vanguard. Enjoy your victory. It is only the beginning.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "arc_coupling": {
+   "name": "Arc Coupling",
+   "material": "Alloy",
+   "text": "A thick power coupling from the suit bays. The reactor housing has a matching port.",
+   "icon": "box",
+   "usable": true
+  },
+  "repulsor_glove": {
+   "name": "Repulsor Glove",
+   "material": "Alloy",
+   "text": "Elias's early prototype glove, scorched at the knuckles and still charged.",
+   "icon": "box"
+  },
+  "dog_tags": {
+   "name": "Hale's Dog Tags",
+   "material": "Steel",
+   "text": "Ryan Hale's old tags, left on a workbench after a long night of tests.",
+   "icon": "box"
+  },
+  "tactical_tablet": {
+   "name": "Tactical Tablet",
+   "material": "Glass",
+   "text": "A war-room tablet that still shows the city under a blue hologram.",
+   "icon": "box"
+  },
+  "hotline_handset": {
+   "name": "Hotline Handset",
+   "material": "Alloy",
+   "text": "The direct line to every Vanguard post. Right now only static answers.",
+   "icon": "box"
+  },
+  "vanguard_badge": {
+   "name": "Vanguard Badge",
+   "material": "Steel",
+   "text": "A round badge with a shield and a star, worn by every team member who ever sat here.",
+   "icon": "box"
+  },
+  "cracked_crystal": {
+   "name": "Cracked Crystal",
+   "material": "Crystal",
+   "text": "A relic crystal cracked from the inside, as though something once tried to leave it.",
+   "icon": "box"
+  },
+  "guardian_sigil": {
+   "name": "Guardian Sigil",
+   "material": "Bronze",
+   "text": "An oath-seal of the vault guardians, stamped with a shard and a closing hand.",
+   "icon": "box"
+  },
+  "gyro_astrolabe": {
+   "name": "Gyro Astrolabe",
+   "material": "Brass",
+   "text": "A gyroscopic star-finder, older than the tower and still perfectly balanced.",
+   "icon": "box"
+  },
+  "vault_keycard": {
+   "name": "Vault Keycard",
+   "material": "Composite",
+   "text": "A guardian-issue keycard. No lock left in the tower still needs it, but it feels right to keep.",
+   "icon": "box"
+  },
+  "shard_lens": {
+   "name": "Shard Lens",
+   "material": "Crystal",
+   "text": "A lens ground to look at a shard without being blinded by its glare.",
+   "icon": "box"
+  },
+  "containment_cuff": {
+   "name": "Containment Cuff",
+   "material": "Alloy",
+   "text": "A heavy cuff made to hold a shard, or to hold whoever dares to carry it.",
+   "icon": "box"
+  },
+  "beacon_core": {
+   "name": "Beacon Core",
+   "material": "Energy",
+   "text": "The pulsing heart of a vault beacon. Warm, humming, strangely calming.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The tower reactor can still power the vault, if every cell is lit.",
+  "The Vanguard is strongest when every member holds the right post.",
+  "The first Guardian built the vault to protect the shard, and left a way to unmake it.",
+  "Whoever places the six stones decides the shard's fate. Choose carefully."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "Reactor Restart",
+   "skin": "reactor",
+   "n": 4,
+   "help": "Each switch flips its own reactor cell and the cells above, below, left and right. Light every cell.",
+   "start": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "target": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "solution": [
+    2,
+    7,
+    12,
+    13
+   ],
+   "lamps": "Reactor cells",
+   "switches": "Switches",
+   "matchRing": "match",
+   "rules": "You cannot flip one cell alone. Every switch also flips its neighbours. Light all sixteen cells to restart the ring."
+  },
+  "r2": {
+   "title": "Mission Roster",
+   "names": [
+    "Hale",
+    "Bram",
+    "Mara",
+    "Elias"
+   ],
+   "answer": [
+    "Hale",
+    "Bram",
+    "Mara",
+    "Elias"
+   ],
+   "skylight": "Wall screen",
+   "sym": "",
+   "help": "Drag a name card to a seat, or tap a card and then a seat. Seat 1 is at the wall screen. Seats go clockwise.",
+   "check": "Check roster",
+   "needAll": "Seat all four teammates first.",
+   "reset": "Clear seats",
+   "ok": "The roster is set. The lock opens.",
+   "rules": "Each name sits in one seat only. All four seats must be filled before you press Check."
+  },
+  "r3": {
+   "title": "Shield Throw",
+   "help": "Set the angle and the power, then throw. The shield must strike the discs in order and come to rest on the last one.",
+   "w": 100,
+   "h": 60,
+   "start": [
+    50,
+    54
+   ],
+   "mirrors": [
+    [
+     4,
+     14,
+     23,
+     37
+    ],
+    [
+     63,
+     7,
+     42,
+     31
+    ]
+   ],
+   "targets": [
+    {
+     "id": "crimson",
+     "x": 77,
+     "y": 13,
+     "label": "Crimson",
+     "color": "#ff5a4d"
+    },
+    {
+     "id": "azure",
+     "x": 35,
+     "y": 10,
+     "label": "Azure",
+     "color": "#5ab4ff"
+    },
+    {
+     "id": "violet",
+     "x": 13,
+     "y": 21,
+     "label": "Violet",
+     "color": "#b07bff"
+    }
+   ],
+   "order": [
+    "crimson",
+    "azure",
+    "violet"
+   ],
+   "lengths": [
+    40,
+    70,
+    100,
+    130,
+    160
+   ],
+   "r": 4.5,
+   "step": 5,
+   "startAngle": 90,
+   "angle": "Angle",
+   "power": "Power",
+   "throw": "Throw",
+   "hitText": "Discs hit: {n}. Not in the right order, or the shield did not stop on the last disc.",
+   "missText": "The shield flew wide and hit no disc."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "order",
+     "title": "Socket Order",
+     "help": "Sockets 1 to 6 run left to right. Use ALL the clues in your Dossier to work out which shard goes in each socket, then set them in order.",
+     "items": [
+      {
+       "id": "ember",
+       "label": "<i class=\"shd\" style=\"--c:#ff5a3c\"></i>Ember"
+      },
+      {
+       "id": "tide",
+       "label": "<i class=\"shd\" style=\"--c:#3aa0ff\"></i>Tide"
+      },
+      {
+       "id": "verdant",
+       "label": "<i class=\"shd\" style=\"--c:#3fd68a\"></i>Verdant"
+      },
+      {
+       "id": "aurum",
+       "label": "<i class=\"shd\" style=\"--c:#ffc247\"></i>Aurum"
+      },
+      {
+       "id": "void",
+       "label": "<i class=\"shd\" style=\"--c:#a56bff\"></i>Void"
+      },
+      {
+       "id": "pulse",
+       "label": "<i class=\"shd\" style=\"--c:#f2f6ff\"></i>Pulse"
+      }
+     ],
+     "answer": [
+      "tide",
+      "aurum",
+      "pulse",
+      "ember",
+      "void",
+      "verdant"
+     ],
+     "wrongText": "The sockets reject that order.",
+     "confirm": "Set the stones",
+     "feedback": "The sockets reject that order. {n} of 6 shards are in the right socket."
+    },
+    {
+     "panel": "choice",
+     "title": "The Choice",
+     "help": "The six stones are set and Vorrak is at the door. What will the Vanguard do?",
+     "options": [
+      {
+       "label": "Hand the shard to Vorrak"
+      },
+      {
+       "label": "Stand firm. Decide the shard's fate ourselves"
+      },
+      {
+       "label": "Take the shard and run"
+      }
+     ],
+     "answer": 1,
+     "wrong": {
+      "0": "Giving it to Vorrak ends the world. Think again.",
+      "2": "Running leaves the city defenceless. Think again."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Vanguard Workshop",
+   "accent": "#ff7a59",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Restart the reactor ring to power the vault lift.",
+   "objectiveReady": "The reactor is open. Restart the cells.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The reactor ring blazes. The lift is open."
+   },
+   "hotspots": [
+    {
+     "id": "r1.coupling",
+     "kind": "FIND",
+     "label": "Power coupling",
+     "item": "arc_coupling",
+     "line": "r1.f.coupling",
+     "yaw": -80.7,
+     "pitch": -16.4
+    },
+    {
+     "id": "r1.glove",
+     "kind": "FIND",
+     "label": "Repulsor glove",
+     "item": "repulsor_glove",
+     "line": "r1.f.glove",
+     "yaw": 107.2,
+     "pitch": -15.4
+    },
+    {
+     "id": "r1.tags",
+     "kind": "FIND",
+     "label": "Dog tags",
+     "item": "dog_tags",
+     "line": "r1.f.tags",
+     "yaw": -157.5,
+     "pitch": -19.1
+    },
+    {
+     "id": "r1.bays",
+     "kind": "LEARN",
+     "label": "Armour bays",
+     "title": "Armour bay readout",
+     "text": "Every suit bay is dark. All of them draw power from the reactor ring, so the ring has to be restarted first.",
+     "line": "r1.l.bays",
+     "yaw": -140.3,
+     "pitch": 2.6
+    },
+    {
+     "id": "r1.holo",
+     "kind": "LEARN",
+     "label": "Holo bench",
+     "title": "Reactor cell schematic",
+     "text": "The reactor is a 4 by 4 grid of cells. Each switch flips its own cell and the cells above, below, left and right of it. Work row by row from the top: fix a dark cell by pressing the switch below it. The ring restarts when all sixteen cells are lit.",
+     "line": "r1.l.holo",
+     "yaw": 109.9,
+     "pitch": 5.8
+    },
+    {
+     "id": "r1.use",
+     "kind": "USE",
+     "label": "Reactor housing",
+     "needs": "arc_coupling",
+     "line": "r1.use",
+     "yaw": -18.0,
+     "pitch": -26.5
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Reactor ring",
+     "panel": "switch",
+     "puzzle": "r1",
+     "after": [
+      "r1.coupling",
+      "r1.glove",
+      "r1.tags",
+      "r1.bays",
+      "r1.holo",
+      "r1.use"
+     ],
+     "yaw": 0.0,
+     "pitch": -1.3
+    }
+   ],
+   "exit": {
+    "yaw": 84.7,
+    "pitch": 2.6,
+    "label": "Take the lift"
+   }
+  },
+  {
+   "id": 2,
+   "name": "War Room",
+   "accent": "#5b9dff",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Seat the four teammates at their posts.",
+   "objectiveReady": "The roster is known. Seat the team.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The lock opens. The way to the Gallery is clear."
+   },
+   "hotspots": [
+    {
+     "id": "r2.tablet",
+     "kind": "FIND",
+     "label": "Tactical tablet",
+     "item": "tactical_tablet",
+     "line": "r2.f.tablet",
+     "yaw": -158.8,
+     "pitch": -11.1
+    },
+    {
+     "id": "r2.handset",
+     "kind": "FIND",
+     "label": "Hotline handset",
+     "item": "hotline_handset",
+     "line": "r2.f.handset",
+     "yaw": 139.8,
+     "pitch": 2.6
+    },
+    {
+     "id": "r2.badge",
+     "kind": "FIND",
+     "label": "Vanguard badge",
+     "item": "vanguard_badge",
+     "line": "r2.f.badge",
+     "yaw": -22.5,
+     "pitch": -33.9
+    },
+    {
+     "id": "r2.wall",
+     "kind": "LEARN",
+     "label": "Roster wall",
+     "title": "Roster wall: first post",
+     "text": "Roster wall: Captain Hale takes seat 1, under the wall screen. Bram sits right after him, one seat clockwise.",
+     "line": "r2.l.wall",
+     "yaw": 0.0,
+     "pitch": 27.5
+    },
+    {
+     "id": "r2.guard",
+     "kind": "LEARN",
+     "label": "Statue plaque",
+     "title": "Statue plaque: who sits apart",
+     "text": "Plaque: Mara must never sit beside Hale. Elias takes whichever seat is left.",
+     "line": "r2.l.guard",
+     "yaw": -64.3,
+     "pitch": 19.1
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Holo-table",
+     "panel": "seating",
+     "puzzle": "r2",
+     "after": [
+      "r2.tablet",
+      "r2.handset",
+      "r2.badge",
+      "r2.wall",
+      "r2.guard"
+     ],
+     "yaw": 0.0,
+     "pitch": -15.9
+    }
+   ],
+   "exit": {
+    "yaw": 95.3,
+    "pitch": 10.6,
+    "label": "Take the lift"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Containment Gallery",
+   "accent": "#b07bff",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Throw the shield so it strikes the discs in the right order.",
+   "objectiveReady": "You know the order. Take the shot.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The shield returns. The vault door unlocks."
+   },
+   "hotspots": [
+    {
+     "id": "r3.crystal",
+     "kind": "FIND",
+     "label": "Cracked crystal",
+     "item": "cracked_crystal",
+     "line": "r3.f.crystal",
+     "yaw": -165.4,
+     "pitch": 2.1
+    },
+    {
+     "id": "r3.sigil",
+     "kind": "FIND",
+     "label": "Guardian sigil",
+     "item": "guardian_sigil",
+     "line": "r3.f.sigil",
+     "yaw": 68.8,
+     "pitch": 4.8
+    },
+    {
+     "id": "r3.astro",
+     "kind": "FIND",
+     "label": "Gyro astrolabe",
+     "item": "gyro_astrolabe",
+     "line": "r3.f.astro",
+     "yaw": 165.4,
+     "pitch": 2.1
+    },
+    {
+     "id": "r3.order",
+     "kind": "LEARN",
+     "label": "Mirror wall plate",
+     "title": "Drill card: the order",
+     "text": "Hale's drill card: strike Crimson first, then Azure, then Violet. The shield must come to rest on Violet.",
+     "line": "r3.l.order",
+     "yaw": 97.9,
+     "pitch": 27.0
+    },
+    {
+     "id": "r3.mirror",
+     "kind": "LEARN",
+     "label": "Mirror wall plate",
+     "title": "Gallery log: the bounce",
+     "text": "Gallery log: a perfect run flies right to the east wall, bounces off the ceiling, then off the angled bar, and needs the strongest throw.",
+     "line": "r3.l.mirror",
+     "yaw": -98.5,
+     "pitch": 26.5
+    },
+    {
+     "id": "r3.recording",
+     "kind": "INSPECT",
+     "label": "Recording terminal",
+     "title": "Archive terminal",
+     "line": "r3.i.terminal",
+     "views": [
+      "<div style=\"padding:26px;text-align:center;font-family:var(--head);letter-spacing:.14em;color:var(--turq)\">ARCHIVE TERMINAL<br><small style=\"color:var(--sand)\">RECORDING 01 LOCKED</small></div>",
+      "<div style=\"padding:26px;text-align:center;font-family:var(--head);letter-spacing:.1em;color:var(--sand)\">A thin seam runs along the casing.<br><small>Something is hidden inside.</small></div>"
+     ],
+     "secret": "The First Guardian: \"What I forged, I also wrote a way to unforge. Break the shard's seal, not its guard. Seal it forever and Vorrak will hunt it forever. Unmake its power, and none can.\"",
+     "yaw": -135.0,
+     "pitch": -2.4
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Shield throw",
+     "panel": "ricochet",
+     "puzzle": "r3",
+     "after": [
+      "r3.crystal",
+      "r3.sigil",
+      "r3.astro",
+      "r3.order",
+      "r3.mirror",
+      "r3.recording"
+     ],
+     "yaw": 0.0,
+     "pitch": 2.6
+    }
+   ],
+   "exit": {
+    "yaw": 119.1,
+    "pitch": -5.3,
+    "label": "Take the lift"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Vault Core",
+   "accent": "#e0453a",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Set the six shards before the vault seals, then decide.",
+   "objectiveReady": "The sockets are understood. Set the stones.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.vorrak.1"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.key",
+     "kind": "FIND",
+     "label": "Vault keycard",
+     "item": "vault_keycard",
+     "line": "r4.f.key",
+     "yaw": -132.4,
+     "pitch": -26.5
+    },
+    {
+     "id": "r4.lens",
+     "kind": "FIND",
+     "label": "Shard lens",
+     "item": "shard_lens",
+     "line": "r4.f.lens",
+     "yaw": 119.1,
+     "pitch": -34.4
+    },
+    {
+     "id": "r4.cuff",
+     "kind": "FIND",
+     "label": "Containment cuff",
+     "item": "containment_cuff",
+     "line": "r4.f.cuff",
+     "yaw": 58.2,
+     "pitch": -29.1
+    },
+    {
+     "id": "r4.beacon",
+     "kind": "FIND",
+     "label": "Beacon core",
+     "item": "beacon_core",
+     "line": "r4.f.beacon",
+     "yaw": -92.6,
+     "pitch": -47.6
+    },
+    {
+     "id": "r4.plaque",
+     "kind": "LEARN",
+     "label": "Socket plate",
+     "title": "Socket plate: the ring rules",
+     "text": "Socket plate: Verdant follows Void immediately. Tide sits somewhere before Aurum. Pulse sits somewhere before Ember.",
+     "line": "r4.l.plaque",
+     "yaw": -129.7,
+     "pitch": 13.2
+    },
+    {
+     "id": "r4.notes",
+     "kind": "LEARN",
+     "label": "Gauntlet notes",
+     "title": "Gauntlet notes: more rules",
+     "text": "Gauntlet notes: Aurum and Tide sit side by side. Exactly two sockets lie between Tide and Ember, Tide first. Verdant sits at one end of the ring, socket 1 or socket 6.",
+     "line": "r4.l.notes",
+     "yaw": 124.4,
+     "pitch": 10.6
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Shard sockets",
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.key",
+      "r4.lens",
+      "r4.cuff",
+      "r4.beacon",
+      "r4.plaque",
+      "r4.notes"
+     ],
+     "yaw": 0.0,
+     "pitch": -31.8
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The sixth stone clicks home. Six sockets burn white, and the Eternity Shard hangs perfectly still.",
+  {
+   "if": {
+    "secret": "r3.recording"
+   },
+   "then": [
+    "Elias lowers the shard lens and listens again to the Guardian's words. The six stones hum as one.",
+    {
+     "say": [
+      "end.g1",
+      "end.g2",
+      "end.g3"
+     ]
+    },
+    {
+     "fx": "gold"
+    },
+    "Hale braces the shield against the vault floor. Elias pours the reactor ring's power through the sockets, and the shard's seal cracks and breaks.",
+    "Light spills across the vault. The shard's power drains away, and Vorrak's fleet goes dark. Nobody will ever hunt it again.",
+    {
+     "say": [
+      "end.e1",
+      "end.e2"
+     ]
+    },
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "win": {
+      "title": "The Shard Undone",
+      "text": "The last Eternity Shard is broken for good, and the Vanguard has ended the threat it carried. But five shards still burn in Vorrak's hands.",
+      "button": "Play Again"
+     }
+    }
+   ],
+   "else": [
+    "The vault doors open on Vorrak and his strike fleet.",
+    {
+     "say": [
+      "end.v1",
+      "end.n1"
+     ]
+    },
+    {
+     "fx": "open"
+    },
+    "Hale plants the shield. Elias locks the shard back into the heart of the vault, and the blast doors slam shut in Vorrak's face.",
+    "Outside, the strike fleet turns away, for now.",
+    {
+     "say": [
+      "end.n2",
+      "end.e1",
+      "end.e2"
+     ]
+    },
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "win": {
+      "title": "The Vault Holds",
+      "text": "The shard is locked back in the vault and Vorrak is turned away. But five shards still burn in his hands.",
+      "button": "Play Again"
+     }
+    }
+   ]
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "The vault holds.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Fleet Arrives",
+   "text": "Five minutes are gone. Vorrak's strike fleet reaches the tower, and the vault door falls.",
+   "button": "Try Again"
+  },
+  "fuse": {
+   "title": "Vault Sealed",
+   "text": "The blast doors lock with the shard still unguarded. Vorrak's fleet takes the tower.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "elias_calm",
+   "elias_cheerful",
+   "elias_determined",
+   "elias_worried",
+   "hale_calm",
+   "hale_cheerful",
+   "hale_determined",
+   "hale_worried",
+   "aegis",
+   "vorrak",
+   "guardian",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "arc_coupling",
+   "repulsor_glove",
+   "dog_tags",
+   "tactical_tablet",
+   "hotline_handset",
+   "vanguard_badge",
+   "cracked_crystal",
+   "guardian_sigil",
+   "gyro_astrolabe",
+   "vault_keycard",
+   "shard_lens",
+   "containment_cuff",
+   "beacon_core"
+  ],
+  "sheets": {
+   "elias_busts.png": "elias_calm elias_cheerful elias_determined elias_worried",
+   "hale_busts.png": "hale_calm hale_cheerful hale_determined hale_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "cast_busts.png": "aegis vorrak guardian"
+  },
+  "sizes": {}
+ },
+ "notes": "Puzzle families: mechanical (Reactor Restart switch grid), deduction (Mission Roster seating), action/timing (Shield Throw ricochet), riddle+choice (Socket Order, final choice). Ending pair: countdown trap (fuse 60s) + hidden good ending (secret r3.recording)."
+}

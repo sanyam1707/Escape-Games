@@ -1,0 +1,76 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#180f0a; --bg2:#251810; --bg3:#3a271a;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e6758; --sand:#a2c3b5; --papyrus:#e8f3ee;/* muted / secondary text / main text */
+  --turq:#4d82cb; --accent:#4d82cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#a2c3b5;
+  --head:"Pirata One",Georgia,serif; --body:"Lora",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: TOP SQUARES (Beyond the Forgotten Seas). No boxes for the numbers: the score is small spaced lettering on the left, a BIG plain clock in the centre, three outlined square buttons top-right. The goal is a quiet line of text. Good for: pirates, maps, expeditions, old books and journals. */
+:root{--dock:0px;--r-btn:7px;--r-pill:0;--r-timer:0;--btn:42px;--icon-pad:8px;--btn-bg:rgba(10,14,22,.45);--btn-bd:2px solid var(--gold);--btn-sh:none;--bar-bg:linear-gradient(rgba(0,0,0,.55),transparent);--bar-bd:0}
+#bar{padding:4px 8px 0}
+#score{background:none;border:0;box-shadow:none;padding:0;color:var(--sand);font:700 17px var(--head);letter-spacing:.14em}
+#score .ico,#score .hudico{display:none}
+#score::before{content:attr(title);font-size:10px;letter-spacing:.2em;margin-right:6px;opacity:.8;text-transform:uppercase}
+#timer{background:none;border:0;box-shadow:none;font-size:38px;font-weight:700;letter-spacing:.04em;padding:0 8px;text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.9)}
+#btns{gap:5px}
+#objective{background:none;border:0;border-radius:0;text-align:left;margin:2px 10px 0;width:auto;max-width:none;font-weight:500;font-size:15px;letter-spacing:.03em;color:var(--sand);text-shadow:0 1px 4px #000,0 0 8px #000}
+#strip{margin-left:10px;margin-right:auto;background:none;border:0;padding:0}
+
+/* TAPS: rune tablets (Cursed Hunter). A small dark carved tablet with a metal rim; round for looking closer. Good for: gothic, occult, ancient stone, horror. */
+.hs.learn>i,.hs.use>i{width:26px;height:32px;left:-13px;top:-16px;border-radius:5px 5px 12px 12px;background:linear-gradient(#2a211a,#0e0a08);border:2px solid var(--edge2);color:var(--gold2);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 35%,transparent),inset 0 0 6px #000;opacity:.92}
+.hs.inspect>i{width:28px;height:28px;left:-14px;top:-14px;border-radius:50%;background:#0e0a08;border:2px solid var(--edge2);color:var(--gold2);opacity:.92}
+.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs .ico{width:14px;height:14px}
+.hs.panel>i{width:28px;height:28px;left:-14px;top:-14px;background:linear-gradient(#3a2a12,#120c06);border:2px solid var(--gold);border-radius:4px;transform:rotate(45deg) scale(var(--s,1))}.hs.panel>i .ico{transform:rotate(-45deg)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: GLASS BOX, CENTRED NAME (Kingdom Beyond the Door / Eternal Timeline). Frosted glass box; the name is a small pill centred on the top edge; Skip is a quiet text button in the bottom-right corner. Good for: magic, dreams, modern, bright or photoreal panoramas. */
+#dlg{background:color-mix(in srgb,var(--bg) 62%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-bottom:30px!important}
+#dName{left:50%;transform:translateX(-50%);top:-14px;white-space:nowrap}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:24px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--sand);font:600 12px var(--head)}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left}
+
+/* BOOK: RIBBON BOOKMARKS (new; voyage logbook). A chart-paper page with a graticule; the tabs are ribbon bookmarks that hang over the TOP edge of the page with a notched tail; items are tiles with big art; notes are numbered discs. Good for: maps, voyages, journals, libraries, explorers. */
+.book{overflow:visible;margin-top:30px;background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--sand) 9%,transparent) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,color-mix(in srgb,var(--sand) 9%,transparent) 31px 32px),linear-gradient(180deg,var(--bg3),var(--bg2));border:3px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--turq),0 14px 40px rgba(0,0,0,.75)}
+.tabs{border:0;padding:0 58px 0 18px;gap:10px;position:relative;top:-30px;height:0;align-items:flex-start;z-index:3}
+.tab{min-width:84px;min-height:64px;padding:10px 10px 22px;border:0;border-radius:3px 3px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 55%,var(--bg)));color:var(--bg);font-size:12px;letter-spacing:.06em;line-height:1.1}
+.tab.on{background:linear-gradient(180deg,var(--turq),color-mix(in srgb,var(--turq) 60%,var(--bg)));color:#fff;min-height:74px;box-shadow:none}
+.bk{padding-top:58px}
+.bk:has(.irow){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;align-content:start}.bk:has(.irow) h5,.bk:has(.irow) .empty{grid-column:1/-1}
+.irow{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px;border:1.5px solid var(--edge2);border-radius:4px;background:rgba(8,12,30,.55);box-shadow:inset 0 3px 0 var(--gold)}.irow .itemico{width:72px;height:72px}.irow h4{font-size:13px}.irow small{font-size:13px}.irow p{display:none}.irow.sel{border-color:var(--turq);box-shadow:inset 0 3px 0 var(--turq)}
+.truth{align-items:center;border:1.5px solid var(--edge2);border-left:1.5px solid var(--edge2);border-radius:4px;background:rgba(8,12,30,.55)}.truth b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--turq);color:var(--turq);background:var(--bg);font-size:16px}
+.note{border-left:4px solid var(--turq);border-radius:2px 8px 8px 2px;background:rgba(8,12,30,.55)}.note b{color:var(--turq)}.bk h5{color:var(--gold2);border-bottom:1px dashed var(--edge2);padding-bottom:4px}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Pirata One";font-weight:400;font-style:normal;src:url(assets/fonts/pirata-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:400;font-style:normal;src:url(assets/fonts/lora-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:700;font-style:normal;src:url(assets/fonts/lora-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:400;font-style:italic;src:url(assets/fonts/lora-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+/* ==BLACK TIDE== world tweaks (tokens + puzzle skins only) */
+:root{--water:#e39a3a;--water2:#8a4a14}
+/* rum casks: the pour vials become barrels with staves and iron hoops */
+.vial{border-radius:14px/9px!important;border-color:#7a4a22!important;background:repeating-linear-gradient(90deg,#3a2415 0 7px,#2c190d 7px 8px)!important;box-shadow:inset 0 0 12px #000,0 3px 6px rgba(0,0,0,.6)}
+.vial::before,.vial::after{content:"";position:absolute;left:0;right:0;height:5px;background:#9aa0a6;opacity:.75;z-index:2}.vial::before{top:16%}.vial::after{bottom:16%}
+/* duel: ghost-green blades on a ship's wheel circle (ids doubled so they win over puzzles/duel.css) */
+body .during{border-color:#3a6e5a;background:radial-gradient(circle,#103328,#07120e 72%);box-shadow:inset 0 0 26px #000,0 0 22px rgba(95,200,160,.4)}
+body .during .duspark{border-radius:2px 50% 2px 50%;transform:rotate(-45deg);background:linear-gradient(135deg,#eafff6,#5fc8a0 60%,#1f6d55);box-shadow:0 0 12px #5fc8a0}
+body .during .duspark.out{transform:rotate(-45deg) scale(.4);box-shadow:none}
+body .tri .dial button{color:var(--papyrus);background:linear-gradient(#4a3322,#2a1a10);border:1px solid var(--edge2)}
+body .tri .dial button small{color:var(--gold2)}

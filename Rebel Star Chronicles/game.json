@@ -1,0 +1,1617 @@
+{
+ "id": "rebelstarchronicles",
+ "title": "Rebel Star Chronicles",
+ "tagline": "One small droid. One impossible shot. The galaxy is counting on you.",
+ "modules": [
+  "choice",
+  "lab",
+  "alibi",
+  "sight",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "glow",
+  "toast": "plate",
+  "banner": "caption"
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Credits",
+  "hint": "Hint",
+  "casebook": "Datapad",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this puzzle",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Cargo",
+  "tabTruths": "Intel",
+  "notes": "Intel gathered",
+  "noItems": "Your cargo is empty. Search the sector.",
+  "noTruths": "No plan fragments yet. Finish a sector to recover one.",
+  "findStrip": "Search this sector",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the sector.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Cargo",
+  "savedNote": "Saved to your Intel",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Mission goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way on.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New plan fragment in your Intel",
+  "takeExit": "The way on is open. Go.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Mission",
+  "newWay": "A new way is open.",
+  "progRooms": "Sectors cleared",
+  "progRoom": "Now in",
+  "progItems": "Cargo found",
+  "progClues": "Intel found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "The Dominion Frontier",
+  "heading": "The Eclipse Plans",
+  "layout": "dossier",
+  "paras": [
+   "The Dominion's Eclipse Station can shatter an entire world. The Rebel Star Alliance has one chance: stolen plans hidden inside a small rolling droid.",
+   "You are Kira Vale, a young rebel pilot, and Tarn Rook, the smuggler, is at your side. Get the droid through the desert, the spaceport and a prison cruiser, then strike the station's one weak spot.",
+   "You have five minutes."
+  ],
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around the sector. Glowing markers can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Parts you find go into your Cargo. Clues go into your Intel. Open the Datapad any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every sector ends with one puzzle. Close it any time with the X. Wrong answers cost Credits.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole mission, each costs 25 Credits. Watch the clock: the Eclipse Station fires in five minutes.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "kira": {
+   "name": "Kira Vale",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#f0a05a",
+   "initial": "K"
+  },
+  "tarn": {
+   "name": "Tarn Rook",
+   "pitch": 0.85,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#5fb4ff",
+   "initial": "T"
+  },
+  "bleep": {
+   "name": "Bleep",
+   "pitch": 1.9,
+   "rate": 1.25,
+   "gender": "f",
+   "color": "#e8e8e0",
+   "initial": "B"
+  },
+  "solen": {
+   "name": "Senator Aria Solen",
+   "pitch": 1.0,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#c9a6ff",
+   "initial": "S"
+  },
+  "voss": {
+   "name": "Admiral Kessler Voss",
+   "pitch": 0.7,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#9aa6b4",
+   "initial": "V"
+  },
+  "malachar": {
+   "name": "Lord Malachar",
+   "pitch": 0.5,
+   "rate": 0.8,
+   "gender": "m",
+   "color": "#e0554e",
+   "initial": "M"
+  },
+  "oryn": {
+   "name": "Master Oryn Tal",
+   "pitch": 0.75,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#7dffc0",
+   "initial": "O"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "oryn",
+   "text": "Kira Vale, the Lumen is with you. Guard the little droid. The Eclipse Station must never fire again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "kira",
+   "text": "Master Oryn is fading. The Alliance plans are inside Bleep, Tarn, and the Dominion is close.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "tarn",
+   "text": "Then we keep one small rolling droid alive. Five minutes. Easy. Probably.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "tarn",
+   "text": "Kira, keep looking. Every sector hides a part, a clue or a trick.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "kira",
+   "text": "Twin suns, a rusty dune crawler, and a Dominion patrol an hour behind us. Where is Bleep?",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "tarn",
+   "text": "Relax. I know this scrapyard. Bleep rolled into the junk heaps. Again.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "bleep",
+   "text": "Bweep-boop-bwoo! (Help! The plans are in my head and I am stuck in the maze!)",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.cell",
+   "speaker": "tarn",
+   "text": "A charged power cell. Some Dominion door out there is starving for this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.cell.mp3"
+  },
+  {
+   "id": "r1.f.helmet",
+   "speaker": "kira",
+   "text": "My old flight helmet. Scratched, patched and ready for one more run.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.helmet.mp3"
+  },
+  {
+   "id": "r1.f.comm",
+   "speaker": "tarn",
+   "text": "A working comm-link. Maybe the Alliance fleet can still hear us.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.comm.mp3"
+  },
+  {
+   "id": "r1.l.crawler",
+   "speaker": "tarn",
+   "text": "The dune crawler log says how the scrap sled tilts. Listen to this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.crawler.mp3"
+  },
+  {
+   "id": "r1.l.wreck",
+   "speaker": "kira",
+   "text": "A dead droid scratched a route onto its memory strip. Clever scrap.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.wreck.mp3"
+  },
+  {
+   "id": "r1.hint.1",
+   "speaker": "kira",
+   "text": "Tilt the sled one way at a time. Bleep rolls until a wall stops him.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.hint.1.mp3"
+  },
+  {
+   "id": "r1.hint.2",
+   "speaker": "tarn",
+   "text": "Skip the dark sinkholes. The glowing hole on the far right is the core.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.hint.2.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "kira",
+   "text": "That was a sinkhole! Bleep is back at the start of the sled.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "tarn",
+   "text": "Slow down. Plan the roll before you tilt the whole scrapyard.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.wrong.2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "tarn",
+   "text": "Bleep, you beautiful bucket of bolts! The memory core is safe.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.right.1.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "kira",
+   "text": "The core shows a bearing. Plan fragment one: from Tower A, the reactor vent lies south-west. Now to the spaceport.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r1.discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "tarn",
+   "text": "The Rusty Orbit Cantina. Cheap drinks, bad music, and everybody sells everybody.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "kira",
+   "text": "Then someone sold Bleep to the Dominion. We need to know who talked.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "voss",
+   "text": "Admiral Voss to all patrols. A rebel droid is in the spaceport. Search every cantina booth.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.puck",
+   "speaker": "kira",
+   "text": "A bounty puck with Bleep on it. Somebody is already hunting him.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.puck.mp3"
+  },
+  {
+   "id": "r2.f.disc",
+   "speaker": "tarn",
+   "text": "A holo-disc of cantina gossip. Smugglers always talk to the wrong people.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.disc.mp3"
+  },
+  {
+   "id": "r2.f.pistol",
+   "speaker": "kira",
+   "text": "A pulse pistol under the booth. Someone left in a hurry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.pistol.mp3"
+  },
+  {
+   "id": "r2.l.menu",
+   "speaker": "tarn",
+   "text": "The barkeep droid keeps gossip on its holo-menu. Booth clues, right here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.menu.mp3"
+  },
+  {
+   "id": "r2.l.port",
+   "speaker": "kira",
+   "text": "A trader scribbled seating notes by the porthole. More booth clues.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.port.mp3"
+  },
+  {
+   "id": "r2.hint.1",
+   "speaker": "kira",
+   "text": "Four clues are in your Intel. Cross out booths for each patron until one fits.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.hint.1.mp3"
+  },
+  {
+   "id": "r2.hint.2",
+   "speaker": "tarn",
+   "text": "Start with the bartender droid. The draughty booths by the door are out for him.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.hint.2.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "tarn",
+   "text": "That seating breaks a clue. Somebody is lying about their booth.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "kira",
+   "text": "Read the clues again. Each patron sat in exactly one booth.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.wrong.2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "tarn",
+   "text": "Booth three! The hooded smuggler sold us out.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2.right.1.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "kira",
+   "text": "Fragment two: from Tower B, the vent lies east. Tarn, to the ship, before Voss finds us.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2.discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "kira",
+   "text": "The tractor beam dragged us into the Eclipse Station. This is a Dominion detention block.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "tarn",
+   "text": "Bright side: we are inside the Station. The hard part was getting in.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "solen",
+   "text": "Over here, in the end cell! The block is dead without power. Find a power cell.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.helmet",
+   "speaker": "tarn",
+   "text": "A Legionnaire helmet. Ten seconds in this and I am the scariest guy aboard.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.helmet.mp3"
+  },
+  {
+   "id": "r3.f.hilt",
+   "speaker": "kira",
+   "text": "Master Oryn's old light-blade hilt, locked away here. I can feel the Lumen.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.hilt.mp3"
+  },
+  {
+   "id": "r3.f.chip",
+   "speaker": "tarn",
+   "text": "A security chip from the guard desk. Boring things are usually the useful ones.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.chip.mp3"
+  },
+  {
+   "id": "r3.l.port",
+   "speaker": "kira",
+   "text": "The Station is charging, Tarn. Its great dish is already glowing green.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.port.mp3"
+  },
+  {
+   "id": "r3.l.display",
+   "speaker": "tarn",
+   "text": "The cell display shows what flips what. Neighbours toggle together. Annoying design.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.display.mp3"
+  },
+  {
+   "id": "r3.use",
+   "speaker": "kira",
+   "text": "The power cell fits! The control console hums to life.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.use.mp3"
+  },
+  {
+   "id": "r3.hint.1",
+   "speaker": "kira",
+   "text": "Each switch flips its neighbours too. Light the top row first, then work down.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.hint.1.mp3"
+  },
+  {
+   "id": "r3.hint.2",
+   "speaker": "tarn",
+   "text": "If it gets messy, one press at a time and watch the four lamps next to it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.hint.2.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "kira",
+   "text": "That pattern does not open the cell. Every lamp must be lit.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "tarn",
+   "text": "Switches flip their neighbours. Think where each press lands.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.wrong.2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "tarn",
+   "text": "Cell open! Senator, you are officially rescued.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "solen",
+   "text": "Thank you both. I am Senator Aria Solen. The Dominion thought a cell could hold the Alliance.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "kira",
+   "text": "The Senator carries the Eclipse Station schematic. Two sensor towers guard the reactor vent. We can find it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3.discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "kira",
+   "text": "The command bridge. The Station's weak spot must be on that hologram table.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "tarn",
+   "text": "A tiny vent at the end of a trench. Sure. Easy. No pressure at all.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "solen",
+   "text": "Use the schematic. The vent lies where the two tower bearings cross.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.enter.4",
+   "speaker": "malachar",
+   "text": "Little rebels. You walk into the shadow of my cannon. The Lumen cannot save you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.enter.4.mp3"
+  },
+  {
+   "id": "r4.f.scope",
+   "speaker": "kira",
+   "text": "A targeting scope. Exactly what a trench run needs.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.scope.mp3"
+  },
+  {
+   "id": "r4.f.cyl",
+   "speaker": "tarn",
+   "text": "A command cylinder. Whoever holds this gives the orders around here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.cyl.mp3"
+  },
+  {
+   "id": "r4.f.drive",
+   "speaker": "tarn",
+   "text": "A hyperdrive coupler. My ship has been begging for one of these.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.drive.mp3"
+  },
+  {
+   "id": "r4.l.trench",
+   "speaker": "kira",
+   "text": "Trench readings. Fire only when everything lines up.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.trench.mp3"
+  },
+  {
+   "id": "r4.l.voss",
+   "speaker": "tarn",
+   "text": "Admiral Voss admits the vent is the Station's only weakness. Thanks, Admiral.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.voss.mp3"
+  },
+  {
+   "id": "r4.i.display",
+   "speaker": "kira",
+   "text": "The targeting display shows a crosshair, and maybe a choice we must make.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.i.display.mp3"
+  },
+  {
+   "id": "r4.hint.1",
+   "speaker": "solen",
+   "text": "Plot both bearings from the towers. Only one marked spot sits on both lines.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.hint.1.mp3"
+  },
+  {
+   "id": "r4.hint.2",
+   "speaker": "kira",
+   "text": "Slide the view until the rings, the trench markers and the vent line up. Then fire.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.hint.2.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "tarn",
+   "text": "Not the vent. Check both bearings from Tower A and Tower B.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "kira",
+   "text": "Steady. Everything must line up before we fire.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.wrong.2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "kira",
+   "text": "The vent is in the rings. Tarn, this is the shot.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.right.1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "tarn",
+   "text": "Whatever you choose, Kira, I am with you. Fire when ready.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.discuss.mp3"
+  },
+  {
+   "id": "end.d.1",
+   "speaker": "kira",
+   "text": "For the Alliance. Firing!",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.d.1.mp3"
+  },
+  {
+   "id": "end.d.2",
+   "speaker": "tarn",
+   "text": "Kira Vale, you just broke the biggest weapon in the galaxy.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/end.d.2.mp3"
+  },
+  {
+   "id": "end.d.3",
+   "speaker": "oryn",
+   "text": "The Lumen was with you, young pilot. A great shadow ends today.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.d.3.mp3"
+  },
+  {
+   "id": "end.c.1",
+   "speaker": "kira",
+   "text": "Power down. The Station is ours, not theirs.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.c.1.mp3"
+  },
+  {
+   "id": "end.c.2",
+   "speaker": "tarn",
+   "text": "We captured the Eclipse Station. I may need to sit down.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/end.c.2.mp3"
+  },
+  {
+   "id": "end.c.3",
+   "speaker": "oryn",
+   "text": "A weapon in good hands is a shield. Well done, Kira.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.c.3.mp3"
+  }
+ ],
+ "items": {
+  "power_cell": {
+   "name": "Power Cell",
+   "material": "Energy",
+   "text": "A charged Dominion power cell, still warm. Some blast door or cell console would love it.",
+   "icon": "box",
+   "usable": true
+  },
+  "flight_helmet": {
+   "name": "Flight Helmet",
+   "material": "Composite",
+   "text": "Kira's scratched flight helmet from a hundred Alliance sorties.",
+   "icon": "box"
+  },
+  "comm_link": {
+   "name": "Comm-Link",
+   "material": "Alloy",
+   "text": "A small comm-link. It still crackles with Alliance chatter.",
+   "icon": "box"
+  },
+  "bounty_puck": {
+   "name": "Bounty Puck",
+   "material": "Alloy",
+   "text": "A hunter's puck showing Bleep's face and a Dominion reward.",
+   "icon": "box"
+  },
+  "holo_disc": {
+   "name": "Holo-Disc",
+   "material": "Crystal",
+   "text": "A holo-disc of cantina gossip. Everyone here sells information.",
+   "icon": "box"
+  },
+  "pulse_pistol": {
+   "name": "Pulse Pistol",
+   "material": "Steel",
+   "text": "A worn pulse pistol with a smuggler's initials scratched on the grip.",
+   "icon": "box"
+  },
+  "legion_helmet": {
+   "name": "Legionnaire Helmet",
+   "material": "Armour",
+   "text": "A white Dominion Legionnaire helmet with a cracked visor.",
+   "icon": "box"
+  },
+  "blade_hilt": {
+   "name": "Light-Blade Hilt",
+   "material": "Metal",
+   "text": "Master Oryn Tal's old light-blade hilt. It hums when Kira touches it, but the blade is gone.",
+   "icon": "box"
+  },
+  "sec_chip": {
+   "name": "Security Chip",
+   "material": "Circuit",
+   "text": "A guard-desk security chip for Detention Block 7.",
+   "icon": "box"
+  },
+  "scope": {
+   "name": "Targeting Scope",
+   "material": "Optics",
+   "text": "A trench-run targeting scope with a glowing ring reticle.",
+   "icon": "box"
+  },
+  "command_cyl": {
+   "name": "Command Cylinder",
+   "material": "Alloy",
+   "text": "A command cylinder from the Station's bridge chair.",
+   "icon": "box"
+  },
+  "drive_part": {
+   "name": "Hyperdrive Coupler",
+   "material": "Alloy",
+   "text": "A hyperdrive coupler. Tarn swears it will fix his ship.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Plan fragment 1, from Bleep's core: \"Tower A to the reactor vent, bearing 225 degrees, south-west.\"",
+  "Plan fragment 2, from the cantina log: \"Tower B to the reactor vent, bearing 90 degrees, east.\" The plans were sold from Booth 3.",
+  "The Eclipse Station schematic: two sensor towers, Tower A and Tower B, guard the reactor. Draw a bearing from each tower. The vent lies where the lines cross.",
+  "The reactor vent is a tiny exhaust port at the end of the trench. One perfectly lined shot can break the Eclipse Station."
+ ],
+ "puzzles": {
+  "r1": {
+   "skin": "space",
+   "title": "Droid Maze",
+   "n": 6,
+   "start": [
+    0,
+    5
+   ],
+   "exit": [
+    5,
+    4
+   ],
+   "pits": [
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "vEdges": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "hEdges": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "solution": [
+    "up",
+    "right",
+    "down",
+    "left",
+    "down",
+    "right",
+    "up"
+   ],
+   "help": "Tilt the scrap sled. Bleep rolls until a wall stops him. Reach the glowing core hole.",
+   "tilts": "Tilts: {n}",
+   "reset": "Reset Bleep",
+   "pit": "Sinkhole! Bleep rolls back to the start.",
+   "win": "Bleep drops onto the memory core!",
+   "dirs": {
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right"
+   }
+  },
+  "r2": {
+   "title": "Who Talked?",
+   "rows": [
+    "Hooded Smuggler",
+    "Bounty Hunter",
+    "Trader",
+    "Bartender Droid"
+   ],
+   "cols": [
+    "Booth 1",
+    "Booth 2",
+    "Booth 3",
+    "Booth 4"
+   ],
+   "icons": [
+    "S",
+    "H",
+    "T",
+    "D"
+   ],
+   "answer": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "rules": [
+    [
+     "in",
+     1,
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     "lt",
+     2,
+     0
+    ],
+    [
+     "not",
+     3,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "adj",
+     0,
+     1
+    ]
+   ],
+   "help": "Tap a box to cycle empty, cross (no), tick (yes). Each patron sat in exactly one booth. Your Intel holds the clues.",
+   "confirm": "Seal the seating",
+   "wrongText": "The seating breaks a clue. Check your Intel again.",
+   "okText": "Booth 3 holds the Hooded Smuggler. He is the informant who sold the droid."
+  },
+  "r3": {
+   "skin": "space",
+   "title": "Cell Control",
+   "n": 4,
+   "single": true,
+   "start": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "target": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "help": "Tap a switch lamp. It flips itself and the lamps touching it. Light all 16 lamps to open the cell.",
+   "lamps": "Cell-block lamps",
+   "switches": "Switches",
+   "moves": "Switch flips: {n}"
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "triangulation",
+     "skin": "space",
+     "title": "Find the vent",
+     "cols": 9,
+     "rows": 9,
+     "landmarks": [
+      {
+       "id": "towerA",
+       "name": "Tower A",
+       "cell": "H8",
+       "glyph": "A"
+      },
+      {
+       "id": "towerB",
+       "name": "Tower B",
+       "cell": "A5",
+       "glyph": "B"
+      }
+     ],
+     "marks": [
+      "E5",
+      "F6",
+      "D5",
+      "C3",
+      "G7",
+      "E3",
+      "B5"
+     ],
+     "answer": "E5",
+     "truthBearings": {
+      "towerA": 225,
+      "towerB": 90
+     },
+     "bearings": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+     ],
+     "compassNames": {
+      "0": "N",
+      "45": "NE",
+      "90": "E",
+      "135": "SE",
+      "180": "S",
+      "225": "SW",
+      "270": "W",
+      "315": "NW"
+     },
+     "markGlyph": "+",
+     "pinGlyph": "X",
+     "help": "Tap a tower, then pick a bearing from your Intel to draw its line. Then lock the target on a marked spot.",
+     "pickBearing": "Pick a bearing from {name}",
+     "erase": "Clear lines",
+     "placePin": "Lock target",
+     "pinHelp": "Tap a marked spot on the schematic.",
+     "needTwo": "Draw both tower lines first.",
+     "notMark": "Lock only on a marked spot.",
+     "noLine": "no line yet",
+     "lineFrom": "{name}: {deg} degrees"
+    },
+    {
+     "panel": "sight",
+     "skin": "trench",
+     "title": "Trench run",
+     "help": "Slide the view until the targeting rings, the trench markers and the vent line up. Then fire.",
+     "start": 6,
+     "min": 0,
+     "max": 40,
+     "finger": {
+      "x": 160,
+      "depth": 2.0
+     },
+     "notch": {
+      "x": 140,
+      "depth": 1.0
+     },
+     "chimney": {
+      "x": 124,
+      "depth": 0.2
+     },
+     "tol": 2.2,
+     "turn": "Slide the view",
+     "lined": "Locked on. Fire!",
+     "notYet": "No lock yet. Line up the rings, markers and vent.",
+     "confirm": "FIRE",
+     "wrongText": ""
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Twin-Sun Scrapyard",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Free Bleep: tilt the scrap sled and roll him to the memory core.",
+   "objectiveReady": "Use the scrap sled to roll Bleep to the core.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1"
+   ],
+   "discuss": "r1.discuss",
+   "hint": [
+    "r1.hint.1",
+    "r1.hint.2"
+   ],
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "Plan fragment 1 recovered from Bleep."
+   },
+   "hotspots": [
+    {
+     "id": "r1.cell",
+     "kind": "FIND",
+     "label": "Power cell",
+     "yaw": -33.4,
+     "pitch": -20.6,
+     "item": "power_cell",
+     "line": "r1.f.cell"
+    },
+    {
+     "id": "r1.helmet",
+     "kind": "FIND",
+     "label": "Flight helmet",
+     "yaw": 159.4,
+     "pitch": -30.9,
+     "item": "flight_helmet",
+     "line": "r1.f.helmet"
+    },
+    {
+     "id": "r1.comm",
+     "kind": "FIND",
+     "label": "Comm-link",
+     "yaw": -77.1,
+     "pitch": -20.6,
+     "item": "comm_link",
+     "line": "r1.f.comm"
+    },
+    {
+     "id": "r1.crawler",
+     "kind": "LEARN",
+     "label": "Dune crawler log",
+     "yaw": 33.4,
+     "pitch": 12.9,
+     "title": "Dune crawler log",
+     "text": "Scratched into the crawler cab: \"The sled rolls Bleep until a wall stops him. Sinkholes swallow him and send him back to the start. The memory core is the glowing hole.\"",
+     "line": "r1.l.crawler"
+    },
+    {
+     "id": "r1.wreck",
+     "kind": "LEARN",
+     "label": "Wrecked droid",
+     "yaw": -151.7,
+     "pitch": -38.6,
+     "title": "Dead droid memory strip",
+     "text": "A chalk route on the memory strip: \"First tilt up, to dodge the sinkhole. The core hole is in the far right wall of the sled.\"",
+     "line": "r1.l.wreck"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Scrap sled",
+     "yaw": 123.0,
+     "pitch": -46.0,
+     "panel": "tilt",
+     "puzzle": "r1",
+     "after": [
+      "r1.cell",
+      "r1.helmet",
+      "r1.comm",
+      "r1.crawler",
+      "r1.wreck"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 162.0,
+    "pitch": 13.0,
+    "label": "To the spaceport"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Rusty Orbit Cantina",
+   "accent": "#e0a14e",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Find the informant: work out who sat in which booth.",
+   "objectiveReady": "Use the booth ledger to seal the seating.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1"
+   ],
+   "discuss": "r2.discuss",
+   "hint": [
+    "r2.hint.1",
+    "r2.hint.2"
+   ],
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "Plan fragment 2 and the informant: recovered."
+   },
+   "hotspots": [
+    {
+     "id": "r2.puck",
+     "kind": "FIND",
+     "label": "Bounty puck",
+     "yaw": -165,
+     "pitch": -13,
+     "item": "bounty_puck",
+     "line": "r2.f.puck"
+    },
+    {
+     "id": "r2.disc",
+     "kind": "FIND",
+     "label": "Holo-disc",
+     "yaw": 166,
+     "pitch": -14,
+     "item": "holo_disc",
+     "line": "r2.f.disc"
+    },
+    {
+     "id": "r2.pistol",
+     "kind": "FIND",
+     "label": "Pulse pistol",
+     "yaw": 108.0,
+     "pitch": -6.3,
+     "item": "pulse_pistol",
+     "line": "r2.f.pistol"
+    },
+    {
+     "id": "r2.menu",
+     "kind": "LEARN",
+     "label": "Gossip holo-menu",
+     "yaw": -54.0,
+     "pitch": 30.8,
+     "title": "Barkeep gossip feed",
+     "text": "Scrolling on the holo-menu: \"The bounty hunter never sat in an odd-numbered booth. The trader sat in a lower booth number than the smuggler.\"",
+     "line": "r2.l.menu"
+    },
+    {
+     "id": "r2.port",
+     "kind": "LEARN",
+     "label": "Porthole notes",
+     "yaw": 151.7,
+     "pitch": 21.0,
+     "title": "Seating notes by the porthole",
+     "text": "A trader's scribble: \"The bartender droid kept away from the draughty booths 1 and 2. The smuggler and the bounty hunter sat in booths right next to each other.\"",
+     "line": "r2.l.port"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Booth ledger",
+     "yaw": 20,
+     "pitch": -9,
+     "panel": "alibi",
+     "puzzle": "r2",
+     "after": [
+      "r2.puck",
+      "r2.disc",
+      "r2.pistol",
+      "r2.menu",
+      "r2.port"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -132.4,
+    "pitch": 12.9,
+    "label": "To the docking bay"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Detention Block 7",
+   "accent": "#7fb2e0",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Free Senator Solen: power the console and light all 16 lamps.",
+   "objectiveReady": "Use the control console to open the cell.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": [
+    "r3.hint.1",
+    "r3.hint.2"
+   ],
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The Senator hands you the Eclipse Station schematic."
+   },
+   "hotspots": [
+    {
+     "id": "r3.helmet",
+     "kind": "FIND",
+     "label": "Legionnaire helmets",
+     "yaw": 106.6,
+     "pitch": 13.0,
+     "item": "legion_helmet",
+     "line": "r3.f.helmet"
+    },
+    {
+     "id": "r3.hilt",
+     "kind": "FIND",
+     "label": "Evidence locker",
+     "yaw": 104.1,
+     "pitch": -16.5,
+     "item": "blade_hilt",
+     "line": "r3.f.hilt"
+    },
+    {
+     "id": "r3.chip",
+     "kind": "FIND",
+     "label": "Guard desk",
+     "yaw": -46.0,
+     "pitch": -10.0,
+     "item": "sec_chip",
+     "line": "r3.f.chip"
+    },
+    {
+     "id": "r3.port",
+     "kind": "LEARN",
+     "label": "Viewport",
+     "yaw": 17.9,
+     "pitch": 15.0,
+     "title": "The Station charging",
+     "text": "Through the viewport the Eclipse Station dish glows green. A Legionnaire note: \"Station cannon at full charge soon. Detention power is rationed.\"",
+     "line": "r3.l.port"
+    },
+    {
+     "id": "r3.display",
+     "kind": "LEARN",
+     "label": "Cell display",
+     "yaw": -135.0,
+     "pitch": 23.4,
+     "title": "Cell-lock rule",
+     "text": "The cell display reads: \"Each switch flips its own lamp and the lamps touching it above, below, left and right. The cell opens only when all sixteen lamps are lit.\"",
+     "line": "r3.l.display"
+    },
+    {
+     "id": "r3.use",
+     "kind": "USE",
+     "label": "Dead power socket",
+     "yaw": 70.7,
+     "pitch": 4.2,
+     "needs": "power_cell",
+     "line": "r3.use"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Cell control console",
+     "yaw": 0.0,
+     "pitch": -10.0,
+     "panel": "switch",
+     "puzzle": "r3",
+     "after": [
+      "r3.helmet",
+      "r3.hilt",
+      "r3.chip",
+      "r3.port",
+      "r3.display",
+      "r3.use"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -77.0,
+    "pitch": -8.0,
+    "label": "To the command bridge"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Eclipse Command Bridge",
+   "accent": "#e0554e",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Find the reactor vent, then make the trench run.",
+   "objectiveReady": "Use the hologram table to plot the vent and fire.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3",
+    "r4.enter.4"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": [
+    "r4.hint.1",
+    "r4.hint.2"
+   ],
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.scope",
+     "kind": "FIND",
+     "label": "Targeting scope",
+     "yaw": -154.0,
+     "pitch": 0.0,
+     "item": "scope",
+     "line": "r4.f.scope"
+    },
+    {
+     "id": "r4.cyl",
+     "kind": "FIND",
+     "label": "Command chair",
+     "yaw": 146.4,
+     "pitch": 13.0,
+     "item": "command_cyl",
+     "line": "r4.f.cyl"
+    },
+    {
+     "id": "r4.drive",
+     "kind": "FIND",
+     "label": "Bridge console",
+     "yaw": 92.6,
+     "pitch": -19.0,
+     "item": "drive_part",
+     "line": "r4.f.drive"
+    },
+    {
+     "id": "r4.trench",
+     "kind": "LEARN",
+     "label": "Trench window",
+     "yaw": -103.0,
+     "pitch": 26.0,
+     "title": "Trench run readings",
+     "text": "Readings from the bridge window: \"The reactor vent is smaller than a droid. Slide the view until the targeting rings, the trench markers and the vent line up, then fire.\"",
+     "line": "r4.l.trench"
+    },
+    {
+     "id": "r4.voss",
+     "kind": "LEARN",
+     "label": "Admiral's console",
+     "yaw": 51.0,
+     "pitch": 2.0,
+     "title": "Admiral Voss log",
+     "text": "Admiral Voss: \"The exhaust vent is the Station's only weakness. Only a perfect, centred shot down the trench could reach it.\"",
+     "line": "r4.l.voss"
+    },
+    {
+     "id": "r4.display",
+     "kind": "INSPECT",
+     "label": "Targeting display",
+     "yaw": 0.0,
+     "pitch": 0.0,
+     "title": "Targeting display",
+     "line": "r4.i.display",
+     "views": [
+      "<div class=\"insp\">The targeting display shows a trench in red lines. A crosshair waits at the far end, over a tiny dark vent.</div>",
+      "<div class=\"insp\">A second panel offers two orders: DESTROY the Station, or DISABLE it for capture.</div>"
+     ],
+     "secret": "Scratched under the display: \"A destroyed station cannot be used by the Dominion again. A disabled one could be captured and turned against them.\""
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Hologram table",
+     "yaw": 0.0,
+     "pitch": -30.9,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.scope",
+      "r4.cyl",
+      "r4.drive",
+      "r4.trench",
+      "r4.voss",
+      "r4.display"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The trench blazes past. Kira holds her breath as the targeting rings settle over the tiny dark vent.",
+  {
+   "say": [
+    "r4.discuss"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "Kira's finger is on the trigger. What will the Rebel Star Alliance do with the Eclipse Station?",
+    "options": [
+     {
+      "label": "Destroy the Eclipse Station",
+      "cinematic": [
+       "Kira fires. The shot streaks down the trench, into the vent, and the heart of the Station blooms white.",
+       {
+        "say": [
+         "end.d.1",
+         "end.d.2"
+        ]
+       },
+       "The Eclipse Station breaks apart in silence. Across the Alliance fleet, pilots cheer and hug, and Bleep spins in happy circles on Tarn's ship.",
+       {
+        "say": [
+         "end.d.3"
+        ]
+       },
+       "Far away, a black ship with a red glow slips free of the wreckage and jumps to hyperspace. Lord Malachar will be back."
+      ],
+      "win": {
+       "title": "The Eclipse Falls",
+       "text": "The Eclipse Station is gone and the Alliance celebrates under two bright suns. But somewhere in hyperspace, Lord Malachar is already plotting.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Disable it and capture it for the Alliance",
+      "cinematic": [
+       "Kira's shot drops into the vent, but not as a killing blow. The reactor dims, the cannon goes dark, and the Station falls silent, powerless and whole.",
+       {
+        "say": [
+         "end.c.1",
+         "end.c.2"
+        ]
+       },
+       "Alliance fighters stream through the hangar bays. The Dominion banner falls, the Alliance banner rises, and the whole fleet cheers.",
+       {
+        "say": [
+         "end.c.3"
+        ]
+       },
+       "Out in the dark, a black ship with a red glow flashes into hyperspace. Lord Malachar is gone, but not for long."
+      ],
+      "win": {
+       "title": "The Station Is Ours",
+       "text": "The Eclipse Station now belongs to the Alliance. The fleet celebrates, but Lord Malachar escaped, and the Dominion is not finished.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Eclipse Falls",
+   "text": "The Alliance celebrates.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Cannon Fires",
+   "text": "Red alarms fill the bridge as the Eclipse Station cannon charges to full power. The Alliance has run out of time.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "sizes": {},
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "kira_calm",
+   "kira_cheerful",
+   "kira_determined",
+   "kira_worried",
+   "tarn_calm",
+   "tarn_cheerful",
+   "tarn_determined",
+   "tarn_worried",
+   "bleep",
+   "solen",
+   "voss",
+   "malachar",
+   "oryn",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "power_cell",
+   "flight_helmet",
+   "comm_link",
+   "bounty_puck",
+   "holo_disc",
+   "pulse_pistol",
+   "legion_helmet",
+   "blade_hilt",
+   "sec_chip",
+   "scope",
+   "command_cyl",
+   "drive_part"
+  ],
+  "sheets": {
+   "kira_busts.png": "kira_calm kira_cheerful kira_determined kira_worried",
+   "tarn_busts.png": "tarn_calm tarn_cheerful tarn_determined tarn_worried",
+   "cast_busts.png": "bleep solen voss malachar oryn",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "power_cell flight_helmet comm_link bounty_puck",
+   "items2.png": "holo_disc pulse_pistol legion_helmet blade_hilt",
+   "items3.png": "sec_chip scope command_cyl drive_part"
+  }
+ }
+}

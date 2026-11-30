@@ -1,0 +1,63 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette: gunmetal tower steel, hero red-orange, arc blue (from the four panoramas) */
+  --bg:#0b1017; --bg2:#141b26; --bg3:#1f2a3a;
+  --gold:#ff7a59; --gold2:#ffc2b0;
+  --edge:#5a2f2a; --edge2:#a8503f; --edge3:#7a3d33;
+  --mute:#5d6b80; --sand:#9fb0c6; --papyrus:#e9eef7;
+  --turq:#5aa9ff; --accent:#ff7a59;
+  --bad2:#ff9d94; --good2:#9fe8c4; --fx1:#ffc2b0; --fx2:#9fb0c6;
+  --head:"Rajdhani",Georgia,serif; --body:"Barlow",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+.shd{display:block;width:30px;height:38px;margin:0 auto 4px;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--c) 30%,color-mix(in srgb,var(--c) 40%,#000) 100%);clip-path:polygon(50% 0,100% 32%,82% 100%,18% 100%,0 32%);filter:drop-shadow(0 0 6px var(--c))}
+.opt .shd+span{display:block}
+#fuse{top:auto;bottom:128px;left:10px;border-color:#e0453a;background:rgba(40,8,8,.78)}#fuse b{font-size:22px;color:#ff8a7a}#fuse span{color:#ffc2b0}
+@media (max-height:520px){#fuse{bottom:92px}}
+#dName{width:fit-content;max-width:calc(100% - 80px)}
+@media (max-height:520px){#banner{display:none!important}}
+.scr.title{justify-content:flex-end;padding-bottom:max(18px,5vh)}
+/* ==PRESETS== */
+/* HUD: tech clip (Enigma Protocol / Last Labyrinth). Cut-corner plates with a thin neon edge, condensed capitals. Good for: spy, cyber, space, labs, industrial. */
+:root{--r-btn:0;--r-pill:0;--r-timer:0;--clip:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);--btn-bg:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent),var(--bg));--btn-bd:1px solid var(--gold);--btn-sh:none;--bar-bg:linear-gradient(rgba(0,0,0,.7),transparent);--bar-bd:0}
+.pill,#timer,.ibtn{text-transform:uppercase;letter-spacing:.12em;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 45%,transparent))}
+.pill{font-size:16px}#timer{font-size:22px;letter-spacing:.18em}
+
+/* TAPS: stone badges (Throne of the Seven Kingdoms). A small round medallion with a double rim and a pictogram. Good for: courts, heraldry, kingdoms, board-game feel. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bg3) 85%,#fff 14%),var(--bg));border:3px double var(--gold);color:var(--gold2);box-shadow:0 2px 6px rgba(0,0,0,.7);opacity:.95}
+.hs .ico{width:14px;height:14px}
+.hs.inspect>i{border-style:solid}.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs.panel>i{width:36px;height:36px;left:-18px;top:-18px;border-radius:50%;transform:scale(var(--s,1));background:radial-gradient(circle at 35% 30%,var(--gold2),var(--edge2));border:3px solid var(--gold);color:var(--bg)}.hs.panel>i .ico{transform:none}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: CORNER SKIP (Cursed Castle / Enigma Protocol). Name is a small uppercase line; Skip is a pill INSIDE the top-right corner of the box (nothing floats outside); the text keeps clear of it. Good for: castles, spy, tech, anything with a tight screen. */
+#dlg #dBody{padding-right:62px}
+#dName{position:static;display:block;margin:0 0 2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--gold);font:700 12px var(--head);letter-spacing:.16em}
+#dSkip{top:8px;right:8px;min-height:28px;padding:1px 12px;border-radius:999px;background:var(--bg);border:1.5px solid var(--edge2);color:var(--gold2);font:700 11px var(--head)}
+
+/* BOOK: SIDE DRAWER + TILE GRID (Last Labyrinth). The book slides in from the RIGHT edge as a full-height drawer; Items are big-art TILES in a grid (art first, name under it); tabs are solid blocks. Good for: labs, machines, ruins, inventory-heavy games. */
+.back:has(.book){padding:calc(var(--hudh) + 8px) 0 0 0;justify-content:flex-end;align-items:stretch}
+.book{width:min(460px,94vw)!important;max-height:none!important;height:100%;border-radius:18px 0 0 0;border-right:0;background:linear-gradient(180deg,var(--bg3),var(--bg2));animation:slideR .28s ease-out}
+@keyframes slideR{from{transform:translateX(70px);opacity:0}}
+.tabs{padding-left:12px;gap:0}.tab{flex:1;border-radius:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--sand);font-size:15px}.tab.on{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold2);border-bottom-color:var(--gold);box-shadow:none}
+.bk{max-height:none!important;height:calc(100% - 56px)}
+.bk:has(.irow){display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;align-content:start}
+.bk:has(.irow) h5,.bk:has(.irow) .empty{grid-column:1/-1}
+.irow{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px}.irow .itemico{width:76px;height:76px}.irow h4{font-size:14px}.irow small{font-size:13px}.irow p{display:none}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Rajdhani";font-weight:400;font-style:normal;src:url(assets/fonts/rajdhani-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:700;font-style:normal;src:url(assets/fonts/rajdhani-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:700;font-style:normal;src:url(assets/fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:italic;src:url(assets/fonts/barlow-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */

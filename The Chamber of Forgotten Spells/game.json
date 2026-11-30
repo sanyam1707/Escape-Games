@@ -1,0 +1,1441 @@
+{
+ "id": "thechamberofforgottenspe",
+ "title": "The Chamber of Forgotten Spells",
+ "tagline": "Wyrmwood is silent. The Chamber is open again.",
+ "modules": [
+  "choice",
+  "order",
+  "lab",
+  "venn",
+  "duel",
+  "ladder",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "fly",
+  "toast": "pill",
+  "banner": "titlecard"
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Merit",
+  "hint": "Hint",
+  "casebook": "Spell Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Curios",
+  "tabTruths": "Spell Pages",
+  "notes": "Clues you found",
+  "noItems": "Your curios are empty. Look around the room.",
+  "noTruths": "No spell pages yet. Finish a room to earn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "You need something for this. Open the notebook and hold an item.",
+  "savedItem": "Saved to your Curios",
+  "savedNote": "Saved to your Spell Book",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New spell page in your Spell Book",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Wyrmwood Academy of Magic, a moonless night",
+  "heading": "The Chamber of Forgotten Spells",
+  "paras": [
+   "Wyrmwood Academy has gone silent. Students are being found frozen in stone sleep, and a warning is scrawled on a wall: the Chamber is open again.",
+   "You are Orin, a first-year wizard, and Mabel Quill, the bookworm, is with you. Follow the ghost's trail down to the Chamber of Forgotten Spells and break the curse.",
+   "You have seven minutes."
+  ],
+  "layout": "ornate",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Glowing rings can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Things you find go into your Curios. Clues go into your Spell Book. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room ends with one puzzle. Close it any time with the X. Wrong answers cost Merit.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Merit. Watch the clock: the stone sleep spreads in seven minutes.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "orin": {
+   "name": "Orin",
+   "pitch": 1.1,
+   "rate": 1.04,
+   "gender": "m",
+   "color": "#E9B25A",
+   "initial": "O"
+  },
+  "mabel": {
+   "name": "Mabel Quill",
+   "pitch": 1.2,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#7FA8F0",
+   "initial": "M"
+  },
+  "winifred": {
+   "name": "Weeping Winifred",
+   "pitch": 1.45,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#9FE3D2",
+   "initial": "W"
+  },
+  "glimmer": {
+   "name": "Professor Glimmer",
+   "pitch": 0.95,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#E58FB5",
+   "initial": "G"
+  },
+  "grimshaw": {
+   "name": "Professor Grimshaw",
+   "pitch": 0.7,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#8FCB86",
+   "initial": "S"
+  },
+  "brightwater": {
+   "name": "Headmaster Brightwater",
+   "pitch": 0.75,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#D9D2B2",
+   "initial": "H"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#B9C6D8",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.0",
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.0",
+   "speaker": "brightwater",
+   "text": "To whoever finds this note: the Chamber is open again, and the stone sleep spreads by the hour. Find the forgotten counter-spell.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_open_0.mp3"
+  },
+  {
+   "id": "open.1",
+   "speaker": "mabel",
+   "text": "Orin, the whole academy is silent. Even the portraits have stopped whispering.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "orin",
+   "text": "Then we follow Winifred's trail down to the Chamber. Come on, Mabel!",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "mabel",
+   "text": "Keep looking, Orin. Wizards hide clues under candles, in portraits and between pages.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "mabel",
+   "text": "The Restricted Library! First-years are never allowed in here, Orin. Never ever.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "orin",
+   "text": "Good thing we are only borrowing clues. Look at the tomes behind that gate.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "winifred",
+   "text": "Ooooh, first-years in the Restricted Section! Follow my trail, I know where the Chamber sleeps.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_3.mp3"
+  },
+  {
+   "id": "r1.f.quill",
+   "speaker": "orin",
+   "text": "An enchanted quill! It is still scribbling, Mabel. Someone left in a hurry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_quill.mp3"
+  },
+  {
+   "id": "r1.f.pin",
+   "speaker": "mabel",
+   "text": "A house crest pin, stag side up. Whoever lost it was a first-year.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_pin.mp3"
+  },
+  {
+   "id": "r1.f.wax",
+   "speaker": "orin",
+   "text": "Wax from a floating candle, still warm. Someone was here a moment ago.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_wax.mp3"
+  },
+  {
+   "id": "r1.l.lectern",
+   "speaker": "mabel",
+   "text": "The librarian's note says how the tomes must stand. I am writing it down.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_lectern.mp3"
+  },
+  {
+   "id": "r1.l.portrait",
+   "speaker": "orin",
+   "text": "The portrait whispered about the shelf. Did you hear that too, Mabel?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_portrait.mp3"
+  },
+  {
+   "id": "r1.hint.1",
+   "speaker": "mabel",
+   "text": "Two notes in the library tell you where each tome stands. Read both in your Spell Book.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint_1.mp3"
+  },
+  {
+   "id": "r1.hint.2",
+   "speaker": "mabel",
+   "text": "Beasts is at the far right end. Counter-Curses stands right beside it, on its left.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint_2.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "mabel",
+   "text": "No, no! A tome in the wrong place makes the whole shelf hiss.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "orin",
+   "text": "Read the notes again. The shelf rules are in our Spell Book.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "mabel",
+   "text": "The gate sighs open, and a page floats out: the Counter-Charm of Waking!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "orin",
+   "text": "One counter-charm down. The page says Waking must never be cast last.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "orin",
+   "text": "Ugh, the Potions Dungeon. Everything down here is bubbling, glowing or both.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "grimshaw",
+   "text": "Touch nothing in my dungeon. Not a petal, not a drop, not a single sigh.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "winifred",
+   "text": "I used to cry into that cauldron drain. The stone sleepers need a Stone-Cure, you know.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_3.mp3"
+  },
+  {
+   "id": "r2.f.moonroot",
+   "speaker": "mabel",
+   "text": "Moonroot! It only grows in the dark. Professor Grimshaw guards it like gold.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_moonroot.mp3"
+  },
+  {
+   "id": "r2.f.phial",
+   "speaker": "orin",
+   "text": "A phial that glows by itself. I hope it is not an exploding one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_phial.mp3"
+  },
+  {
+   "id": "r2.f.crystal",
+   "speaker": "mabel",
+   "text": "Stone-salt crystals. Potions class taught us these keep a cure from crumbling.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_crystal.mp3"
+  },
+  {
+   "id": "r2.l.card",
+   "speaker": "mabel",
+   "text": "Grimshaw's recipe card for the Stone-Cure. I will copy every word.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_card.mp3"
+  },
+  {
+   "id": "r2.l.statue",
+   "speaker": "orin",
+   "text": "The weeping statue holds a tablet about the Calming Draught. Spooky, but useful.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_statue.mp3"
+  },
+  {
+   "id": "r2.hint.1",
+   "speaker": "mabel",
+   "text": "Two recipes, two rings. Compare the recipe card with the statue's tablet.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_hint_1.mp3"
+  },
+  {
+   "id": "r2.hint.2",
+   "speaker": "mabel",
+   "text": "Whatever both recipes name belongs where the two chalk rings overlap.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_hint_2.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "orin",
+   "text": "The cauldrons are grumbling. Something is in the wrong ring.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "mabel",
+   "text": "Check each ingredient against both recipes, one at a time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "mabel",
+   "text": "The rings flare and the cauldrons go quiet. Another page: the Counter-Charm of Mending!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "orin",
+   "text": "Mending only works after the sleeper stirs. So it must follow Waking.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "mabel",
+   "text": "The Duelling Hall. House banners everywhere: Stag, Adder, Heron and Fox.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "glimmer",
+   "text": "A challenger! Welcome to the finest duelling hall in the realm, my dears. I built it myself.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "orin",
+   "text": "Professor Glimmer's echo is glowing on that throne. We have to duel it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.f.wand",
+   "speaker": "orin",
+   "text": "A student's wand, turned to stone. We will wake its owner, I promise.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_f_wand.mp3"
+  },
+  {
+   "id": "r3.f.medal",
+   "speaker": "mabel",
+   "text": "Glimmer's duelling medal. Of course he left his own medal lying about.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_medal.mp3"
+  },
+  {
+   "id": "r3.f.spark",
+   "speaker": "orin",
+   "text": "A sparkstone, still crackling. Duellists charge their circle with these.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_spark.mp3"
+  },
+  {
+   "id": "r3.l.rules",
+   "speaker": "mabel",
+   "text": "The Duelmaster's rules. The sparks, the casting, the last spark. Got it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_rules.mp3"
+  },
+  {
+   "id": "r3.l.ledger",
+   "speaker": "orin",
+   "text": "The champions' ledger. Even Glimmer wrote down how the champion wins.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_ledger.mp3"
+  },
+  {
+   "id": "r3.hint.1",
+   "speaker": "mabel",
+   "text": "You always cast first. Think how many sparks you want to leave behind.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_hint_1.mp3"
+  },
+  {
+   "id": "r3.hint.2",
+   "speaker": "mabel",
+   "text": "The champion leaves a multiple of four. Cast one, then answer the echo to make four.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_hint_2.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "glimmer",
+   "text": "Ha! The last spark is mine. Even legends lose their first duel, my dear.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "orin",
+   "text": "Cast so that you and the echo together always cast four sparks.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "glimmer",
+   "text": "Marvellous! Spectacular! The echo bows. Take your page, you clever things.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "mabel",
+   "text": "The Counter-Charm of Binding. It seals the spell, so it can never open the casting.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "orin",
+   "text": "Serpent pillars, a flooded floor and that giant vault door. This is the Chamber.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "mabel",
+   "text": "Four stone seats around a table. We have all three pages. Let us wake everyone.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.f.scale",
+   "speaker": "orin",
+   "text": "A shed scale as big as a shield. Whatever lives here is enormous.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_f_scale.mp3"
+  },
+  {
+   "id": "r4.f.ring",
+   "speaker": "mabel",
+   "text": "The Founder's seal ring, from the statue. The carved serpents match the door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_ring.mp3"
+  },
+  {
+   "id": "r4.f.ember",
+   "speaker": "orin",
+   "text": "An ever-flame ember. It does not burn me. Strange, gentle magic.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_ember.mp3"
+  },
+  {
+   "id": "r4.l.riddle",
+   "speaker": "mabel",
+   "text": "A riddle from the Founder: change one rune at a time, all true words.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_riddle.mp3"
+  },
+  {
+   "id": "r4.l.slab",
+   "speaker": "orin",
+   "text": "A slab about casting order. Mabel, you remember our pages better than I do.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_slab.mp3"
+  },
+  {
+   "id": "r4.i.door",
+   "speaker": "mabel",
+   "text": "Two coiled serpents and three hollows shaped like pages. The door wants the charms.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_i_door.mp3"
+  },
+  {
+   "id": "r4.hint.1",
+   "speaker": "mabel",
+   "text": "First change DARK into CURE, one letter at a time. Then cast the three pages.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_hint_1.mp3"
+  },
+  {
+   "id": "r4.hint.2",
+   "speaker": "mabel",
+   "text": "Try DARK, DARE, CARE, CURE. For the charms, check the order notes on every page.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_hint_2.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "mabel",
+   "text": "The water ripples. That order does not feel right, Orin.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "orin",
+   "text": "Waking cannot be last, Mending comes after Waking, Binding is never first.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "mabel",
+   "text": "The vault door grinds open! The charms are singing together.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "orin",
+   "text": "Now we choose what happens to the Chamber of Forgotten Spells.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "end.bright.1",
+   "speaker": "brightwater",
+   "text": "Orin. Mabel. I heard the charms from my study. Whatever you choose, the academy owes you everything.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_bright_1.mp3"
+  },
+  {
+   "id": "end.seal.1",
+   "speaker": "orin",
+   "text": "We seal it. No more Wyrm, no more stone sleep, ever again.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_seal_1.mp3"
+  },
+  {
+   "id": "end.seal.2",
+   "speaker": "mabel",
+   "text": "Look, Orin! The students are waking up all over the school!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_seal_2.mp3"
+  },
+  {
+   "id": "end.open.1",
+   "speaker": "mabel",
+   "text": "We leave it open, but watched. Forgotten spells deserve to be studied, not feared.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_open_1.mp3"
+  },
+  {
+   "id": "end.open.2",
+   "speaker": "orin",
+   "text": "The sleepers are waking, Mabel! And what is that tiny door behind the statue?",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_open_2.mp3"
+  }
+ ],
+ "items": {
+  "quill": {
+   "name": "Enchanted Quill",
+   "material": "Feather",
+   "text": "An owl-feather quill that still scribbles by itself. Its ink is the colour of moonlight.",
+   "icon": "box"
+  },
+  "crestpin": {
+   "name": "House Crest Pin",
+   "material": "Brass",
+   "text": "A little brass pin with a stag on it, lost by a first-year of House Stag.",
+   "icon": "box"
+  },
+  "waxscrap": {
+   "name": "Floating-Candle Wax",
+   "material": "Wax",
+   "text": "A warm scrap of wax from a floating candle. It still hovers a finger above your palm.",
+   "icon": "box"
+  },
+  "moonroot": {
+   "name": "Moonroot Sprig",
+   "material": "Herb",
+   "text": "A pale root that only grows in the dark. Professor Grimshaw counts every sprig.",
+   "icon": "box"
+  },
+  "phial": {
+   "name": "Glowing Phial",
+   "material": "Glass",
+   "text": "A stoppered phial of green light. The label is smudged, but it hums softly.",
+   "icon": "box"
+  },
+  "saltcrystal": {
+   "name": "Stone-Salt Crystal",
+   "material": "Crystal",
+   "text": "A grey crystal used to keep a cure from crumbling. It is cold as a gravestone.",
+   "icon": "box"
+  },
+  "frozenwand": {
+   "name": "Frozen Wand",
+   "material": "Stone",
+   "text": "A sleeping student's wand, turned to grey stone. A thread of warmth still runs through it.",
+   "icon": "box"
+  },
+  "medal": {
+   "name": "Duelling Medal",
+   "material": "Gold",
+   "text": "A heavy medal reading \"To the Finest Duellist\" and engraved, of course, with Glimmer's own face.",
+   "icon": "box"
+  },
+  "sparkstone": {
+   "name": "Sparkstone",
+   "material": "Stone",
+   "text": "A black stone that crackles with tiny blue sparks. Duellists use it to charge their circle.",
+   "icon": "box"
+  },
+  "wyrmscale": {
+   "name": "Shed Wyrm Scale",
+   "material": "Scale",
+   "text": "A scale as wide as a dinner plate, shed long ago. It is green-black and faintly warm.",
+   "icon": "box"
+  },
+  "sealring": {
+   "name": "Founder's Seal Ring",
+   "material": "Silver",
+   "text": "A heavy silver ring carved with two coiled serpents, taken from the Founder's statue.",
+   "icon": "box"
+  },
+  "ember": {
+   "name": "Ever-Flame Ember",
+   "material": "Flame",
+   "text": "A tiny ember that never goes out and never burns. It lights the dark gently.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Counter-Charm of Waking. Torn from the Restricted Section: \"Waking opens sleeping eyes. It must never be cast last.\"",
+  "Counter-Charm of Mending. \"Mending heals what was turned to stone, but only after the sleeper stirs. Cast it after Waking.\"",
+  "Counter-Charm of Binding. \"Binding seals the spell shut. It may never open the casting.\"",
+  "The Wyrm's curse is broken. Three counter-charms, cast in the right order, wake every sleeper in Wyrmwood."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "Restricted Shelf",
+   "shelf": true,
+   "names": [
+    "Charms",
+    "Wards",
+    "Beasts",
+    "Counter-Curses"
+   ],
+   "answer": [
+    "Wards",
+    "Charms",
+    "Counter-Curses",
+    "Beasts"
+   ],
+   "help": "Shelve the four spell tomes. Drag a tome to a slot, or tap a tome and then a slot. Use the librarian's notes in your Spell Book.",
+   "check": "Shelve them",
+   "needAll": "Fill all four slots first.",
+   "skylight": "Left end  to  right end",
+   "reset": "Clear the shelf",
+   "ok": "The tomes settle into place.",
+   "wrongText": "The tomes shiver and hiss. They are not in the right order."
+  },
+  "r2": {
+   "help": "Two brews, two rings. Ingredients that go in both brews belong in the middle, where the rings overlap. Tap an ingredient, then tap its place.",
+   "rings": true,
+   "confirm": "Add to the cauldrons",
+   "zones": [
+    {
+     "id": "stone",
+     "label": "Stone-Cure"
+    },
+    {
+     "id": "both",
+     "label": "Both brews"
+    },
+    {
+     "id": "calm",
+     "label": "Calming Draught"
+    }
+   ],
+   "tokens": [
+    {
+     "id": "moonroot",
+     "label": "Moonroot",
+     "zone": "stone"
+    },
+    {
+     "id": "gargoyle",
+     "label": "Gargoyle Dust",
+     "zone": "stone"
+    },
+    {
+     "id": "silverbell",
+     "label": "Silverbell",
+     "zone": "both"
+    },
+    {
+     "id": "owlash",
+     "label": "Owl-Feather Ash",
+     "zone": "both"
+    },
+    {
+     "id": "lavender",
+     "label": "Lavender",
+     "zone": "calm"
+    },
+    {
+     "id": "dreamfern",
+     "label": "Dreamfern",
+     "zone": "calm"
+    }
+   ],
+   "wrongText": "The cauldrons bubble over. One ingredient is in the wrong ring."
+  },
+  "r3": {
+   "help": "Thirteen sparks lie in the circle. You cast first: 1, 2 or 3 sparks per turn, then the echo casts. Whoever casts the last spark wins.",
+   "total": 13,
+   "max": 3,
+   "opponent": "The echo",
+   "labels": {
+    "left": "Sparks left",
+    "cast": "Cast {n}",
+    "yours": "You cast {n}.",
+    "theirs": "{who} casts {n}."
+   },
+   "wrongText": "The echo cast the last spark. The sparks relight in the circle."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "ladder",
+     "title": "Word Tablet",
+     "help": "Change DARK into CURE one letter at a time. Tap a letter of the last word, then a rune key. Every step must be a real word.",
+     "start": "DARK",
+     "target": "CURE",
+     "maxSteps": 6,
+     "words": [
+      "DARK",
+      "DARE",
+      "DIRE",
+      "DIRK",
+      "DUSK",
+      "DUNE",
+      "DONE",
+      "DAME",
+      "DAMP",
+      "DEAR",
+      "DARN",
+      "DAWN",
+      "BARK",
+      "BARE",
+      "BORE",
+      "BORN",
+      "CORK",
+      "CORE",
+      "CARE",
+      "CURE",
+      "CURB",
+      "CURL",
+      "CUBE",
+      "CAVE",
+      "CAKE",
+      "LARK",
+      "PARK",
+      "PURE",
+      "SURE",
+      "MARK",
+      "MARE",
+      "MORE",
+      "CARD",
+      "CURD"
+     ]
+    },
+    {
+     "panel": "order",
+     "title": "Casting Order",
+     "help": "Cast the three counter-charms in the right order. Tap them one by one. Your Spell Pages and the slab tell you the order.",
+     "items": [
+      {
+       "id": "binding",
+       "label": "Counter-Charm of Binding"
+      },
+      {
+       "id": "waking",
+       "label": "Counter-Charm of Waking"
+      },
+      {
+       "id": "mending",
+       "label": "Counter-Charm of Mending"
+      }
+     ],
+     "answer": [
+      "waking",
+      "mending",
+      "binding"
+     ],
+     "confirm": "Cast the charms",
+     "wrongText": "The charms fizzle. The order is wrong."
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Restricted Library",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Find the librarian's notes and shelve the four spell tomes.",
+   "objectiveReady": "Shelve the tomes behind the Restricted Section gate.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1"
+   ],
+   "discuss": "r1.discuss",
+   "hint": [
+    "r1.hint.1",
+    "r1.hint.2"
+   ],
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "A page floats out: the Counter-Charm of Waking."
+   },
+   "hotspots": [
+    {
+     "id": "r1.quill",
+     "kind": "FIND",
+     "label": "Enchanted quill",
+     "yaw": -155.2,
+     "pitch": -20.3,
+     "item": "quill",
+     "line": "r1.f.quill"
+    },
+    {
+     "id": "r1.pin",
+     "kind": "FIND",
+     "label": "House crest pin",
+     "yaw": -131.6,
+     "pitch": -22.5,
+     "item": "crestpin",
+     "line": "r1.f.pin"
+    },
+    {
+     "id": "r1.wax",
+     "kind": "FIND",
+     "label": "Floating-candle wax",
+     "yaw": 67.1,
+     "pitch": -1.8,
+     "item": "waxscrap",
+     "line": "r1.f.wax"
+    },
+    {
+     "id": "r1.lectern",
+     "kind": "LEARN",
+     "label": "Lectern tome",
+     "yaw": 55.1,
+     "pitch": -9.0,
+     "title": "The librarian's note",
+     "text": "Pinned inside the lectern book: \"Beasts stand at the far right end of the shelf. Counter-Curses stand directly to their left, for a curse is never far from its creature.\"",
+     "line": "r1.l.lectern"
+    },
+    {
+     "id": "r1.portrait",
+     "kind": "LEARN",
+     "label": "Whispering portrait",
+     "yaw": -122.6,
+     "pitch": 32.6,
+     "title": "The portrait's whisper",
+     "text": "A bearded old wizard whispers behind his hand: \"The shelf begins with Wards, young one. Charms may stand only to the right of Wards, never before it.\"",
+     "line": "r1.l.portrait"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "The Restricted Shelf",
+     "yaw": 110.2,
+     "pitch": 15.8,
+     "panel": "seating",
+     "puzzle": "r1",
+     "after": [
+      "r1.quill",
+      "r1.pin",
+      "r1.wax",
+      "r1.lectern",
+      "r1.portrait"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 21.4,
+    "pitch": -9.0,
+    "label": "Down the spiral stair"
+   },
+   "start": {
+    "yaw": -9.0,
+    "pitch": -6.8
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Potions Dungeon",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Learn both recipes and sort the ingredients into the chalk rings.",
+   "objectiveReady": "Sort the ingredients in the chalk rings on the floor.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1"
+   ],
+   "discuss": "r2.discuss",
+   "hint": [
+    "r2.hint.1",
+    "r2.hint.2"
+   ],
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "Another page: the Counter-Charm of Mending."
+   },
+   "hotspots": [
+    {
+     "id": "r2.moonroot",
+     "kind": "FIND",
+     "label": "Moonroot bundle",
+     "yaw": -76.5,
+     "pitch": 32.6,
+     "item": "moonroot",
+     "line": "r2.f.moonroot"
+    },
+    {
+     "id": "r2.phial",
+     "kind": "FIND",
+     "label": "Glowing phial",
+     "yaw": -67.5,
+     "pitch": -12.4,
+     "item": "phial",
+     "line": "r2.f.phial"
+    },
+    {
+     "id": "r2.crystal",
+     "kind": "FIND",
+     "label": "Crate of crystals",
+     "yaw": -49.5,
+     "pitch": -56.2,
+     "item": "saltcrystal",
+     "line": "r2.f.crystal"
+    },
+    {
+     "id": "r2.card",
+     "kind": "LEARN",
+     "label": "Recipe card",
+     "yaw": -46.1,
+     "pitch": -1.1,
+     "title": "Grimshaw's recipe card",
+     "text": "In sharp black ink: \"STONE-CURE. Moonroot, Gargoyle Dust, Silverbell and Owl-Feather Ash. Stir slowly. Never hurry a cure.\"",
+     "line": "r2.l.card"
+    },
+    {
+     "id": "r2.statue",
+     "kind": "LEARN",
+     "label": "Weeping statue",
+     "yaw": 91.1,
+     "pitch": 6.8,
+     "title": "The weeping statue's tablet",
+     "text": "A stone tablet in the statue's hands reads: \"CALMING DRAUGHT. Lavender, Dreamfern, Silverbell and Owl-Feather Ash. Quieten the stone-sick.\"",
+     "line": "r2.l.statue"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "The Chalk Rings",
+     "yaw": 37.1,
+     "pitch": -36.0,
+     "panel": "venn",
+     "puzzle": "r2",
+     "after": [
+      "r2.moonroot",
+      "r2.phial",
+      "r2.crystal",
+      "r2.card",
+      "r2.statue"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 27.0,
+    "pitch": 7.9,
+    "label": "Up the dark passage"
+   },
+   "start": {
+    "yaw": 22.5,
+    "pitch": -4.5
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Duelling Hall",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Learn the duelling rules and beat the echo in the circle.",
+   "objectiveReady": "Step into the glowing duelling circle.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1"
+   ],
+   "discuss": "r3.discuss",
+   "hint": [
+    "r3.hint.1",
+    "r3.hint.2"
+   ],
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "Another page: the Counter-Charm of Binding."
+   },
+   "hotspots": [
+    {
+     "id": "r3.wand",
+     "kind": "FIND",
+     "label": "Frozen wand",
+     "yaw": -110.2,
+     "pitch": -56.2,
+     "item": "frozenwand",
+     "line": "r3.f.wand"
+    },
+    {
+     "id": "r3.medal",
+     "kind": "FIND",
+     "label": "Duelling medal",
+     "yaw": -166.5,
+     "pitch": -20.7,
+     "item": "medal",
+     "line": "r3.f.medal"
+    },
+    {
+     "id": "r3.spark",
+     "kind": "FIND",
+     "label": "Sparkstone",
+     "yaw": -59.0,
+     "pitch": -5.6,
+     "item": "sparkstone",
+     "line": "r3.f.spark"
+    },
+    {
+     "id": "r3.rules",
+     "kind": "LEARN",
+     "label": "Duelling rules",
+     "yaw": -36.0,
+     "pitch": 5.6,
+     "title": "The Duelmaster's rules",
+     "text": "Sparks lie in the circle. Each turn a duellist casts one, two or three sparks. Whoever casts the last spark wins. The challenger always casts first.",
+     "line": "r3.l.rules"
+    },
+    {
+     "id": "r3.ledger",
+     "kind": "LEARN",
+     "label": "Champions' ledger",
+     "yaw": 137.2,
+     "pitch": -1.1,
+     "title": "The champions' ledger",
+     "text": "In Glimmer's loopy handwriting: \"Secret of every champion, including me: the champion always leaves a multiple of four.\"",
+     "line": "r3.l.ledger"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "The Duelling Circle",
+     "yaw": 0.0,
+     "pitch": -12.4,
+     "panel": "duel",
+     "puzzle": "r3",
+     "after": [
+      "r3.wand",
+      "r3.medal",
+      "r3.spark",
+      "r3.rules",
+      "r3.ledger"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 66.8,
+    "pitch": 1.8,
+    "label": "Through the side door"
+   },
+   "start": {
+    "yaw": 0.0,
+    "pitch": -6.8
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Chamber of Forgotten Spells",
+   "accent": "#49d4b2",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Open the vault door: speak the word, then cast the three charms.",
+   "objectiveReady": "Use the stone table to open the vault door.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": [
+    "r4.hint.1",
+    "r4.hint.2"
+   ],
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.scale",
+     "kind": "FIND",
+     "label": "Giant scale",
+     "yaw": -162.0,
+     "pitch": -27.4,
+     "item": "wyrmscale",
+     "line": "r4.f.scale"
+    },
+    {
+     "id": "r4.ring",
+     "kind": "FIND",
+     "label": "Statue's ring",
+     "yaw": 71.5,
+     "pitch": 12.4,
+     "item": "sealring",
+     "line": "r4.f.ring"
+    },
+    {
+     "id": "r4.ember",
+     "kind": "FIND",
+     "label": "Ever-flame ember",
+     "yaw": -70.6,
+     "pitch": -4.0,
+     "item": "ember",
+     "line": "r4.f.ember"
+    },
+    {
+     "id": "r4.riddle",
+     "kind": "LEARN",
+     "label": "Green rune slab",
+     "yaw": -79.4,
+     "pitch": 32.6,
+     "title": "The Founder's riddle",
+     "text": "Carved in green runes: \"From DARK to CURE the way is short. Change one rune at a time, and let every step be a true word.\"",
+     "line": "r4.l.riddle"
+    },
+    {
+     "id": "r4.slab",
+     "kind": "LEARN",
+     "label": "Casting slab",
+     "yaw": 80.6,
+     "pitch": 31.0,
+     "title": "The casting slab",
+     "text": "A slab beside the water reads: \"Mending is never the final cast. Whoever casts last must seal the spell.\"",
+     "line": "r4.l.slab"
+    },
+    {
+     "id": "r4.door",
+     "kind": "INSPECT",
+     "label": "Round vault door",
+     "yaw": 0.0,
+     "pitch": 3.4,
+     "title": "The vault door",
+     "line": "r4.i.door",
+     "views": [
+      "<div class=\"insp\">Two serpents coil into an eight across the vault door. Their eyes are empty sockets. There is no handle.</div>",
+      "<div class=\"insp\">Between the serpents sits a round plate with three hollows, each the shape of a spell page.</div>"
+     ],
+     "secret": "Scratched into the plate: \"First the word, then the three charms, in the order the pages tell.\""
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The Founder's Table",
+     "yaw": 0.0,
+     "pitch": -28.1,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.scale",
+      "r4.ring",
+      "r4.ember",
+      "r4.riddle",
+      "r4.slab",
+      "r4.door"
+     ]
+    }
+   ],
+   "start": {
+    "yaw": 0.0,
+    "pitch": -6.8
+   }
+  }
+ ],
+ "cinematic": [
+  "The last charm rings through the Chamber like a great bell. The serpent pillars shudder, and the flooded floor glows green and gold.",
+  {
+   "say": [
+    "end.bright.1"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "What will Orin and Mabel do with the Chamber of Forgotten Spells?",
+    "options": [
+     {
+      "label": "Seal the Chamber forever",
+      "fx": "seal",
+      "cinematic": [
+       "Orin lays the Founder's seal ring in the hollow. The vault door closes, and the water goes still and clear.",
+       {
+        "say": [
+         "end.seal.1",
+         "end.seal.2"
+        ]
+       },
+       "Across Wyrmwood the stone cracks away like old paint. Students sit up in their beds, rub their eyes and ask what they missed."
+      ],
+      "win": {
+       "title": "The Chamber Sleeps",
+       "text": "The Chamber is sealed and every student is awake. Wyrmwood will tell this story by candlelight for a hundred years.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Leave it open for study under the Headmaster's watch",
+      "cinematic": [
+       "The Headmaster's lanterns are hung above the water. The vault door stays open, and the Wyrm's hiss is only a soft echo now.",
+       {
+        "say": [
+         "end.open.1",
+         "end.open.2"
+        ]
+       },
+       "Stone melts from the sleeping students like frost in sunrise. Behind the Founder's statue, a second door no bigger than a cupboard hums softly in the dark."
+      ],
+      "win": {
+       "title": "A Door Left Ajar",
+       "text": "Every sleeper is awake and the Chamber is open to study. But somewhere behind the Founder's statue, a second door is waiting.",
+       "button": "Play Again"
+      },
+      "fx": "open"
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Curse Is Broken",
+   "text": "The sleepers wake.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Stone Sleep Spreads",
+   "text": "The clock strikes the hour. The stone sleep creeps down every corridor, the candles go still, and Wyrmwood falls silent.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "sizes": {},
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "orin_calm",
+   "orin_cheerful",
+   "orin_determined",
+   "orin_worried",
+   "mabel_calm",
+   "mabel_cheerful",
+   "mabel_determined",
+   "mabel_worried",
+   "winifred_calm",
+   "winifred_cheerful",
+   "winifred_determined",
+   "winifred_worried",
+   "glimmer",
+   "grimshaw",
+   "brightwater",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "quill",
+   "crestpin",
+   "waxscrap",
+   "moonroot",
+   "phial",
+   "saltcrystal",
+   "frozenwand",
+   "medal",
+   "sparkstone",
+   "wyrmscale",
+   "sealring",
+   "ember"
+  ],
+  "sheets": {
+   "orin_busts.png": "orin_calm orin_cheerful orin_determined orin_worried",
+   "mabel_busts.png": "mabel_calm mabel_cheerful mabel_determined mabel_worried",
+   "winifred_busts.png": "winifred_calm winifred_cheerful winifred_determined winifred_worried",
+   "profs_busts.png": "glimmer grimshaw brightwater",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "quill crestpin waxscrap moonroot",
+   "items2.png": "phial saltcrystal frozenwand medal",
+   "items3.png": "sparkstone wyrmscale sealring ember"
+  }
+ }
+}
