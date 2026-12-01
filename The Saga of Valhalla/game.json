@@ -1,0 +1,1679 @@
+{
+ "id": "thesagaofvalhalla",
+ "title": "The Saga of Valhalla",
+ "tagline": "The dead cannot enter Valhalla. Bring back the Ravenhorn.",
+ "modules": [
+  "choice",
+  "lab",
+  "duel",
+  "cowbull",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "pop",
+  "toast": "plate",
+  "banner": "caption",
+  "musicVol": 0.06,
+  "fuse": {
+   "seconds": 90,
+   "label": "Bifrost is breaking"
+  }
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Glory",
+  "hint": "Hint",
+  "casebook": "Saga Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Lore",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No lore yet. Finish a room to learn it.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Hrafnvik, the longest night of winter",
+  "heading": "The Stolen Ravenhorn",
+  "layout": "top",
+  "paras": [
+   "Jarl Skarn the Oathless has stolen the Ravenhorn, the horn whose note opens the gates of Valhalla for the fallen. Without it the dead of Hrafnvik wander and the village will fall at dawn.",
+   "You are Asa Ravnsdottir and Leif Thorgrimsson. Follow Skarn through the Hall of Oaths, the frozen fjord and a draugr barrow, then climb Bifrost to the gate.",
+   "Bring the horn home before five minutes run out."
+  ],
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the small rune markers to search, read and use.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items you pick up and clues you read are saved in your Saga Book.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Glory.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Glory. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "asa": {
+   "name": "Asa",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#e08a5a",
+   "initial": "A"
+  },
+  "leif": {
+   "name": "Leif",
+   "pitch": 0.8,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#7fb0d6",
+   "initial": "L"
+  },
+  "skarn": {
+   "name": "Jarl Skarn",
+   "pitch": 0.5,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#b24a4a",
+   "initial": "S"
+  },
+  "hallveig": {
+   "name": "Hallveig the Skald",
+   "pitch": 1.0,
+   "rate": 0.95,
+   "gender": "f",
+   "color": "#d9b45a",
+   "initial": "H"
+  },
+  "kraka": {
+   "name": "Kraka the Raven",
+   "pitch": 1.5,
+   "rate": 1.15,
+   "gender": "f",
+   "color": "#9aa6c8",
+   "initial": "K"
+  },
+  "grimr": {
+   "name": "Grimr the Draugr",
+   "pitch": 0.4,
+   "rate": 0.8,
+   "gender": "m",
+   "color": "#6fb8c4",
+   "initial": "G"
+  },
+  "brynja": {
+   "name": "Brynja the Valkyrie",
+   "pitch": 1.2,
+   "rate": 0.92,
+   "gender": "f",
+   "color": "#e6e0c8",
+   "initial": "B"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#c8c0b0",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "asa",
+   "text": "The Ravenhorn is gone. Without it, our dead cannot reach Valhalla.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "leif",
+   "text": "Then we follow Skarn tonight and bring the horn home before dawn.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "leif",
+   "text": "Keep looking. Something still glints in the light around here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "asa",
+   "text": "The Hall of Oaths. Every jarl swears here before the high seat.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "skarn",
+   "text": "Sit in my hall, little thieves. The dead are mine to keep.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "hallveig",
+   "text": "Skarn left riddles on my posts. Answer them and his hall opens.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_3.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "leif",
+   "text": "That did it. The oath ring glows and the hall door unbars.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "hallveig",
+   "text": "Well sung, both of you. Hurry to the fjord ship!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "asa",
+   "text": "Skarn means to sound the horn for his own army, not for our dead.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "hallveig",
+   "text": "A kenning hides one plain thing in two words. Read my verse, then his boast.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "asa",
+   "text": "That is not what the poet means. Check the Saga Book.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "hallveig",
+   "text": "Picture what the two words paint together.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.f.ring",
+   "speaker": "leif",
+   "text": "A silver oath ring. Whoever swears on it cannot lie.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_ring.mp3"
+  },
+  {
+   "id": "r1.f.horn",
+   "speaker": "asa",
+   "text": "A drinking horn, still wet. Skarn drank here only moments ago.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_horn.mp3"
+  },
+  {
+   "id": "r1.f.dice",
+   "speaker": "leif",
+   "text": "Bone dice carved with runes. Skarn gambles with the fates themselves.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_dice.mp3"
+  },
+  {
+   "id": "r1.l.post",
+   "speaker": "hallveig",
+   "text": "My verse! The answers hide inside the song, as they always do.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_l_post.mp3"
+  },
+  {
+   "id": "r1.l.seat",
+   "speaker": "skarn",
+   "text": "Read my boast, children. Then watch the sky-candle die.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_l_seat.mp3"
+  },
+  {
+   "id": "r1.i.rune",
+   "speaker": "asa",
+   "text": "A rune hidden under the bench. Old magic, older than Skarn.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_i_rune.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "leif",
+   "text": "The fjord is freezing fast. We must load the longship before the ice closes.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "kraka",
+   "text": "Caw! Skarn stole the hold plan! Fit the cargo tight, tight, tight!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "skarn",
+   "text": "Sail if you can, children. The ice will crack your little ship.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_3.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "asa",
+   "text": "The hold is packed and she sits level. The ice lets her go.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "kraka",
+   "text": "Caw! Sail on! The barrow is next!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "leif",
+   "text": "Skarn sent his dead to the barrow. They may know where he went.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "kraka",
+   "text": "Long pieces lie along the hull. The bolted block stays in the corner. Caw!",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "leif",
+   "text": "That cargo does not sit right. Turn the crates and try again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "kraka",
+   "text": "Caw! Lumpy ship! Nothing may stick out!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.f.nail",
+   "speaker": "leif",
+   "text": "An iron ship nail. A longship holds a thousand of these.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_nail.mp3"
+  },
+  {
+   "id": "r2.f.stone",
+   "speaker": "asa",
+   "text": "A whetstone, still gritty. Skarn's men sharpened their blades here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_stone.mp3"
+  },
+  {
+   "id": "r2.f.hook",
+   "speaker": "leif",
+   "text": "A rope hook for hauling cargo. Strong enough for the heaviest crate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_hook.mp3"
+  },
+  {
+   "id": "r2.l.chalk",
+   "speaker": "kraka",
+   "text": "Caw! My chalk! Barrels, oars, shields, sail! Count them, count them!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_l_chalk.mp3"
+  },
+  {
+   "id": "r2.l.prow",
+   "speaker": "skarn",
+   "text": "My runes burn on your prow. Your dead are mine already.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_prow.mp3"
+  },
+  {
+   "id": "r2.i.eye",
+   "speaker": "asa",
+   "text": "A hidden hollow in the dragon's eye. Someone hid this on purpose.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_i_eye.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "asa",
+   "text": "The barrow is cold and silent. I hope the dead here sleep.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "grimr",
+   "text": "Who wakes Grimr? I serve no jarl who sells his dead.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "skarn",
+   "text": "Grimr, you traitor-ghost. Beat them and I free you from the mound.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "leif",
+   "text": "We took the last stone. Grimr lowers his rusted helm.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "grimr",
+   "text": "You play well, living ones. I will guide you to Bifrost.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "asa",
+   "text": "Grimr says the gate answers to runes, and a Valkyrie guards it.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "kraka",
+   "text": "Caw! Always leave a number that divides by five! Five, five, five!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "asa",
+   "text": "Grimr took the last stone. The slab resets.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "grimr",
+   "text": "Again. The dead are patient. The living are not.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.f.brooch",
+   "speaker": "asa",
+   "text": "A bronze burial brooch. Someone loved the warrior who wore it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_brooch.mp3"
+  },
+  {
+   "id": "r3.f.coin",
+   "speaker": "leif",
+   "text": "A tarnished silver coin, meant to pay the ferryman. Old Norse luck.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_coin.mp3"
+  },
+  {
+   "id": "r3.f.hilt",
+   "speaker": "asa",
+   "text": "A broken sword hilt. Grimr's old blade, snapped in his last fight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_hilt.mp3"
+  },
+  {
+   "id": "r3.l.pillar",
+   "speaker": "grimr",
+   "text": "Those runes tell my shame. Skarn sold me to the enemy.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_l_pillar.mp3"
+  },
+  {
+   "id": "r3.l.tale",
+   "speaker": "asa",
+   "text": "A carved wall tale says the Ravenhorn calls the fallen to Valhalla.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_tale.mp3"
+  },
+  {
+   "id": "r3.i.shield",
+   "speaker": "leif",
+   "text": "Grimr's true name is cut into the shield rim. Reading it is a gift.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_i_shield.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "leif",
+   "text": "Bifrost! The gate of Valhalla is right ahead, and the bridge is cracking.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "brynja",
+   "text": "Welcome, living ones. The gate wants a mouthpiece, a rune seal and a true word.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "skarn",
+   "text": "Too late! The horn sounds for my army, not for your ghosts!",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.use",
+   "speaker": "leif",
+   "text": "The mouthpiece fits the gate socket. The runes begin to glow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_use.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "asa",
+   "text": "The gate opens! The horn sounds and the fallen walk into golden light.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "skarn",
+   "text": "No. My army... the horn was mine!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "asa",
+   "text": "The gate needs a keeper to hold it open. Someone must stay.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "brynja",
+   "text": "Read the gate plate and the banner roll. Four runes, each with its place.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "leif",
+   "text": "The runes stay dark. Check the notes again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "brynja",
+   "text": "The gate does not forgive guesses, brave ones.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.f.mouth",
+   "speaker": "leif",
+   "text": "The horn's mouthpiece, still warm. Skarn dropped it in his hurry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_mouth.mp3"
+  },
+  {
+   "id": "r4.f.key",
+   "speaker": "asa",
+   "text": "A runestone key at the eagle's feet. It hums softly.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_key.mp3"
+  },
+  {
+   "id": "r4.f.pin",
+   "speaker": "leif",
+   "text": "A silver feather pin. Brynja watches over us, even here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_pin.mp3"
+  },
+  {
+   "id": "r4.f.token",
+   "speaker": "asa",
+   "text": "A warrior's token. Hrafnvik's dead came this way.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_token.mp3"
+  },
+  {
+   "id": "r4.l.plate",
+   "speaker": "brynja",
+   "text": "The plate holds the gate law. Four runes, each in its place.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_l_plate.mp3"
+  },
+  {
+   "id": "r4.l.roll",
+   "speaker": "asa",
+   "text": "The banner roll has more rune rules, and names the runes left unused.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_roll.mp3"
+  },
+  {
+   "id": "end.brynja",
+   "speaker": "brynja",
+   "text": "The horn has sounded. Valhalla opens for every warrior of Hrafnvik.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_brynja.mp3"
+  },
+  {
+   "id": "end.skarn",
+   "speaker": "skarn",
+   "text": "Not like this... the dead were mine!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_skarn.mp3"
+  },
+  {
+   "id": "end.asa.1",
+   "speaker": "asa",
+   "text": "Leif, go home. Tell Hrafnvik its dead are safe. I will hold the gate.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_asa_1.mp3"
+  },
+  {
+   "id": "end.asa.2",
+   "speaker": "leif",
+   "text": "Asa... I will tell them. Every night, I will sing your name.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_asa_2.mp3"
+  },
+  {
+   "id": "end.leif.1",
+   "speaker": "leif",
+   "text": "Asa, go home. Tell Hrafnvik its dead are safe. I will hold the gate.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_leif_1.mp3"
+  },
+  {
+   "id": "end.leif.2",
+   "speaker": "asa",
+   "text": "Leif... I will tell them. Every night, I will sing your name.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_leif_2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "kraka",
+   "text": "Caw! A second note! From the north! Something old is waking!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "oath_ring": {
+   "name": "Oath Ring",
+   "material": "Silver",
+   "text": "A silver ring from the oath stone. Whoever swears on it cannot lie.",
+   "icon": "box"
+  },
+  "drinking_horn": {
+   "name": "Drinking Horn",
+   "material": "Bone",
+   "text": "A wet drinking horn left on the bench. Skarn drank here only moments ago.",
+   "icon": "box"
+  },
+  "bone_dice": {
+   "name": "Bone Dice",
+   "material": "Bone",
+   "text": "Dice carved with runes. Skarn gambles with fate itself.",
+   "icon": "box"
+  },
+  "ship_nail": {
+   "name": "Iron Ship Nail",
+   "material": "Iron",
+   "text": "A thick clinker nail. A longship holds a thousand of them.",
+   "icon": "box"
+  },
+  "whetstone": {
+   "name": "Whetstone",
+   "material": "Stone",
+   "text": "A gritty stone, still wet. Skarn's men sharpened their blades here.",
+   "icon": "box"
+  },
+  "rope_hook": {
+   "name": "Rope Hook",
+   "material": "Iron",
+   "text": "A hook for hauling cargo up the pier.",
+   "icon": "box"
+  },
+  "burial_brooch": {
+   "name": "Burial Brooch",
+   "material": "Bronze",
+   "text": "A bronze brooch from the burial ship. Someone loved the warrior who wore it.",
+   "icon": "box"
+  },
+  "silver_coin": {
+   "name": "Tarnished Coin",
+   "material": "Silver",
+   "text": "A silver coin to pay the ferryman of the dead.",
+   "icon": "box"
+  },
+  "sword_hilt": {
+   "name": "Broken Sword Hilt",
+   "material": "Iron",
+   "text": "Grimr's old blade, snapped in his last battle.",
+   "icon": "box"
+  },
+  "horn_mouthpiece": {
+   "name": "Horn Mouthpiece",
+   "material": "Bone",
+   "text": "The mouthpiece of the Ravenhorn. The gate socket is shaped to fit it.",
+   "icon": "box",
+   "usable": true
+  },
+  "rune_key": {
+   "name": "Runestone Key",
+   "material": "Stone",
+   "text": "A small runestone from the eagle pedestal. It hums when held.",
+   "icon": "box"
+  },
+  "feather_pin": {
+   "name": "Feather Pin",
+   "material": "Silver",
+   "text": "A silver feather pin that Brynja the Valkyrie dropped.",
+   "icon": "box"
+  },
+  "gate_token": {
+   "name": "Warrior's Token",
+   "material": "Bronze",
+   "text": "A token of a fallen warrior from Hrafnvik, who passed this way.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "A kenning hides one plain thing in two words, as the whale-road is the sea.",
+  "Cargo packed tight keeps a longship level and the ice at bay.",
+  "Whoever takes the last stone in the dead's game wins their trust.",
+  "The Ravenhorn calls the fallen home, and Bifrost holds only while someone keeps the gate."
+ ],
+ "puzzles": {
+  "r1": {
+   "stages": [
+    {
+     "panel": "choice",
+     "title": "Whale-road",
+     "help": "Hallveig asks: where do ships ride the whale-road?",
+     "options": [
+      {
+       "label": "The sea"
+      },
+      {
+       "label": "A mountain pass"
+      },
+      {
+       "label": "The fjord ice"
+      },
+      {
+       "label": "A cart track"
+      }
+     ],
+     "answer": 0,
+     "wrong": {
+      "1": "Ships do not sail mountains.",
+      "2": "Ice cracks under keels.",
+      "3": "A cart track has no whales."
+     }
+    },
+    {
+     "panel": "choice",
+     "title": "Wound-bee",
+     "help": "Hallveig asks: what is the wound-bee that sings from the bowstring?",
+     "options": [
+      {
+       "label": "An arrow"
+      },
+      {
+       "label": "A wasp"
+      },
+      {
+       "label": "A fever"
+      },
+      {
+       "label": "A dagger"
+      }
+     ],
+     "answer": 0,
+     "wrong": {
+      "1": "A wasp does not sing from a bowstring.",
+      "2": "A fever does not fly.",
+      "3": "A dagger never leaves the hand."
+     }
+    },
+    {
+     "panel": "choice",
+     "title": "Sky-candle",
+     "help": "Skarn boasts he will snuff out the sky-candle at dawn. What is it?",
+     "options": [
+      {
+       "label": "The moon"
+      },
+      {
+       "label": "The sun"
+      },
+      {
+       "label": "A star"
+      },
+      {
+       "label": "Lightning"
+      }
+     ],
+     "answer": 1,
+     "wrong": {
+      "0": "The moon is gone by dawn already.",
+      "2": "One star is no candle for the whole sky.",
+      "3": "Lightning does not wait for dawn."
+     }
+    }
+   ]
+  },
+  "r2": {
+   "title": "Load the Hold",
+   "cols": 5,
+   "rows": 4,
+   "bolted": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "pieces": {
+    "I": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "S": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "L": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "J": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   },
+   "solution": [
+    "OOJJJ",
+    "OOLSJ",
+    "LLLSS",
+    "IIIIS"
+   ],
+   "help": "Tap a crate to turn it. Drag it into the hold. Fill every square so the ship rides level.",
+   "lock": "Lash the cargo",
+   "reset": "Unload everything",
+   "bolted_label": "Mast step",
+   "rules": "Crates cannot overlap, stick out of the hold, or move the mast step. You can turn crates but not flip them."
+  },
+  "r3": {
+   "help": "Seventeen stones lie on the slab. Take 1 to 4 each turn. Whoever takes the last stone wins.",
+   "total": 17,
+   "max": 4,
+   "opponent": "Grimr",
+   "labels": {
+    "left": "Stones left",
+    "cast": "Take {n}",
+    "yours": "You take {n}.",
+    "theirs": "{who} takes {n}.",
+    "lose": "Grimr takes the last stone. The slab resets."
+   }
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "cowbull",
+     "title": "The rune seal",
+     "help": "Choose four different runes. Use the rune rules in your Saga Book.",
+     "symbols": [
+      "Fehu",
+      "Thurisaz",
+      "Ansuz",
+      "Raidho",
+      "Kenaz",
+      "Gebo",
+      "Sowilo"
+     ],
+     "answer": [
+      "Ansuz",
+      "Raidho",
+      "Sowilo",
+      "Gebo"
+     ],
+     "tries": 6
+    },
+    {
+     "panel": "choice",
+     "title": "The true word",
+     "help": "The gate asks one question. What is the Ravenhorn sounded for?",
+     "options": [
+      {
+       "label": "To call the fallen home to Valhalla"
+      },
+      {
+       "label": "To raise Skarn's army from the mounds"
+      },
+      {
+       "label": "To end the winter"
+      },
+      {
+       "label": "To wake the sea"
+      }
+     ],
+     "answer": 0,
+     "wrong": {
+      "1": "The horn serves no jarl. Think of the dead.",
+      "2": "The horn does not rule seasons.",
+      "3": "The sea needs no horn."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Hall of Oaths",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Answer the Skald's three riddles to unbar the hall.",
+   "objectiveReady": "You know the kennings. Answer the riddles.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The oath ring glows. The hall door unbars."
+   },
+   "hotspots": [
+    {
+     "id": "r1.ring",
+     "kind": "FIND",
+     "label": "Oath ring",
+     "yaw": 158,
+     "pitch": 4,
+     "item": "oath_ring",
+     "line": "r1.f.ring"
+    },
+    {
+     "id": "r1.horn",
+     "kind": "FIND",
+     "label": "Drinking horn",
+     "yaw": -165,
+     "pitch": -8,
+     "item": "drinking_horn",
+     "line": "r1.f.horn"
+    },
+    {
+     "id": "r1.dice",
+     "kind": "FIND",
+     "label": "Bone dice",
+     "yaw": -93,
+     "pitch": -7,
+     "item": "bone_dice",
+     "line": "r1.f.dice"
+    },
+    {
+     "id": "r1.post",
+     "kind": "LEARN",
+     "label": "Carved post",
+     "yaw": -139,
+     "pitch": 12,
+     "title": "Hallveig's verse",
+     "text": "Hallveig carved on the post: \"Ships ride the whale-road to every shore. The wound-bee sings from the bowstring and bites.\"",
+     "line": "r1.l.post"
+    },
+    {
+     "id": "r1.seat",
+     "kind": "LEARN",
+     "label": "High seat",
+     "yaw": 0,
+     "pitch": 11,
+     "title": "Skarn's boast",
+     "text": "Skarn carved into the high seat: \"I will snuff out the sky-candle at dawn, and no warm day will ever rise.\"",
+     "line": "r1.l.seat"
+    },
+    {
+     "id": "r1.i.rune",
+     "kind": "INSPECT",
+     "label": "Bench",
+     "yaw": -56,
+     "pitch": -40,
+     "title": "The old bench",
+     "views": [
+      "<div class=\"insp\">An old bench by the fire, worn smooth by a hundred winters of oaths.</div>",
+      "<div class=\"insp\">Beneath it, a rune scratched long ago: \"Words are the first weapon of a jarl.\"</div>"
+     ],
+     "secret": "A hidden rune under the bench: \"Words are the first weapon of a jarl.\" Skarn fears the old oaths.",
+     "line": "r1.i.rune"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Skald's riddle circle",
+     "yaw": 0,
+     "pitch": -36,
+     "panel": "stages",
+     "puzzle": "r1",
+     "after": [
+      "r1.ring",
+      "r1.horn",
+      "r1.dice",
+      "r1.post",
+      "r1.seat",
+      "r1.i.rune"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 87,
+    "pitch": 3,
+    "label": "To the fjord"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Frozen Fjord Shipyard",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Load the longship so she rides level.",
+   "objectiveReady": "The cargo plan is clear. Load the hold.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The ice lets her go. The longship is ready."
+   },
+   "hotspots": [
+    {
+     "id": "r2.nail",
+     "kind": "FIND",
+     "label": "Ship nail",
+     "yaw": -69,
+     "pitch": -8,
+     "item": "ship_nail",
+     "line": "r2.f.nail"
+    },
+    {
+     "id": "r2.stone",
+     "kind": "FIND",
+     "label": "Whetstone",
+     "yaw": 159,
+     "pitch": -2,
+     "item": "whetstone",
+     "line": "r2.f.stone"
+    },
+    {
+     "id": "r2.hook",
+     "kind": "FIND",
+     "label": "Rope hook",
+     "yaw": -86,
+     "pitch": -34,
+     "item": "rope_hook",
+     "line": "r2.f.hook"
+    },
+    {
+     "id": "r2.chalk",
+     "kind": "LEARN",
+     "label": "Shield rack",
+     "yaw": -150,
+     "pitch": -6,
+     "title": "Kraka's chalk marks",
+     "text": "Kraka's chalk on the shield rack: four kinds of cargo go in the hold, barrels, oars, shield crates and the sail bundle. Nothing is left on the pier.",
+     "line": "r2.l.chalk"
+    },
+    {
+     "id": "r2.prow",
+     "kind": "LEARN",
+     "label": "Burnt runes",
+     "yaw": -98,
+     "pitch": 10,
+     "title": "Skarn's runes",
+     "text": "Runes burned into the hull: \"Skarn's ships hold the dead hostage. Pack your hold or sink in the ice.\"",
+     "line": "r2.l.prow"
+    },
+    {
+     "id": "r2.i.eye",
+     "kind": "INSPECT",
+     "label": "Dragon prow",
+     "yaw": -98,
+     "pitch": 52,
+     "title": "The dragon prow",
+     "views": [
+      "<div class=\"insp\">The carved dragon head glares across the ice with one eye missing its pupil.</div>",
+      "<div class=\"insp\">Inside the eye socket, a tiny hollow with a scrap of cloth: \"Mast step first, then lay the long oars.\"</div>"
+     ],
+     "secret": "A hidden hollow in the dragon's eye held a note: \"Mast step first, then lay the long oars.\"",
+     "line": "r2.i.eye"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Longship hold",
+     "yaw": 59,
+     "pitch": -7,
+     "panel": "crate",
+     "puzzle": "r2",
+     "after": [
+      "r2.nail",
+      "r2.stone",
+      "r2.hook",
+      "r2.chalk",
+      "r2.prow",
+      "r2.i.eye"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -9,
+    "pitch": -2,
+    "label": "Sail to the barrow"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Draugr Barrow",
+   "accent": "#499ad4",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Beat Grimr at the game of stones.",
+   "objectiveReady": "You know the trick. Play the game of stones.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "Grimr yields. The stairs to Bifrost open."
+   },
+   "hotspots": [
+    {
+     "id": "r3.brooch",
+     "kind": "FIND",
+     "label": "Brooch",
+     "yaw": -22,
+     "pitch": -34,
+     "item": "burial_brooch",
+     "line": "r3.f.brooch"
+    },
+    {
+     "id": "r3.coin",
+     "kind": "FIND",
+     "label": "Silver coin",
+     "yaw": 163,
+     "pitch": -7,
+     "item": "silver_coin",
+     "line": "r3.f.coin"
+    },
+    {
+     "id": "r3.hilt",
+     "kind": "FIND",
+     "label": "Sword hilt",
+     "yaw": -6,
+     "pitch": -20,
+     "item": "sword_hilt",
+     "line": "r3.f.hilt"
+    },
+    {
+     "id": "r3.pillar",
+     "kind": "LEARN",
+     "label": "Rune pillar",
+     "yaw": 61,
+     "pitch": 24,
+     "title": "Grimr's betrayal",
+     "text": "Runes on the pillar: \"Grimr was sold by Skarn to the enemy. His shade plays one game with the living: whoever takes the last stone wins.\"",
+     "line": "r3.l.pillar"
+    },
+    {
+     "id": "r3.tale",
+     "kind": "LEARN",
+     "label": "Wall tale",
+     "yaw": -24,
+     "pitch": 21,
+     "title": "The tale of the horn",
+     "text": "A carved tale on the wall: the Ravenhorn calls the fallen to Valhalla, and its gate answers to four runes in a fixed order.",
+     "line": "r3.l.tale"
+    },
+    {
+     "id": "r3.i.shield",
+     "kind": "INSPECT",
+     "label": "Round shield",
+     "yaw": 138,
+     "pitch": 0,
+     "title": "Grimr's shield",
+     "views": [
+      "<div class=\"insp\">A round shield leans against the wall, its rim worn by old blows.</div>",
+      "<div class=\"insp\">On the rim, a name cut deep: GRIMR. A dead man can still be called by it.</div>"
+     ],
+     "secret": "Grimr's true name on the shield rim. Calling a draugr by name softens its anger.",
+     "line": "r3.i.shield"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Game of stones",
+     "yaw": 133,
+     "pitch": -22,
+     "panel": "duel",
+     "puzzle": "r3",
+     "after": [
+      "r3.brooch",
+      "r3.coin",
+      "r3.hilt",
+      "r3.pillar",
+      "r3.tale",
+      "r3.i.shield"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -1,
+    "pitch": 30,
+    "label": "Climb to Bifrost"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Gate of Valhalla",
+   "accent": "#499ad4",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Set the rune seal before Bifrost breaks.",
+   "objectiveReady": "The gate is ready. Set the seal.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.mouth",
+     "kind": "FIND",
+     "label": "Horn mouthpiece",
+     "yaw": -54,
+     "pitch": -17,
+     "item": "horn_mouthpiece",
+     "line": "r4.f.mouth"
+    },
+    {
+     "id": "r4.key",
+     "kind": "FIND",
+     "label": "Runestone key",
+     "yaw": -36,
+     "pitch": 30,
+     "item": "rune_key",
+     "line": "r4.f.key"
+    },
+    {
+     "id": "r4.pin",
+     "kind": "FIND",
+     "label": "Feather pin",
+     "yaw": 49,
+     "pitch": 11,
+     "item": "feather_pin",
+     "line": "r4.f.pin"
+    },
+    {
+     "id": "r4.token",
+     "kind": "FIND",
+     "label": "Warrior token",
+     "yaw": 114,
+     "pitch": 3,
+     "item": "gate_token",
+     "line": "r4.f.token"
+    },
+    {
+     "id": "r4.plate",
+     "kind": "LEARN",
+     "label": "Gate plate",
+     "yaw": -18,
+     "pitch": 28,
+     "title": "Gate plate: the rune rules",
+     "text": "Gate plate: Ansuz opens the seal and stands first. Gebo closes it and stands last. Thurisaz and Kenaz are never used.",
+     "line": "r4.l.plate"
+    },
+    {
+     "id": "r4.roll",
+     "kind": "LEARN",
+     "label": "Banner roll",
+     "yaw": -50,
+     "pitch": 23,
+     "title": "Banner roll: more rules",
+     "text": "Banner roll: Fehu is not in the seal. Raidho comes before Sowilo. The horn calls the fallen home, never the living.",
+     "line": "r4.l.roll"
+    },
+    {
+     "id": "r4.use",
+     "kind": "USE",
+     "label": "Horn socket",
+     "yaw": 0,
+     "pitch": 52,
+     "needs": "horn_mouthpiece",
+     "line": "r4.use"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The gate",
+     "yaw": 0,
+     "pitch": 10,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.mouth",
+      "r4.key",
+      "r4.pin",
+      "r4.token",
+      "r4.plate",
+      "r4.roll",
+      "r4.use"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The horn sounds across Bifrost. The gate of Valhalla swings open and the fallen of Hrafnvik stream past into golden light.",
+  {
+   "say": [
+    "end.brynja",
+    "end.skarn"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The gate needs a keeper. Who holds it open?",
+    "options": [
+     {
+      "label": "Asa holds the gate",
+      "fx": "sepia",
+      "cinematic": [
+       {
+        "say": [
+         "end.asa.1",
+         "end.asa.2"
+        ]
+       },
+       "Leif crosses the fading bridge alone and Hrafnvik wakes to a warm, quiet dawn.",
+       {
+        "say": [
+         "end.hook"
+        ]
+       }
+      ],
+      "win": {
+       "title": "The Keeper of Bifrost",
+       "text": "Asa stands at the gate and Hrafnvik's dead rest in Valhalla. But a second note sounds in the north.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Leif holds the gate",
+      "fx": "sepia",
+      "cinematic": [
+       {
+        "say": [
+         "end.leif.1",
+         "end.leif.2"
+        ]
+       },
+       "Asa crosses the fading bridge alone and Hrafnvik wakes to a warm, quiet dawn.",
+       {
+        "say": [
+         "end.hook"
+        ]
+       }
+      ],
+      "win": {
+       "title": "The Keeper of Bifrost",
+       "text": "Leif stands at the gate and Hrafnvik's dead rest in Valhalla. But a second note sounds in the north.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "Valhalla Is Open",
+   "text": "The fallen of Hrafnvik are home.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Dawn Breaks on Hrafnvik",
+   "text": "Five minutes are gone. Skarn sounds the horn for his own army and the village falls.",
+   "button": "Try Again"
+  },
+  "fuse": {
+   "title": "Bifrost Falls",
+   "text": "The rainbow bridge shatters under your feet. The gate stays shut and the dead wander on.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "asa_calm",
+   "asa_cheerful",
+   "asa_determined",
+   "asa_worried",
+   "leif_calm",
+   "leif_cheerful",
+   "leif_determined",
+   "leif_worried",
+   "skarn_calm",
+   "skarn_determined",
+   "skarn_worried",
+   "hallveig_calm",
+   "hallveig_cheerful",
+   "hallveig_worried",
+   "kraka_calm",
+   "kraka_cheerful",
+   "kraka_worried",
+   "grimr_calm",
+   "grimr_determined",
+   "grimr_worried",
+   "brynja_calm",
+   "brynja_determined",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "oath_ring",
+   "drinking_horn",
+   "bone_dice",
+   "ship_nail",
+   "whetstone",
+   "rope_hook",
+   "burial_brooch",
+   "silver_coin",
+   "sword_hilt",
+   "horn_mouthpiece",
+   "rune_key",
+   "feather_pin",
+   "gate_token"
+  ],
+  "sheets": {
+   "asa_busts.png": "asa_calm asa_cheerful asa_determined asa_worried",
+   "leif_busts.png": "leif_calm leif_cheerful leif_determined leif_worried",
+   "skarn_busts.png": "skarn_calm skarn_determined skarn_worried",
+   "hallveig_busts.png": "hallveig_calm hallveig_cheerful hallveig_worried",
+   "kraka_busts.png": "kraka_calm kraka_cheerful kraka_worried",
+   "grimr_busts.png": "grimr_calm grimr_determined grimr_worried",
+   "brynja_busts.png": "brynja_calm brynja_determined",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "oath_ring drinking_horn bone_dice",
+   "items2.png": "ship_nail whetstone rope_hook",
+   "items3.png": "burial_brooch silver_coin sword_hilt",
+   "items4.png": "horn_mouthpiece rune_key feather_pin gate_token"
+  },
+  "sizes": {}
+ },
+ "glyphs": {
+  "Fehu": "<path d=\"M14 6v36M14 16l18-10M14 28l18-10\"/>",
+  "Thurisaz": "<path d=\"M14 6v36M14 14l16 10-16 10\"/>",
+  "Ansuz": "<path d=\"M14 6v36M14 12l18 8M14 22l18 8\"/>",
+  "Raidho": "<path d=\"M14 6v36M14 6h12l8 8-8 8H14M14 22l20 20\"/>",
+  "Kenaz": "<path d=\"M32 8L16 24l16 16\"/>",
+  "Gebo": "<path d=\"M10 8l28 32M38 8L10 40\"/>",
+  "Sowilo": "<path d=\"M32 6L16 22h16L16 42\"/>"
+ },
+ "notes": "Families: riddle (stages of choice), physical (crate), fight/strategy (duel 17 stones, take 1-4), rune-lock deduction (cowbull) + oath. Final room: countdown trap (fuse) + sacrifice ending (sepia)."
+}

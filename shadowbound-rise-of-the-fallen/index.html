@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOWBOUND: Rise of the Fallen — Chapter 1: Ashes of Eldoria</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- 3D Viewport Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Floating Combat Damage Numbers -->
+  <div id="damage-numbers-layer"></div>
+
+  <!-- Gameplay HUD -->
+  <div id="hud-layer" style="display:none;">
+    <div id="hud-pointer-hint">Click viewport to lock mouse camera • Press [ESC] for Pause/Settings</div>
+
+    <div class="hud-top-left">
+      <div class="level-crest">
+        <small>LVL</small>
+        <span id="hud-level-badge">1</span>
+      </div>
+      <div class="bars-stack">
+        <div class="bar-row">
+          <div class="bar-fill hp-fill" id="hud-hp-fill" style="width:100%;"></div>
+          <div class="bar-label"><span>HEALTH</span><span id="hud-hp-text">120 / 120</span></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-fill st-fill" id="hud-st-fill" style="width:100%;"></div>
+          <div class="bar-label"><span>STAMINA</span><span id="hud-st-text">100 / 100</span></div>
+        </div>
+        <div class="bar-row xp-row">
+          <div class="bar-fill xp-fill" id="hud-xp-fill" style="width:0%;"></div>
+          <div class="bar-label"><span id="hud-xp-text">LVL 1 (0/100 XP)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud-boss-bar">
+      <div class="boss-header">
+        <span id="hud-boss-name">Varek, The Corrupted Captain</span>
+        <span id="hud-boss-hp">420 / 420</span>
+      </div>
+      <div class="boss-track">
+        <div id="hud-boss-fill"></div>
+      </div>
+    </div>
+
+    <div id="hud-toast">
+      <div id="hud-toast-title">CHAPTER 1: ASHES OF ELDORIA</div>
+      <div id="hud-toast-sub">Speak with Survivor Aldric by the watchfire</div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="quest-header">Active Quest</div>
+      <div id="hud-quest-title">Ashes of Eldoria</div>
+      <div id="hud-quest-objectives"></div>
+    </div>
+
+    <div id="hud-interact-prompt">Press [E] to Interact</div>
+
+    <div class="hud-bottom-left">
+      <div class="hud-slot">
+        <div class="hud-slot-label">Equipped Blade</div>
+        <div class="hud-slot-val" id="hud-weapon-name">Rusted Royal Blade +1</div>
+        <div class="inv-meta" id="hud-weapon-dmg" style="margin:0;">18 DMG</div>
+      </div>
+      <div class="hud-slot">
+        <div class="hud-slot-label">Crimson Elixir</div>
+        <div class="hud-slot-val" id="hud-potion-val">3 / 5 [F]</div>
+      </div>
+      <div class="hud-slot">
+        <div class="hud-slot-label">Shadow Pulse</div>
+        <div class="hud-slot-val shard-text" id="hud-ability-val">Ready [Q]</div>
+      </div>
+      <div class="hud-slot">
+        <div class="hud-slot-label">Resources</div>
+        <div class="hud-slot-val">
+          <span class="gold-text" id="hud-gold-val">50</span>g &nbsp;|&nbsp;
+          <span class="shard-text" id="hud-shard-val">2</span>💎
+        </div>
+        <div class="inv-meta" id="hud-skill-pts" style="margin:0;">1 Skill Pt [K]</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div><strong>WASD</strong> Move | <strong>Shift</strong> Sprint | <strong>Space</strong> Dodge | <strong>E</strong> Interact</div>
+      <div><strong>LMB</strong> Light Combo | <strong id="hud-rmb-mode">RMB: Heavy Cleave</strong> | <strong>Q</strong> Shadow Pulse | <strong>F</strong> Heal</div>
+      <div><strong>[I]</strong> Inventory | <strong>[J]</strong> Quests | <strong>[K]</strong> Skills | <strong>[M]</strong> Map | <strong>[ESC]</strong> Pause</div>
+    </div>
+  </div>
+
+  <!-- Dialogue Interface -->
+  <div id="dialogue-overlay" class="ui-interactive">
+    <div id="dialogue-speaker">Aldric, Village Survivor</div>
+    <div id="dialogue-text">Dialogue text...</div>
+    <div id="dialogue-choices"></div>
+    <div style="text-align:right;">
+      <button class="btn-gold btn-sm" id="btn-dialogue-next">Continue [E]</button>
+    </div>
+  </div>
+
+  <!-- Main Menu Overlay -->
+  <div id="main-menu-overlay" class="overlay-screen ui-interactive">
+    <div class="menu-card">
+      <div class="game-title">SHADOWBOUND</div>
+      <div class="game-subtitle">Rise of the Fallen — Chapter 1: Ashes of Eldoria</div>
+      <div class="lore-box">
+        The kingdom of <strong>Eldoria</strong> fell when the Eclipse King unearthed a forbidden power beneath the royal citadel.
+        As <strong>Kael</strong>, lone survivor of the Royal Guard bearing the azure <em>Conduit Mark</em>, you awaken at the edge of ruined Oakhaven Village.
+        Rescue the survivor, temper your blade at the Blacksmith Forge, awaken the Ancient Guardian Shrine, and defeat <strong>Captain Varek</strong> to reclaim the First Sword Relic Fragment.
+      </div>
+      <div class="menu-btn-stack">
+        <button class="btn-gold" id="btn-new-game">Start New Game</button>
+        <button class="btn-gold" id="btn-continue-game" disabled>Continue Saved Game</button>
+        <button class="btn-danger" id="btn-reset-save">Reset Save Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Tabbed Game Menu (Inventory / Forge / Quests / Skills / Map / Pause) -->
+  <div id="game-modal-overlay" class="overlay-screen ui-interactive" style="display:none;">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div id="modal-header-title">INVENTORY & EQUIPMENT</div>
+        <button class="btn-danger btn-sm" id="btn-modal-close">Resume Game [ESC]</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-menu-tab="inventory">Inventory [I]</button>
+        <button class="tab-btn" data-menu-tab="upgrades">Blacksmith Forge</button>
+        <button class="tab-btn" data-menu-tab="quests">Quests [J]</button>
+        <button class="tab-btn" data-menu-tab="skills">Skill Tree [K]</button>
+        <button class="tab-btn" data-menu-tab="map">World Map [M]</button>
+        <button class="tab-btn" data-menu-tab="pause">Settings [ESC]</button>
+      </div>
+      <div id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="game-over-overlay" class="overlay-screen ui-interactive" style="display:none;">
+    <div class="menu-card">
+      <div class="game-title" style="color:#ef4444;">YOU HAVE FALLEN</div>
+      <div class="game-subtitle">The Eclipse Corruption Claims Another Soul</div>
+      <p class="inv-desc" style="margin-bottom:20px;">
+        Your Conduit Mark pulls your spirit back to the nearest attuned Waystone Checkpoint.
+      </p>
+      <button class="btn-gold" id="btn-respawn">Rise Again at Checkpoint</button>
+    </div>
+  </div>
+
+  <!-- Chapter 1 Completion Screen -->
+  <div id="chapter-complete-overlay" class="overlay-screen ui-interactive" style="display:none;">
+    <div class="menu-card">
+      <div class="game-title" style="color:#facc15;">CHAPTER 1 COMPLETE</div>
+      <div class="game-subtitle">Ashes of Eldoria — Victory in Oakhaven</div>
+      <div class="lore-box">
+        <p><strong>Captain Varek</strong> has fallen, and the <strong>Embersteel Sword</strong> now burns in Kael’s grasp.</p>
+        <p style="margin-top:8px;">
+          The <strong>First Relic Fragment of Dawn</strong> resonates with your Conduit Mark, revealing the Eclipse King’s design:
+          his elite hunters are scouring the <em>Whispering Forest</em> for the second fragment of the Guardians' blade.
+        </p>
+        <p style="margin-top:8px; color:#4ade80;">
+          ✓ Your character progression, Embersteel Sword, upgrades, and relic fragments have been saved!
+        </p>
+      </div>
+      <div class="menu-btn-stack">
+        <button class="btn-gold" id="btn-chapter-continue-explore">Continue Exploring Oakhaven</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

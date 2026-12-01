@@ -1,0 +1,1660 @@
+{
+ "id": "theshelbylegacy",
+ "title": "The Shelby Legacy",
+ "tagline": "Birmingham, 1921. Find Abel Shelby's ledger before Silas Vane takes the Yard at midnight.",
+ "modules": [
+  "choice",
+  "order",
+  "lab",
+  "stages",
+  "cowbull",
+  "ricochet"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "light",
+  "toast": "plate",
+  "banner": "plaque",
+  "lives": 3,
+  "boss": {
+   "name": "Silas Vane"
+  },
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Shillings",
+  "hint": "Hint",
+  "casebook": "Ledger",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Birmingham, 1921",
+  "heading": "The Shelby Legacy",
+  "paras": [
+   "Old Abel Shelby, founder of the razor-cap Blade Caps, is dead. His will leaves the Yard, the stables and the foundry to whoever finds his Legacy Ledger.",
+   "You are his grandchildren, Ellis and Ruth Shelby. Silas Vane, a smooth rival with a silver-topped cane, has hidden the ledger and means to seize everything at midnight.",
+   "Find the Legacy before the five minutes run out."
+  ],
+  "layout": "bottom",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the small markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues are saved silently. Open your Ledger to read them again.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Each room has one puzzle. Close it any time with the X. Wrong answers cost Shillings.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, and each costs 25 Shillings. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "ellis": {
+   "name": "Ellis Shelby",
+   "pitch": 0.9,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#D9A441",
+   "initial": "E"
+  },
+  "ruth": {
+   "name": "Ruth Shelby",
+   "pitch": 1.1,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#D0705E",
+   "initial": "R"
+  },
+  "vane": {
+   "name": "Silas Vane",
+   "pitch": 0.75,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#9DBFA6",
+   "initial": "V"
+  },
+  "maud": {
+   "name": "Aunt Maud",
+   "pitch": 0.95,
+   "rate": 0.95,
+   "gender": "f",
+   "color": "#D6B0C8",
+   "initial": "M"
+  },
+  "pip": {
+   "name": "Pip",
+   "pitch": 1.25,
+   "rate": 1.12,
+   "gender": "m",
+   "color": "#7FB3D5",
+   "initial": "P"
+  },
+  "abel": {
+   "name": "Abel Shelby",
+   "pitch": 0.65,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#C2A472",
+   "initial": "A"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C8D0DC",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "ellis",
+   "text": "Ruth, Abel is gone and Vane has the ledger. We have one night.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "ruth",
+   "text": "Then we take the Legacy back before midnight, Ellis. Together.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/open.2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "ruth",
+   "text": "Look around again, Ellis. Something in this room is still waiting.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "ellis",
+   "text": "Shelby's Yard. Grandad's back room, smoke and all. The ledger is near.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "vane",
+   "text": "A telegram for the Shelby children: the Yard is mine at midnight. Do hurry.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "maud",
+   "text": "Sit the family right, loves. Abel's cabinet opens only for the proper seats.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.cap",
+   "speaker": "ruth",
+   "text": "Grandad's razor cap. He never took it off, even to sleep.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.cap.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "ellis",
+   "text": "A small brass key. It must fit the tall cabinet by the stove.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.key.mp3"
+  },
+  {
+   "id": "r1.f.slip",
+   "speaker": "ruth",
+   "text": "A betting slip with Vane's name scrawled on it. He was here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.slip.mp3"
+  },
+  {
+   "id": "r1.l.portrait",
+   "speaker": "maud",
+   "text": "Seats run clockwise from the door, loves. I sit right after the head.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.portrait.mp3"
+  },
+  {
+   "id": "r1.l.cabinet",
+   "speaker": "maud",
+   "text": "Pip stays clear of Ellis, loves. Ruth takes whichever seat is left.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.cabinet.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "ruth",
+   "text": "Four seats set right. The cabinet clicks open and a canal map slides out!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "vane",
+   "text": "Clever little Shelbys. Enjoy the stables while you still own them.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "ellis",
+   "text": "The head faces the door, family around. Grandad kept his world in order.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "maud",
+   "text": "Ellis faces the door in seat one. I sit next, clockwise. Pip keeps clear of Ellis.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "vane",
+   "text": "Wrong chairs, wrong family. Abel would be ashamed of you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "maud",
+   "text": "Remember Abel's rule, love. Never turn your back to the door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.wrong.2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "ruth",
+   "text": "The stable yard. Abel called the canal barges from here with lanterns.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "pip",
+   "text": "Oi! Vane's lads put out the lamps. Knock the signal lanterns in order!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "vane",
+   "text": "Inspector Crowe has the canal watched. Your barge will never sail tonight.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.shoe",
+   "speaker": "ellis",
+   "text": "A horseshoe over the stall. Lucky, or a clue about this yard.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.shoe.mp3"
+  },
+  {
+   "id": "r2.f.oil",
+   "speaker": "ruth",
+   "text": "Lamp oil. Every signal lantern in this yard runs on it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.oil.mp3"
+  },
+  {
+   "id": "r2.f.hook",
+   "speaker": "pip",
+   "text": "Abel's barge hook! Handle it gentle, it hauled a hundred barrels.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.hook.mp3"
+  },
+  {
+   "id": "r2.l.note",
+   "speaker": "ruth",
+   "text": "Vane wants the lamps dark. So the lamps must matter.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.note.mp3"
+  },
+  {
+   "id": "r2.l.chalk",
+   "speaker": "pip",
+   "text": "I chalked it myself: red, then blue, then green. Never changes!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.chalk.mp3"
+  },
+  {
+   "id": "r2.i.brick",
+   "speaker": "ruth",
+   "text": "A loose brick! Something is scratched on the other side.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.i.brick.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "ellis",
+   "text": "The signal flashes! The barge swings in and the loading hatch opens.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "pip",
+   "text": "Told yer! Abel's code never fails. Mind the foundry next, it is hot!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "ruth",
+   "text": "Three lamps, one order. Grandad trusted light more than any telegram.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "pip",
+   "text": "Red, blue, green. Fling the cap off the wall so it bounces round.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "vane",
+   "text": "Missed. Inspector Crowe will enjoy hearing about this.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "pip",
+   "text": "Try another angle! The brick bounces it back at you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.wrong.2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "ellis",
+   "text": "The Foundry. Fire, steam and the vault Grandad never let us open.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "vane",
+   "text": "Turn the wrong wheel and the whole foundry boils. Take your time, Shelbys.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "abel",
+   "text": "Steam finds a way where men cannot. Follow the pipes, my loves.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.spanner",
+   "speaker": "ruth",
+   "text": "A big spanner. Good for stubborn wheels and stubborn rivals.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.spanner.mp3"
+  },
+  {
+   "id": "r3.f.glove",
+   "speaker": "ellis",
+   "text": "A scorched glove. Whoever wore it handled hot pipes.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.glove.mp3"
+  },
+  {
+   "id": "r3.f.tongs",
+   "speaker": "ruth",
+   "text": "Foundry tongs with Grandad's initials burned in the handle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.tongs.mp3"
+  },
+  {
+   "id": "r3.l.gram",
+   "speaker": "abel",
+   "text": "Every pipe must join, no open ends. Start at the boiler, my loves.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.gram.mp3"
+  },
+  {
+   "id": "r3.l.board",
+   "speaker": "ruth",
+   "text": "The board marks the boiler top left and the vault bottom right.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.board.mp3"
+  },
+  {
+   "id": "r3.i.anvil",
+   "speaker": "ellis",
+   "text": "Grandad's anvil. Something is stamped into the iron.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.i.anvil.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "ruth",
+   "text": "The wheel spins and the vault door groans open. Steam everywhere!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "pip",
+   "text": "Vane's counting house is over the road. Go quiet, now!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "ellis",
+   "text": "Grandad hid the vault behind steam. He thought of everything but Vane.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "pip",
+   "text": "Start at the boiler, top left. Join every pipe, no red glow, down to the vault.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "vane",
+   "text": "The foundry grumbles. You are wasting the Shelby hours.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "abel",
+   "text": "Pipes meet end to end, grandchild. No open ends.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.wrong.2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "ruth",
+   "text": "Vane's counting house. Every wall in here is for show.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "vane",
+   "text": "You came. How sentimental. The safe, the Yard, and the two of you are mine.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "maud",
+   "text": "Stay calm, loves. Three locks, three answers. Abel believed in you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.f.cane",
+   "speaker": "ruth",
+   "text": "Vane's cane with the silver tip gone. He always hides his weak spots.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.cane.mp3"
+  },
+  {
+   "id": "r4.f.scrap",
+   "speaker": "ellis",
+   "text": "A burned scrap of Abel's ledger. Vane tried to destroy it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.scrap.mp3"
+  },
+  {
+   "id": "r4.f.match",
+   "speaker": "ruth",
+   "text": "A matchbook from the Vane Club. Smug even in his matches.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.match.mp3"
+  },
+  {
+   "id": "r4.f.stopper",
+   "speaker": "ellis",
+   "text": "A decanter stopper. Vane drinks while other families burn.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.stopper.mp3"
+  },
+  {
+   "id": "r4.l.telegram",
+   "speaker": "ruth",
+   "text": "Horseshoe first, watch last. Bottle and cap never place at all.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.telegram.mp3"
+  },
+  {
+   "id": "r4.l.map",
+   "speaker": "maud",
+   "text": "My note gives Vane's letters in date order. Offer, threat, forgery, deed.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.map.mp3"
+  },
+  {
+   "id": "r4.l.rules",
+   "speaker": "ruth",
+   "text": "Abel's rules. The third one is about forgers.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.rules.mp3"
+  },
+  {
+   "id": "r4.i.drawer",
+   "speaker": "ellis",
+   "text": "A letter taped under the drawer. It is in Grandad's writing.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.i.drawer.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "ellis",
+   "text": "The grip breaks. Vane's men freeze as the ledger drops into our hands.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.right.1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "ruth",
+   "text": "Every lock Vane set was built on a lie. Abel saw it all.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "maud",
+   "text": "Horseshoe first, watch last. Letters in date order. A forger fears the original.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "vane",
+   "text": "Wrong again. Every mistake brings my men closer.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "maud",
+   "text": "Breathe. Read the telegram and the letters once more.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.wrong.2.mp3"
+  },
+  {
+   "id": "end.v1",
+   "speaker": "vane",
+   "text": "That book proves nothing. Names change, books burn, and I still have friends.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.v1.mp3"
+  },
+  {
+   "id": "end.m1",
+   "speaker": "maud",
+   "text": "Not tonight, Silas. Crowe's whistle is already in the yard.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.m1.mp3"
+  },
+  {
+   "id": "end.t1",
+   "speaker": "ellis",
+   "text": "I will say the old crimes were mine. The family keeps its land.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.t1.mp3"
+  },
+  {
+   "id": "end.t2",
+   "speaker": "ruth",
+   "text": "Ellis, no. We always said we would face it together.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.t2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "ruth",
+   "text": "Burn it, Ellis. The Legacy can die if the family lives.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "ellis",
+   "text": "Vane walks, but nobody owns us now. Not even Abel's name.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.b2.mp3"
+  },
+  {
+   "id": "ep.t.ellis",
+   "speaker": "ellis",
+   "text": "I will serve my time and keep the Shelby name clean.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/ep.t.ellis.mp3"
+  },
+  {
+   "id": "ep.t.ruth",
+   "speaker": "ruth",
+   "text": "And I will keep the Yard lamps lit until you come home.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/ep.t.ruth.mp3"
+  },
+  {
+   "id": "ep.b.ellis",
+   "speaker": "ellis",
+   "text": "Free, but the ledger is ash. We start again from nothing.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/ep.b.ellis.mp3"
+  },
+  {
+   "id": "ep.b.ruth",
+   "speaker": "ruth",
+   "text": "Starting from nothing is how Abel began. We will manage.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/ep.b.ruth.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "narrator",
+   "text": "Weeks later a telegram arrives from Boston docks, signed A. Shelby, in a dead man's hand.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.hook.mp3"
+  }
+ ],
+ "items": {
+  "razor_cap": {
+   "name": "Abel's Razor Cap",
+   "material": "Wool",
+   "text": "The old man's flat cap, with a razor blade stitched into the peak.",
+   "icon": "box"
+  },
+  "cabinet_key": {
+   "name": "Cabinet Key",
+   "material": "Brass",
+   "text": "A small brass key on a string, worn smooth by Abel's thumb.",
+   "icon": "box"
+  },
+  "betting_slip": {
+   "name": "Betting Slip",
+   "material": "Paper",
+   "text": "A torn racing slip with Vane's name scrawled in the corner.",
+   "icon": "box"
+  },
+  "horseshoe": {
+   "name": "Horseshoe",
+   "material": "Iron",
+   "text": "A horseshoe from the stalls, nailed up for luck.",
+   "icon": "box"
+  },
+  "oil_can": {
+   "name": "Lamp Oil Can",
+   "material": "Tin",
+   "text": "A dented can of lamp oil from the signal lantern post.",
+   "icon": "box"
+  },
+  "mooring_hook": {
+   "name": "Barge Hook",
+   "material": "Iron",
+   "text": "A hook on a coil of rope, used to haul Abel's barges in.",
+   "icon": "box"
+  },
+  "spanner": {
+   "name": "Heavy Spanner",
+   "material": "Steel",
+   "text": "A steel spanner left beside the foundry workbench.",
+   "icon": "box"
+  },
+  "leather_glove": {
+   "name": "Scorched Glove",
+   "material": "Leather",
+   "text": "A thick work glove, scorched at the fingers by hot pipes.",
+   "icon": "box"
+  },
+  "fire_tongs": {
+   "name": "Foundry Tongs",
+   "material": "Iron",
+   "text": "Long tongs with A.S. burned into the handle.",
+   "icon": "box"
+  },
+  "silver_cane": {
+   "name": "Vane's Cane",
+   "material": "Silver",
+   "text": "A silver-topped cane with the tip missing. It belongs to Silas Vane.",
+   "icon": "box"
+  },
+  "ledger_scrap": {
+   "name": "Ledger Scrap",
+   "material": "Paper",
+   "text": "A half-burned scrap of Abel's Legacy Ledger.",
+   "icon": "box"
+  },
+  "matchbook": {
+   "name": "Vane Club Matchbook",
+   "material": "Card",
+   "text": "A green matchbook from Vane's night club.",
+   "icon": "box"
+  },
+  "decanter_stopper": {
+   "name": "Decanter Stopper",
+   "material": "Crystal",
+   "text": "A cut-crystal stopper from Vane's whisky decanter.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Abel ruled the family table: the head faces the door, and no stranger sits close.",
+  "Abel called his canal barges with lanterns, always in the same order.",
+  "The foundry vault answers to steam, and every pipe has to join.",
+  "A forger fears the original: Abel's seal on the ledger proves Vane's will is false."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "The Family Table",
+   "names": [
+    "Ruth",
+    "Pip",
+    "Ellis",
+    "Maud"
+   ],
+   "answer": [
+    "Ellis",
+    "Maud",
+    "Pip",
+    "Ruth"
+   ],
+   "skylight": "The door",
+   "sym": "",
+   "help": "Drag a name card to a seat, or tap a card and then a seat. Seat 1 faces the door. Seats go clockwise.",
+   "check": "Check the seats",
+   "needAll": "Seat all four first.",
+   "reset": "Clear seats",
+   "ok": "The seats are right. The cabinet unlocks.",
+   "rules": "Each name sits in one seat only. All four seats must be filled before you press Check."
+  },
+  "r2": {
+   "title": "Cap Throw",
+   "help": "Set the angle and the power, then throw the razor cap. It must knock the lanterns down in order and come to rest on the last one.",
+   "w": 100,
+   "h": 60,
+   "start": [
+    50,
+    54
+   ],
+   "mirrors": [
+    [
+     4,
+     14,
+     23,
+     37
+    ],
+    [
+     63,
+     7,
+     42,
+     31
+    ]
+   ],
+   "targets": [
+    {
+     "id": "red",
+     "x": 77,
+     "y": 13,
+     "label": "Red",
+     "color": "#ff5a4d"
+    },
+    {
+     "id": "blue",
+     "x": 35,
+     "y": 10,
+     "label": "Blue",
+     "color": "#5ab4ff"
+    },
+    {
+     "id": "green",
+     "x": 13,
+     "y": 21,
+     "label": "Green",
+     "color": "#6fd36f"
+    }
+   ],
+   "order": [
+    "red",
+    "blue",
+    "green"
+   ],
+   "lengths": [
+    40,
+    70,
+    100,
+    130,
+    160
+   ],
+   "r": 4.5,
+   "step": 5,
+   "startAngle": 90,
+   "angle": "Angle",
+   "power": "Power",
+   "throw": "Throw",
+   "hitText": "Lanterns hit: {n}. Not in the right order, or the cap did not stop on the last lantern.",
+   "missText": "The cap flew wide and hit no lantern."
+  },
+  "r3": {
+   "title": "Steam Run",
+   "n": 4,
+   "source": [
+    0,
+    0
+   ],
+   "sink": [
+    3,
+    3
+   ],
+   "tiles": [
+    "TSEX",
+    "SEEX",
+    "SSEE",
+    "ETEE"
+   ],
+   "solution": [
+    [
+     2,
+     1,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     3,
+     0
+    ]
+   ],
+   "help": "Tap a pipe to turn it. Red glow = open end. Blue = steam.",
+   "openValve": "Open the valve",
+   "sourceLabel": "Boiler",
+   "sinkLabel": "Vault",
+   "rules": "No pipe may have an open end (red glow). Do not open the valve until every pipe is joined."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "cowbull",
+     "title": "Safe Crack",
+     "phase": "The Safe",
+     "help": "Choose four different race-day symbols for the safe. Filled pips are right and in place, hollow pips are right but misplaced.",
+     "symbols": [
+      "Horseshoe",
+      "Razor",
+      "Clover",
+      "Watch",
+      "Cap",
+      "Bottle"
+     ],
+     "answer": [
+      "Horseshoe",
+      "Razor",
+      "Clover",
+      "Watch"
+     ],
+     "tries": 6,
+     "labels": {
+      "right": "Right symbol, right slot",
+      "wrong": "Right symbol, wrong slot"
+     },
+     "confirm": "Try the safe",
+     "clear": "Clear",
+     "resetText": "The safe clicks and resets. Check the telegram."
+    },
+    {
+     "panel": "order",
+     "title": "Burned Letters",
+     "phase": "The Letters",
+     "help": "Vane's four letters are scorched. Put them in date order, earliest first.",
+     "items": [
+      {
+       "id": "deed",
+       "label": "20 March: The midnight deed"
+      },
+      {
+       "id": "offer",
+       "label": "3 March: The offer to buy the Yard"
+      },
+      {
+       "id": "will",
+       "label": "14 March: The forged will"
+      },
+      {
+       "id": "threat",
+       "label": "9 March: The threat to Abel"
+      }
+     ],
+     "answer": [
+      "offer",
+      "threat",
+      "will",
+      "deed"
+     ],
+     "confirm": "Lay the letters out",
+     "wrongText": "The letters do not fit together.",
+     "feedback": "The letters do not fit together. {n} of 4 sit in the right place."
+    },
+    {
+     "panel": "choice",
+     "title": "The Last Question",
+     "phase": "The Grip",
+     "help": "Vane's forged will is his last weapon. What breaks it?",
+     "options": [
+      {
+       "label": "Break the safe and run"
+      },
+      {
+       "label": "Show Abel's seal on the original ledger"
+      },
+      {
+       "label": "Threaten Vane's inspector"
+      }
+     ],
+     "answer": 1,
+     "wrong": {
+      "0": "Running leaves the Yard to Vane. Think again.",
+      "2": "Crowe answers to Vane. Think again."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Back Room of Shelby's Yard",
+   "accent": "#D9A441",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Seat the family at the card table.",
+   "objectiveReady": "The seats are clear. Use the card table.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The cabinet opens. A canal map slides out."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.cap",
+     "kind": "FIND",
+     "label": "Razor cap",
+     "item": "razor_cap",
+     "line": "r1.f.cap",
+     "yaw": -130.1,
+     "pitch": 29.2
+    },
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Brass key",
+     "item": "cabinet_key",
+     "line": "r1.f.key",
+     "yaw": 123.8,
+     "pitch": 6.3
+    },
+    {
+     "id": "r1.f.slip",
+     "kind": "FIND",
+     "label": "Betting slip",
+     "item": "betting_slip",
+     "line": "r1.f.slip",
+     "yaw": -42.8,
+     "pitch": -1.8
+    },
+    {
+     "id": "r1.l.portrait",
+     "kind": "LEARN",
+     "label": "Family portrait",
+     "title": "Family portrait: the card table",
+     "text": "Abel's heir sits facing the door, in seat 1. Aunt Maud sits at his right hand, the next seat clockwise.",
+     "line": "r1.l.portrait",
+     "yaw": -2.2,
+     "pitch": 28.8
+    },
+    {
+     "id": "r1.l.cabinet",
+     "kind": "LEARN",
+     "label": "Cabinet plate",
+     "title": "Cabinet plate: who sits apart",
+     "text": "A brass plate reads: Pip is never to sit beside the head of the family. Ruth takes whichever seat is left.",
+     "line": "r1.l.cabinet",
+     "yaw": -91.1,
+     "pitch": 9.0
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Card table",
+     "panel": "seating",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.cap",
+      "r1.f.key",
+      "r1.f.slip",
+      "r1.l.portrait",
+      "r1.l.cabinet"
+     ],
+     "yaw": 0.0,
+     "pitch": -15.3
+    }
+   ],
+   "exit": {
+    "yaw": 33.8,
+    "pitch": 15.8,
+    "label": "Back door to the yard"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Stable Yard by the Canal",
+   "accent": "#5A8FC2",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Light the signal lanterns in the right order.",
+   "objectiveReady": "The order is clear. Use the lantern wall.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The barge hatch opens."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.shoe",
+     "kind": "FIND",
+     "label": "Horseshoe",
+     "item": "horseshoe",
+     "line": "r2.f.shoe",
+     "yaw": -135.0,
+     "pitch": -17.6
+    },
+    {
+     "id": "r2.f.oil",
+     "kind": "FIND",
+     "label": "Oil can",
+     "item": "oil_can",
+     "line": "r2.f.oil",
+     "yaw": 11.2,
+     "pitch": -20.3
+    },
+    {
+     "id": "r2.f.hook",
+     "kind": "FIND",
+     "label": "Barge hook",
+     "item": "mooring_hook",
+     "line": "r2.f.hook",
+     "yaw": 73.1,
+     "pitch": -36.0
+    },
+    {
+     "id": "r2.l.note",
+     "kind": "LEARN",
+     "label": "Vane's note",
+     "title": "Vane's note on the hay cart",
+     "text": "Vane's note: Put out the signal lamps before the Shelbys light them. The barge must stay dark until midnight.",
+     "line": "r2.l.note",
+     "yaw": -20.2,
+     "pitch": -7.2
+    },
+    {
+     "id": "r2.l.chalk",
+     "kind": "LEARN",
+     "label": "Chalk marks",
+     "title": "Pip's chalk marks",
+     "text": "Pip's chalk on the shutter: Red lantern, then Blue, then Green. Abel always called the barge in that order.",
+     "line": "r2.l.chalk",
+     "yaw": 15.3,
+     "pitch": 41.6
+    },
+    {
+     "id": "r2.i.brick",
+     "kind": "INSPECT",
+     "label": "Loose brick",
+     "title": "Loose brick",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A brick in the wall wobbles under your hand.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Behind it, scratched in the mortar: <b>A.S.</b></div>"
+     ],
+     "secret": "Scratched in the mortar: A.S. The family barge never sails dark.",
+     "line": "r2.i.brick",
+     "yaw": -22.5,
+     "pitch": 15.8
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Signal lanterns",
+     "panel": "ricochet",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.shoe",
+      "r2.f.oil",
+      "r2.f.hook",
+      "r2.l.note",
+      "r2.l.chalk",
+      "r2.i.brick"
+     ],
+     "yaw": -5.6,
+     "pitch": 22.5
+    }
+   ],
+   "exit": {
+    "yaw": 105.8,
+    "pitch": -15.8,
+    "label": "Canal barge"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Foundry",
+   "accent": "#E0802F",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Route the steam to the vault door.",
+   "objectiveReady": "The pipes are clear. Use the steam valves.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The vault door opens."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.spanner",
+     "kind": "FIND",
+     "label": "Spanner",
+     "item": "spanner",
+     "line": "r3.f.spanner",
+     "yaw": 45.0,
+     "pitch": -21.4
+    },
+    {
+     "id": "r3.f.glove",
+     "kind": "FIND",
+     "label": "Leather glove",
+     "item": "leather_glove",
+     "line": "r3.f.glove",
+     "yaw": 65.2,
+     "pitch": -41.6
+    },
+    {
+     "id": "r3.f.tongs",
+     "kind": "FIND",
+     "label": "Fire tongs",
+     "item": "fire_tongs",
+     "line": "r3.f.tongs",
+     "yaw": -47.2,
+     "pitch": -54.0
+    },
+    {
+     "id": "r3.l.gram",
+     "kind": "LEARN",
+     "label": "Gramophone",
+     "title": "Gramophone: Abel's recording",
+     "text": "Abel's recording: Every pipe must meet another. No open ends. Start at the boiler and end at the vault.",
+     "line": "r3.l.gram",
+     "yaw": 83.2,
+     "pitch": -4.5
+    },
+    {
+     "id": "r3.l.board",
+     "kind": "LEARN",
+     "label": "Gauge board",
+     "title": "Foreman's gauge board",
+     "text": "Gauge board: boiler at the top left, vault wheel at the bottom right. Open ends show as a red glow.",
+     "line": "r3.l.board",
+     "yaw": 84.4,
+     "pitch": 12.4
+    },
+    {
+     "id": "r3.i.anvil",
+     "kind": "INSPECT",
+     "label": "Anvil",
+     "title": "Abel's anvil",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A heavy anvil on an iron block, black with soot.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Stamped into the face: <b>A. Shelby 1898</b></div>"
+     ],
+     "secret": "The vault door was cast from the same iron as this anvil, stamped A. Shelby 1898.",
+     "line": "r3.i.anvil",
+     "yaw": -22.5,
+     "pitch": -22.5
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Steam valves",
+     "panel": "pipes",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.spanner",
+      "r3.f.glove",
+      "r3.f.tongs",
+      "r3.l.gram",
+      "r3.l.board",
+      "r3.i.anvil"
+     ],
+     "yaw": 38.2,
+     "pitch": 20.2
+    }
+   ],
+   "exit": {
+    "yaw": 132.8,
+    "pitch": 0.0,
+    "label": "Vault door"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Vane's Counting House",
+   "accent": "#8FB08F",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Break Vane's grip on the Legacy.",
+   "objectiveReady": "Every clue is gathered. Open the safe.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.cane",
+     "kind": "FIND",
+     "label": "Silver cane",
+     "item": "silver_cane",
+     "line": "r4.f.cane",
+     "yaw": 146.2,
+     "pitch": -27.0
+    },
+    {
+     "id": "r4.f.scrap",
+     "kind": "FIND",
+     "label": "Ledger scrap",
+     "item": "ledger_scrap",
+     "line": "r4.f.scrap",
+     "yaw": 87.8,
+     "pitch": -20.7
+    },
+    {
+     "id": "r4.f.match",
+     "kind": "FIND",
+     "label": "Matchbook",
+     "item": "matchbook",
+     "line": "r4.f.match",
+     "yaw": 15.7,
+     "pitch": -8.1
+    },
+    {
+     "id": "r4.f.stopper",
+     "kind": "FIND",
+     "label": "Decanter stopper",
+     "item": "decanter_stopper",
+     "line": "r4.f.stopper",
+     "yaw": -173.2,
+     "pitch": -22.5
+    },
+    {
+     "id": "r4.l.telegram",
+     "kind": "LEARN",
+     "label": "Telegram",
+     "title": "Race-day telegram",
+     "text": "Telegram: The safe takes the four race-day winners. The Horseshoe runs first and the Watch runs last. The Bottle and the Cap never place.",
+     "line": "r4.l.telegram",
+     "yaw": -27.0,
+     "pitch": -8.5
+    },
+    {
+     "id": "r4.l.map",
+     "kind": "LEARN",
+     "label": "Map note",
+     "title": "Maud's note under the map",
+     "text": "Maud's note: Vane wrote four letters. First the offer to buy the Yard, then the threat to Abel, then the forged will, last the midnight deed. Check the dates.",
+     "line": "r4.l.map",
+     "yaw": 0.0,
+     "pitch": 22.5
+    },
+    {
+     "id": "r4.l.rules",
+     "kind": "LEARN",
+     "label": "Painting",
+     "title": "Abel's three rules",
+     "text": "Abel's rules: Keep your word. Never turn your back to the door. A man who forges a will fears the original.",
+     "line": "r4.l.rules",
+     "yaw": 87.8,
+     "pitch": 29.7
+    },
+    {
+     "id": "r4.i.drawer",
+     "kind": "INSPECT",
+     "label": "Desk drawer",
+     "title": "Desk drawer",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">The top drawer is locked, but its underside has a paper taped to it.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Abel's hand: <i>If you read this, trust the book, not the gun.</i></div>"
+     ],
+     "secret": "Abel's last letter: trust the book, not the gun.",
+     "line": "r4.i.drawer",
+     "yaw": 0.0,
+     "pitch": -20.3
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Vane's safe",
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.cane",
+      "r4.f.scrap",
+      "r4.f.match",
+      "r4.f.stopper",
+      "r4.l.telegram",
+      "r4.l.map",
+      "r4.l.rules",
+      "r4.i.drawer"
+     ],
+     "yaw": -66.4,
+     "pitch": 3.4
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "Vane's men lower their guns. The Legacy Ledger lies open on the desk, with Abel's seal on every page.",
+  {
+   "say": [
+    "end.v1",
+    "end.m1"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r4.i.drawer"
+   },
+   "then": [
+    "Abel's last letter shakes in Ruth's hand: trust the book, not the gun."
+   ],
+   "else": [
+    "Outside, Inspector Crowe's whistle cuts through the rain."
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The police are in the yard. What price will the Shelbys pay?",
+    "options": [
+     {
+      "label": "Ellis takes the blame for Abel's old crimes",
+      "fx": "sepia",
+      "cinematic": [
+       "Ellis steps into the lamplight and gives himself up. Vane is taken away beside him.",
+       {
+        "say": [
+         "end.t1",
+         "end.t2"
+        ]
+       },
+       {
+        "say": [
+         "ep.t.ellis",
+         "ep.t.ruth"
+        ]
+       }
+      ],
+      "win": {
+       "title": "The Name Stays Clean",
+       "text": "Ellis serves the old sentence and Vane goes to prison with him. The Yard, the stables and the foundry stay with the Shelbys.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Burn the ledger and let Vane walk free",
+      "fx": "sepia",
+      "cinematic": [
+       "The Legacy Ledger curls to ash in the grate. Vane slips out into the rain, and nobody owns the Shelbys any more.",
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       {
+        "say": [
+         "ep.b.ellis",
+         "ep.b.ruth"
+        ]
+       }
+      ],
+      "win": {
+       "title": "Free, With Nothing",
+       "text": "The ledger is ash and Vane walks. The family is free and starts again from nothing, as Abel once did.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Legacy Is Yours",
+   "text": "The Shelby Legacy survives the night.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Midnight Strikes",
+   "text": "The clock tower rings twelve. Vane takes the Yard, the stables and the foundry, and the Shelbys are left in the rain.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "Vane's Men Close In",
+   "text": "The lamps go out in the counting house. The Legacy stays hidden for good.",
+   "button": "Try Again",
+   "fx": "blood"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "ellis_calm",
+   "ellis_cheerful",
+   "ellis_determined",
+   "ellis_worried",
+   "ruth_calm",
+   "ruth_cheerful",
+   "ruth_determined",
+   "ruth_worried",
+   "vane_calm",
+   "vane_worried",
+   "vane_determined",
+   "maud_calm",
+   "maud_worried",
+   "pip_calm",
+   "pip_worried",
+   "abel_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "razor_cap",
+   "cabinet_key",
+   "betting_slip",
+   "horseshoe",
+   "oil_can",
+   "mooring_hook",
+   "spanner",
+   "leather_glove",
+   "fire_tongs",
+   "silver_cane",
+   "ledger_scrap",
+   "matchbook",
+   "decanter_stopper"
+  ],
+  "sizes": {},
+  "sheets": {
+   "ellis_busts.png": "ellis_calm ellis_cheerful ellis_determined ellis_worried",
+   "ruth_busts.png": "ruth_calm ruth_cheerful ruth_determined ruth_worried",
+   "vane_busts.png": "vane_calm vane_worried vane_determined",
+   "cast_busts.png": "maud_calm maud_worried pip_calm pip_worried abel_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "razor_cap cabinet_key betting_slip horseshoe",
+   "items2.png": "oil_can mooring_hook spanner leather_glove",
+   "items3.png": "fire_tongs silver_cane ledger_scrap",
+   "items4.png": "matchbook decanter_stopper"
+  }
+ },
+ "glyphs": {
+  "Horseshoe": "<path d=\"M13 40V24a11 11 0 0 1 22 0v16\"/><circle cx=\"13\" cy=\"33\" r=\"1.5\"/><circle cx=\"35\" cy=\"33\" r=\"1.5\"/><circle cx=\"14\" cy=\"25\" r=\"1.5\"/><circle cx=\"34\" cy=\"25\" r=\"1.5\"/>",
+  "Razor": "<path d=\"M7 29L34 13l5 7L13 36z\"/><path d=\"M13 36l-5 5M22 26l4-2M28 22l4-2\"/>",
+  "Clover": "<circle cx=\"18\" cy=\"18\" r=\"7\"/><circle cx=\"30\" cy=\"18\" r=\"7\"/><circle cx=\"18\" cy=\"30\" r=\"7\"/><circle cx=\"30\" cy=\"30\" r=\"7\"/><path d=\"M24 30l6 14\"/>",
+  "Watch": "<circle cx=\"24\" cy=\"29\" r=\"13\"/><path d=\"M24 21v8l6 4M24 16V9M20 9h8\"/>",
+  "Cap": "<path d=\"M6 31c2-12 12-17 22-15 8 2 14 8 14 15z\"/><path d=\"M6 31h36M6 31c-2 5 4 7 10 7h26\"/>",
+  "Bottle": "<path d=\"M20 6h8v10l5 8v19H15V24l5-8z\"/><path d=\"M15 31h18\"/>"
+ }
+}

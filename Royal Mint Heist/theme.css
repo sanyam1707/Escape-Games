@@ -1,0 +1,52 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#14100f; --bg2:#1f1816; --bg3:#2f2422;
+  --gold:#e0434d; --gold2:#ffb9b3;                  /* heist red accent + light accent */
+  --edge:#6b2b2f; --edge2:#a8454c; --edge3:#4a2427;
+  --mute:#7d6a66; --sand:#c9b3ad; --papyrus:#f4ece9;
+  --turq:#6aa0d8; --accent:#e0434d;                 /* monitor blue secondary */
+  --bad2:#ffb0a8; --good2:#bff4d8; --fx1:#ffb9b3; --fx2:#c9b3ad;
+  --head:Cinzel,Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: float minimal (Eternal Timeline / 13 Forgotten Keys). No bar, thin outlined chips floating over the picture; the scene stays bright. Good for: detective, mystery, modern interiors, photoreal panoramas. */
+:root{--r-btn:10px;--r-pill:10px;--r-timer:10px;--btn-bg:rgba(8,10,14,.5);--btn-bd:1px solid color-mix(in srgb,var(--gold) 70%,transparent);--btn-sh:none;--bar-bg:none;--bar-bd:0}
+#bar{box-shadow:none}
+.pill,#timer{font-weight:500;letter-spacing:.08em}
+#timer{font-size:22px}
+
+/* TAPS: thin rings (Enigma Protocol). Small thin ring, no fill, soft glow; a double ring for puzzles. Quiet and unobtrusive. Good for: mystery, realistic or dark rooms. */
+.hs>i{transform:scale(var(--s,1))}
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:26px;height:26px;left:-13px;top:-13px;border:1.5px solid var(--gold2);background:none;border-radius:50%;box-shadow:0 0 8px color-mix(in srgb,var(--gold) 55%,transparent);opacity:.9;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico{display:none}
+.hs.inspect>i{border-style:dashed}.hs.use>i{border-color:var(--turq)}
+.hs.panel>i{background:none;border:2px double var(--gold2);border-radius:50%;transform:scale(var(--s,1));width:34px;height:34px;left:-17px;top:-17px;color:transparent}.hs.panel>i .ico{display:none}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:44px;height:44px;left:-22px;top:-22px}
+
+/* DLG: GLASS BOX, CENTRED NAME (Kingdom Beyond the Door / Eternal Timeline). Frosted glass box; the name is a small pill centred on the top edge; Skip is a quiet text button in the bottom-right corner. Good for: magic, dreams, modern, bright or photoreal panoramas. */
+#dlg{background:color-mix(in srgb,var(--bg) 62%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-bottom:30px!important}
+#dName{left:50%;transform:translateX(-50%);top:-14px;white-space:nowrap}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:24px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--sand);font:600 12px var(--head)}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left}
+
+/* BOOK: GLASS LOG (Eternal Timeline / Paradox Academy). A frosted glass panel; transparent tabs with an outline when active; entries are rows with a framed icon chip and a thin accent edge. Good for: sci-fi, time travel, academy, modern, bright panoramas. */
+.book{background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--edge2);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.tabs{border-bottom:1px solid var(--edge3);gap:4px}.tab{background:none;border:1px solid transparent;border-radius:999px;color:var(--sand);text-transform:uppercase;letter-spacing:.1em;font-size:12px;padding:8px 14px}.tab.on{background:color-mix(in srgb,var(--gold) 16%,transparent);border-color:var(--gold);color:var(--gold2);box-shadow:none}
+.irow,.truth,.note{background:color-mix(in srgb,var(--bg) 50%,transparent);border:1px solid var(--edge3);border-left:3px solid var(--gold);border-radius:12px}.irow .itemico{width:54px;height:54px;padding:5px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--edge3)}
+
+/* ==/PRESETS== */
+
+/* title button: a thin red-outlined glass pill instead of the solid slab */
+.scr.title .btn{min-height:54px;padding:12px 34px 12px 30px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(10,6,6,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--papyrus);font:600 17px var(--head);letter-spacing:.28em;text-transform:uppercase;box-shadow:0 0 22px color-mix(in srgb,var(--gold) 45%,transparent),inset 0 0 14px color-mix(in srgb,var(--gold) 22%,transparent);display:inline-flex;align-items:center;gap:14px}
+.scr.title .btn::before{content:"";width:0;height:0;border-left:11px solid var(--gold);border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 6px var(--gold))}
+.scr.title .btn:active{background:color-mix(in srgb,var(--gold) 30%,rgba(10,6,6,.6))}

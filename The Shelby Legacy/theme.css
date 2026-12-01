@@ -1,0 +1,77 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#180f0a; --bg2:#251910; --bg3:#3a281a;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e6858; --sand:#c3b5a2; --papyrus:#f3eee8;/* muted / secondary text / main text */
+  --turq:#4d97cb; --accent:#4d97cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#c3b5a2;
+  --head:"Playfair Display Sc",Georgia,serif; --body:"Lora",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: TITLE + DOCK (Legacy of Olympus / Hallowmere). The goal is a title block top-left, score and clock joined in one box top-right, and a capsule dock of three round bronze buttons with labels under them at the bottom. Good for: myth, temples, haunted halls, academies. */
+:root{--dock:104px;--r-btn:50%;--r-pill:6px;--r-timer:6px;--btn:56px;--icon-pad:10px;--btn-bg:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--edge2) 85%,#fff 18%),var(--edge3) 70%,var(--bg2));--btn-bd:3px solid var(--gold);--btn-sh:inset 0 2px 3px rgba(255,255,255,.3),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.6);--bar-bg:none;--bar-bd:0}
+#hud{display:grid;grid-template-columns:1fr auto auto;align-items:start;gap:6px 0;padding:8px 8px 0}
+#bar{display:contents}
+#objective{grid-column:1;grid-row:1;justify-self:stretch;margin:0 8px 0 0;width:auto;max-width:none;text-align:left;border:0;border-left:3px solid var(--gold);border-radius:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 85%,transparent),transparent);padding:4px 10px;font-size:14px;font-weight:600}
+#score{grid-column:2;grid-row:1;height:50px;flex-direction:column;justify-content:center;gap:0;border-radius:6px 0 0 6px;border-right:0;padding:0 12px}
+#score .ico,#score .hudico{display:none}
+#score::before{content:attr(title);font:600 9px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+#timer{grid-column:3;grid-row:1;height:50px;display:flex;align-items:center;border-radius:0 6px 6px 0;padding:0 12px;font-size:22px}
+#strip{grid-column:1/-1;grid-row:2;margin:0 auto}
+#holdchip{grid-column:1/-1}
+#btns{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);gap:22px;padding:8px 18px 8px;border-radius:999px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75));border:2px solid var(--edge2);z-index:46}
+.ibtn::after{content:attr(aria-label);position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);font:600 10px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--sand);white-space:nowrap}
+@media(max-height:480px){:root{--dock:0px}#btns{left:auto;right:8px;bottom:auto;top:62px;transform:none;flex-direction:column;padding:6px;border-radius:30px;gap:10px}.ibtn::after{display:none}}
+
+/* TAPS: stone badges (Throne of the Seven Kingdoms). A small round medallion with a double rim and a pictogram. Good for: courts, heraldry, kingdoms, board-game feel. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bg3) 85%,#fff 14%),var(--bg));border:3px double var(--gold);color:var(--gold2);box-shadow:0 2px 6px rgba(0,0,0,.7);opacity:.95}
+.hs .ico{width:14px;height:14px}
+.hs.inspect>i{border-style:solid}.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs.panel>i{width:36px;height:36px;left:-18px;top:-18px;border-radius:50%;transform:scale(var(--s,1));background:radial-gradient(circle at 35% 30%,var(--gold2),var(--edge2));border:3px solid var(--gold);color:var(--bg)}.hs.panel>i .ico{transform:none}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: NAME TAB + SKIP CHIP (Legacy of Olympus / Twisted Wonderland). The name sits on a dark square tab on the top edge of the box; Skip is a small square chip floating above the top-right corner; the "tap" hint pulses bottom-left. Good for: myth, storybook, parchment looks. */
+#dName{left:calc(var(--bw) + 10px);top:-27px;padding:4px 16px 3px;border-radius:4px 4px 0 0;background:var(--bg);color:var(--gold2);border:2px solid var(--gold);border-bottom:0;font:700 13px var(--head);letter-spacing:.14em;box-shadow:none}
+#dSkip{top:-38px;right:6px;min-height:30px;padding:2px 14px;border-radius:4px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--gold);color:var(--gold2);font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase}
+#dTap{text-align:left;animation:pulse 1.6s infinite}
+
+/* BOOK: PAPER LEDGER (Cursed Hunter / Legacy of Olympus / Hollowmere). A light paper page with dark ink inside a double frame; tabs are dark leather tabs whose active one turns into the paper; notes have a coloured left edge. Good for: detective, gothic, myth, history. */
+.book{background:linear-gradient(180deg,color-mix(in srgb,var(--papyrus) 88%,var(--sand)),color-mix(in srgb,var(--papyrus) 70%,var(--sand)));color:var(--bg);border:3px solid var(--bg);outline:1px solid var(--gold);outline-offset:-8px;border-radius:6px}
+.tabs{background:var(--bg);border-bottom:0;padding-bottom:0}.tab{background:var(--bg3);color:var(--sand);border-color:var(--edge)}.tab.on{background:color-mix(in srgb,var(--papyrus) 88%,var(--sand));color:var(--bg);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.35);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);box-shadow:none}.book .irow{border-left:5px solid var(--turq)}.book .note,.book .truth{border-left:5px solid var(--gold)}
+.book .irow h4,.book .irow p,.book .truth span,.book .note{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 80%,var(--bg))}.book .prow{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}.book .prow b{color:var(--bg)}.book .empty{color:var(--bg)}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Playfair Display Sc";font-weight:400;font-style:normal;src:url(assets/fonts/playfair-display-sc-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Playfair Display Sc";font-weight:700;font-style:normal;src:url(assets/fonts/playfair-display-sc-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:400;font-style:normal;src:url(assets/fonts/lora-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:700;font-style:normal;src:url(assets/fonts/lora-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:400;font-style:italic;src:url(assets/fonts/lora-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+.stagebar{flex-wrap:wrap;justify-content:center;overflow:visible}
+
+/* --- fixes after first playtest --- */
+/* title: text and button sit in a dark strip at the bottom so the heroes' faces stay clear */
+.scr.title{justify-content:flex-end;padding-bottom:calc(26px + env(safe-area-inset-bottom));gap:6px}
+.scr.title::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(8,5,3,.9) 45%);pointer-events:none}
+.scr.title>*{position:relative;z-index:1}
+.scr.title h1{font-size:clamp(26px,min(7.5vw,9vh),46px);letter-spacing:.1em;text-transform:uppercase}
+.scr.title .tag{font-size:clamp(13px,3.6vw,17px);margin:0 0 12px;max-width:34ch}
+.scr.title .btn{padding:10px 34px;font-size:17px}
+/* HUD dock rises above the dialogue box so it never covers the bust, name tab or Skip */
+body.dlg-open #btns{bottom:calc(204px + env(safe-area-inset-bottom))}
+/* book: the close button sits inside the frame, level with the tabs */
+.book .xbtn{top:7px;right:12px;width:38px;height:38px}
+.book .tabs{padding-right:60px}

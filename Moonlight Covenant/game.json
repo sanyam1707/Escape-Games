@@ -1,0 +1,1615 @@
+{
+ "id": "moonlightcovenant",
+ "title": "Moonlight Covenant",
+ "tagline": "Four shards. One blood moon. One chance to keep the peace.",
+ "modules": [
+  "choice",
+  "venn",
+  "freeze",
+  "sweep",
+  "rose",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "glow",
+  "toast": "ribbon",
+  "banner": "plaque"
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Moonshards",
+  "hint": "Hint",
+  "casebook": "Journal",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Moon lore",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No moon lore yet. Finish a room to learn some.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New moon lore in the journal",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Pinehollow Cove, one blood-moon night",
+  "heading": "Moonlight Covenant",
+  "paras": [
+   "You are Nova Reyes and Kai Hollis. For a hundred years the Pale Court and the Ashen Pack have kept the peace, sealed by the Moonstone Seal.",
+   "Tonight the blood moon rises, and Lucian Vale is stealing the four shards to break the treaty and start a war.",
+   "Find the shards and renew the Covenant before five minutes of moonrise run out."
+  ],
+  "layout": "split",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the glowing lights to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues you find are kept in your journal. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Moonshards.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Moonshards. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "nova": {
+   "name": "Nova Reyes",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#8FD0A8",
+   "initial": "N"
+  },
+  "kai": {
+   "name": "Kai Hollis",
+   "pitch": 0.85,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#E0A060",
+   "initial": "K"
+  },
+  "lucian": {
+   "name": "Lucian Vale",
+   "pitch": 0.75,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#D8506A",
+   "initial": "L"
+  },
+  "sera": {
+   "name": "Seraphine Cole",
+   "pitch": 1.0,
+   "rate": 0.95,
+   "gender": "f",
+   "color": "#B8B0E0",
+   "initial": "S"
+  },
+  "bran": {
+   "name": "Brannoch Gray",
+   "pitch": 0.6,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#9DB4C8",
+   "initial": "B"
+  },
+  "elena": {
+   "name": "Elena Reyes (tape)",
+   "pitch": 1.0,
+   "rate": 0.92,
+   "gender": "f",
+   "color": "#E8C8A0",
+   "initial": "E"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#9AA8D0",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "nova",
+   "text": "Tonight the blood moon rises, Kai. If the Covenant breaks, Pinehollow burns.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_0_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "kai",
+   "text": "Then we find all four Moonstone shards before Lucian does. Stay close.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_1_open_2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "lucian",
+   "text": "Run along, little mortals. The moon waits for no one, and neither do I.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_2_open_3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "nova",
+   "text": "Something here still needs a closer look. Try the glowing lights.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_3_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "lucian",
+   "text": "Dear Nova, the first shard will be mine by morning. Do read slowly.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_4_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "kai",
+   "text": "He left a note. Fine. This archive knows both our peoples. Let us read.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_5_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.find.key",
+   "speaker": "nova",
+   "text": "A brass case key, tagged with a wolf and a moon. Useful.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_6_r1_find_key.mp3"
+  },
+  {
+   "id": "r1.find.page",
+   "speaker": "kai",
+   "text": "A torn treaty page. Both peoples signed it, and somebody ripped it out.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_7_r1_find_page.mp3"
+  },
+  {
+   "id": "r1.find.chain",
+   "speaker": "nova",
+   "text": "A silver chain, just like my pendant. Mom must have worked here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_8_r1_find_chain.mp3"
+  },
+  {
+   "id": "r1.l.ledger",
+   "speaker": "kai",
+   "text": "The Pack ledger. Our traits, written by someone who watched us closely.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_9_r1_l_ledger.mp3"
+  },
+  {
+   "id": "r1.l.note",
+   "speaker": "sera",
+   "text": "That is my note. The Court, written plainly, for any fair reader.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_10_r1_l_note.mp3"
+  },
+  {
+   "id": "r1.i.tape",
+   "speaker": "elena",
+   "text": "Nova, if you hear this, trust the shards, not the smiles. Love, Mom.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_11_r1_i_tape.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "kai",
+   "text": "Pale, wolf, or both. The treaty was always about what we share.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_12_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "sera",
+   "text": "Well sorted. The first shard answers to fairness. Take it, and hurry.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_13_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "nova",
+   "text": "Mom hid a tape here. She knew about Lucian. We follow the shards.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_14_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "sera",
+   "text": "Some traits belong to one people. Shared ones sit where the rings overlap.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_15_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "kai",
+   "text": "One of those belongs to the other people. Read the notes again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_16_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "lucian",
+   "text": "Mixing up your own peoples? How very human of you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_17_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "lucian",
+   "text": "Wolves guard the ridge tonight, Nova. Do try not to get eaten.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_18_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "bran",
+   "text": "Ashen Pack land. One more step and my sentries will hear you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_19_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "kai",
+   "text": "Brannoch, it is me. Hear us out. The shards keep us all alive.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_20_r2_enter_3.mp3"
+  },
+  {
+   "id": "r2.find.tooth",
+   "speaker": "kai",
+   "text": "My grandfather's wolf-tooth charm. It tells the sentries we are pack kin.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_21_r2_find_tooth.mp3"
+  },
+  {
+   "id": "r2.find.lantern",
+   "speaker": "nova",
+   "text": "A trail lantern, still warm. Someone passed here only minutes ago.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_22_r2_find_lantern.mp3"
+  },
+  {
+   "id": "r2.find.satchel",
+   "speaker": "kai",
+   "text": "A fern-wrapped satchel of pack rations. Brannoch's, I think. He will notice.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_23_r2_find_satchel.mp3"
+  },
+  {
+   "id": "r2.l.claws",
+   "speaker": "kai",
+   "text": "Claw marks in a rhythm. Long, long, short. The sentries' howl code.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_24_r2_l_claws.mp3"
+  },
+  {
+   "id": "r2.l.stone",
+   "speaker": "bran",
+   "text": "My boundary stone. Move while they howl. Freeze when they listen.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_25_r2_l_stone.mp3"
+  },
+  {
+   "id": "r2.i.cuff",
+   "speaker": "nova",
+   "text": "A silver cufflink stamped with a V. Lucian walked right through here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_26_r2_i_cuff.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "nova",
+   "text": "We crossed the ridge, and not a single howl caught us.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_27_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "bran",
+   "text": "Not bad for a pair of pups. Shard two is yours. Do not make me regret it.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_28_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "kai",
+   "text": "Brannoch is stubborn, but the Pack will stand with us if the Court breaks the pact.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_29_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "kai",
+   "text": "Hold to run while they howl. Let go the moment the howl fades.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_30_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "bran",
+   "text": "Heard you from here. Back to the start, and quieter this time.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_31_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "kai",
+   "text": "Watch the howl bar. Let go before it ends.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_32_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "lucian",
+   "text": "Do look up, Nova. Your mother stared at this very moon.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_33_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "sera",
+   "text": "The dome is stuck shut. Find the crank, then light the Court's constellation.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_34_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "nova",
+   "text": "He knew my mother. Kai, whatever the moon shows us, we read it together.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_35_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.find.mirror",
+   "speaker": "nova",
+   "text": "A silver mirror shard. Moonlight bounces off it like a lantern beam.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_36_r3_find_mirror.mp3"
+  },
+  {
+   "id": "r3.find.chart",
+   "speaker": "kai",
+   "text": "A star chart. The brightest stars are drawn the biggest. Handy.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_37_r3_find_chart.mp3"
+  },
+  {
+   "id": "r3.find.crank",
+   "speaker": "nova",
+   "text": "A rusted dome crank. It might fit the winch beside the chain.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_38_r3_find_crank.mp3"
+  },
+  {
+   "id": "r3.u.winch",
+   "speaker": "kai",
+   "text": "The winch groans, and the roof peels open to the moon.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_39_r3_u_winch.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "sera",
+   "text": "The stargazer's log. Join the stars from the brightest to the faintest.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_40_r3_l_log.mp3"
+  },
+  {
+   "id": "r3.l.window",
+   "speaker": "elena",
+   "text": "I painted these moon windows myself, Nova. Follow the stars in order.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_41_r3_l_window.mp3"
+  },
+  {
+   "id": "r3.i.letter",
+   "speaker": "elena",
+   "text": "Nova, the fourth shard is not what Lucian thinks it is. Look under the altar.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_42_r3_i_letter.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "kai",
+   "text": "Seven stars, brightest to faintest. The third shard is ours.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_43_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "lucian",
+   "text": "Charming. One door left, Nova, and then you will be late for my party.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_44_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "nova",
+   "text": "Mom painted these windows. She was a friend to both Court and Pack.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_45_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "sera",
+   "text": "Sweep the moonbeam until every star glows. Then tap them, biggest first.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_46_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "kai",
+   "text": "That is not the next brightest. The lines faded. Start the chain again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_47_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "sera",
+   "text": "The biggest star first, then smaller and smaller. Patience.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_48_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "lucian",
+   "text": "Welcome to my hall, Nova. Admire the moon. It is your last.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_49_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "bran",
+   "text": "Court tricks. We take that Seal back together this time, kid.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_50_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "nova",
+   "text": "Four shards, one altar, one choice. Kai, we do this for Pinehollow.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_51_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.find.card",
+   "speaker": "nova",
+   "text": "A Court invitation, signed in red. Lucian planned this night for weeks.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_52_r4_find_card.mp3"
+  },
+  {
+   "id": "r4.find.clasp",
+   "speaker": "kai",
+   "text": "A wolf-pelt cloak clasp, Pack-made. Somebody inside the Pack helped him.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_53_r4_find_clasp.mp3"
+  },
+  {
+   "id": "r4.find.snuffer",
+   "speaker": "nova",
+   "text": "A candle snuffer shaped like a crescent moon. Fitting, in this hall.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_54_r4_find_snuffer.mp3"
+  },
+  {
+   "id": "r4.find.locket",
+   "speaker": "kai",
+   "text": "An ash locket with two tiny portraits, one wolf, one vampire. Strange.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_55_r4_find_locket.mp3"
+  },
+  {
+   "id": "r4.l.oath",
+   "speaker": "sera",
+   "text": "The old oath, word for word. The shards only bind those who mean it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_56_r4_l_oath.mp3"
+  },
+  {
+   "id": "r4.l.plan",
+   "speaker": "kai",
+   "text": "Lucian's plan: break the Seal, blame the Pack, and rule the Court alone.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_57_r4_l_plan.mp3"
+  },
+  {
+   "id": "r4.i.seal",
+   "speaker": "elena",
+   "text": "The founders carved one last mark under the altar. That is where my promise lives.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_58_r4_i_seal.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "nova",
+   "text": "The Seal is whole. The Covenant lives again, Kai.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_59_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "lucian",
+   "text": "Impressive. But a promise is only as strong as the ones who keep it.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_60_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "kai",
+   "text": "Lucian ran, but the Seal is whole. Now Pinehollow decides how to keep the peace.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_61_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "sera",
+   "text": "Bearings first, from the oath scroll. Then the clause that binds both peoples.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_62_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "bran",
+   "text": "That is not set right. Check your journal, kid.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_63_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "lucian",
+   "text": "Careful, darling. The moon does not wait for slow hands.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_64_r4_wrong_2.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "nova",
+   "text": "The Seal is whole, Kai. For one night, nobody has to choose a side.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_65_end_1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "kai",
+   "text": "Then we choose together, the way we meant to from the start.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_66_end_2.mp3"
+  },
+  {
+   "id": "end.l",
+   "speaker": "lucian",
+   "text": "Keep your peace, Nova. The night is not finished with you yet.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_67_end_l.mp3"
+  },
+  {
+   "id": "end.gold",
+   "speaker": "elena",
+   "text": "I knew you would find the mark, my brave girl. The founders trust you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_68_end_gold.mp3"
+  },
+  {
+   "id": "end.a1",
+   "speaker": "nova",
+   "text": "We renew it exactly as written. Two peoples, one peace, kept safe.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_69_end_a1.mp3"
+  },
+  {
+   "id": "end.a2",
+   "speaker": "kai",
+   "text": "Safe and apart. It is not what I hoped, but it holds.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_70_end_a2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "nova",
+   "text": "We rewrite it. One pact, one town, and no more walls between us.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_71_end_b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "kai",
+   "text": "Risky. Brannoch will growl for a year. But it is the brave choice.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_72_end_b2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "lucian",
+   "text": "One shard left, Nova. A fifth, that nobody ever told you about.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_73_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "key": {
+   "name": "Brass Case Key",
+   "material": "Brass",
+   "text": "A brass key tagged with a wolf and a moon. It opens the old display case.",
+   "icon": "box"
+  },
+  "page": {
+   "name": "Torn Treaty Page",
+   "material": "Paper",
+   "text": "A page torn from the first Covenant. Both peoples signed at the bottom.",
+   "icon": "box"
+  },
+  "chain": {
+   "name": "Silver Chain",
+   "material": "Silver",
+   "text": "A fine silver chain, like the pendant Nova wears. Someone left it behind.",
+   "icon": "box"
+  },
+  "tooth": {
+   "name": "Wolf-Tooth Charm",
+   "material": "Bone",
+   "text": "A charm kept by pack kin. The sentries know it on sight.",
+   "icon": "box"
+  },
+  "lantern": {
+   "name": "Trail Lantern",
+   "material": "Tin",
+   "text": "A trail lantern, still warm. Someone walked this path moments ago.",
+   "icon": "box"
+  },
+  "satchel": {
+   "name": "Fern Satchel",
+   "material": "Cloth",
+   "text": "A fern-wrapped satchel of rations, marked with Brannoch's sign.",
+   "icon": "box"
+  },
+  "mirror": {
+   "name": "Silver Mirror Shard",
+   "material": "Silver",
+   "text": "A shard of mirror that throws moonlight like a lantern beam.",
+   "icon": "box"
+  },
+  "chart": {
+   "name": "Star Chart",
+   "material": "Parchment",
+   "text": "A star chart. The biggest dots are the brightest stars.",
+   "icon": "box"
+  },
+  "crank": {
+   "name": "Dome Crank",
+   "material": "Iron",
+   "text": "A rusted crank that fits the dome winch. It can open the roof.",
+   "icon": "box",
+   "usable": true
+  },
+  "card": {
+   "name": "Court Invitation",
+   "material": "Card",
+   "text": "A Court invitation signed in red ink. Lucian planned the whole night.",
+   "icon": "box"
+  },
+  "clasp": {
+   "name": "Pelt Clasp",
+   "material": "Bronze",
+   "text": "A Pack-made clasp from a wolf-pelt cloak. A friend of Lucian owns it.",
+   "icon": "box"
+  },
+  "snuffer": {
+   "name": "Moon Snuffer",
+   "material": "Brass",
+   "text": "A crescent-moon candle snuffer. Court halls keep them everywhere.",
+   "icon": "box"
+  },
+  "locket": {
+   "name": "Ash Locket",
+   "material": "Silver",
+   "text": "A locket with two tiny portraits: a wolf and a vampire, side by side.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Covenant treats the Pale Court and the Ashen Pack as equals, and they share more than either admits.",
+  "The Pack's sentries guard the ridge, yet Lucian crossed it unseen. Someone inside helped him.",
+  "Elena Reyes painted the moon windows and hid a secret of the founders in the stars.",
+  "The Moonstone Seal binds only those who swear for both peoples."
+ ],
+ "puzzles": {
+  "r1": {
+   "rings": true,
+   "help": "Two peoples, two rings. Traits that both share go where the rings overlap. Tap a trait, then tap its place.",
+   "confirm": "Check the clauses",
+   "zones": [
+    {
+     "id": "pale",
+     "label": "Pale Court"
+    },
+    {
+     "id": "both",
+     "label": "Both"
+    },
+    {
+     "id": "wolf",
+     "label": "Ashen Pack"
+    }
+   ],
+   "tokens": [
+    {
+     "id": "moon",
+     "label": "Changes in moonlight",
+     "zone": "wolf"
+    },
+    {
+     "id": "fast",
+     "label": "Swift and strong",
+     "zone": "both"
+    },
+    {
+     "id": "sun",
+     "label": "Burns in sunlight",
+     "zone": "pale"
+    },
+    {
+     "id": "warm",
+     "label": "Warm-blooded",
+     "zone": "wolf"
+    },
+    {
+     "id": "oath",
+     "label": "Sworn to the Covenant",
+     "zone": "both"
+    },
+    {
+     "id": "sleep",
+     "label": "Never needs sleep",
+     "zone": "pale"
+    }
+   ],
+   "wrongText": "One trait sits in the wrong ring. Check the ledger and the Court note."
+  },
+  "r2": {
+   "help": "Hold the button to run. Let go the moment the howl fades. Reach the far stone.",
+   "skin": "wolf",
+   "length": 100,
+   "speed": 22,
+   "warn": 800,
+   "grace": 220,
+   "pattern": [
+    {
+     "go": 3200,
+     "stop": 2000
+    },
+    {
+     "go": 2600,
+     "stop": 2200
+    },
+    {
+     "go": 2000,
+     "stop": 2000
+    }
+   ],
+   "labels": {
+    "go": "The pack howls. Run!",
+    "warn": "The howl is fading...",
+    "stop": "FREEZE! The sentries listen.",
+    "caught": "They heard you. Back to the start.",
+    "hold": "Hold to run",
+    "ok": "You crossed the ridge!"
+   }
+  },
+  "r3": {
+   "help": "Drag the moonbeam across the dome to light every star.",
+   "joinHelp": "All seven stars are lit. Join them from the brightest to the faintest.",
+   "radius": 16,
+   "stars": [
+    {
+     "x": 14,
+     "y": 14,
+     "s": 2.6
+    },
+    {
+     "x": 30,
+     "y": 40,
+     "s": 1.5
+    },
+    {
+     "x": 44,
+     "y": 16,
+     "s": 4.7
+    },
+    {
+     "x": 60,
+     "y": 44,
+     "s": 1.0
+    },
+    {
+     "x": 70,
+     "y": 15,
+     "s": 3.9
+    },
+    {
+     "x": 86,
+     "y": 34,
+     "s": 2.0
+    },
+    {
+     "x": 50,
+     "y": 30,
+     "s": 3.2
+    }
+   ]
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "rose",
+     "title": "Set the shards",
+     "help": "Place the four shards as the oath scroll says, in order. Look in your journal.",
+     "answer": [
+      "East",
+      "South",
+      "West",
+      "North"
+     ],
+     "wrongText": "The shards do not glow. Read the oath scroll again."
+    },
+    {
+     "panel": "choice",
+     "title": "Speak the oath",
+     "help": "Choose the oath clause that binds both peoples.",
+     "options": [
+      {
+       "label": "Power to the strongest"
+      },
+      {
+       "label": "Peace through fear"
+      },
+      {
+       "label": "One promise for both peoples"
+      },
+      {
+       "label": "Silence for the Court"
+      }
+     ],
+     "answer": 2,
+     "cols": 2,
+     "wrong": {
+      "0": "The Seal binds those who swear for both peoples, not the strongest.",
+      "1": "Fear cracks the Seal. The scroll speaks of promises.",
+      "3": "The Court alone cannot hold the Seal. Both must swear."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Pinehollow Archive",
+   "accent": "#C98B4A",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Sort the treaty clauses on the reading table.",
+   "objectiveReady": "The first shard is yours. Take the way out.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The first shard glows. The archive door unlocks."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Case key",
+     "yaw": -46.1,
+     "pitch": 1.8,
+     "item": "key",
+     "line": "r1.find.key"
+    },
+    {
+     "id": "r1.f.page",
+     "kind": "FIND",
+     "label": "Torn page",
+     "yaw": 83.2,
+     "pitch": 0.0,
+     "item": "page",
+     "line": "r1.find.page"
+    },
+    {
+     "id": "r1.f.chain",
+     "kind": "FIND",
+     "label": "Silver chain",
+     "yaw": 56.2,
+     "pitch": -32.6,
+     "item": "chain",
+     "line": "r1.find.chain"
+    },
+    {
+     "id": "r1.l.ledger",
+     "kind": "LEARN",
+     "label": "Pack ledger",
+     "yaw": -101.2,
+     "pitch": 0.0,
+     "title": "The Ashen Pack ledger",
+     "text": "Ashen Pack: warm-blooded, they change in moonlight. Swift and strong, and sworn to the Covenant.",
+     "line": "r1.l.ledger"
+    },
+    {
+     "id": "r1.l.note",
+     "kind": "LEARN",
+     "label": "Court note",
+     "yaw": 29.3,
+     "pitch": 15.8,
+     "title": "Seraphine's note on the Pale Court",
+     "text": "Pale Court: they burn in sunlight and never need sleep. Swift and strong, and sworn to the Covenant.",
+     "line": "r1.l.note"
+    },
+    {
+     "id": "r1.i.tape",
+     "kind": "INSPECT",
+     "label": "Old tape recorder",
+     "yaw": -22.5,
+     "pitch": 3.4,
+     "title": "Elena's tape",
+     "views": [
+      "<div class=\"insp\">A small tape recorder under the lamp, labelled N.R. in a familiar hand.</div>",
+      "<div class=\"insp\">You press play. A warm voice speaks softly: \"Nova, if you hear this, trust the shards, not the smiles.\"</div>"
+     ],
+     "secret": "Elena Reyes recorded a warning for Nova.",
+     "line": "r1.i.tape"
+    },
+    {
+     "id": "r1.p",
+     "kind": "PANEL",
+     "label": "Treaty table",
+     "yaw": 11.2,
+     "pitch": -18.0,
+     "panel": "venn",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.key",
+      "r1.f.page",
+      "r1.f.chain",
+      "r1.l.ledger",
+      "r1.l.note",
+      "r1.i.tape"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -162.0,
+    "pitch": 2.2,
+    "label": "Stairs up"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Wolf Ridge",
+   "accent": "#6FA58A",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Slip past the sentries on the ridge.",
+   "objectiveReady": "The second shard is yours. Take the trail.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The second shard glows. The trail opens."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.tooth",
+     "kind": "FIND",
+     "label": "Wolf-tooth charm",
+     "yaw": -90.0,
+     "pitch": -11.2,
+     "item": "tooth",
+     "line": "r2.find.tooth"
+    },
+    {
+     "id": "r2.f.lantern",
+     "kind": "FIND",
+     "label": "Trail lantern",
+     "yaw": -141.8,
+     "pitch": 16.9,
+     "item": "lantern",
+     "line": "r2.find.lantern"
+    },
+    {
+     "id": "r2.f.satchel",
+     "kind": "FIND",
+     "label": "Fern satchel",
+     "yaw": 119.2,
+     "pitch": -54.0,
+     "item": "satchel",
+     "line": "r2.find.satchel"
+    },
+    {
+     "id": "r2.l.claws",
+     "kind": "LEARN",
+     "label": "Claw marks",
+     "yaw": 132.8,
+     "pitch": 22.5,
+     "title": "Claw marks on the pine",
+     "text": "Three deep scratches in a rhythm: long, long, short. The sentries howl while they patrol, then fall silent to listen.",
+     "line": "r2.l.claws"
+    },
+    {
+     "id": "r2.l.stone",
+     "kind": "LEARN",
+     "label": "Boundary stone",
+     "yaw": 95.6,
+     "pitch": -18.0,
+     "title": "Brannoch's boundary stone",
+     "text": "Pack law: when the howl fades the sentries listen. Run while they howl. Freeze the moment it ends.",
+     "line": "r2.l.stone"
+    },
+    {
+     "id": "r2.i.cuff",
+     "kind": "INSPECT",
+     "label": "Shiny glint",
+     "yaw": -141.8,
+     "pitch": -54.0,
+     "title": "A silver cufflink",
+     "views": [
+      "<div class=\"insp\">Something silver glints in the moss beside the rock.</div>",
+      "<div class=\"insp\">A cufflink stamped with a V. Lucian passed this way, and the sentries never howled.</div>"
+     ],
+     "secret": "Lucian crossed the ridge unseen.",
+     "line": "r2.i.cuff"
+    },
+    {
+     "id": "r2.p",
+     "kind": "PANEL",
+     "label": "Standing stones",
+     "yaw": -13.5,
+     "pitch": 0.0,
+     "panel": "freeze",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.tooth",
+      "r2.f.lantern",
+      "r2.f.satchel",
+      "r2.l.claws",
+      "r2.l.stone",
+      "r2.i.cuff"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 51.8,
+    "pitch": 24.8,
+    "label": "Trail ahead"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Moon Observatory",
+   "accent": "#7FA3D8",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Open the dome and read the stars.",
+   "objectiveReady": "The third shard is yours. Take the arch.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The third shard glows. The arch opens."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.mirror",
+     "kind": "FIND",
+     "label": "Mirror shard",
+     "yaw": -123.8,
+     "pitch": -31.5,
+     "item": "mirror",
+     "line": "r3.find.mirror"
+    },
+    {
+     "id": "r3.f.chart",
+     "kind": "FIND",
+     "label": "Star chart",
+     "yaw": -155.2,
+     "pitch": -17.6,
+     "item": "chart",
+     "line": "r3.find.chart"
+    },
+    {
+     "id": "r3.f.crank",
+     "kind": "FIND",
+     "label": "Dome crank",
+     "yaw": -96.8,
+     "pitch": -27.0,
+     "item": "crank",
+     "line": "r3.find.crank"
+    },
+    {
+     "id": "r3.u.winch",
+     "kind": "USE",
+     "label": "Dome winch",
+     "yaw": 68.6,
+     "pitch": -4.5,
+     "needs": "crank",
+     "line": "r3.u.winch"
+    },
+    {
+     "id": "r3.l.log",
+     "kind": "LEARN",
+     "label": "Stargazer log",
+     "yaw": -126.0,
+     "pitch": -9.0,
+     "title": "The stargazer's log",
+     "text": "Court law: the constellation is joined from the brightest star to the faintest. The brightest are drawn biggest on the chart.",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.l.window",
+     "kind": "LEARN",
+     "label": "Moon window",
+     "yaw": -114.8,
+     "pitch": 29.2,
+     "title": "Elena's moon window",
+     "text": "Stained glass of moon and stars, signed E.R. Beneath it: \"Brightest first, faintest last.\"",
+     "line": "r3.l.window"
+    },
+    {
+     "id": "r3.i.letter",
+     "kind": "INSPECT",
+     "label": "Folded letter",
+     "yaw": -157.5,
+     "pitch": -4.5,
+     "title": "Elena's letter",
+     "views": [
+      "<div class=\"insp\">A letter tucked under the old globe, addressed to Nova.</div>",
+      "<div class=\"insp\">\"The fourth shard is not what Lucian thinks. Look under the altar.\"</div>"
+     ],
+     "secret": "Elena hid a message about the altar.",
+     "line": "r3.i.letter"
+    },
+    {
+     "id": "r3.p",
+     "kind": "PANEL",
+     "label": "Star runes",
+     "yaw": 0.0,
+     "pitch": -58.5,
+     "panel": "sweep",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.mirror",
+      "r3.f.chart",
+      "r3.f.crank",
+      "r3.u.winch",
+      "r3.l.log",
+      "r3.l.window",
+      "r3.i.letter"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 135.0,
+    "pitch": 22.5,
+    "label": "Sea arch"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Eclipse Hall",
+   "accent": "#C2384A",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Reforge the Moonstone Seal at the altar.",
+   "objectiveReady": "The Seal is restored. Decide the fate of the Covenant.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.card",
+     "kind": "FIND",
+     "label": "Court invitation",
+     "yaw": 99.0,
+     "pitch": -6.8,
+     "item": "card",
+     "line": "r4.find.card"
+    },
+    {
+     "id": "r4.f.clasp",
+     "kind": "FIND",
+     "label": "Pelt clasp",
+     "yaw": -135.0,
+     "pitch": -18.0,
+     "item": "clasp",
+     "line": "r4.find.clasp"
+    },
+    {
+     "id": "r4.f.snuffer",
+     "kind": "FIND",
+     "label": "Moon snuffer",
+     "yaw": 52.9,
+     "pitch": 4.5,
+     "item": "snuffer",
+     "line": "r4.find.snuffer"
+    },
+    {
+     "id": "r4.f.locket",
+     "kind": "FIND",
+     "label": "Ash locket",
+     "yaw": -101.2,
+     "pitch": -11.2,
+     "item": "locket",
+     "line": "r4.find.locket"
+    },
+    {
+     "id": "r4.l.oath",
+     "kind": "LEARN",
+     "label": "Oath scroll",
+     "yaw": 162.0,
+     "pitch": -6.8,
+     "title": "The founders' oath",
+     "text": "Lay the shards where the moon travels: it rises in the East, rides high in the South, sets in the West. The shard of the cold dark rests last, in the North. The Seal binds only those who swear for both peoples.",
+     "line": "r4.l.oath"
+    },
+    {
+     "id": "r4.l.plan",
+     "kind": "LEARN",
+     "label": "Plan sketch",
+     "yaw": -67.5,
+     "pitch": -7.9,
+     "title": "Lucian's plan",
+     "text": "Break the Seal. Blame the Pack. Rule the Court alone. His new oath binds only the Court.",
+     "line": "r4.l.plan"
+    },
+    {
+     "id": "r4.i.seal",
+     "kind": "INSPECT",
+     "label": "Floor mark",
+     "yaw": 0.0,
+     "pitch": -42.8,
+     "title": "The founders' mark",
+     "views": [
+      "<div class=\"insp\">A faint star is cut into the marble under the altar.</div>",
+      "<div class=\"insp\">Initials: E.R. and a moon. Elena cut her promise here.</div>"
+     ],
+     "secret": "Elena's seal mark is under the altar.",
+     "line": "r4.i.seal"
+    },
+    {
+     "id": "r4.p",
+     "kind": "PANEL",
+     "label": "Moonstone altar",
+     "yaw": -2.2,
+     "pitch": -4.5,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.card",
+      "r4.f.clasp",
+      "r4.f.snuffer",
+      "r4.f.locket",
+      "r4.l.oath",
+      "r4.l.plan",
+      "r4.i.seal"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The four shards slot into the altar. The red moon turns silver, and the Covenant glows across all of Pinehollow.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "say": [
+    "end.l"
+   ]
+  },
+  {
+   "if": {
+    "flag": "r4.i.seal"
+   },
+   "then": [
+    {
+     "say": [
+      "end.gold"
+     ]
+    }
+   ]
+  },
+  {
+   "fx": "split"
+  },
+  {
+   "choose": {
+    "prompt": "The Seal is whole. How will Nova and Kai renew the Covenant?",
+    "options": [
+     {
+      "label": "Renew it as written",
+      "fx": "seal",
+      "cinematic": [
+       "Nova and Kai swear the old oath word for word. The Court and the Pack keep their borders, and the town sleeps safe.",
+       {
+        "say": [
+         "end.a1",
+         "end.a2"
+        ]
+       },
+       "In the treeline a silhouette lifts one more shard to the moon, and smiles.",
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Peace Holds",
+         "text": "The Covenant is renewed as written. Two peoples live apart, and safe, for another hundred years.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Rewrite it as one pact",
+      "fx": "open",
+      "cinematic": [
+       "Nova and Kai write a new oath. One town, one pact, and the old border stones are laid down for good.",
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       "In the treeline a silhouette lifts one more shard to the moon, and smiles.",
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "One Pact",
+         "text": "The Covenant is rewritten. Court and Pack share Pinehollow, and a new age begins, with new risks.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Covenant Lives",
+   "text": "The Seal is whole and the blood moon fades.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Moon Rises",
+   "text": "Five minutes are gone. The blood moon crests, the Seal stays broken, and Lucian smiles in the dark.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "nova_calm",
+   "nova_cheerful",
+   "nova_determined",
+   "nova_worried",
+   "kai_calm",
+   "kai_cheerful",
+   "kai_determined",
+   "kai_worried",
+   "lucian_calm",
+   "lucian_determined",
+   "sera_calm",
+   "bran_calm",
+   "bran_determined",
+   "elena_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "key",
+   "page",
+   "chain",
+   "tooth",
+   "lantern",
+   "satchel",
+   "mirror",
+   "chart",
+   "crank",
+   "card",
+   "clasp",
+   "snuffer",
+   "locket"
+  ],
+  "sheets": {
+   "nova_busts.png": "nova_calm nova_cheerful nova_determined nova_worried",
+   "kai_busts.png": "kai_calm kai_cheerful kai_determined kai_worried",
+   "cast_busts.png": "lucian_calm lucian_determined sera_calm bran_calm bran_determined elena_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "key page chain",
+   "items2.png": "tooth lantern satchel",
+   "items3.png": "mirror chart crank",
+   "items4.png": "card clasp snuffer locket"
+  }
+ }
+}

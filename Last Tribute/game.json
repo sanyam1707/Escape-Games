@@ -1,0 +1,1592 @@
+{
+ "id": "lasttribute",
+ "title": "Last Tribute",
+ "tagline": "Eighteen Tributes. One arena. One lie.",
+ "modules": [
+  "choice",
+  "lab",
+  "venn",
+  "sight"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "slot",
+  "toast": "pill",
+  "banner": "ribbon",
+  "onePuzzle": false,
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Favor",
+  "hint": "Hint",
+  "casebook": "Notebook",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Aurelia, the Pyre arena",
+  "heading": "Last Tribute",
+  "layout": "ornate",
+  "paras": [
+   "You are Iria Vale and Joss Calder, Tributes of Ward 9, thrown into the Reckoning, a TV death game watched by all of Aurelia.",
+   "Director Sable Voss rigs every flood, fire and beast to please the crowd. The only way out is the Dome beneath the Cornucopia.",
+   "Cross the arena and take the broadcast before five minutes run out."
+  ],
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues you find are kept in your notebook. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Favor.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Favor. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "iria": {
+   "name": "Iria Vale",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#E0B060",
+   "initial": "I"
+  },
+  "joss": {
+   "name": "Joss Calder",
+   "pitch": 0.85,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#6FB59A",
+   "initial": "J"
+  },
+  "voss": {
+   "name": "Director Voss",
+   "pitch": 0.7,
+   "rate": 0.88,
+   "gender": "f",
+   "color": "#D8604C",
+   "initial": "V"
+  },
+  "brann": {
+   "name": "Brann Odell",
+   "pitch": 0.6,
+   "rate": 0.92,
+   "gender": "m",
+   "color": "#9DB4C8",
+   "initial": "B"
+  },
+  "lio": {
+   "name": "Lio Fenn",
+   "pitch": 1.4,
+   "rate": 1.15,
+   "gender": "m",
+   "color": "#E88AC0",
+   "initial": "L"
+  },
+  "ashe": {
+   "name": "Ashe Rook",
+   "pitch": 1.0,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#C0C0D0",
+   "initial": "A"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D4A017",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "iria",
+   "text": "Eighteen Tributes, one arena, and all of Aurelia is watching us.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_0_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "joss",
+   "text": "Then we give them a show they never planned. We find the truth.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_1_open_2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "voss",
+   "text": "Welcome to the Reckoning, Tributes. Only one of you leaves. Smile for the cameras.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_2_open_3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "iria",
+   "text": "Look around again. Something here is hiding in plain sight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_3_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "voss",
+   "text": "Training is over, Ward 9. Show me what you can do, or die trying.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_4_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "iria",
+   "text": "Knives, nets and plants. Whatever Voss wants us to learn, we learn it better.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_5_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.find.knife",
+   "speaker": "iria",
+   "text": "A training knife, sharp enough. Small, but it can cut a snare.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_6_r1_find_knife.mp3"
+  },
+  {
+   "id": "r1.find.rope",
+   "speaker": "joss",
+   "text": "Good cord, hidden under a bench. Cord always finds a use.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_7_r1_find_rope.mp3"
+  },
+  {
+   "id": "r1.find.flask",
+   "speaker": "joss",
+   "text": "A water flask. Out there it will be worth more than gold.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_8_r1_find_flask.mp3"
+  },
+  {
+   "id": "r1.l.chart",
+   "speaker": "iria",
+   "text": "The plant chart. Every plant here is marked edible, healing or both.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_9_r1_l_chart.mp3"
+  },
+  {
+   "id": "r1.l.sheet",
+   "speaker": "brann",
+   "text": "My old score sheet. I wrote how I really survived, kids, not what they sold.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_10_r1_l_sheet.mp3"
+  },
+  {
+   "id": "r1.i.bench",
+   "speaker": "iria",
+   "text": "Scratched under the bench: the Games are rigged. We were never meant to win.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_11_r1_i_bench.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "joss",
+   "text": "Edible, healing, both. Those plants will keep us alive out there.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_12_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "brann",
+   "text": "Good. Keep your head down and your water close, kids.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_13_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "iria",
+   "text": "The warning under the bench says Voss rigs the Games. We must reach the Dome.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_14_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "iria",
+   "text": "Some plants only feed, some only heal. The ones that do both go in the middle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_15_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "brann",
+   "text": "That plant is in the wrong ring. Read the chart again, kid.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_16_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "joss",
+   "text": "Slow down. One plant is lying to us.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_17_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "lio",
+   "text": "Our Tributes enter the forest, folks! Mind the traps, and smile for the drone!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_18_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "brann",
+   "text": "Find water by dusk. A real spring, not a puddle the Gamemakers poisoned.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_19_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "joss",
+   "text": "Two towers, two bearings. Where the lines cross, the spring is waiting.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_20_r2_enter_3.mp3"
+  },
+  {
+   "id": "r2.find.tin",
+   "speaker": "brann",
+   "text": "That tin is my sponsor gift. Eat, drink, and stay alive for me.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_21_r2_find_tin.mp3"
+  },
+  {
+   "id": "r2.find.string",
+   "speaker": "joss",
+   "text": "A bow string, still strong. Iria can finally use her bow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_22_r2_find_string.mp3"
+  },
+  {
+   "id": "r2.find.flint",
+   "speaker": "iria",
+   "text": "Flint. We can light a fire without the Gamemakers giving us one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_23_r2_find_flint.mp3"
+  },
+  {
+   "id": "r2.l.scrap",
+   "speaker": "joss",
+   "text": "A dead Tribute's map scrap. He took a bearing from the watchtower.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_24_r2_l_scrap.mp3"
+  },
+  {
+   "id": "r2.l.card",
+   "speaker": "lio",
+   "text": "My cue card! Oh dear. Even the spring is scripted, and this shows a bearing.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_25_r2_l_card.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "iria",
+   "text": "Water. Real, cold water, and no trap on it.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_26_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "voss",
+   "text": "Drink well, Ward 9. The thirsty ones are the ones I enjoy.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_27_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "joss",
+   "text": "Every tower here is a Gamemaker eye. They see us, so we keep moving.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_28_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "iria",
+   "text": "Pick a tower, choose its bearing from your notes, then lock the spring on the map.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_29_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "joss",
+   "text": "That is not where the two lines meet.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_30_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "brann",
+   "text": "Check the compass names in your notes. A bearing is a direction.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_31_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "voss",
+   "text": "The Horn is flooding, Tributes. Swim, or shoot, or drown.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_32_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "ashe",
+   "text": "Turn back, Ward 9. I only want that gate, not your blood.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_33_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "iria",
+   "text": "The gate lock is the only way down. One clean shot, through the reeds.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_34_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.find.quiver",
+   "speaker": "iria",
+   "text": "A quiver of real arrows. Finally something the Gamemakers forgot to rig.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_35_r3_find_quiver.mp3"
+  },
+  {
+   "id": "r3.find.rope",
+   "speaker": "joss",
+   "text": "Climbing rope, dry and strong. It can pull the supply cage down.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_36_r3_find_rope.mp3"
+  },
+  {
+   "id": "r3.find.cloth",
+   "speaker": "joss",
+   "text": "A dry cloth. It will keep the bowstring from slipping in this wet air.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_37_r3_find_cloth.mp3"
+  },
+  {
+   "id": "r3.l.tape",
+   "speaker": "lio",
+   "text": "This tape! A fallen Tribute told me the lock opens only for a perfect shot.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_38_r3_l_tape.mp3"
+  },
+  {
+   "id": "r3.l.warn",
+   "speaker": "ashe",
+   "text": "I carved that. Three marks, one line. I never made the shot myself.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_39_r3_l_warn.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "joss",
+   "text": "The lock cracked. The gate swings open, and the Dome is below!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_40_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "lio",
+   "text": "What a shot, folks! The crowd goes wild, and the Director goes quiet.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_41_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "iria",
+   "text": "Voss flooded this place on purpose. Let us end it in the Dome.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_42_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "iria",
+   "text": "Slide the view until the ring, the gate posts and the lock line up. Then loose.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_43_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "ashe",
+   "text": "The arrow missed. Keep all three marks on one line.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_44_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "iria",
+   "text": "Steady. The reeds move, so find the exact spot.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_45_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "voss",
+   "text": "You reached my Dome? Impressive. Now watch what I do to your Wards.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_46_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "joss",
+   "text": "The Dome runs the whole arena. Shut down the traps first.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_47_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "ashe",
+   "text": "Wait. I followed you. I will hold the door while you work.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_48_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.find.badge",
+   "speaker": "iria",
+   "text": "A Gamemaker access badge. It still has a lamp number on it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_49_r4_find_badge.mp3"
+  },
+  {
+   "id": "r4.find.headset",
+   "speaker": "joss",
+   "text": "A headset tuned to the Director's channel. Voss talks to herself.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_50_r4_find_headset.mp3"
+  },
+  {
+   "id": "r4.find.battery",
+   "speaker": "iria",
+   "text": "A spare battery. The console lights up when it is in.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_51_r4_find_battery.mp3"
+  },
+  {
+   "id": "r4.find.token",
+   "speaker": "joss",
+   "text": "A tribute token from the urn. Ours are still inside. Everyone else was too.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_52_r4_find_token.mp3"
+  },
+  {
+   "id": "r4.l.log",
+   "speaker": "voss",
+   "text": "Reading my private logbook? Every flood, fire and beast was for the cameras.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_53_r4_l_log.mp3"
+  },
+  {
+   "id": "r4.l.rigged",
+   "speaker": "ashe",
+   "text": "Floods, mutts, a saved favorite. That list was my own Ward's death sentence.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_54_r4_l_rigged.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "iria",
+   "text": "The grid is dark. Every trap in the arena is off.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_55_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "brann",
+   "text": "Now find the truth about the Games, kids. Voss keeps it written down.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_56_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "joss",
+   "text": "The logbook proves every disaster was planned for the cameras.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_57_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "iria",
+   "text": "Each switch flips its neighbours. Aim to light every lamp on the grid.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_58_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "brann",
+   "text": "That is not the rule Voss writes down. Read her logbook again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_59_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "iria",
+   "text": "Think about who decides what the crowd sees.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_60_r4_wrong_2.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "iria",
+   "text": "The whole of Aurelia is watching now. They can hear everything.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_61_end_1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "joss",
+   "text": "Then let them see the truth.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_62_end_2.mp3"
+  },
+  {
+   "id": "end.v",
+   "speaker": "voss",
+   "text": "You cannot undo a Game, children. The Citadel will come for you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_63_end_v.mp3"
+  },
+  {
+   "id": "end.a1",
+   "speaker": "brann",
+   "text": "Every Ward is looking at the screens, kids. They see the proof.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_64_end_a1.mp3"
+  },
+  {
+   "id": "end.a2",
+   "speaker": "iria",
+   "text": "No more Reckonings.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_65_end_a2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "lio",
+   "text": "Two champions, folks! Alive, crowned, and the Director watching from the shadows.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_66_end_b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "joss",
+   "text": "A crown is a cage, but a living one.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_67_end_b2.mp3"
+  },
+  {
+   "id": "end.c1",
+   "speaker": "iria",
+   "text": "Ashe, run. We will say you died, and the cameras will believe it.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_68_end_c1.mp3"
+  },
+  {
+   "id": "end.c2",
+   "speaker": "ashe",
+   "text": "Thank you, Ward 9. I will not forget it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_69_end_c2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "voss",
+   "text": "Arena Two is already ready. Even a victor must play again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_70_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "knife": {
+   "name": "Training Knife",
+   "material": "Steel",
+   "text": "A short blade from the training racks. Sharp enough to cut a snare.",
+   "icon": "box"
+  },
+  "rope": {
+   "name": "Coil of Cord",
+   "material": "Hemp",
+   "text": "A cord coil hidden under a bench. It might hold weight.",
+   "icon": "box"
+  },
+  "flask": {
+   "name": "Water Flask",
+   "material": "Metal",
+   "text": "A dented flask, still full. Water is the first rule of the arena.",
+   "icon": "box"
+  },
+  "tin": {
+   "name": "Sponsor Tin",
+   "material": "Tin",
+   "text": "A parachute tin from a sponsor. Brann's note says \"live\".",
+   "icon": "box"
+  },
+  "string": {
+   "name": "Bow String",
+   "material": "Gut",
+   "text": "A waxed bow string, strong and fresh.",
+   "icon": "box"
+  },
+  "flint": {
+   "name": "Flint",
+   "material": "Stone",
+   "text": "A flint that still sparks. Fire in the arena is a risk and a gift.",
+   "icon": "box"
+  },
+  "quiver": {
+   "name": "Quiver",
+   "material": "Leather",
+   "text": "A leather quiver of eight arrows. The Gamemakers did not rig these.",
+   "icon": "box"
+  },
+  "climb": {
+   "name": "Climbing Rope",
+   "material": "Hemp",
+   "text": "A dry climbing rope with a hook. It can drag the cage down from the hoist.",
+   "icon": "box"
+  },
+  "cloth": {
+   "name": "Dry Cloth",
+   "material": "Cotton",
+   "text": "A dry cloth. In this wet air it keeps a string from slipping.",
+   "icon": "box"
+  },
+  "badge": {
+   "name": "Access Badge",
+   "material": "Plastic",
+   "text": "A Gamemaker badge with a lamp number on it.",
+   "icon": "box"
+  },
+  "headset": {
+   "name": "Headset",
+   "material": "Plastic",
+   "text": "A headset tuned to the Director's private channel.",
+   "icon": "box"
+  },
+  "battery": {
+   "name": "Spare Battery",
+   "material": "Steel",
+   "text": "A spare battery for the broadcast console.",
+   "icon": "box"
+  },
+  "token": {
+   "name": "Tribute Token",
+   "material": "Brass",
+   "text": "A brass token marked WARD 9. Ours was never meant to leave the urn.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Voss rigs the Games: the floods, fires and beasts are scheduled for the cameras.",
+  "The towers are Gamemaker eyes, and they watch every Tribute.",
+  "The Horn is a trap built to drown whoever crosses it.",
+  "The crowd's favor decides who lives, and Voss controls what the crowd sees."
+ ],
+ "puzzles": {
+  "r1": {
+   "rings": true,
+   "help": "Two kinds of plants, two rings. Plants that both feed and heal go in the middle where the rings overlap. Tap a plant, then tap its place.",
+   "confirm": "Check the foraging",
+   "zones": [
+    {
+     "id": "stone",
+     "label": "Edible"
+    },
+    {
+     "id": "both",
+     "label": "Both"
+    },
+    {
+     "id": "calm",
+     "label": "Healing"
+    }
+   ],
+   "tokens": [
+    {
+     "id": "willow",
+     "label": "Willow Bark",
+     "zone": "calm"
+    },
+    {
+     "id": "leek",
+     "label": "Wildleek",
+     "zone": "both"
+    },
+    {
+     "id": "cress",
+     "label": "Hazel Cress",
+     "zone": "stone"
+    },
+    {
+     "id": "yarrow",
+     "label": "Yarrow",
+     "zone": "calm"
+    },
+    {
+     "id": "cattail",
+     "label": "Cattail Root",
+     "zone": "stone"
+    },
+    {
+     "id": "sorrel",
+     "label": "Marsh Sorrel",
+     "zone": "both"
+    }
+   ],
+   "wrongText": "One plant is in the wrong ring. Check the chart again."
+  },
+  "r2": {
+   "title": "Find the spring",
+   "cols": 9,
+   "rows": 9,
+   "landmarks": [
+    {
+     "id": "towerA",
+     "name": "Watchtower",
+     "cell": "H8",
+     "glyph": "A"
+    },
+    {
+     "id": "towerB",
+     "name": "Signal pylon",
+     "cell": "A5",
+     "glyph": "B"
+    }
+   ],
+   "marks": [
+    "E5",
+    "F6",
+    "D5",
+    "C3",
+    "G7",
+    "E3",
+    "B5"
+   ],
+   "answer": "E5",
+   "truthBearings": {
+    "towerA": 225,
+    "towerB": 90
+   },
+   "bearings": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "compassNames": {
+    "0": "N",
+    "45": "NE",
+    "90": "E",
+    "135": "SE",
+    "180": "S",
+    "225": "SW",
+    "270": "W",
+    "315": "NW"
+   },
+   "markGlyph": "+",
+   "pinGlyph": "X",
+   "help": "Tap a tower, then pick a bearing from your notes to draw its line. Then lock the spring on a marked spot.",
+   "pickBearing": "Pick a bearing from {name}",
+   "erase": "Clear lines",
+   "placePin": "Lock the spring",
+   "pinHelp": "Tap a marked spot on the map.",
+   "needTwo": "Draw both tower lines first.",
+   "notMark": "Lock only on a marked spot.",
+   "noLine": "no line yet",
+   "lineFrom": "{name}: {deg} degrees"
+  },
+  "r3": {
+   "skin": "trench",
+   "title": "The gate lock",
+   "help": "Slide the view until the bow ring, the gate posts and the lock line up. Then loose the arrow.",
+   "start": 6,
+   "min": 0,
+   "max": 40,
+   "finger": {
+    "x": 160,
+    "depth": 2.0
+   },
+   "notch": {
+    "x": 140,
+    "depth": 1.0
+   },
+   "chimney": {
+    "x": 124,
+    "depth": 0.2
+   },
+   "tol": 2.2,
+   "turn": "Slide the view",
+   "lined": "On target. Loose!",
+   "notYet": "No lock yet. Line up the ring, the gate and the lock.",
+   "confirm": "LOOSE",
+   "wrongText": ""
+  },
+  "r4a": {
+   "title": "Arena grid",
+   "n": 4,
+   "single": true,
+   "start": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "target": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "help": "Tap a lamp. It flips itself and the lamps touching it. Light all 16 lamps to shut down the arena.",
+   "lamps": "Arena lamps",
+   "switches": "Switches",
+   "moves": "Switch flips: {n}"
+  },
+  "r4b": {
+   "help": "Voss wrote one rule behind every Game. Choose it.",
+   "options": [
+    {
+     "label": "The strongest Tribute always wins"
+    },
+    {
+     "label": "The crowd's favor decides who lives, and Voss controls the crowd"
+    },
+    {
+     "label": "Nobody can ever leave the arena"
+    }
+   ],
+   "answer": 1,
+   "wrong": {
+    "0": "No. Strength is not what the logbook says.",
+    "2": "No. The logbook says someone always wins, because the crowd needs it."
+   }
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Training Hall",
+   "accent": "#C9985A",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Pass the foraging test on the sponsor screen.",
+   "objectiveReady": "You learned the plants. Open the way out.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The training hall door opens."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.knife",
+     "kind": "FIND",
+     "label": "Training knife",
+     "yaw": -145.1,
+     "pitch": -13.7,
+     "item": "knife",
+     "line": "r1.find.knife"
+    },
+    {
+     "id": "r1.f.rope",
+     "kind": "FIND",
+     "label": "Cord coil",
+     "yaw": -162.5,
+     "pitch": -41.1,
+     "item": "rope",
+     "line": "r1.find.rope"
+    },
+    {
+     "id": "r1.f.flask",
+     "kind": "FIND",
+     "label": "Water flask",
+     "yaw": 68.1,
+     "pitch": -17.3,
+     "item": "flask",
+     "line": "r1.find.flask"
+    },
+    {
+     "id": "r1.l.chart",
+     "kind": "LEARN",
+     "label": "Plant chart",
+     "yaw": 92.5,
+     "pitch": 6.1,
+     "title": "The plant chart",
+     "text": "Edible only: Hazel Cress and Cattail Root. Healing only: Willow Bark and Yarrow. Both food and medicine: Wildleek and Marsh Sorrel.",
+     "line": "r1.l.chart"
+    },
+    {
+     "id": "r1.l.sheet",
+     "kind": "LEARN",
+     "label": "Score sheet",
+     "yaw": 57.6,
+     "pitch": 3.4,
+     "title": "Brann's old score sheet",
+     "text": "Brann wrote: \"In the arena, plants beat weapons. Know which ones feed, which heal, and which do both.\"",
+     "line": "r1.l.sheet"
+    },
+    {
+     "id": "r1.i.bench",
+     "kind": "INSPECT",
+     "label": "Scratched bench",
+     "yaw": -131.1,
+     "pitch": -33.7,
+     "title": "Under the bench",
+     "views": [
+      "<div class=\"insp\">Scratches under the bench, cut in with a knife blade. Deep letters, many hands.</div>",
+      "<div class=\"insp\">\"THE GAMES ARE RIGGED. NOBODY WINS. - A TRIBUTE OF WARD 6\"</div>"
+     ],
+     "secret": "A warning scratched by an earlier Tribute: the Games are rigged.",
+     "line": "r1.i.bench"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Sponsor screen",
+     "yaw": 45.0,
+     "pitch": 34.1,
+     "panel": "venn",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.knife",
+      "r1.f.rope",
+      "r1.f.flask",
+      "r1.l.chart",
+      "r1.l.sheet",
+      "r1.i.bench"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -29.8,
+    "pitch": 6.1,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Forest",
+   "accent": "#D17A4A",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Find the spring before dusk.",
+   "objectiveReady": "The spring is found. Move on.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "A path opens through the pines."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.tin",
+     "kind": "FIND",
+     "label": "Sponsor tin",
+     "yaw": 105.1,
+     "pitch": -36.5,
+     "item": "tin",
+     "line": "r2.find.tin"
+    },
+    {
+     "id": "r2.f.string",
+     "kind": "FIND",
+     "label": "Bow string",
+     "yaw": -143.7,
+     "pitch": -31.6,
+     "item": "string",
+     "line": "r2.find.string"
+    },
+    {
+     "id": "r2.f.flint",
+     "kind": "FIND",
+     "label": "Flint",
+     "yaw": -5.3,
+     "pitch": -44.9,
+     "item": "flint",
+     "line": "r2.find.flint"
+    },
+    {
+     "id": "r2.l.scrap",
+     "kind": "LEARN",
+     "label": "Map scrap",
+     "yaw": -101.7,
+     "pitch": -47.0,
+     "title": "A dead Tribute's map scrap",
+     "text": "From the WATCHTOWER the spring lies to the southwest (SW).",
+     "line": "r2.l.scrap"
+    },
+    {
+     "id": "r2.l.card",
+     "kind": "LEARN",
+     "label": "Cue card",
+     "yaw": -26.3,
+     "pitch": -33.7,
+     "title": "Lio's cue card",
+     "text": "From the SIGNAL PYLON the spring lies due east (E). Do not show the viewers where it is.",
+     "line": "r2.l.card"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Stone map table",
+     "yaw": 33.8,
+     "pitch": -21.8,
+     "panel": "triangulation",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.tin",
+      "r2.f.string",
+      "r2.f.flint",
+      "r2.l.scrap",
+      "r2.l.card"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 5.2,
+    "pitch": 20.1,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Flooded Cornucopia",
+   "accent": "#4A90C8",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Open the gate lock with one arrow.",
+   "objectiveReady": "The gate is open. Go down.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The gate swings open."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.quiver",
+     "kind": "FIND",
+     "label": "Quiver",
+     "yaw": 152.6,
+     "pitch": -19.0,
+     "item": "quiver",
+     "line": "r3.find.quiver"
+    },
+    {
+     "id": "r3.f.rope",
+     "kind": "FIND",
+     "label": "Climbing rope",
+     "yaw": -128.0,
+     "pitch": 29.9,
+     "item": "climb",
+     "line": "r3.find.rope"
+    },
+    {
+     "id": "r3.f.cloth",
+     "kind": "FIND",
+     "label": "Dry cloth",
+     "yaw": -170.2,
+     "pitch": -13.4,
+     "item": "cloth",
+     "line": "r3.find.cloth"
+    },
+    {
+     "id": "r3.l.tape",
+     "kind": "LEARN",
+     "label": "Drone tape",
+     "yaw": 79.9,
+     "pitch": 45.3,
+     "title": "A fallen Tribute's tape",
+     "text": "\"The gate lock only opens for an arrow sent through the middle. Line up the ring, the posts and the lock plate.\"",
+     "line": "r3.l.tape"
+    },
+    {
+     "id": "r3.l.warn",
+     "kind": "LEARN",
+     "label": "Carved post",
+     "yaw": 5.2,
+     "pitch": -49.8,
+     "title": "Ashe's carved warning",
+     "text": "Ashe cut into the post: \"Three marks, one line. Slide the view until they match, then loose.\"",
+     "line": "r3.l.warn"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Gate lock",
+     "yaw": 110.0,
+     "pitch": 4.1,
+     "panel": "sight",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.quiver",
+      "r3.f.rope",
+      "r3.f.cloth",
+      "r3.l.tape",
+      "r3.l.warn"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -82.2,
+    "pitch": 34.1,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Dome",
+   "accent": "#D8604C",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Shut down the arena, then take the broadcast.",
+   "objectiveReady": "The traps are off. Read the logbook and take the broadcast.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.badge",
+     "kind": "FIND",
+     "label": "Access badge",
+     "yaw": -101.7,
+     "pitch": -6.4,
+     "item": "badge",
+     "line": "r4.find.badge"
+    },
+    {
+     "id": "r4.f.headset",
+     "kind": "FIND",
+     "label": "Headset",
+     "yaw": 50.6,
+     "pitch": -9.9,
+     "item": "headset",
+     "line": "r4.find.headset"
+    },
+    {
+     "id": "r4.f.battery",
+     "kind": "FIND",
+     "label": "Spare battery",
+     "yaw": 98.1,
+     "pitch": -22.5,
+     "item": "battery",
+     "line": "r4.find.battery"
+    },
+    {
+     "id": "r4.f.token",
+     "kind": "FIND",
+     "label": "Tribute token",
+     "yaw": 0.3,
+     "pitch": -6.4,
+     "item": "token",
+     "line": "r4.find.token"
+    },
+    {
+     "id": "r4.pa",
+     "kind": "PANEL",
+     "label": "Lamp switchboard",
+     "yaw": -153.4,
+     "pitch": 4.8,
+     "panel": "switch",
+     "puzzle": "r4a",
+     "after": [
+      "r4.f.badge",
+      "r4.f.headset",
+      "r4.f.battery",
+      "r4.f.token"
+     ]
+    },
+    {
+     "id": "r4.l.log",
+     "kind": "LEARN",
+     "label": "Voss logbook",
+     "yaw": -82.2,
+     "pitch": -10.9,
+     "title": "Voss's logbook",
+     "text": "Rule One of the Games: the show must be exciting. Voss decides every flood, fire and beast, and the crowd votes for who gets saved.",
+     "line": "r4.l.log",
+     "after": [
+      "r4.pa"
+     ]
+    },
+    {
+     "id": "r4.l.rigged",
+     "kind": "LEARN",
+     "label": "Rigged events",
+     "yaw": 96.0,
+     "pitch": -8.5,
+     "title": "Rigged events list",
+     "text": "Floods at hour three. Mutts at hour four. The favorite Tribute is always saved at the end, because the crowd must love the winner.",
+     "line": "r4.l.rigged",
+     "after": [
+      "r4.pa"
+     ]
+    },
+    {
+     "id": "r4.pb",
+     "kind": "PANEL",
+     "label": "Broadcast console",
+     "yaw": 158.2,
+     "pitch": -10.6,
+     "panel": "choice",
+     "puzzle": "r4b",
+     "after": [
+      "r4.f.badge",
+      "r4.f.headset",
+      "r4.f.battery",
+      "r4.f.token",
+      "r4.pa",
+      "r4.l.log",
+      "r4.l.rigged"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The traps go dark. Every screen in the Dome shows the arena, and the whole of Aurelia is waiting on the broadcast key.",
+  {
+   "say": [
+    "end.1",
+    "end.2",
+    "end.v"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The broadcast is live. What will Iria and Joss do?",
+    "options": [
+     {
+      "label": "Broadcast the truth",
+      "fx": "seal",
+      "cinematic": [
+       "Joss turns the key. The logbook, the rigged lists and Voss's own voice play on every screen in all nine Wards.",
+       {
+        "say": [
+         "end.a1",
+         "end.a2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Wards Rise",
+         "text": "The truth reaches every Ward. The Reckoning ends, and Voss loses her crowd.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Take the crown",
+      "fx": "open",
+      "cinematic": [
+       "Iria and Joss stay in the arena and let the cameras roll. The crowd names them both champions, and the doors to the Citadel open.",
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "Two Champions",
+         "text": "You both survive and are crowned. Voss still watches, and you know her secret.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Spare Ashe and vanish",
+      "fx": "bloom",
+      "cinematic": [
+       "Iria hands Ashe the access badge. She slips out of the Dome, and the cameras show only a fall in the marsh.",
+       {
+        "say": [
+         "end.c1",
+         "end.c2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "A Quiet Escape",
+         "text": "Ashe lives and you disappear into the Wards. The truth waits for another day.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "The arena fades behind you.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Cannon Sounds",
+   "text": "Five minutes are gone. The Pyre claims another Tribute, and Voss smiles at the cameras.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "iria_calm",
+   "iria_cheerful",
+   "iria_determined",
+   "iria_worried",
+   "joss_calm",
+   "joss_cheerful",
+   "joss_determined",
+   "joss_worried",
+   "voss_calm",
+   "voss_determined",
+   "brann_calm",
+   "lio_cheerful",
+   "ashe_calm",
+   "ashe_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "knife",
+   "rope",
+   "flask",
+   "tin",
+   "string",
+   "flint",
+   "quiver",
+   "climb",
+   "cloth",
+   "badge",
+   "headset",
+   "battery",
+   "token"
+  ],
+  "sheets": {
+   "iria_busts.png": "iria_calm iria_cheerful iria_determined iria_worried",
+   "joss_busts.png": "joss_calm joss_cheerful joss_determined joss_worried",
+   "cast_busts.png": "voss_calm voss_determined brann_calm lio_cheerful ashe_calm ashe_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "knife rope flask",
+   "items2.png": "tin string flint",
+   "items3.png": "quiver climb cloth",
+   "items4.png": "badge headset battery token"
+  }
+ }
+}

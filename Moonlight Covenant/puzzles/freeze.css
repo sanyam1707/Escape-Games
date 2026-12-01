@@ -1,0 +1,18 @@
+/* freeze: painted playground strip, the watcher on the wall, a sand track. States: go (calm), warn (amber), stop (red, soft). */
+.frzscene{margin:6px auto;max-width:360px;border:3px solid var(--edge2);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 18px rgba(0,0,0,.6);background:var(--bg)}
+.frzsvg{display:block;width:100%;max-height:46vh}
+.frzsand{fill:#b98f5b}.frzwall{fill:#5a86b8}
+.frzline{stroke:#fff;stroke-width:.9;opacity:.8}.frzline.fin{stroke:var(--gold2);stroke-width:1.3}.frzlab{fill:var(--gold2);font:700 3px var(--head);letter-spacing:.3em}
+.frzdress{fill:#e8782a}.frzhead{fill:#f2d2a8}.frzhair{fill:#1c1612}.frzbun{fill:#1c1612}.frzface circle{fill:#1c1612}.frzface path{stroke:#7a3a2a;stroke-width:.5}.frzbang{stroke:#1c1612!important;stroke-width:1.6!important;fill:none}
+.frzdoll .frzface{opacity:0}.frzdoll.look .frzface{opacity:1}.frzdoll.look .frzhair.back{opacity:0}.frzdoll.look .frzhead{fill:#f6dcb8}
+.frzdoll{transition:filter .25s}.frzdoll.warn{filter:drop-shadow(0 0 1.4px #ffb040)}.frzdoll.look{filter:drop-shadow(0 0 1.8px #ff4030)}
+.frzbody{fill:var(--turq);stroke:#fff;stroke-width:.7}.frznum{fill:#fff;font:700 3px var(--head)}
+.frzstate{text-align:center;font:700 17px var(--head);letter-spacing:.04em;margin:8px 0 4px;color:var(--gold2)}.frzstate.warn{color:#ffb040}.frzstate.stop{color:var(--bad2)}
+.frzbar{height:8px;border-radius:6px;background:rgba(0,0,0,.4);overflow:hidden;max-width:360px;margin:0 auto}.frzbar u{display:block;height:100%;background:var(--gold);transition:width .08s linear}
+.frzscene[data-phase=warn]~.frzbar u{background:#ffb040}.frzscene[data-phase=stop]~.frzbar u{background:var(--bad2)}
+.frzhold{min-height:64px;width:100%;max-width:360px;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}.frzhold.on{filter:brightness(1.25)}
+
+/* skin wolf: forest strip, a sentry wolf on the ridge */
+.frzscene.wolf .frzsand{fill:#2f3a2a}.frzscene.wolf .frzwall{fill:#1d2638}.frzscene.wolf .frzline{stroke:#9fb0c8}
+.wfbody{fill:#3b404c}.wfhead{fill:#4a505e}.wfsnout{fill:#2a2d36}.wfeyes ellipse{fill:#ffb347}
+.frzscene.wolf .frzdoll.look{filter:drop-shadow(0 0 2px #ffb347)}

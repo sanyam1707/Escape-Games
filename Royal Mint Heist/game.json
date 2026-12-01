@@ -1,0 +1,1785 @@
+{
+ "id": "royalmintheist",
+ "title": "Royal Mint Heist",
+ "tagline": "One night. One mint. One plan that was never yours.",
+ "modules": [
+  "alibi",
+  "mirror",
+  "rose",
+  "tumbler",
+  "order",
+  "lab",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "ring",
+  "toast": "pill",
+  "banner": "caption",
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Loot",
+  "hint": "Hint",
+  "casebook": "Crew Notes",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "The Royal Mint, midnight",
+  "heading": "Royal Mint Heist",
+  "paras": [
+   "Jun Calloway and Mara Quill pull on red jumpsuits and porcelain masks. A hidden planner called the Architect has sent them into the Royal Mint on the night the new gold reserve arrives.",
+   "Inside, every door seems to open too easily. Director Ansel Roake watches from the cameras, and Inspector Dunmore waits outside with the police.",
+   "Open four rooms, find out who the plan really serves, and get out before the seven minutes run out."
+  ],
+  "layout": "center",
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues go into your Crew Notes. Open them any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it with the X. Wrong answers cost 10 Loot and a short wait.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, 25 Loot each. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "jun": {
+   "name": "Jun Calloway",
+   "pitch": 0.95,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#E8505B",
+   "initial": "J"
+  },
+  "mara": {
+   "name": "Mara Quill",
+   "pitch": 1.15,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#F2A65A",
+   "initial": "M"
+  },
+  "roake": {
+   "name": "Director Roake",
+   "pitch": 0.6,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#C9B8E8",
+   "initial": "R"
+  },
+  "dunmore": {
+   "name": "Inspector Dunmore",
+   "pitch": 0.8,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#6FB7E8",
+   "initial": "D"
+  },
+  "architect": {
+   "name": "The Architect",
+   "pitch": 0.75,
+   "rate": 0.92,
+   "gender": "m",
+   "color": "#9AD0A8",
+   "initial": "A"
+  },
+  "tilly": {
+   "name": "Tilly Marsh",
+   "pitch": 1.35,
+   "rate": 0.95,
+   "gender": "f",
+   "color": "#E8C86A",
+   "initial": "T"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C8C0B8",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "mara",
+   "text": "Red jumpsuits, white masks, one night. The new gold reserve lands in an hour.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "jun",
+   "text": "The Architect swears the vault is full. Why does that feel too easy?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "architect",
+   "text": "Stay calm, both of you. Follow my route and nobody gets hurt.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "mara",
+   "text": "Look again, Jun. Something in this room is hiding something we need.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "jun",
+   "text": "Every camera in the Mint feeds this wall. Whoever sits here sees everything.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "roake",
+   "text": "Attention, staff. Intruders are in the building. Please do not be heroes.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.f.badge",
+   "speaker": "mara",
+   "text": "A guard badge. Someone left in a hurry, or was told to.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.badge.mp3"
+  },
+  {
+   "id": "r1.f.tape",
+   "speaker": "jun",
+   "text": "Spare camera tape. Loop the right camera and nobody sees us.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.tape.mp3"
+  },
+  {
+   "id": "r1.f.card",
+   "speaker": "mara",
+   "text": "A coffee-stained keycard. The stain hides a post number.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.f.card.mp3"
+  },
+  {
+   "id": "r1.l.roster",
+   "speaker": "jun",
+   "text": "The shift board. Four guards, four posts, and a rule for each guard.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.roster.mp3"
+  },
+  {
+   "id": "r1.l.clock",
+   "speaker": "mara",
+   "text": "The sign-in log. Every guard stands at a different post tonight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.clock.mp3"
+  },
+  {
+   "id": "r1.i.monitor",
+   "speaker": "jun",
+   "text": "One monitor was switched off before we arrived. Who did that?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.i.monitor.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "architect",
+   "text": "Start with who cannot stand where. Cross out posts, then tick the rest.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "mara",
+   "text": "That guard would never stand there. Check the shift rules again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "roake",
+   "text": "Wrong guard, wrong post. The alarm thanks you for the noise.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.wrong.2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "jun",
+   "text": "Loop is running. The cameras now see an empty office.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "architect",
+   "text": "Well done. The engraving hall is next. Mind the ink.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "mara",
+   "text": "Roake switched off a monitor himself. Why would he help thieves?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "mara",
+   "text": "Banknote plates everywhere. The master plate must open the press cabinet.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "roake",
+   "text": "Welcome to my engraving hall, thieves. Touch nothing. I count every plate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.f.loupe",
+   "speaker": "jun",
+   "text": "A jeweller’s loupe. Tiny cuts and tiny digits will show up now.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.loupe.mp3"
+  },
+  {
+   "id": "r2.f.gloves",
+   "speaker": "mara",
+   "text": "Ink-stained gloves. Whoever wore them cut every plate backwards by habit.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.gloves.mp3"
+  },
+  {
+   "id": "r2.f.burin",
+   "speaker": "jun",
+   "text": "A brass burin. The engraver left it beside the master plate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.f.burin.mp3"
+  },
+  {
+   "id": "r2.l.plate",
+   "speaker": "tilly",
+   "text": "Plates are cut in reverse, dear. The press flips them the right way round.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.plate.mp3"
+  },
+  {
+   "id": "r2.l.proof",
+   "speaker": "mara",
+   "text": "A proof sheet with one wrong digit. The press follows its own plate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.proof.mp3"
+  },
+  {
+   "id": "r2.i.press",
+   "speaker": "jun",
+   "text": "A coin die under the press, with an extra mint mark. Whose mark?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.i.press.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "tilly",
+   "text": "Slide the brass strip over the plate. It shows the turns the cabinet wants.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "mara",
+   "text": "Those turns are wrong. Read the strip slowly, letter by letter.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "roake",
+   "text": "Wrong turns. The cabinet stays shut and the alarm warms up.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.wrong.2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "jun",
+   "text": "The cabinet clicks open. Behind it, crates of blank banknote paper.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "dunmore",
+   "text": "Thieves, this is Inspector Dunmore. The Mint is surrounded. Surrender now.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "mara",
+   "text": "Surrounded, yet Roake keeps leading us deeper. He needs us inside.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "jun",
+   "text": "The strongroom door. Nobody opens this without the code, or very good ears.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "roake",
+   "text": "That door has never opened for a thief. It will not begin tonight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.f.steth",
+   "speaker": "mara",
+   "text": "A stethoscope in an open deposit box. A safe-cracker’s best friend.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.steth.mp3"
+  },
+  {
+   "id": "r3.f.graphite",
+   "speaker": "jun",
+   "text": "Graphite powder. It shows which numbers were touched last.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.graphite.mp3"
+  },
+  {
+   "id": "r3.f.key",
+   "speaker": "mara",
+   "text": "A maintenance key. Janitors keep better keys than directors do.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.f.key.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "jun",
+   "text": "The maintenance log. Each tumbler clicks near its own number on the dial.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.log.mp3"
+  },
+  {
+   "id": "r3.l.memo",
+   "speaker": "mara",
+   "text": "Roake’s memo mentions a shortfall. The vault count never matched the ledger.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.memo.mp3"
+  },
+  {
+   "id": "r3.i.hatch",
+   "speaker": "jun",
+   "text": "A loose floor panel, and a folded ledger page hidden underneath.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.i.hatch.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "architect",
+   "text": "Turn slowly. The meter warms near a click. Set the tumbler right there.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "mara",
+   "text": "Too far from the click. Ease the dial back and listen again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "architect",
+   "text": "Patience. A safe is cracked by ears, not fingers.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.wrong.2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "jun",
+   "text": "Three clicks and the door swings. Gold, here we come.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "roake",
+   "text": "Impressive. Step inside, thieves. I will meet you at the end.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "mara",
+   "text": "A shortfall. If the gold is gone, who emptied the vault?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "mara",
+   "text": "Mountains of bars. Why do half of them look so dull?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "roake",
+   "text": "Welcome to the vault. Take the gold. Everyone will watch you take it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.f.file",
+   "speaker": "jun",
+   "text": "A bar-test file. One scratch shows whether a bar is gold or gilded lead.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.file.mp3"
+  },
+  {
+   "id": "r4.f.ledgerkey",
+   "speaker": "mara",
+   "text": "A small key stamped LEDGER. The desk drawer is the only lock around.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.ledgerkey.mp3"
+  },
+  {
+   "id": "r4.f.flare",
+   "speaker": "jun",
+   "text": "A signal flare. Dunmore outside will see it when we reach the tunnel.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.flare.mp3"
+  },
+  {
+   "id": "r4.f.cutters",
+   "speaker": "mara",
+   "text": "Bolt cutters. They make quick work of the alarm wires.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.f.cutters.mp3"
+  },
+  {
+   "id": "r4.l.furnace",
+   "speaker": "jun",
+   "text": "Furnace record: the real reserve was melted weeks ago. Roake signed every line.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.furnace.mp3"
+  },
+  {
+   "id": "r4.l.alarm",
+   "speaker": "mara",
+   "text": "The alarm wiring card. The order to cut is written as a riddle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.alarm.mp3"
+  },
+  {
+   "id": "r4.i.drawer",
+   "speaker": "jun",
+   "text": "Roake’s private ledger! Every sale of the Mint’s gold, in his handwriting.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.i.drawer.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "tilly",
+   "text": "Test every bar before it goes in a bag, dears. Then wires, then the boat.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "jun",
+   "text": "Wrong move. Think about what the Mint wants us to take.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "dunmore",
+   "text": "Whatever you are doing in there, it is noisy. I hear everything.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.wrong.2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "mara",
+   "text": "We are out of the vault. The tunnel hatch is open.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "tilly",
+   "text": "Thank goodness. Go, children, before he realises what you carry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.right.2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "jun",
+   "text": "Roake wanted us to carry lead out of here. Why?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.discuss.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "architect",
+   "text": "Jun, Mara, listen to me. Loop the cameras, then move on quietly.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.right.3",
+   "speaker": "roake",
+   "text": "Cameras looped. How clever. I did leave that console unlocked.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.right.3.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "dunmore",
+   "text": "This is Inspector Dunmore. I know someone inside is helping you. Who?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.right.3",
+   "speaker": "architect",
+   "text": "Good. Do not answer her. Keep moving, I will open the next door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.right.3.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "architect",
+   "text": "Take your time on the dial. Rushing only makes the tumblers lie.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.right.3",
+   "speaker": "dunmore",
+   "text": "The strongroom is open? Nobody warned me. Someone is rewriting tonight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.right.3.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "dunmore",
+   "text": "Thieves, the Mint is empty of staff. Why are the doors all unlocked?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.right.3",
+   "speaker": "roake",
+   "text": "Go on, run for the tunnel. The tunnel is where the story ends.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.right.3.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "mara",
+   "text": "We have the bags, the tunnel and the ledger. We actually did it.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/end.1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "jun",
+   "text": "Then why has the Architect gone so quiet?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.2.mp3"
+  },
+  {
+   "id": "end.t1",
+   "speaker": "architect",
+   "text": "Thank you both. You carried everything I could not carry myself.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.t1.mp3"
+  },
+  {
+   "id": "end.t2",
+   "speaker": "roake",
+   "text": "My partner plans so well. Now, thieves, kindly hand over the ledger.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.t2.mp3"
+  },
+  {
+   "id": "end.t3",
+   "speaker": "mara",
+   "text": "The Architect was working for him all along. We were the plan.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.t3.mp3"
+  },
+  {
+   "id": "end.g1",
+   "speaker": "dunmore",
+   "text": "Roake, I have the true ledger from the drawer. Hands where I can see them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.g1.mp3"
+  },
+  {
+   "id": "end.g2",
+   "speaker": "roake",
+   "text": "Impossible. Nobody finds that drawer. Nobody.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.g2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "roake",
+   "text": "Look at your ledger, thieves. It is a forgery, and so is your story.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "dunmore",
+   "text": "Two thieves with gold and no proof. Run if you like. I will find you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.b2.mp3"
+  },
+  {
+   "id": "ep.jun",
+   "speaker": "jun",
+   "text": "We walked out rich, but I will remember who sold us.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/ep.jun.mp3"
+  },
+  {
+   "id": "ep.mara",
+   "speaker": "mara",
+   "text": "Next time we choose the target, and we choose the plan.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/ep.mara.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "narrator",
+   "text": "Hidden in the bags, one gold bar bears a mint mark no mint has ever cut.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end.hook.mp3"
+  }
+ ],
+ "items": {
+  "guard_badge": {
+   "name": "Guard Badge",
+   "material": "Brass",
+   "text": "Badge of a night guard. His name tag is scratched out, and his post is the roof.",
+   "icon": "box"
+  },
+  "tape_reel": {
+   "name": "Camera Tape",
+   "material": "Plastic",
+   "text": "A spare reel for the camera recorder. Whoever holds it decides what the Mint sees.",
+   "icon": "box"
+  },
+  "keycard": {
+   "name": "Coffee Keycard",
+   "material": "Plastic",
+   "text": "A keycard with a coffee ring over the post number. It was left behind in a hurry.",
+   "icon": "box"
+  },
+  "loupe": {
+   "name": "Jeweller's Loupe",
+   "material": "Glass",
+   "text": "A small magnifier. Plates are cut with lines too fine to read without it.",
+   "icon": "box"
+  },
+  "ink_gloves": {
+   "name": "Ink Gloves",
+   "material": "Cotton",
+   "text": "Gloves black with ink, worn by someone who cut plates backwards for years.",
+   "icon": "box"
+  },
+  "burin": {
+   "name": "Brass Burin",
+   "material": "Brass",
+   "text": "An engraver's cutting tool. It cuts a mirror image, so the finished print reads true.",
+   "icon": "box"
+  },
+  "stethoscope": {
+   "name": "Stethoscope",
+   "material": "Steel",
+   "text": "A doctor's stethoscope. Safe-crackers use it to hear a tumbler fall into place.",
+   "icon": "box"
+  },
+  "graphite": {
+   "name": "Graphite Stick",
+   "material": "Graphite",
+   "text": "Soft graphite. Rubbed on a dial it shows which numbers were handled most.",
+   "icon": "box"
+  },
+  "maint_key": {
+   "name": "Maintenance Key",
+   "material": "Steel",
+   "text": "A janitor's key to the deposit hall cabinet. It was never meant for the vault.",
+   "icon": "box"
+  },
+  "bar_file": {
+   "name": "Bar-Test File",
+   "material": "Steel",
+   "text": "A fine file used to scratch a gold bar. Real gold is soft and stays bright underneath.",
+   "icon": "box"
+  },
+  "ledger_key": {
+   "name": "Ledger Key",
+   "material": "Brass",
+   "text": "A small brass key stamped LEDGER. It opens the Director's private desk drawer.",
+   "icon": "box"
+  },
+  "flare": {
+   "name": "Signal Flare",
+   "material": "Plastic",
+   "text": "A red flare for emergencies. Outside, Inspector Dunmore will see it from far away.",
+   "icon": "box"
+  },
+  "bolt_cutters": {
+   "name": "Bolt Cutters",
+   "material": "Steel",
+   "text": "Red-handled cutters that go through chain, padlock and alarm wire alike.",
+   "icon": "box"
+  },
+  "gold_bag": {
+   "name": "Gold Bag",
+   "material": "Canvas",
+   "text": "A black duffel packed with real gold bars. Heavy, and worth everything.",
+   "icon": "box"
+  },
+  "ledger_book": {
+   "name": "Mint Ledger",
+   "material": "Paper",
+   "text": "The Mint's ledger. The truth about the vault is written in it.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Director switched off a camera himself. The break-in was arranged from inside the Mint.",
+  "Plates are cut backwards. Nothing in this Mint reads the way it first looks.",
+  "The vault count never matched the ledger. A shortfall was hidden in the Director's memos.",
+  "The real reserve was melted and sold. The gold the thieves were meant to carry is gilded lead."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Tap a box: once for a cross (not here), twice for a tick (here). Put every guard on the right post.",
+   "title": "Inside Man",
+   "rows": [
+    "Hollis",
+    "Okoro",
+    "Pike",
+    "Varga"
+   ],
+   "cols": [
+    "Gate",
+    "Lobby",
+    "Roof",
+    "Bay"
+   ],
+   "icons": [
+    "H",
+    "O",
+    "P",
+    "V"
+   ],
+   "answer": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "rules": [
+    [
+     "not",
+     1,
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     "not",
+     0,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "not",
+     0,
+     [
+      3
+     ]
+    ],
+    [
+     "not",
+     3,
+     [
+      0
+     ]
+    ],
+    [
+     "adj",
+     2,
+     0
+    ],
+    [
+     "lt",
+     3,
+     2
+    ]
+   ],
+   "confirm": "Loop the cameras",
+   "wrongText": "That arrangement breaks one of the shift rules."
+  },
+  "r2": {
+   "help": "Slide the brass strip over the plate to read it, then set the crank turns it asks for.",
+   "plate": "Drag the brass strip over the master plate.",
+   "letter": [
+    "OPEN THE CABINET",
+    "TURN THE CRANK",
+    "WEST, SOUTH, EAST"
+   ],
+   "from": "Master engraver",
+   "dial": {
+    "help": "Tap the crank bearings in order, then turn the crank.",
+    "answer": [
+     "West",
+     "South",
+     "East"
+    ],
+    "confirm": "Turn the crank",
+    "wrongText": "The crank turns, but the cabinet stays locked."
+   }
+  },
+  "r3": {
+   "title": "Safe Crack",
+   "help": "Drag the dial or use the arrows. Listen: the meter warms near a click. Press Set on it.",
+   "size": 40,
+   "clicks": [
+    12,
+    27,
+    5
+   ],
+   "tolerance": 1,
+   "labels": [
+    "First",
+    "Second",
+    "Third"
+   ],
+   "meterLabel": "Listen",
+   "set": "Set tumbler",
+   "wrongText": "Nothing clicked there. Listen for the warm spot."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "crate",
+     "title": "Pack",
+     "cols": 5,
+     "rows": 4,
+     "bolted": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "pieces": {
+      "I": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "S": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "L": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "J": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "solution": [
+      "OOJJJ",
+      "OOLSJ",
+      "LLLSS",
+      "IIIIS"
+     ],
+     "help": "Tap a stack of gold bars to turn it. Drag it into the duffel. Fill every square.",
+     "lock": "Zip the bag",
+     "reset": "Empty the bag",
+     "bolted_label": "Welded lead",
+     "rules": "Stacks cannot overlap or stick out of the duffel. You can turn stacks but not flip them."
+    },
+    {
+     "panel": "order",
+     "title": "Alarm",
+     "help": "Cut the four alarm wires in the order the card riddle gives.",
+     "items": [
+      {
+       "id": "blue",
+       "label": "Blue"
+      },
+      {
+       "id": "green",
+       "label": "Green"
+      },
+      {
+       "id": "red",
+       "label": "Red"
+      },
+      {
+       "id": "yellow",
+       "label": "Yellow"
+      }
+     ],
+     "answer": [
+      "blue",
+      "green",
+      "red",
+      "yellow"
+     ],
+     "confirm": "Cut",
+     "wrongText": "Wrong wire. The siren coughs and falls quiet."
+    },
+    {
+     "panel": "river",
+     "title": "Skiff",
+     "help": "Tap one thing on Jun's bank to load it, then press Cross.",
+     "cross": "Cross",
+     "reset": "Start over",
+     "crossings": "Crossings: {n}",
+     "near": "Vault bank",
+     "far": "Tunnel exit",
+     "ren": "Jun",
+     "tali": "Mara",
+     "wreck": "Hobbs grabbed it! Start again.",
+     "things": [
+      {
+       "id": "hobbs",
+       "name": "Guard Hobbs"
+      },
+      {
+       "id": "bag",
+       "name": "Gold Bag",
+       "item": "gold_bag"
+      },
+      {
+       "id": "ledger",
+       "name": "Ledger",
+       "item": "ledger_book"
+      }
+     ],
+     "unsafe": [
+      [
+       "hobbs",
+       "bag"
+      ],
+      [
+       "hobbs",
+       "ledger"
+      ]
+     ],
+     "loadEmpty": "Cross with nothing",
+     "loaded": "Carrying: {name}",
+     "rules": "The skiff carries Jun and ONE thing. Hobbs must never be left alone with the Gold Bag or the Ledger, or he takes it. The bag and the ledger are safe together.",
+     "warn": "Careful! {a} and {b} would be left alone together.",
+     "crossWith": "Cross with {name}",
+     "crossAlone": "Cross with nothing",
+     "onPlat": "On the skiff: Jun + {name}",
+     "onPlatAlone": "On the skiff: Jun only",
+     "tapLoad": "Tap to load",
+     "loadedTag": "On skiff",
+     "renHere": "Jun is here",
+     "allDone": "All safe at the tunnel exit!"
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Security Office",
+   "accent": "#E8505B",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Loop the cameras: put each guard on the right post.",
+   "objectiveReady": "You know every post. Loop the cameras at the console.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2",
+    "r1.right.3"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The camera loop runs. The corridor door unlocks."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.badge",
+     "kind": "FIND",
+     "label": "Guard badge",
+     "yaw": -47,
+     "pitch": -9,
+     "item": "guard_badge",
+     "line": "r1.f.badge"
+    },
+    {
+     "id": "r1.f.tape",
+     "kind": "FIND",
+     "label": "Camera tape",
+     "yaw": 83,
+     "pitch": -14,
+     "item": "tape_reel",
+     "line": "r1.f.tape"
+    },
+    {
+     "id": "r1.f.card",
+     "kind": "FIND",
+     "label": "Coffee keycard",
+     "yaw": -88,
+     "pitch": -15,
+     "item": "keycard",
+     "line": "r1.f.card"
+    },
+    {
+     "id": "r1.l.roster",
+     "kind": "LEARN",
+     "label": "Shift board",
+     "yaw": 79,
+     "pitch": 16,
+     "title": "The shift board",
+     "text": "Four guards stand four posts: Gate, Lobby, Roof and Bay. Okoro is never on the roof or at the bay. Hollis never takes the gate or the lobby, and never the bay.",
+     "line": "r1.l.roster"
+    },
+    {
+     "id": "r1.l.clock",
+     "kind": "LEARN",
+     "label": "Sign-in clock",
+     "yaw": -125,
+     "pitch": 46,
+     "title": "The sign-in log",
+     "text": "The log adds: Varga is not at the gate. Pike stands next to Hollis on the post list (Gate, Lobby, Roof, Bay). Varga’s post comes before Pike’s.",
+     "line": "r1.l.clock"
+    },
+    {
+     "id": "r1.i.monitor",
+     "kind": "INSPECT",
+     "label": "Monitor wall",
+     "yaw": 0,
+     "pitch": 16,
+     "title": "The monitor wall",
+     "views": [
+      "<div class=\"insp\">Twelve monitors show twelve empty corridors. One screen is dark.</div>",
+      "<div class=\"insp\">Behind the dark screen, a cassette: the Director ordering the cameras off an hour early.</div>"
+     ],
+     "secret": "Cassette label: \"ROAKE - cameras off at 23:00. Let the thieves in.\" He planned this.",
+     "line": "r1.i.monitor"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Camera console",
+     "yaw": -3,
+     "pitch": -17,
+     "panel": "alibi",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.badge",
+      "r1.f.tape",
+      "r1.f.card",
+      "r1.l.roster",
+      "r1.l.clock",
+      "r1.i.monitor"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -124,
+    "pitch": 0,
+    "label": "To the engraving hall"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Engraving Hall",
+   "accent": "#D9A441",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Read the master plate in the brass mirror and open the press cabinet.",
+   "objectiveReady": "You can read the plate now. Set the crank on the cabinet.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2",
+    "r2.right.3"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The press cabinet opens. A way leads down."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.loupe",
+     "kind": "FIND",
+     "label": "Jeweller’s loupe",
+     "yaw": -115,
+     "pitch": -45,
+     "item": "loupe",
+     "line": "r2.f.loupe"
+    },
+    {
+     "id": "r2.f.gloves",
+     "kind": "FIND",
+     "label": "Ink gloves",
+     "yaw": -95,
+     "pitch": -34,
+     "item": "ink_gloves",
+     "line": "r2.f.gloves"
+    },
+    {
+     "id": "r2.f.burin",
+     "kind": "FIND",
+     "label": "Brass burin",
+     "yaw": 151,
+     "pitch": -8,
+     "item": "burin",
+     "line": "r2.f.burin"
+    },
+    {
+     "id": "r2.l.plate",
+     "kind": "LEARN",
+     "label": "Master plate",
+     "yaw": -153,
+     "pitch": -25,
+     "title": "The master plate",
+     "text": "Tilly Marsh, the engraver: \"Every plate is cut backwards so the print reads true. Hold the brass strip over the master plate and read the turns it spells.\"",
+     "line": "r2.l.plate"
+    },
+    {
+     "id": "r2.l.proof",
+     "kind": "LEARN",
+     "label": "Proof rack",
+     "yaw": 88,
+     "pitch": 14,
+     "title": "The proof sheets",
+     "text": "Dozens of proof sheets, each with the same coin. One sheet has a wrong digit, marked by an engraver’s thumb.",
+     "line": "r2.l.proof"
+    },
+    {
+     "id": "r2.i.press",
+     "kind": "INSPECT",
+     "label": "Iron press",
+     "yaw": 16,
+     "pitch": 7,
+     "title": "The iron press",
+     "views": [
+      "<div class=\"insp\">The old press is still warm. A coin die sits in its jaws.</div>",
+      "<div class=\"insp\">The die carries an extra mint mark, a tiny crown above the date.</div>"
+     ],
+     "secret": "A tiny crown above the date: Roake’s own mark. He has been minting private coins.",
+     "line": "r2.i.press"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Press cabinet",
+     "yaw": -92,
+     "pitch": 8,
+     "panel": "mirror",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.loupe",
+      "r2.f.gloves",
+      "r2.f.burin",
+      "r2.l.plate",
+      "r2.l.proof",
+      "r2.i.press"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -22,
+    "pitch": 16,
+    "label": "Down to the strongroom"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Strongroom Corridor",
+   "accent": "#6FB89A",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Crack the strongroom dial: find three clicks with the stethoscope.",
+   "objectiveReady": "You know how it feels. Crack the dial.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2",
+    "r3.right.3"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The vault door swings open."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.steth",
+     "kind": "FIND",
+     "label": "Stethoscope",
+     "yaw": 101,
+     "pitch": 15,
+     "item": "stethoscope",
+     "line": "r3.f.steth"
+    },
+    {
+     "id": "r3.f.graphite",
+     "kind": "FIND",
+     "label": "Graphite stick",
+     "yaw": -110,
+     "pitch": -18,
+     "item": "graphite",
+     "line": "r3.f.graphite"
+    },
+    {
+     "id": "r3.f.key",
+     "kind": "FIND",
+     "label": "Maintenance key",
+     "yaw": -84,
+     "pitch": -8,
+     "item": "maint_key",
+     "line": "r3.f.key"
+    },
+    {
+     "id": "r3.l.log",
+     "kind": "LEARN",
+     "label": "Maintenance log",
+     "yaw": -70,
+     "pitch": 5,
+     "title": "The maintenance log",
+     "text": "Tumbler 1 clicks between 10 and 15. Tumbler 2 clicks between 25 and 30. Tumbler 3 clicks between 3 and 8. Turn the dial slowly and listen for the warm spot.",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.l.memo",
+     "kind": "LEARN",
+     "label": "Director’s memo",
+     "yaw": 130,
+     "pitch": 0,
+     "title": "Roake’s memo",
+     "text": "\"The shortfall must never reach the auditors. The new reserve will cover the old one. Then the thieves will carry the blame.\" - A. Roake",
+     "line": "r3.l.memo"
+    },
+    {
+     "id": "r3.i.hatch",
+     "kind": "INSPECT",
+     "label": "Loose floor panel",
+     "yaw": 119,
+     "pitch": -35,
+     "title": "The loose panel",
+     "views": [
+      "<div class=\"insp\">A square steel panel, slightly lifted from the floor.</div>",
+      "<div class=\"insp\">Underneath: a folded page from a ledger, stamped with the Mint seal.</div>"
+     ],
+     "secret": "The page lists \"gold sold off-book\", forty bars at a time. It matches no vault count.",
+     "line": "r3.i.hatch"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Combination dial",
+     "yaw": 0,
+     "pitch": 7,
+     "panel": "tumbler",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.steth",
+      "r3.f.graphite",
+      "r3.f.key",
+      "r3.l.log",
+      "r3.l.memo",
+      "r3.i.hatch"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -157,
+    "pitch": 0,
+    "label": "Into the vault"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Vault Floor",
+   "accent": "#D9503A",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Pack the bags, cut the alarm and cross the flooded tunnel.",
+   "objectiveReady": "You know the plan. Run the getaway gauntlet.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2",
+    "r4.right.3"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.file",
+     "kind": "FIND",
+     "label": "Bar-test file",
+     "yaw": -36,
+     "pitch": -8,
+     "item": "bar_file",
+     "line": "r4.f.file"
+    },
+    {
+     "id": "r4.f.ledgerkey",
+     "kind": "FIND",
+     "label": "Ledger key",
+     "yaw": 93,
+     "pitch": -13,
+     "item": "ledger_key",
+     "line": "r4.f.ledgerkey"
+    },
+    {
+     "id": "r4.f.flare",
+     "kind": "FIND",
+     "label": "Signal flare",
+     "yaw": 126,
+     "pitch": -9,
+     "item": "flare",
+     "line": "r4.f.flare"
+    },
+    {
+     "id": "r4.f.cutters",
+     "kind": "FIND",
+     "label": "Bolt cutters",
+     "yaw": 153,
+     "pitch": -42,
+     "item": "bolt_cutters",
+     "line": "r4.f.cutters"
+    },
+    {
+     "id": "r4.l.furnace",
+     "kind": "LEARN",
+     "label": "Furnace record",
+     "yaw": 22,
+     "pitch": -2,
+     "title": "The furnace record",
+     "text": "The furnace log shows the real reserve was melted into dull lead-cored bars. Only a few honest gold bars remain, and Roake signed for every melt.",
+     "line": "r4.l.furnace"
+    },
+    {
+     "id": "r4.l.alarm",
+     "kind": "LEARN",
+     "label": "Alarm card",
+     "yaw": 47,
+     "pitch": 16,
+     "title": "The alarm wiring card",
+     "text": "\"Cut the cold wire first. Then the leaf. Then the blood. The sun last.\" Four wires: blue, green, red and yellow.",
+     "line": "r4.l.alarm"
+    },
+    {
+     "id": "r4.i.drawer",
+     "kind": "INSPECT",
+     "label": "Director’s desk",
+     "yaw": -142,
+     "pitch": -43,
+     "title": "The Director’s desk",
+     "views": [
+      "<div class=\"insp\">A steel desk with a locked drawer. A ledger edge peeks out.</div>",
+      "<div class=\"insp\">The drawer opens with the ledger key. Inside is Roake’s private ledger.</div>"
+     ],
+     "secret": "Every off-book sale, every melt, every forged count, in Roake’s own hand. This is the proof.",
+     "line": "r4.i.drawer"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The getaway",
+     "yaw": 5,
+     "pitch": -25,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.file",
+      "r4.f.ledgerkey",
+      "r4.f.flare",
+      "r4.f.cutters",
+      "r4.l.furnace",
+      "r4.l.alarm",
+      "r4.i.drawer"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The tunnel hatch opens onto cold night air. The bags are heavy on their shoulders, and the ledger sits warm against Jun's chest.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "fx": "glitch"
+  },
+  "Every earpiece crackles at once. The Architect's calm voice answers, and then a second voice joins it.",
+  {
+   "say": [
+    "end.t1",
+    "end.t2",
+    "end.t3"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r4.i.drawer"
+   },
+   "then": [
+    "Mara had already pressed the true ledger page to her radio and sent it to Dunmore. Floodlights fill the loading bay.",
+    {
+     "say": [
+      "end.g1",
+      "end.g2"
+     ]
+    },
+    {
+     "say": [
+      "ep.jun",
+      "ep.mara",
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "gold"
+    },
+    {
+     "win": {
+      "title": "The Mint Falls Silent",
+      "text": "Roake and the Architect are arrested with the true ledger in their own handwriting. The gold in your bags is the Mint's real reserve, and Dunmore lets the two of you walk into the dawn.",
+      "button": "Play Again"
+     }
+    }
+   ],
+   "else": [
+    "The ledger in Jun's bag is a forgery. Roake's guards close the loading bay while the tunnel swallows the thieves.",
+    {
+     "say": [
+      "end.b1",
+      "end.b2"
+     ]
+    },
+    {
+     "say": [
+      "ep.jun",
+      "ep.mara",
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "sepia"
+    },
+    {
+     "win": {
+      "title": "Gold and a Warrant",
+      "text": "You escape through the tunnel with the gold, but Roake keeps his secrets and a warrant waits with your names on it. The Architect is still out there.",
+      "button": "Play Again"
+     }
+    }
+   ]
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "The Mint fades behind you.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Alarm Wins",
+   "text": "Seven minutes are gone. The shutters fall, the floodlights burn and Inspector Dunmore walks in. Your masks are lifted at last.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "jun_calm",
+   "jun_cheerful",
+   "jun_determined",
+   "jun_worried",
+   "mara_calm",
+   "mara_cheerful",
+   "mara_determined",
+   "mara_worried",
+   "roake_calm",
+   "roake_determined",
+   "dunmore_calm",
+   "dunmore_worried",
+   "architect_calm",
+   "tilly_calm",
+   "tilly_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "guard_badge",
+   "tape_reel",
+   "keycard",
+   "loupe",
+   "ink_gloves",
+   "burin",
+   "stethoscope",
+   "graphite",
+   "maint_key",
+   "bar_file",
+   "ledger_key",
+   "flare",
+   "bolt_cutters",
+   "gold_bag",
+   "ledger_book"
+  ],
+  "sheets": {
+   "jun_busts.png": "jun_calm jun_cheerful jun_determined jun_worried",
+   "mara_busts.png": "mara_calm mara_cheerful mara_determined mara_worried",
+   "cast_busts.png": "roake_calm roake_determined dunmore_calm dunmore_worried architect_calm",
+   "tilly_busts.png": "tilly_calm tilly_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "guard_badge tape_reel keycard loupe",
+   "items2.png": "ink_gloves burin stethoscope graphite",
+   "items3.png": "maint_key bar_file ledger_key flare",
+   "items4.png": "bolt_cutters gold_bag ledger_book"
+  },
+  "sizes": {}
+ }
+}

@@ -1,0 +1,6 @@
+/* venn rings (P.rings): zones 0 / 1 / 2 = left ring / overlap / right ring, drawn as two overlapping glowing rings */
+.vrings{position:relative;grid-template-columns:1fr .8fr 1fr!important;gap:0!important;margin:6px 0}
+.vrings::before,.vrings::after{content:"";position:absolute;top:0;bottom:0;width:62%;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 16px color-mix(in srgb,var(--gold) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--gold) 25%,transparent);background:color-mix(in srgb,var(--gold) 8%,transparent);pointer-events:none}
+.vrings::before{left:0}.vrings::after{right:0;border-color:var(--turq);box-shadow:0 0 16px color-mix(in srgb,var(--turq) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--turq) 25%,transparent);background:color-mix(in srgb,var(--turq) 8%,transparent)}
+.vrings>.opt{position:relative;z-index:1;background:transparent!important;border:0!important;box-shadow:none!important;min-height:190px!important;padding-top:30px!important}
+.vrings>.opt>span:first-child{font:700 11px var(--head);color:var(--gold2);position:absolute;top:8px;left:0;right:0;text-align:center}

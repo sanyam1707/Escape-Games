@@ -1,0 +1,46 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#0e0f1a; --bg2:#161827; --bg3:#222538;      /* darkest -> lighter panel tones */
+  --gold:#b9b6f0; --gold2:#e6e4ff;                  /* main accent + light accent */
+  --edge:#3a3d63; --edge2:#6b6fa8; --edge3:#2b2d4a; /* borders */
+  --mute:#6c6f94; --sand:#a9abc8; --papyrus:#ecebf6;/* muted / secondary text / main text */
+  --turq:#7fd0b8; --accent:#d8506a;                 /* secondary accent, objective label */
+  --bad2:#ff9aa8; --good2:#c0f0dc; --fx1:#e6e4ff; --fx2:#a9abc8;
+  --head:Cinzel,Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: rune box (Cursed Hunter). Dark boxed clock with a bronze rim, score as an engraved plate, buttons as small rune tablets. Good for: gothic, horror, hunts, witchcraft, dark fantasy. */
+:root{--r-btn:5px;--r-pill:3px;--r-timer:3px;--btn-bg:linear-gradient(180deg,#1a1c2e,#0b0c16);--btn-bd:2px solid var(--edge2);--btn-sh:inset 0 0 10px rgba(0,0,0,.8),0 0 8px color-mix(in srgb,var(--gold) 25%,transparent);--bar-bg:linear-gradient(rgba(0,0,0,.8),transparent);--bar-bd:0}
+#timer{border:3px solid var(--edge2);background:#0a0b15;font-size:26px;letter-spacing:.14em;color:var(--gold2)}
+.pill{background:#0a0b15}
+
+/* TAPS: light orbs (Kingdom Beyond the Door). A small soft orb of light with a bright core; a little diamond for use, a halo ring for puzzles. Good for: magic, dreams, spirits, fairy worlds. */
+.hs.learn>i,.hs.inspect>i{width:22px;height:22px;left:-11px;top:-11px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--gold2) 34%,color-mix(in srgb,var(--gold) 45%,transparent) 62%,transparent 74%);box-shadow:0 0 14px var(--gold);opacity:.95;animation:glow 2.8s ease-in-out infinite;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico,.hs.panel>i .ico{display:none}
+.hs.use>i{width:20px;height:20px;left:-10px;top:-10px;border:2px solid var(--turq);background:color-mix(in srgb,var(--turq) 28%,transparent);border-radius:3px;transform:rotate(45deg) scale(var(--s,1));box-shadow:0 0 10px var(--turq)}
+.hs.panel>i{width:32px;height:32px;left:-16px;top:-16px;background:none;border:2px solid var(--gold2);border-radius:50%;transform:scale(var(--s,1));box-shadow:0 0 14px var(--gold),inset 0 0 10px var(--gold)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: GLASS BOX, CENTRED NAME (Kingdom Beyond the Door / Eternal Timeline). Frosted glass box; the name is a small pill centred on the top edge; Skip is a quiet text button in the bottom-right corner. Good for: magic, dreams, modern, bright or photoreal panoramas. */
+#dlg{background:color-mix(in srgb,var(--bg) 62%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-bottom:30px!important}
+#dName{left:50%;transform:translateX(-50%);top:-14px;white-space:nowrap}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:24px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--sand);font:600 12px var(--head)}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left}
+
+/* BOOK: SPREAD (Secrets of the Pharaoh / engine default). A dark open book with a centre gutter. On wide screens the page runs in TWO columns with a ruled gutter; tabs are leather tabs on the head. Items are rows. Good for: ruins, tombs, old libraries. */
+.book{width:min(860px,100%)!important;background:linear-gradient(90deg,var(--bg2) 0 49.7%,var(--bg) 49.7% 50.3%,var(--bg2) 50.3%);border:3px solid var(--edge2);border-radius:8px}
+.tabs{border-bottom:3px solid var(--edge2);padding-top:12px}
+.tab{background:var(--bg);border-color:var(--edge2);color:var(--sand)}.tab.on{background:var(--bg3);color:var(--gold);box-shadow:0 3px 0 var(--bg3)}
+@media(min-width:700px){.bk{column-count:2;column-gap:36px;column-rule:2px solid var(--bg)}.bk .irow,.bk .truth,.bk .note,.bk .prow{break-inside:avoid}.bk h5,.bk .empty{column-span:all}}
+
+/* ==/PRESETS== */
