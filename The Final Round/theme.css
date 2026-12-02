@@ -1,0 +1,71 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#150d12; --bg2:#22141c; --bg3:#331f2a;      /* darkest -> lighter panel tones */
+  --gold:#ee7a98; --gold2:#ffd0dc;                  /* main accent + light accent */
+  --edge:#6e3a4d; --edge2:#c0577a; --edge3:#4a2636; /* borders */
+  --mute:#8d6c78; --sand:#9fd0bd; --papyrus:#f6ecef;/* muted / secondary text / main text */
+  --turq:#6fcdb0; --accent:#ee7a98;                 /* secondary accent, objective label */
+  --bad2:#ff9a8a; --good2:#a8e6cf; --fx1:#ffd0dc; --fx2:#9fd0bd;
+  --head:"Oswald",Georgia,serif; --body:"Barlow",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: tech clip (Enigma Protocol / Last Labyrinth). Cut-corner plates with a thin neon edge, condensed capitals. Good for: spy, cyber, space, labs, industrial. */
+:root{--r-btn:0;--r-pill:0;--r-timer:0;--clip:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);--btn-bg:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent),var(--bg));--btn-bd:1px solid var(--gold);--btn-sh:none;--bar-bg:linear-gradient(rgba(0,0,0,.7),transparent);--bar-bd:0}
+.pill,#timer,.ibtn{text-transform:uppercase;letter-spacing:.12em;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 45%,transparent))}
+.pill{font-size:16px}#timer{font-size:22px;letter-spacing:.18em}
+
+/* TAPS: dot + caption (Eternal Timeline / 13 Forgotten Keys). A tiny glowing dot with its name on a small chip beside it; puzzles are a small diamond. Good for: detective, modern, photoreal scenes where icons would look cartoonish. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:12px;height:12px;left:-6px;top:-6px;border:2px solid var(--gold2);background:var(--gold);border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 26%,transparent),0 0 10px var(--gold);opacity:1;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico,.hs.panel>i .ico{display:none}
+.hs.inspect>i{background:transparent}.hs.use>i{background:var(--turq);border-color:var(--turq);box-shadow:0 0 0 4px color-mix(in srgb,var(--turq) 26%,transparent)}
+.hs.panel>i{width:16px;height:16px;left:-8px;top:-8px;border-radius:2px;transform:rotate(45deg) scale(var(--s,1))}
+.hs b{top:12px;padding:1px 7px;border-radius:8px;background:rgba(0,0,0,.6);font-size:11px}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: UNDERLINED NAME + FOOTER ROW (Throne of the Seven Kingdoms). The name is an underlined plate; the bottom row of the box holds the blinking "tap" hint on the left and Skip as a plain text link on the right. Good for: courts, heraldry, letters, historical. */
+#dlg{padding-bottom:30px!important}
+#dName{position:static;display:inline-block;margin:0 0 4px;padding:0 0 2px;border:0;border-bottom:1px solid var(--gold);border-radius:0;background:none;box-shadow:none;color:var(--gold2);font:700 12px var(--head);letter-spacing:.2em}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:22px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--sand);font:600 12px var(--head);text-decoration:underline;letter-spacing:.08em}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left;animation:flick 1.8s infinite}
+
+/* BOOK: BOTTOM SHEET (Kingdom Beyond the Door). The book rises from the bottom like a sheet; flat underline tabs with no boxes; notes are soft cards. Good for: magic, fairy tale, modern, mobile-first looks. */
+.back:has(.book){align-items:flex-end;padding:calc(var(--hudh) + 20px) 0 0 0}
+.book{width:min(600px,100%)!important;height:min(82vh,720px);max-height:none!important;border-radius:20px 20px 0 0;border-bottom:0;background:linear-gradient(180deg,var(--bg3),var(--bg2));animation:slideU .3s ease-out}
+@keyframes slideU{from{transform:translateY(50px);opacity:0}}
+.book::before{content:"";display:block!important;width:44px;height:5px;margin:8px auto 0;border-radius:3px;background:var(--mute)}
+.tabs{border-bottom:1px solid var(--edge3);padding:6px 56px 0 10px;gap:0}.tab{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:44px;padding:6px 4px}.tab.on{background:none;color:var(--gold2);border-bottom-color:var(--gold);box-shadow:none}
+.bk{max-height:calc(100% - 70px)!important}.irow,.truth,.note{border-radius:14px}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Oswald";font-weight:400;font-style:normal;src:url(assets/fonts/oswald-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Oswald";font-weight:700;font-style:normal;src:url(assets/fonts/oswald-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:700;font-style:normal;src:url(assets/fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:italic;src:url(assets/fonts/barlow-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+/* Final Round: puzzle boards in the game's own materials */
+body.modal-open #dlg{padding-right:58px!important}
+.sqgrid{background:#2a1520;border-color:var(--edge2)}
+.sqgrid .sq{background:radial-gradient(circle at 50% 40%,#4a2838,#2c1722);border-color:rgba(0,0,0,.45)}
+.sqgrid .sq.given{background:radial-gradient(circle at 50% 40%,#5d3447,#3a1f2e);border-color:rgba(255,255,255,.22)}
+.sqgrid .sq .g{color:var(--gold2)}
+.gbody{fill:#b8924f}.gbody.crank{fill:#8e949e}.gbody.end{fill:#4fa58a}.gearopt svg{color:#d9b46a}
+
+/* Title page: art stays visible, the name and button sit on a dark band at the bottom */
+.scr.title{justify-content:flex-end!important;padding-bottom:max(28px,6vh)!important;background-position:50% 25%!important}
+.scr.title::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to top,var(--bg) 8%,color-mix(in srgb,var(--bg) 82%,transparent) 55%,transparent);pointer-events:none}
+.scr.title>*{position:relative;z-index:1}
+.scr.title h1{font-size:clamp(34px,min(11vw,9vh),64px)}.scr.title .tag{margin-bottom:12px}
+@media (max-height:480px){.scr.title::before{height:70%}.scr.title{padding-bottom:14px!important}}

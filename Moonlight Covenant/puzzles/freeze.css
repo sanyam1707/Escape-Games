@@ -16,3 +16,10 @@
 .frzscene.wolf .frzsand{fill:#2f3a2a}.frzscene.wolf .frzwall{fill:#1d2638}.frzscene.wolf .frzline{stroke:#9fb0c8}
 .wfbody{fill:#3b404c}.wfhead{fill:#4a505e}.wfsnout{fill:#2a2d36}.wfeyes ellipse{fill:#ffb347}
 .frzscene.wolf .frzdoll.look{filter:drop-shadow(0 0 2px #ffb347)}
+
+/* skin sense: dark tunnel strip, an Umbra tendril-mass on the wall, red eyes open when it senses movement */
+.frzscene.sense .frzsand{fill:#1d1f1a}.frzscene.sense .frzwall{fill:#0c1a20}.frzscene.sense .frzline{stroke:#e7a64c}.frzscene.sense .frzlab{fill:#e7a64c}
+.snmass{fill:#06060a;stroke:#2a2a3c;stroke-width:.4}.sntend{stroke:#06060a;stroke-width:2.2;stroke-linecap:round}.sneyes ellipse{fill:#ff3050}
+.frzscene.sense .frzbody{fill:#c4172f;stroke:#fff}.frzscene.sense .frzdoll.look{filter:drop-shadow(0 0 2px #ff3050)}.frzscene.sense .frzdoll.warn{filter:drop-shadow(0 0 1.4px #ff8a50)}
+.snrails line{stroke:#4a4338;stroke-width:1}.snrails line:nth-last-child(-n+2){stroke:#9aa0a8;stroke-width:1.2}
+@media (max-height:520px){.help:has(~ .frzscene){display:none}.frzscene{max-width:230px;margin:2px auto}.frzsvg{max-height:30vh}.frzstate{font-size:14px;margin:4px 0 2px}.frzhold{min-height:46px;font-size:17px;margin-top:4px}}

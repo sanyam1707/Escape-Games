@@ -9,7 +9,7 @@ G360.panel('pour', (b, h, m, P, a) => {
     wrap.innerHTML = '';
     P.caps.forEach((c, i) => {
       const o = 1 - i, col = E('div', 'opt'); col.style.gap = '8px';
-      const hgt = 40 + c * 22, vial = E('div'); vial.style.cssText = 'width:54px;height:' + hgt + 'px;border:3px solid var(--edge2);border-radius:6px 6px 18px 18px;position:relative;overflow:hidden;background:rgba(0,0,0,.35)';
+      const hgt = 40 + c * 22, vial = E('div', 'vial'); vial.style.cssText = 'width:54px;height:' + hgt + 'px;border:3px solid var(--edge2);border-radius:6px 6px 18px 18px;position:relative;overflow:hidden;background:rgba(0,0,0,.35)';
       vial.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:0;height:' + (st.v[i] / c * 100) + '%;background:linear-gradient(var(--water,var(--turq)),var(--water2,var(--gold)));transition:height .3s"></div>' + Array.from({ length: c - 1 }, (_, k) => '<i style="position:absolute;left:0;width:10px;border-top:2px solid var(--edge2);bottom:' + ((k + 1) / c * 100) + '%"></i>').join('');
       col.append(E('span', '', (P.names ? P.names[i] : 'Vial') + ' (' + c + ')'), vial, E('b', '', st.v[i] + ' / ' + c));
       [['Fill', () => { st.v[i] = c; }], ['Empty', () => { st.v[i] = 0; }], ['Pour', () => { const t = Math.min(st.v[i], P.caps[o] - st.v[o]); st.v[i] -= t; st.v[o] += t; }]].forEach(([l, f]) => { const bt = E('button', 'btn ghost', l + (l === 'Pour' ? ' >' : '')); bt.style.cssText = 'min-height:44px;padding:4px 10px;font-size:13px;width:100%'; bt.onclick = () => act(f); col.append(bt); });

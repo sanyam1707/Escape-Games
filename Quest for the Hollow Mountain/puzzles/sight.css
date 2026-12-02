@@ -1,0 +1,23 @@
+.sightwrap{border:3px solid var(--edge2);border-radius:12px;overflow:hidden;background:#000;position:relative;max-width:520px;margin:0 auto}
+.sightsvg{display:block;width:100%;height:auto;--glow:0;box-shadow:inset 0 0 calc(var(--glow)*26px) calc(var(--glow)*4px) rgba(120,200,120,.55)}
+.sightsvg .sk{fill:#e9dcb8}.sightsvg .hill{fill:#9db47e}.sightsvg .lawn{fill:#7f9a5c}
+.sightsvg .roof{fill:#8a5a46}.sightsvg .wall{fill:#b79a78}.sightsvg .chim{fill:#a5563a}.sightsvg .chim2{fill:#7c3f2b}
+.sightsvg .paint{fill:#f4ead0;font:700 8px var(--head);letter-spacing:.06em;opacity:0;transition:opacity .5s}.sightsvg .ivy{fill:#5d7d3e;transition:opacity .5s}
+.sightwrap.found .paint{opacity:1}.sightwrap.found .ivy{opacity:0}
+.sightsvg .stone{fill:#a8a08a;stroke:#6f684f;stroke-width:1}.sightsvg .stone2{fill:#bdb59d;stroke:#6f684f;stroke-width:1}
+.sightsvg .metal{fill:#5a4a2c}.sightsvg .arm{stroke:#bdb59d;stroke-width:6;stroke-linecap:round;fill:none}.sightsvg .arm.fin{stroke-width:3}
+.sightsvg .guide{stroke:#58a06a;stroke-width:1.2;stroke-dasharray:3 3;opacity:0;transition:opacity .4s}.sightsvg.lined .guide{opacity:.9}
+.sightctl{align-items:center;gap:10px;margin-top:10px}.sightctl input{flex:1;min-height:44px;accent-color:var(--gold)}.sightctl .btn{min-width:48px;min-height:44px}
+.sightcap{text-align:center;font:600 14px var(--head);margin:6px 0;color:var(--gold2)}
+.sightlock{margin-top:6px;transition:opacity .4s}.sightlock.shut{opacity:.4}
+.sightzoom{position:absolute;right:8px;top:8px;padding:4px 10px;border-radius:10px;background:#a5563a;border:2px solid #f4ead0;color:#f4ead0;font:700 24px var(--head);letter-spacing:.12em;opacity:0;transform:scale(.8);transition:opacity .5s,transform .5s;pointer-events:none}.sightwrap.found .sightzoom{opacity:1;transform:none}
+/* skin trench */
+.sightwrap:has(.wallL){background:#05070b}
+.sightsvg .wallL,.sightsvg .wallR{fill:#1c2128;stroke:var(--edge2);stroke-width:.8}.sightsvg .floor{fill:#0d1014}.sightsvg .rib{stroke:#2e3640;stroke-width:1.4;fill:none}
+.sightsvg .star{fill:#cfe6ff;opacity:.8}
+.sightsvg .vent{fill:#1a0505;stroke:var(--gold);stroke-width:1}.sightsvg .ventglow{fill:var(--gold);opacity:.25}.sightsvg .ventline{fill:var(--gold);opacity:.55}
+.sightsvg .pylon{fill:#39424d;stroke:#0a0c0f;stroke-width:.6}.sightsvg .plight{fill:var(--turq)}.sightsvg .gate{stroke:var(--turq);stroke-width:1;stroke-dasharray:2 2;opacity:.6}
+.sightsvg .ring{fill:none;stroke:var(--turq);stroke-width:1.6;opacity:.85}.sightsvg .ring.r3{fill:var(--turq);opacity:.5}.sightsvg .ringx{stroke:var(--turq);stroke-width:1.6;fill:none}
+.sightsvg.lined .ring{stroke:var(--gold2);filter:drop-shadow(0 0 3px var(--gold))}.sightsvg.lined .ring.r3{fill:var(--gold)}.sightsvg.lined .ventline{opacity:1}
+.sightwrap:has(.wallL) .sightsvg{box-shadow:inset 0 0 calc(var(--glow)*26px) calc(var(--glow)*4px) color-mix(in srgb,var(--gold) 55%,transparent)}
+.sightwrap:has(.wallL) .sk{fill:#05070d}

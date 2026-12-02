@@ -1,0 +1,1473 @@
+{
+ "id": "questforthehollowmountai",
+ "title": "Quest for the Hollow Mountain",
+ "tagline": "A halfling, a dwarf and a sleeping dragon.",
+ "modules": [
+  "choice",
+  "lab",
+  "mirror",
+  "rose",
+  "sight",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "light",
+  "toast": "pill",
+  "banner": "caption",
+  "onePuzzle": false,
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Hoard",
+  "hint": "Hint",
+  "casebook": "Road Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Lore",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No lore yet. Finish a room to learn some.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New lore in the Road Book",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Bramblehill to the Hollow Mountain, autumn",
+  "heading": "Quest for the Hollow Mountain",
+  "layout": "split",
+  "paras": [
+   "You are Tobin Underbough, a young halfling burglar, and Brenna Ironvale, a young dwarf. Dragon Ashmaw burned the dwarf halls and sleeps on their gold.",
+   "The wizard Maudrin sent you down the old road to a secret side door. It opens only to Orrik's key and the last moonlight of autumn.",
+   "Reach the door and wake nothing you cannot handle before five minutes run out."
+  ],
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tut.1.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues you find are kept in your Road Book. Open it any time.",
+   "audioFile": "assets/audio/voice/tut.2.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has a puzzle. Close it any time with the X. Wrong answers cost Hoard.",
+   "audioFile": "assets/audio/voice/tut.3.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Hoard. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut.4.mp3"
+  }
+ ],
+ "speakers": {
+  "tobin": {
+   "name": "Tobin Underbough",
+   "pitch": 1.15,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#8FC66B",
+   "initial": "T"
+  },
+  "brenna": {
+   "name": "Brenna Ironvale",
+   "pitch": 1.0,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#E0A25A",
+   "initial": "B"
+  },
+  "ashmaw": {
+   "name": "Ashmaw",
+   "pitch": 0.45,
+   "rate": 0.8,
+   "gender": "m",
+   "color": "#E2553B",
+   "initial": "A"
+  },
+  "maudrin": {
+   "name": "Maudrin Greywhistle",
+   "pitch": 0.75,
+   "rate": 0.92,
+   "gender": "m",
+   "color": "#A9B7D6",
+   "initial": "M"
+  },
+  "slinker": {
+   "name": "Slinker",
+   "pitch": 1.5,
+   "rate": 1.1,
+   "gender": "m",
+   "color": "#C8D6C0",
+   "initial": "S"
+  },
+  "grubnak": {
+   "name": "Grubnak",
+   "pitch": 0.6,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#9A7B4F",
+   "initial": "G"
+  },
+  "quill": {
+   "name": "Quill",
+   "pitch": 1.8,
+   "rate": 1.2,
+   "gender": "f",
+   "color": "#D9C38A",
+   "initial": "Q"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D4A017",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "tobin",
+   "text": "Dwarves in my pantry and a dragon on the road. I never wanted adventures.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "brenna",
+   "text": "Then think of it as a very long walk with a very good ending.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "maudrin",
+   "text": "Courage, both of you. Reach the hidden door before the last autumn light.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "tobin",
+   "text": "Look around again. Something here still has a story to tell.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "maudrin",
+   "text": "Your grandmother hid Orrik's key in this pantry, Tobin. Her rhyme will find it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "ashmaw",
+   "text": "A letter, singed at the edge: little thief, I smell your pantry from my mountain.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "tobin",
+   "text": "He already knows our names. We had better find that key quickly.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.find.candle",
+   "speaker": "tobin",
+   "text": "A candle stub. Dwarf halls are dark, and I am not fond of dark.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.find.candle.mp3"
+  },
+  {
+   "id": "r1.find.lantern",
+   "speaker": "brenna",
+   "text": "A hooded lantern. We will want it where the sun never reaches.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.find.lantern.mp3"
+  },
+  {
+   "id": "r1.find.basket",
+   "speaker": "tobin",
+   "text": "Bread and cheese for the road. Even burglars march on their stomachs.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.find.basket.mp3"
+  },
+  {
+   "id": "r1.l.rhyme",
+   "speaker": "tobin",
+   "text": "Grandmother's rhyme. Not up high, and not on the left. Useful!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.rhyme.mp3"
+  },
+  {
+   "id": "r1.l.mark",
+   "speaker": "brenna",
+   "text": "Dwarf chalk on your door. The lowest drawer is a decoy, it says.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.l.mark.mp3"
+  },
+  {
+   "id": "r1.i.hearth",
+   "speaker": "tobin",
+   "text": "A loose hearthstone! There is a note under it in grandmother's hand.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.i.hearth.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "brenna",
+   "text": "There! Orrik's key, wrapped in oilcloth. Your grandmother was no fool.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "maudrin",
+   "text": "Well found. The road east starts at your gate. Do not dawdle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "tobin",
+   "text": "A key, a map and a dragon's invitation. Mother would faint. Let us go.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "maudrin",
+   "text": "Rule out the top row and the left column. Then the lowest drawer.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "brenna",
+   "text": "Only crumbs and spoons. Read the rhyme again before you rummage.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "maudrin",
+   "text": "Nothing but string. What did the chalk mark say about the bottom?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1.wrong.2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "grubnak",
+   "text": "Fresh meat on the bridge! Bring them down, lads, before the dragon hears!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "slinker",
+   "text": "Thieves in the dark! Slinker has a raft and riddles, precious, for a price.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "ashmaw",
+   "text": "Even deep stone carries my voice. Every step you take, little thief, I hear.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.find.oar",
+   "speaker": "brenna",
+   "text": "A good oar. The raft needs pushing and I am done with swimming.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.find.oar.mp3"
+  },
+  {
+   "id": "r2.find.oil",
+   "speaker": "tobin",
+   "text": "Lamp oil. Light is the one thing goblins truly hate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.find.oil.mp3"
+  },
+  {
+   "id": "r2.find.whistle",
+   "speaker": "brenna",
+   "text": "A bone whistle. Goblins answer it, so we keep it quiet.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.find.whistle.mp3"
+  },
+  {
+   "id": "r2.l.cage",
+   "speaker": "tobin",
+   "text": "A cage and a note. Slinker's rules for the raft, I think.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.cage.mp3"
+  },
+  {
+   "id": "r2.l.rune",
+   "speaker": "brenna",
+   "text": "Dwarf runes! East by the falls. Dwarves crossed this river once.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.l.rune.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "brenna",
+   "text": "Across, and nothing eaten! Even Biscuit looks proud of us.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "slinker",
+   "text": "Clever thieves, precious. But cleverer riddles wait in the dark ahead!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "tobin",
+   "text": "East by the falls. Next the road smells of pine and old webs.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "brenna",
+   "text": "Pony and rat are friends. Oats are the trouble. Move the oats first.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "slinker",
+   "text": "Munch, munch! Pony eats oats, rat eats oats. Try again, precious!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "grubnak",
+   "text": "Splash! Another fool for the stewpot!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2.wrong.2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "maudrin",
+   "text": "Gloomwood. Keep to the path, whatever whispers, and read the old marks.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "ashmaw",
+   "text": "Sleep, little thief. The webs are soft, and the mountain waits for you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "quill",
+   "text": "Chirp! Webs ahead, travellers. Follow the stag and the smoke, and stay quick!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.find.glowcap",
+   "speaker": "tobin",
+   "text": "Glow-caps. They light the way and taste like regret.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.find.glowcap.mp3"
+  },
+  {
+   "id": "r3.find.silk",
+   "speaker": "brenna",
+   "text": "Spider silk, strong as rope. Best not to meet its maker.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.find.silk.mp3"
+  },
+  {
+   "id": "r3.find.leaf",
+   "speaker": "tobin",
+   "text": "A silver leaf. The wood folk shine these to mark safe ground.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.find.leaf.mp3"
+  },
+  {
+   "id": "r3.l.stone",
+   "speaker": "brenna",
+   "text": "A dwarf waymark. From the Smoking Peak, the glade lies south-west.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.stone.mp3"
+  },
+  {
+   "id": "r3.l.stag",
+   "speaker": "tobin",
+   "text": "The stag points east. Two lines should cross at the glade.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.l.stag.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "tobin",
+   "text": "There! The glade, and the mountain beyond it. We are almost there.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "maudrin",
+   "text": "Well done. The Hollow Mountain waits past the trees. Moonlight, remember.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "maudrin",
+   "text": "Moonlight and Orrik's key. That is what the door wants. Remember it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "maudrin",
+   "text": "Tap the peak, then the stag stone. Each clue gives one bearing.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "grubnak",
+   "text": "Wrong way! My wolves smell you, thieves! Run, run!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "quill",
+   "text": "Chirp! Wrong place, wanderer. Two lines, one crossing. Look again!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3.wrong.2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "ashmaw",
+   "text": "Who creeps through my halls? I smell pantry and dwarf pride.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "brenna",
+   "text": "Orrik's hall. Grandfather told me, but the gold looks so much bigger.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "tobin",
+   "text": "Do not wake him. Whatever happens, nobody sneeze.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.find.glass",
+   "speaker": "brenna",
+   "text": "A moon-glass. Dwarf smiths read hidden letters through these.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.find.glass.mp3"
+  },
+  {
+   "id": "r4.find.signet",
+   "speaker": "tobin",
+   "text": "Orrik's signet. His seal is carved all over that door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.find.signet.mp3"
+  },
+  {
+   "id": "r4.find.arrow",
+   "speaker": "brenna",
+   "text": "The last black arrow, still straight. Our one chance against him.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.find.arrow.mp3"
+  },
+  {
+   "id": "r4.l.verse",
+   "speaker": "tobin",
+   "text": "A banner verse: the door answers to the moon-glass. Read, then turn.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.verse.mp3"
+  },
+  {
+   "id": "r4.l.voice",
+   "speaker": "brenna",
+   "text": "Orrik's voice-stone! He speaks of a scale that fell from the dragon.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.voice.mp3"
+  },
+  {
+   "id": "r4.l.patch",
+   "speaker": "tobin",
+   "text": "There. One bare grey patch on his chest. That is the mark.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.patch.mp3"
+  },
+  {
+   "id": "r4.l.stair",
+   "speaker": "brenna",
+   "text": "Orrik's bow-mark on the stair. Ring, posts, patch. Line them up.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.l.stair.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "tobin",
+   "text": "It struck! The whole hall shakes, and every coin rings.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "ashmaw",
+   "text": "A thief's arrow. Impossible. My fire is not finished, little ones.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.right.2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "brenna",
+   "text": "Orrik's hall is ours again. Grandfather would have wept.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "quill",
+   "text": "Chirp! Slide until the ring, the stair posts and the pale patch share one line.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "quill",
+   "text": "Chirp! The moon-letters read backward, friend. Use the glass!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "ashmaw",
+   "text": "Mmm... gold... mine... who walks on my gold?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4.wrong.2.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "ashmaw",
+   "text": "Fools. The mountain is only the first of my doors. My fire is not finished.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "tobin",
+   "text": "He fell. We actually did it. I should write this down.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/end.2.mp3"
+  },
+  {
+   "id": "end.3",
+   "speaker": "brenna",
+   "text": "Orrik's halls are free. Tobin, you are a very odd burglar. Thank you.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/end.3.mp3"
+  },
+  {
+   "id": "end.4",
+   "speaker": "maudrin",
+   "text": "Well done, my dear friends. And now, a very large pot of tea.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.4.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "tobin",
+   "text": "Brenna... the black key is humming. It points north, toward a door we never found.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.hook.mp3"
+  }
+ ],
+ "items": {
+  "candle": {
+   "name": "Candle Stub",
+   "material": "Tallow",
+   "text": "A stub of tallow candle from the hearth shelf. Dwarf halls are dark.",
+   "icon": "box"
+  },
+  "lantern": {
+   "name": "Hooded Lantern",
+   "material": "Brass",
+   "text": "A hooded brass lantern. Goblins hate its light.",
+   "icon": "box"
+  },
+  "basket": {
+   "name": "Supper Basket",
+   "material": "Wicker",
+   "text": "Bread, cheese and apples packed for the road.",
+   "icon": "box"
+  },
+  "oar": {
+   "name": "Splintered Oar",
+   "material": "Ash wood",
+   "text": "A broken oar. Good enough to push a raft along.",
+   "icon": "box"
+  },
+  "oil": {
+   "name": "Lamp Oil",
+   "material": "Glass",
+   "text": "A flask of lamp oil. Light keeps the dark things back.",
+   "icon": "box"
+  },
+  "whistle": {
+   "name": "Bone Whistle",
+   "material": "Bone",
+   "text": "A goblin whistle. Its shriek would call every goblin in the Deeps.",
+   "icon": "box"
+  },
+  "glowcap": {
+   "name": "Glow-cap",
+   "material": "Mushroom",
+   "text": "A mushroom that glows blue-green in the dark of Gloomwood.",
+   "icon": "box"
+  },
+  "silk": {
+   "name": "Spider Silk",
+   "material": "Silk",
+   "text": "A bundle of silk as strong as rope. It was still sticky.",
+   "icon": "box"
+  },
+  "leaf": {
+   "name": "Silver Leaf",
+   "material": "Silver",
+   "text": "A silver leaf the wood folk polish to mark safe ground.",
+   "icon": "box"
+  },
+  "moonglass": {
+   "name": "Moon-glass",
+   "material": "Crystal",
+   "text": "A clear dwarf crystal. Moon-letters can be read through it.",
+   "icon": "box"
+  },
+  "signet": {
+   "name": "Orrik's Signet",
+   "material": "Gold",
+   "text": "King Orrik's seal ring, pressed into the hall door.",
+   "icon": "box"
+  },
+  "arrow": {
+   "name": "Black Arrow",
+   "material": "Black iron",
+   "text": "The last black arrow from the broken bow. Straight and true.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Orrik's key opens the hidden side door, and Tobin's grandmother hid it.",
+  "The Underriver Deeps run east by the falls, toward the old road.",
+  "The glade in Gloomwood leads straight to the Hollow Mountain.",
+  "Ashmaw has one bare patch on his chest where a scale fell away."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "Pantry Drawers",
+   "drawers": 6,
+   "answer": 4,
+   "help": "Six drawers, numbered left to right, top row first. Where is the key?",
+   "pick": "Drawer {n}",
+   "rules": "A wrong drawer costs Hoard and 10 seconds. Read the rhyme and the chalk mark first.",
+   "penaltySec": 10
+  },
+  "r2": {
+   "title": "Underriver Ferry",
+   "help": "Tap one thing on Tobin's bank to load it, then press Cross.",
+   "cross": "Cross",
+   "reset": "Start over",
+   "crossings": "Crossings: {n}",
+   "near": "Goblin bank",
+   "far": "Safe bank",
+   "ren": "Tobin",
+   "tali": "Brenna",
+   "wreck": "Munch! Something got eaten. Start again.",
+   "things": [
+    {
+     "id": "pony",
+     "name": "Pony Biscuit"
+    },
+    {
+     "id": "oats",
+     "name": "Sack of Oats"
+    },
+    {
+     "id": "rat",
+     "name": "Cave-rat"
+    }
+   ],
+   "unsafe": [
+    [
+     "pony",
+     "oats"
+    ],
+    [
+     "rat",
+     "oats"
+    ]
+   ],
+   "loadEmpty": "Cross with nothing",
+   "loaded": "Carrying: {name}",
+   "rules": "The raft carries Tobin and ONE thing only. Never leave the pony alone with the oats, or the rat alone with the oats. Pony and rat are safe together.",
+   "warn": "Careful! {a} and {b} would be left alone together. That is not allowed.",
+   "crossWith": "Cross with {name}",
+   "crossAlone": "Cross with nothing",
+   "onPlat": "On the raft: Tobin + {name}",
+   "onPlatAlone": "On the raft: Tobin only",
+   "tapLoad": "Tap to load",
+   "loadedTag": "On raft",
+   "renHere": "Tobin is here",
+   "allDone": "All safe on the far bank!"
+  },
+  "r3": {
+   "skin": "forest",
+   "title": "Find the Glade",
+   "cols": 9,
+   "rows": 9,
+   "landmarks": [
+    {
+     "id": "peak",
+     "name": "Smoking Peak",
+     "cell": "H8",
+     "glyph": "A"
+    },
+    {
+     "id": "stag",
+     "name": "Stag Stone",
+     "cell": "A5",
+     "glyph": "B"
+    }
+   ],
+   "marks": [
+    "E5",
+    "F6",
+    "D5",
+    "C3",
+    "G7",
+    "E3",
+    "B5"
+   ],
+   "answer": "E5",
+   "truthBearings": {
+    "peak": 225,
+    "stag": 90
+   },
+   "bearings": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "compassNames": {
+    "0": "N",
+    "45": "NE",
+    "90": "E",
+    "135": "SE",
+    "180": "S",
+    "225": "SW",
+    "270": "W",
+    "315": "NW"
+   },
+   "markGlyph": "+",
+   "pinGlyph": "X",
+   "help": "Tap a landmark, then pick a bearing from your clues to draw its line. Then lock the glade on a marked spot.",
+   "pickBearing": "Pick a bearing from the {name}",
+   "erase": "Clear lines",
+   "placePin": "Lock the glade",
+   "pinHelp": "Tap a marked spot on the map.",
+   "needTwo": "Draw both lines first.",
+   "notMark": "Lock only on a marked spot.",
+   "noLine": "no line yet",
+   "lineFrom": "{name}: {deg} degrees"
+  },
+  "r4a": {
+   "title": "Moon-Letters",
+   "help": "Slide the moon-glass over the door letters to read them, then turn the rune dial.",
+   "plate": "Drag the moon-glass over the letters.",
+   "letter": [
+    "READ BY THE MOON",
+    "TURN THE RUNES",
+    "WEST, SOUTH, EAST"
+   ],
+   "from": "King Orrik",
+   "dial": {
+    "help": "Tap the rune bearings in order, then turn the door.",
+    "answer": [
+     "West",
+     "South",
+     "East"
+    ],
+    "confirm": "Turn the door",
+    "wrongText": "The runes glow, but the door stays shut."
+   }
+  },
+  "r4b": {
+   "skin": "trench",
+   "title": "The Black Arrow",
+   "help": "Slide the view until the bow ring, the stair posts and the bare patch line up. Then loose the arrow.",
+   "start": 6,
+   "min": 0,
+   "max": 40,
+   "finger": {
+    "x": 160,
+    "depth": 2.0
+   },
+   "notch": {
+    "x": 140,
+    "depth": 1.0
+   },
+   "chimney": {
+    "x": 124,
+    "depth": 0.2
+   },
+   "tol": 2.2,
+   "turn": "Slide the view",
+   "lined": "On target. Loose!",
+   "notYet": "No line yet. Line up the ring, the posts and the patch.",
+   "confirm": "LOOSE",
+   "wrongText": ""
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Bramblehill Burrow",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Find Orrik's key in the pantry drawers.",
+   "objectiveReady": "The key is yours. Open the round door.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The round green door swings open."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.candle",
+     "kind": "FIND",
+     "label": "Candle stub",
+     "yaw": 162,
+     "pitch": -9,
+     "item": "candle",
+     "line": "r1.find.candle"
+    },
+    {
+     "id": "r1.f.lantern",
+     "kind": "FIND",
+     "label": "Hooded lantern",
+     "yaw": 37,
+     "pitch": 19,
+     "item": "lantern",
+     "line": "r1.find.lantern"
+    },
+    {
+     "id": "r1.f.basket",
+     "kind": "FIND",
+     "label": "Supper basket",
+     "yaw": -137,
+     "pitch": -30,
+     "item": "basket",
+     "line": "r1.find.basket"
+    },
+    {
+     "id": "r1.l.rhyme",
+     "kind": "LEARN",
+     "label": "Grandmother's rhyme",
+     "yaw": 139,
+     "pitch": -34,
+     "title": "Grandmother's rhyme",
+     "text": "Pinned to the map: \"Not up high, and not on the left, the key sleeps with the thread and the string.\" So it is neither in the top row nor in the left column.",
+     "line": "r1.l.rhyme"
+    },
+    {
+     "id": "r1.l.mark",
+     "kind": "LEARN",
+     "label": "Chalk mark",
+     "yaw": -27,
+     "pitch": 22,
+     "title": "Dwarf chalk mark",
+     "text": "Two chalk dashes and a hook, a dwarf burglar sign: \"The lowest drawer is a decoy. Thieves always look there first.\"",
+     "line": "r1.l.mark"
+    },
+    {
+     "id": "r1.i.hearth",
+     "kind": "INSPECT",
+     "label": "Loose hearthstone",
+     "yaw": -97,
+     "pitch": -31,
+     "title": "The hearthstone",
+     "views": [
+      "<div class=\"insp\">A hearthstone that rocks when you press it. Something is tucked underneath.</div>",
+      "<div class=\"insp\">A note in your grandmother's hand: \"Whatever you find, Tobin, share it. - Gran\"</div>"
+     ],
+     "secret": "Gran's note: whatever you find, share it.",
+     "line": "r1.i.hearth"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Pantry drawers",
+     "yaw": -54,
+     "pitch": -20,
+     "panel": "drawer",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.candle",
+      "r1.f.lantern",
+      "r1.f.basket",
+      "r1.l.rhyme",
+      "r1.l.mark",
+      "r1.i.hearth"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 0,
+    "pitch": -7,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Goblin Deeps",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Ferry the pony, the oats and the rat across the Underriver.",
+   "objectiveReady": "Safe across. Follow the road east.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "A tunnel to the east opens."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.oar",
+     "kind": "FIND",
+     "label": "Splintered oar",
+     "yaw": -90,
+     "pitch": -62,
+     "item": "oar",
+     "line": "r2.find.oar"
+    },
+    {
+     "id": "r2.f.oil",
+     "kind": "FIND",
+     "label": "Lamp oil",
+     "yaw": 82,
+     "pitch": -2,
+     "item": "oil",
+     "line": "r2.find.oil"
+    },
+    {
+     "id": "r2.f.whistle",
+     "kind": "FIND",
+     "label": "Bone whistle",
+     "yaw": -124,
+     "pitch": -52,
+     "item": "whistle",
+     "line": "r2.find.whistle"
+    },
+    {
+     "id": "r2.l.cage",
+     "kind": "LEARN",
+     "label": "Slinker's cage",
+     "yaw": 75,
+     "pitch": 52,
+     "title": "Slinker's cage",
+     "text": "A scrawl on the cage: \"Raft takes ONE thing and the ferryman. Pony eats oats. Rat eats oats. Pony and rat are friends. Cross smart, precious.\"",
+     "line": "r2.l.cage"
+    },
+    {
+     "id": "r2.l.rune",
+     "kind": "LEARN",
+     "label": "Dwarf rune stone",
+     "yaw": -128,
+     "pitch": -13,
+     "title": "Dwarf rune stone",
+     "text": "Old dwarf runes cut in the stone: \"Cross the Underriver, then east by the falls.\"",
+     "line": "r2.l.rune"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Ferry raft",
+     "yaw": 63,
+     "pitch": -45,
+     "panel": "river",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.oar",
+      "r2.f.oil",
+      "r2.f.whistle",
+      "r2.l.cage",
+      "r2.l.rune"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 124,
+    "pitch": 20,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Gloomwood",
+   "accent": "#49c9d4",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Plot the glade from the peak and the stag stone.",
+   "objectiveReady": "The glade is found. Take the path.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The trees part into a path."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.glowcap",
+     "kind": "FIND",
+     "label": "Glow-cap",
+     "yaw": -126,
+     "pitch": 18,
+     "item": "glowcap",
+     "line": "r3.find.glowcap"
+    },
+    {
+     "id": "r3.f.silk",
+     "kind": "FIND",
+     "label": "Spider silk",
+     "yaw": -101,
+     "pitch": 34,
+     "item": "silk",
+     "line": "r3.find.silk"
+    },
+    {
+     "id": "r3.f.leaf",
+     "kind": "FIND",
+     "label": "Silver leaf",
+     "yaw": 97,
+     "pitch": -27,
+     "item": "leaf",
+     "line": "r3.find.leaf"
+    },
+    {
+     "id": "r3.l.stone",
+     "kind": "LEARN",
+     "label": "Spiral waymark",
+     "yaw": -45,
+     "pitch": 0,
+     "title": "Dwarf waymark",
+     "text": "A spiral stone with a dwarf rune: \"From the Smoking Peak, the glade lies south-west.\" That is a bearing of 225 degrees.",
+     "line": "r3.l.stone"
+    },
+    {
+     "id": "r3.l.stag",
+     "kind": "LEARN",
+     "label": "Stag stone",
+     "yaw": 122,
+     "pitch": 18,
+     "title": "The stag stone",
+     "text": "The carved stag points along the trail: \"From the Stag Stone the glade lies due east.\" That is a bearing of 90 degrees.",
+     "line": "r3.l.stag"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Map by the campfire",
+     "yaw": 45,
+     "pitch": -20,
+     "panel": "triangulation",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.glowcap",
+      "r3.f.silk",
+      "r3.f.leaf",
+      "r3.l.stone",
+      "r3.l.stag"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 3,
+    "pitch": -10,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Hollow Mountain",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Open the moon-door, then strike the dragon's bare patch.",
+   "objectiveReady": "The arrow is ready. Strike the patch.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.glass",
+     "kind": "FIND",
+     "label": "Moon-glass",
+     "yaw": 22,
+     "pitch": -26,
+     "item": "moonglass",
+     "line": "r4.find.glass"
+    },
+    {
+     "id": "r4.f.signet",
+     "kind": "FIND",
+     "label": "Orrik's signet",
+     "yaw": -166,
+     "pitch": -18,
+     "item": "signet",
+     "line": "r4.find.signet"
+    },
+    {
+     "id": "r4.f.arrow",
+     "kind": "FIND",
+     "label": "Black arrow",
+     "yaw": 157,
+     "pitch": 5,
+     "item": "arrow",
+     "line": "r4.find.arrow"
+    },
+    {
+     "id": "r4.l.verse",
+     "kind": "LEARN",
+     "label": "Dwarf banner verse",
+     "yaw": -145,
+     "pitch": 40,
+     "title": "Banner verse",
+     "text": "Stitched in gold on the banner: \"Only the moon reads Orrik's door. Read the letters through the glass, then turn the runes.\"",
+     "line": "r4.l.verse"
+    },
+    {
+     "id": "r4.l.voice",
+     "kind": "LEARN",
+     "label": "Orrik's voice-stone",
+     "yaw": 101,
+     "pitch": -40,
+     "title": "Orrik's voice-stone",
+     "text": "The stone speaks in Orrik's old voice: \"When the wyrm came, one scale fell from his chest. That bare patch is the only place a black arrow bites.\"",
+     "line": "r4.l.voice"
+    },
+    {
+     "id": "r4.pa",
+     "kind": "PANEL",
+     "label": "Moon-letter door",
+     "yaw": 139,
+     "pitch": 25,
+     "panel": "mirror",
+     "puzzle": "r4a",
+     "after": [
+      "r4.f.glass",
+      "r4.f.signet",
+      "r4.f.arrow",
+      "r4.l.verse",
+      "r4.l.voice"
+     ]
+    },
+    {
+     "id": "r4.l.patch",
+     "kind": "LEARN",
+     "label": "Bare patch",
+     "yaw": -22,
+     "pitch": 4,
+     "title": "The bare patch",
+     "text": "On Ashmaw's chest, among red-gold scales, one patch of grey skin. It sits exactly where Orrik said.",
+     "line": "r4.l.patch",
+     "after": [
+      "r4.pa"
+     ]
+    },
+    {
+     "id": "r4.l.stair",
+     "kind": "LEARN",
+     "label": "Orrik's bow-mark",
+     "yaw": -135,
+     "pitch": 5,
+     "title": "Orrik's bow-mark",
+     "text": "Carved on the stair: a ring, two posts and a dot. \"Slide your view until all three line up, then loose.\"",
+     "line": "r4.l.stair",
+     "after": [
+      "r4.pa"
+     ]
+    },
+    {
+     "id": "r4.pb",
+     "kind": "PANEL",
+     "label": "Broken bow",
+     "yaw": 112,
+     "pitch": 3,
+     "panel": "sight",
+     "puzzle": "r4b",
+     "after": [
+      "r4.f.glass",
+      "r4.f.signet",
+      "r4.f.arrow",
+      "r4.l.verse",
+      "r4.l.voice",
+      "r4.pa",
+      "r4.l.patch",
+      "r4.l.stair"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The black arrow bites the bare patch. Ashmaw rises with a roar, sways, and crashes down among his coins. The Hollow Mountain falls quiet.",
+  {
+   "say": [
+    "end.1",
+    "end.2",
+    "end.3",
+    "end.4"
+   ]
+  },
+  {
+   "fx": "bloom"
+  },
+  "At dawn the dwarf banners return to the mountain. Tobin counts the stars, Brenna counts the gold, and neither of them gets it quite right.",
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  },
+  {
+   "win": {
+    "title": "The Mountain Is Yours",
+    "text": "Ashmaw falls and Hollow Mountain is free. A humming black key points north.",
+    "button": "Play Again"
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Mountain Is Yours",
+   "text": "Ashmaw falls and Hollow Mountain is free. A humming black key points north.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Last Light Fades",
+   "text": "Five minutes are gone. The autumn light fails, and Ashmaw wakes smiling.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "tobin_calm",
+   "tobin_cheerful",
+   "tobin_determined",
+   "tobin_worried",
+   "brenna_calm",
+   "brenna_cheerful",
+   "brenna_determined",
+   "brenna_worried",
+   "ashmaw_calm",
+   "maudrin_calm",
+   "slinker_calm",
+   "grubnak_calm",
+   "quill_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "candle",
+   "lantern",
+   "basket",
+   "oar",
+   "oil",
+   "whistle",
+   "glowcap",
+   "silk",
+   "leaf",
+   "moonglass",
+   "signet",
+   "arrow"
+  ],
+  "sheets": {
+   "tobin_busts.png": "tobin_calm tobin_cheerful tobin_determined tobin_worried",
+   "brenna_busts.png": "brenna_calm brenna_cheerful brenna_determined brenna_worried",
+   "cast_busts.png": "ashmaw_calm maudrin_calm slinker_calm grubnak_calm quill_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "candle lantern basket",
+   "items2.png": "oar oil whistle",
+   "items3.png": "glowcap silk leaf",
+   "items4.png": "moonglass signet arrow"
+  }
+ }
+}

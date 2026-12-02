@@ -42,6 +42,7 @@ const Panels = (() => {
       return e;
     }
     const cellPx = () => board.clientWidth / d.cols;
+    const zf = () => (board.offsetWidth ? board.getBoundingClientRect().width / board.offsetWidth : 1);   // panel body can be CSS-zoomed on short screens: rect px are zoomed, layout px are not
     function render() {
       board.querySelectorAll('.crate').forEach((e) => e.remove()); tray.innerHTML = ''; const c = cellPx();
       const bo = shape('O', d.bolted, c, 'bolted'); bo.style.left = bo.style.top = '0'; bo.style.cursor = 'not-allowed'; bo.title = d.bolted_label; board.appendChild(bo);
@@ -51,12 +52,12 @@ const Panels = (() => {
         if (p.pos) { node.style.left = p.pos.x * c + 'px'; node.style.top = p.pos.y * c + 'px'; board.appendChild(node); } else tray.appendChild(node);
         let grab = null, prev = null;
         dragify(node, {
-          start(ev) { const r = node.getBoundingClientRect(); const sc = p.pos ? 1 : 1 / .62; grab = { x: (ev.clientX - r.left) * sc, y: (ev.clientY - r.top) * sc }; prev = p.pos; const n2 = shape(k, cells, c, 'drag'); n2.style.position = 'fixed'; document.body.appendChild(n2); node._g = n2; node.style.opacity = .3; },
+          start(ev) { const r = node.getBoundingClientRect(); const sc = (p.pos ? 1 : 1 / .62) / zf(); grab = { x: (ev.clientX - r.left) * sc, y: (ev.clientY - r.top) * sc }; prev = p.pos; const n2 = shape(k, cells, c, 'drag'); n2.style.position = 'fixed'; document.body.appendChild(n2); node._g = n2; node.style.opacity = .3; },
           move(ev) { const g = node._g; g.style.left = ev.clientX - grab.x + 'px'; g.style.top = ev.clientY - grab.y + 'px'; },
           end(ev, dragged) {
             if (node._g) { node._g.remove(); node._g = null; }
             if (dragged) {
-              const br = board.getBoundingClientRect(); const gx = Math.round((ev.clientX - grab.x - br.left) / c), gy = Math.round((ev.clientY - grab.y - br.top) / c);
+              const br = board.getBoundingClientRect(), z = zf(); const gx = Math.round((ev.clientX - grab.x - br.left) / z / c), gy = Math.round((ev.clientY - grab.y - br.top) / z / c);
               const over = ev.clientX > br.left - c && ev.clientX < br.right + c && ev.clientY > br.top - c && ev.clientY < br.bottom + c;
               if (over && fits(k, { x: gx, y: gy })) p.pos = { x: gx, y: gy }; else if (!over) p.pos = null; else p.pos = prev;
             } else {
@@ -75,7 +76,7 @@ const Panels = (() => {
 
   /* ---------------- 2. Triangulation ---------------- */
   function triangulation(root, { d, st, G }) {
-    st.lines = st.lines || {}; st.pin = st.pin || null; st.sel = st.sel || null; st.pinMode = false;
+    st.lines = st.lines || {}; st.pin = st.pin || null; st.sel = st.sel || (d.landmarks[0] && d.landmarks[0].id) || null; st.pinMode = false;   // first landmark is pre-selected so the bearing buttons are live at once
     const id2rc = (s) => ({ c: s.charCodeAt(0) - 65, r: +s.slice(1) });
     const lm = d.landmarks.map((l) => Object.assign({}, l, id2rc(l.cell)));
     const wrapper = el('div', 'tri'), mw = el('div', 'mapwrap'), map = el('div', 'map'), side = el('div', 'side');
@@ -114,11 +115,11 @@ const Panels = (() => {
       pinBtn.classList.toggle('ghost', !st.pinMode);
       pinEl.style.display = st.pin ? '' : 'none'; if (st.pin) { const p = id2rc(st.pin); pinEl.style.left = `calc(var(--cell)*${p.c})`; pinEl.style.top = `calc(var(--cell)*${d.rows - p.r})`; }
     }
-    function draw(b) { if (!st.sel) return; st.lines[st.sel] = b; refresh(); }
+    function draw(b) { if (!st.sel) return; st.lines[st.sel] = b; const nx = lm.find((l) => st.lines[l.id] == null); if (nx) st.sel = nx.id; refresh(); }   // then jump to the landmark that still needs a line
     map.addEventListener('click', (e) => {
       const r = map.getBoundingClientRect(), cs = r.width / d.cols; const c = Math.floor((e.clientX - r.left) / cs), rr = d.rows - Math.floor((e.clientY - r.top) / cs);
       const hit = lm.find((l) => l.c === c && l.r === rr);
-      if (hit && !st.pinMode) { st.sel = st.sel === hit.id ? null : hit.id; return refresh(); }
+      if (hit && !st.pinMode) { st.sel = hit.id; return refresh(); }
       if (!st.pinMode) return;
       const idc = String.fromCharCode(65 + c) + rr;
       if (!d.marks.includes(idc)) return say(d.notMark, true);
@@ -236,7 +237,7 @@ const Panels = (() => {
         });
       });
       plat.classList.toggle('far', (st.ren === 1) !== !!st.moving);
-      plat.textContent = st.load ? 'Ren + ' + nameOf(st.load) : 'Ren';
+      plat.textContent = st.load ? d.ren + ' + ' + nameOf(st.load) : d.ren;
       status.textContent = (st.load ? G.fmt(d.onPlat, { name: nameOf(st.load) }) : d.onPlatAlone) + '   ·   ' + G.fmt(d.crossings, { n: st.n });
       const dg = danger(); warn.textContent = dg && !st.moving ? G.fmt(d.warn, { a: nameOf(dg[0]), b: nameOf(dg[1]) }) : ''; warn.style.display = warn.textContent ? '' : 'none';
       cross.textContent = st.load ? G.fmt(d.crossWith, { name: nameOf(st.load) }) : d.crossAlone; cross.classList.toggle('danger', !!dg); cross.disabled = !!st.moving;
@@ -251,8 +252,8 @@ const Panels = (() => {
     if (!st.seats) st.seats = d.names.map(() => null);
     st.sel = null;
     const wrap = el('div', 'sp'), table = el('div', 'table' + (d.shelf ? ' shelf' : '')), tray = el('div', 'tray2'), msg = el('div', 'msg');
-    const top = el('div', 'top', (d.shelf ? '' : '☀ ') + d.skylight); table.appendChild(top);
-    const seatEls = d.names.map((_, i) => { const a = (-90 + i * 60) * Math.PI / 180; const s = el('div', 'seat s' + (i + 1)); if (d.shelf) { s.style.left = (100 / d.names.length) * (i + .5) + '%'; s.style.top = '43%'; } else { s.style.left = 50 + 41 * Math.cos(a) + '%'; s.style.top = 50 + 41 * Math.sin(a) + '%'; } s.dataset.i = i; s.appendChild(el('span', 'n', i + 1)); table.appendChild(s); return s; });
+    const top = el('div', 'top', (d.shelf ? '' : (d.sym != null ? d.sym : '☀ ')) + d.skylight); table.appendChild(top);
+    const seatEls = d.names.map((_, i) => { const a = (-90 + i * 360 / d.names.length) * Math.PI / 180; const s = el('div', 'seat s' + (i + 1)); if (d.shelf) { s.style.left = (100 / d.names.length) * (i + .5) + '%'; s.style.top = '43%'; } else { s.style.left = 50 + 41 * Math.cos(a) + '%'; s.style.top = 50 + 41 * Math.sin(a) + '%'; } s.dataset.i = i; s.appendChild(el('span', 'n', i + 1)); table.appendChild(s); return s; });
     const sat = () => st.seats.filter(Boolean);
     function card(name, from) {
       const c = el('div', 'ncard' + (st.sel === name ? ' sel' : ''), name); let ghost = null;

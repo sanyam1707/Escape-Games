@@ -42,6 +42,7 @@ const Panels = (() => {
       return e;
     }
     const cellPx = () => board.clientWidth / d.cols;
+    const zf = () => (board.offsetWidth ? board.getBoundingClientRect().width / board.offsetWidth : 1);   // panel body can be CSS-zoomed on short screens: rect px are zoomed, layout px are not
     function render() {
       board.querySelectorAll('.crate').forEach((e) => e.remove()); tray.innerHTML = ''; const c = cellPx();
       const bo = shape('O', d.bolted, c, 'bolted'); bo.style.left = bo.style.top = '0'; bo.style.cursor = 'not-allowed'; bo.title = d.bolted_label; board.appendChild(bo);
@@ -51,12 +52,12 @@ const Panels = (() => {
         if (p.pos) { node.style.left = p.pos.x * c + 'px'; node.style.top = p.pos.y * c + 'px'; board.appendChild(node); } else tray.appendChild(node);
         let grab = null, prev = null;
         dragify(node, {
-          start(ev) { const r = node.getBoundingClientRect(); const sc = p.pos ? 1 : 1 / .62; grab = { x: (ev.clientX - r.left) * sc, y: (ev.clientY - r.top) * sc }; prev = p.pos; const n2 = shape(k, cells, c, 'drag'); n2.style.position = 'fixed'; document.body.appendChild(n2); node._g = n2; node.style.opacity = .3; },
+          start(ev) { const r = node.getBoundingClientRect(); const sc = (p.pos ? 1 : 1 / .62) / zf(); grab = { x: (ev.clientX - r.left) * sc, y: (ev.clientY - r.top) * sc }; prev = p.pos; const n2 = shape(k, cells, c, 'drag'); n2.style.position = 'fixed'; document.body.appendChild(n2); node._g = n2; node.style.opacity = .3; },
           move(ev) { const g = node._g; g.style.left = ev.clientX - grab.x + 'px'; g.style.top = ev.clientY - grab.y + 'px'; },
           end(ev, dragged) {
             if (node._g) { node._g.remove(); node._g = null; }
             if (dragged) {
-              const br = board.getBoundingClientRect(); const gx = Math.round((ev.clientX - grab.x - br.left) / c), gy = Math.round((ev.clientY - grab.y - br.top) / c);
+              const br = board.getBoundingClientRect(), z = zf(); const gx = Math.round((ev.clientX - grab.x - br.left) / z / c), gy = Math.round((ev.clientY - grab.y - br.top) / z / c);
               const over = ev.clientX > br.left - c && ev.clientX < br.right + c && ev.clientY > br.top - c && ev.clientY < br.bottom + c;
               if (over && fits(k, { x: gx, y: gy })) p.pos = { x: gx, y: gy }; else if (!over) p.pos = null; else p.pos = prev;
             } else {
@@ -75,7 +76,7 @@ const Panels = (() => {
 
   /* ---------------- 2. Triangulation ---------------- */
   function triangulation(root, { d, st, G }) {
-    st.lines = st.lines || {}; st.pin = st.pin || null; st.sel = st.sel || null; st.pinMode = false;
+    st.lines = st.lines || {}; st.pin = st.pin || null; st.sel = st.sel || (d.landmarks[0] && d.landmarks[0].id) || null; st.pinMode = false;   // first landmark is pre-selected so the bearing buttons are live at once
     const id2rc = (s) => ({ c: s.charCodeAt(0) - 65, r: +s.slice(1) });
     const lm = d.landmarks.map((l) => Object.assign({}, l, id2rc(l.cell)));
     const wrapper = el('div', 'tri'), mw = el('div', 'mapwrap'), map = el('div', 'map'), side = el('div', 'side');
@@ -84,9 +85,9 @@ const Panels = (() => {
     for (let r = 1; r <= d.rows; r++) { const a = el('div', 'ax', r); a.style.cssText = `top:calc(var(--cell)*${d.rows - r} + var(--cell)*.7 + var(--cell)*.2);left:calc(var(--cell)*.2)`; mw.appendChild(a); }
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'lines'); svg.setAttribute('viewBox', `0 0 ${d.cols} ${d.rows}`); svg.setAttribute('preserveAspectRatio', 'none'); map.appendChild(svg);
     const place = (c, r, cls, html) => { const e = el('div', 'cell ' + cls, html); e.style.left = `calc(var(--cell)*${c})`; e.style.top = `calc(var(--cell)*${d.rows - r})`; map.appendChild(e); return e; };
-    const lmEls = {}; lm.forEach((l) => { lmEls[l.id] = place(l.c, l.r, 'lm', l.id === 'spire' ? '▲' : '♣'); lmEls[l.id].title = l.name; });
-    const markEls = d.marks.map((m) => { const p = id2rc(m); return place(p.c, p.r, 'cm', '✕'); });
-    const pinEl = el('div', 'cell pin', '📍'); pinEl.style.display = 'none'; map.appendChild(pinEl);
+    const lmEls = {}; lm.forEach((l) => { lmEls[l.id] = place(l.c, l.r, 'lm', l.glyph || (l.id === 'spire' ? '▲' : '♣')); lmEls[l.id].title = l.name; });
+    const markEls = d.marks.map((m) => { const p = id2rc(m); return place(p.c, p.r, 'cm', d.markGlyph || '✕'); });
+    const pinEl = el('div', 'cell pin', d.pinGlyph || '📍'); pinEl.style.display = 'none'; map.appendChild(pinEl);
     // compass rose (shows once the compass was used on the map)
     const rose = el('div', 'rose', '<svg viewBox="-50 -50 100 100"><circle r="44" fill="#f2e6c4" stroke="#5a4318" stroke-width="4"/><path d="M0 -40L9 0L0 40L-9 0Z" fill="#a33"/><path d="M-40 0L0 -9L40 0L0 9Z" fill="#5a4318"/><text y="-22" x="0" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Barlow Condensed,Impact">N</text></svg>');
     if (!d.roseWhen || G.done(d.roseWhen)) mw.appendChild(rose);
@@ -114,11 +115,11 @@ const Panels = (() => {
       pinBtn.classList.toggle('ghost', !st.pinMode);
       pinEl.style.display = st.pin ? '' : 'none'; if (st.pin) { const p = id2rc(st.pin); pinEl.style.left = `calc(var(--cell)*${p.c})`; pinEl.style.top = `calc(var(--cell)*${d.rows - p.r})`; }
     }
-    function draw(b) { if (!st.sel) return; st.lines[st.sel] = b; refresh(); }
+    function draw(b) { if (!st.sel) return; st.lines[st.sel] = b; const nx = lm.find((l) => st.lines[l.id] == null); if (nx) st.sel = nx.id; refresh(); }   // then jump to the landmark that still needs a line
     map.addEventListener('click', (e) => {
       const r = map.getBoundingClientRect(), cs = r.width / d.cols; const c = Math.floor((e.clientX - r.left) / cs), rr = d.rows - Math.floor((e.clientY - r.top) / cs);
       const hit = lm.find((l) => l.c === c && l.r === rr);
-      if (hit && !st.pinMode) { st.sel = st.sel === hit.id ? null : hit.id; return refresh(); }
+      if (hit && !st.pinMode) { st.sel = hit.id; return refresh(); }
       if (!st.pinMode) return;
       const idc = String.fromCharCode(65 + c) + rr;
       if (!d.marks.includes(idc)) return say(d.notMark, true);
@@ -171,12 +172,13 @@ const Panels = (() => {
     const N = d.n, BASE = { T: 1 | 8 | 2, S: 1 | 4, E: 1 | 2, X: 0 }; // bits: U1 R2 D4 L8
     const DX = [[0, -1, 1, 4], [1, 0, 2, 8], [0, 1, 4, 1], [-1, 0, 8, 2]]; // dx, dy, bit, opposite
     const rotMask = (m, r) => { for (let i = 0; i < r % 4; i++) m = ((m << 1) | (m >> 3)) & 15; return m; };
-    if (!st.rot) st.rot = d.tiles.map((row) => row.split('').map(() => 0));
+    if (!st.rot) st.rot = d.tiles.map((row, y) => row.split('').map((_, x) => (d.start ? +d.start[y][x] : 0)));   // optional d.start = rows of start rotations; d.locked = [[x,y,rot]] rusted tiles that cannot turn
+    const lockOf = (x, y) => (d.locked || []).find((l) => l[0] === x && l[1] === y); (d.locked || []).forEach(([x, y, r]) => { st.rot[y][x] = r; });
     const mask = (x, y) => rotMask(BASE[d.tiles[y][x]], st.rot[y][x]);
     const board = el('div', 'board'), tiles = [], msg = el('div', 'msg');
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const kind = d.tiles[y][x], t = el('button', 't'); t.setAttribute('aria-label', 'pipe');
-      if (kind !== 'X') { const m = BASE[kind]; const parts = [[1, 'M50 50V0'], [2, 'M50 50H100'], [4, 'M50 50V100'], [8, 'M50 50H0']].filter(([b]) => m & b).map(([, p]) => `<path class="pipe" d="${p}"/>`).join(''); const core = [[1, 'M50 50V0'], [2, 'M50 50H100'], [4, 'M50 50V100'], [8, 'M50 50H0']].filter(([b]) => m & b).map(([, p]) => `<path class="core" d="${p}"/>`).join(''); t.innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="10" fill="#a87b40"/>${parts}${core}</svg>`; t.querySelector('svg').style.transform = `rotate(${st.rot[y][x] * 90}deg)`; t.onclick = () => { st.rot[y][x]++; t.querySelector('svg').style.transform = `rotate(${st.rot[y][x] * 90}deg)`; msg.textContent = ''; refresh(); }; }
+      if (kind !== 'X') { const m = BASE[kind]; const parts = [[1, 'M50 50V0'], [2, 'M50 50H100'], [4, 'M50 50V100'], [8, 'M50 50H0']].filter(([b]) => m & b).map(([, p]) => `<path class="pipe" d="${p}"/>`).join(''); const core = [[1, 'M50 50V0'], [2, 'M50 50H100'], [4, 'M50 50V100'], [8, 'M50 50H0']].filter(([b]) => m & b).map(([, p]) => `<path class="core" d="${p}"/>`).join(''); t.innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="10" fill="#a87b40"/>${parts}${core}</svg>`; t.querySelector('svg').style.transform = `rotate(${st.rot[y][x] * 90}deg)`; if (lockOf(x, y)) { t.classList.add('locked'); t.setAttribute('aria-label', 'rusted pipe, cannot turn'); } else t.onclick = () => { st.rot[y][x]++; t.querySelector('svg').style.transform = `rotate(${st.rot[y][x] * 90}deg)`; msg.textContent = ''; refresh(); }; }
       else { t.style.cssText = 'background:#0d0f11;border-style:dashed;cursor:default'; }
       tiles.push(t); board.appendChild(t);
     }
@@ -196,7 +198,7 @@ const Panels = (() => {
       return { wet, leaks };
     }
     const valve = !d.valveWhen || G.done(d.valveWhen);
-    const open = btn(d.openValve, '', () => { const { wet, leaks } = refresh(); if (!leaks.length && wet.has(d.sink.join())) G.solved(); else G.wrong(); });
+    const open = btn(d.openValve, '', () => { const { wet, leaks } = refresh(); if (!leaks.length && wet.has(d.sink.join()) && (mask(d.sink[0], d.sink[1]) & 2)) G.solved(); else G.wrong(); });
     if (!valve) { open.disabled = true; msg.textContent = d.noValve; }
     const pf = el('div', 'pf'); pf.appendChild(board); root.append(help(d.help), pf, msg, open); refresh();
     // keep the helper: wrong() inside open() locks the panel body, so nothing else to clean up
@@ -235,7 +237,7 @@ const Panels = (() => {
         });
       });
       plat.classList.toggle('far', (st.ren === 1) !== !!st.moving);
-      plat.textContent = st.load ? 'Ren + ' + nameOf(st.load) : 'Ren';
+      plat.textContent = st.load ? d.ren + ' + ' + nameOf(st.load) : d.ren;
       status.textContent = (st.load ? G.fmt(d.onPlat, { name: nameOf(st.load) }) : d.onPlatAlone) + '   ·   ' + G.fmt(d.crossings, { n: st.n });
       const dg = danger(); warn.textContent = dg && !st.moving ? G.fmt(d.warn, { a: nameOf(dg[0]), b: nameOf(dg[1]) }) : ''; warn.style.display = warn.textContent ? '' : 'none';
       cross.textContent = st.load ? G.fmt(d.crossWith, { name: nameOf(st.load) }) : d.crossAlone; cross.classList.toggle('danger', !!dg); cross.disabled = !!st.moving;
@@ -249,9 +251,9 @@ const Panels = (() => {
   function seating(root, { d, st, G }) {
     if (!st.seats) st.seats = d.names.map(() => null);
     st.sel = null;
-    const wrap = el('div', 'sp'), table = el('div', 'table'), tray = el('div', 'tray2'), msg = el('div', 'msg');
-    const top = el('div', 'top', '☀ ' + d.skylight); table.appendChild(top);
-    const seatEls = d.names.map((_, i) => { const a = (-90 + i * 60) * Math.PI / 180; const s = el('div', 'seat s' + (i + 1)); s.style.left = 50 + 41 * Math.cos(a) + '%'; s.style.top = 50 + 41 * Math.sin(a) + '%'; s.dataset.i = i; s.appendChild(el('span', 'n', i + 1)); table.appendChild(s); return s; });
+    const wrap = el('div', 'sp'), table = el('div', 'table' + (d.shelf ? ' shelf' : '')), tray = el('div', 'tray2'), msg = el('div', 'msg');
+    const top = el('div', 'top', (d.shelf ? '' : (d.sym != null ? d.sym : '☀ ')) + d.skylight); table.appendChild(top);
+    const seatEls = d.names.map((_, i) => { const a = (-90 + i * 360 / d.names.length) * Math.PI / 180; const s = el('div', 'seat s' + (i + 1)); if (d.shelf) { s.style.left = (100 / d.names.length) * (i + .5) + '%'; s.style.top = '43%'; } else { s.style.left = 50 + 41 * Math.cos(a) + '%'; s.style.top = 50 + 41 * Math.sin(a) + '%'; } s.dataset.i = i; s.appendChild(el('span', 'n', i + 1)); table.appendChild(s); return s; });
     const sat = () => st.seats.filter(Boolean);
     function card(name, from) {
       const c = el('div', 'ncard' + (st.sel === name ? ' sel' : ''), name); let ghost = null;
@@ -288,21 +290,26 @@ const Panels = (() => {
 
   /* ---------------- 8. Switchboard ---------------- */
   function sw(root, { d, st, G }) {
-    const total = d.wallsMs || 0;
-    if (!st.lamps) { st.lamps = d.start.slice(); st.wall = 0; st.lastShake = 0; }
-    const lampEls = [], plate = el('div', 'plate'), grid = el('div', 'grid'), swg = el('div', 'swg'), msg = el('div', 'msg');
-    for (let i = 0; i < 9; i++) { const l = el('div', 'lamp'); lampEls.push(l); grid.appendChild(l); const b = el('button', 'sw', i + 1); b.setAttribute('aria-label', 'Switch ' + (i + 1)); b.onclick = () => press(i); swg.appendChild(b); }
+    const total = d.wallsMs || 0, N = d.n || 3, T = N * N;   // d.n = board side (default 3); d.single = ONE board where every lamp is also the switch (with a move counter, d.moves)
+    if (!st.lamps) { st.lamps = d.start.slice(); st.wall = 0; st.lastShake = 0; st.n = 0; }
+    const lampEls = [], plate = el('div', 'plate'), grid = el('div', 'grid' + (d.single ? ' single' : '')), swg = el('div', 'swg'), msg = el('div', 'msg'), cnt = el('div', 'cap cnt');
+    grid.style.gridTemplateColumns = grid.style.gridTemplateRows = 'repeat(' + N + ',var(--c))'; swg.style.gridTemplateColumns = swg.style.gridTemplateRows = 'repeat(' + N + ',var(--c))';
+    for (let i = 0; i < T; i++) {
+      const b = d.single ? el('button', 'lamp') : el('div', 'lamp'); lampEls.push(b); grid.appendChild(b);
+      if (d.single) { b.setAttribute('aria-label', 'Switch ' + (i + 1)); b.onclick = () => press(i); } else { const s = el('button', 'sw', i + 1); s.setAttribute('aria-label', 'Switch ' + (i + 1)); s.onclick = () => press(i); swg.appendChild(s); }
+    }
     plate.appendChild(grid);
     const left = el('div'), right = el('div'); left.append(el('div', 'cap', d.lamps), plate); right.append(el('div', 'cap', d.switches), swg);
-    const bar = el('div', 'wallbar', '<i></i>'), wl = el('div', 'cap', '⚠ ' + (d.walls || '')); const row = el('div', 'sb'); row.append(left, right);
-    root.append(help(d.help), row); if (total) root.append(wl, bar); root.append(msg);
-    const nb = (i) => { const r = (i / 3) | 0, c = i % 3, o = [i]; if (r > 0) o.push(i - 3); if (r < 2) o.push(i + 3); if (c > 0) o.push(i - 1); if (c < 2) o.push(i + 1); return o; };
+    const bar = el('div', 'wallbar', '<i></i>'), wl = el('div', 'cap', (d.walls || '')); const row = el('div', 'sb'); if (d.single) row.append(left); else row.append(left, right);
+    root.append(help(d.help), row); if (d.moves) { root.append(cnt); } if (total) root.append(wl, bar); root.append(msg);
+    const showN = () => { if (d.moves) cnt.textContent = G.fmt(d.moves, { n: st.n }); }; showN();
+    const nb = (i) => { const r = (i / N) | 0, c = i % N, o = [i]; if (r > 0) o.push(i - N); if (r < N - 1) o.push(i + N); if (c > 0) o.push(i - 1); if (c < N - 1) o.push(i + 1); return o; };
     let lastMatch = 0;
-    function paint() { let m = 0; lampEls.forEach((l, i) => { l.classList.toggle('on', !!st.lamps[i]); const ok = st.lamps[i] === d.target[i]; if (ok) m++; FX.lampMatch(l, ok); }); if (m >= 7 && lastMatch < 7) FX.platePulse(plate); lastMatch = m; return m; }
+    function paint() { let m = 0; showN(); lampEls.forEach((l, i) => { l.classList.toggle('on', !!st.lamps[i]); const ok = st.lamps[i] === d.target[i]; if (ok) m++; FX.lampMatch(l, ok); }); if (m >= T - 2 && lastMatch < T - 2) FX.platePulse(plate); lastMatch = m; return m; }
     function press(i) {
-      const flips = nb(i); flips.forEach((k) => (st.lamps[k] ^= 1)); const m = paint();
+      const flips = nb(i); st.n++; flips.forEach((k) => (st.lamps[k] ^= 1)); const m = paint();
       FX.switchPressed(lampEls[i], flips.filter((k) => k !== i).map((k) => lampEls[k]));
-      if (m === 9) { const r = plate.getBoundingClientRect(); stop(); G.solved(r.left + r.width / 2, r.top + r.height / 2); }
+      if (m === T) { const r = plate.getBoundingClientRect(); stop(); G.solved(r.left + r.width / 2, r.top + r.height / 2); }
     }
     let raf = 0, last = performance.now(), dead = false;
     function stop() { dead = true; cancelAnimationFrame(raf); }
@@ -311,7 +318,7 @@ const Panels = (() => {
       if (total && !G.paused()) {
         st.wall += dt; const p = Math.min(1, st.wall / total); FX.wallsClosing(p); bar.firstChild.style.width = p * 100 + '%';
         if (st.wall - st.lastShake > 15000) { st.lastShake = st.wall; FX.wallsShake(); }
-        if (p >= 1) { st.wall = 0; st.lastShake = 0; st.lamps = d.start.slice(); lastMatch = 0; paint(); FX.wallsFailed(); G.wrong(); bar.firstChild.style.width = '0%'; }
+        if (p >= 1) { st.wall = 0; st.lastShake = 0; st.n = 0; st.lamps = d.start.slice(); lastMatch = 0; paint(); FX.wallsFailed(); G.wrong(); bar.firstChild.style.width = '0%'; }
       }
       raf = requestAnimationFrame(tick);
     }
@@ -333,7 +340,7 @@ const Panels = (() => {
   const sameTxt = (s, v) => String(s == null ? '' : s).replace(/\{(\w+)\}/g, (x, k) => (v && v[k] != null ? v[k] : x));
   const NAMES = ['crate', 'triangulation', 'tilt', 'pipes', 'river', 'seating', 'drawer', 'switch'];   // the final 'choice' stays in choice.js
   NAMES.forEach((name) => G360.panel(name, (body, h, m, P, a) => {
-    const st = (a.S.ps[h.id] = a.S.ps[h.id] || {}); const root = a.E('div', 'pbody lab lab-' + name); body.append(root);
+    const st = (a.S.ps[h.id] = a.S.ps[h.id] || {}); const root = a.E('div', 'pbody lab lab-' + name + (P.skin ? ' skin-' + P.skin : '')); body.append(root);
     const sprite = (id, nm) => { const w = a.E('span', 'spr'); if (id && a.G.items && a.G.items[id]) w.append(a.itemIcon(id)); else w.textContent = (nm || '?').slice(0, 1); return w; };
     const Gx = {
       fmt: sameTxt, sprite, has: (id) => a.S.items.includes(id), done: (id) => a.S.done.has(id), paused: () => false, cfg: {},

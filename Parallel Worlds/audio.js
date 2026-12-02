@@ -69,7 +69,7 @@ const Snd = (() => {
     f.connect(g); g.connect(music); pad = { g, nodes };
   }
   // One background loop for the whole game: assets/audio/bgm.mp3 (or the file named in game.json assets.music). If missing, the generated pad plays instead.
-  let cur = null; const MUSIC_VOL = 0.22;
+  let cur = null; const MUSIC_VOL = 0.09;
   function fadeEl(a, to, ms, then) {
     const from = a.volume, t0 = performance.now();
     (function step() { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = from + (to - from) * k; if (k < 1) requestAnimationFrame(step); else if (then) then(); })();
@@ -79,7 +79,7 @@ const Snd = (() => {
     const a = new Audio(url || 'assets/audio/bgm.mp3'); a.loop = true; a.volume = 0; a.muted = !soundOn; cur = a;
     const fallback = () => { if (cur === a) { cur = null; padRoom(0); } };
     a.addEventListener('error', fallback);
-    a.play().then(() => fadeEl(a, MUSIC_VOL, 1800)).catch(fallback);
+    a.play().then(() => fadeEl(a, (window.G360 && G360.musicVol) || MUSIC_VOL, 1800)).catch(fallback);
   }
   function stopMusic() { if (pad) { pad.g.gain.value = 0; } if (cur) { const o = cur; cur = null; fadeEl(o, 0, 800, () => o.pause()); } }
 

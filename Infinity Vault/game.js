@@ -17,7 +17,7 @@ window.G360 = {
   const fail = (msg) => { const d = E('pre', '', msg); d.style.cssText = 'position:fixed;z-index:999;inset:0;background:#300;color:#fff;padding:16px;overflow:auto;font:13px monospace;white-space:pre-wrap'; document.body.append(d); };
 
   let G;
-  try { G = await (await fetch('game.json')).json(); } catch (e) { fail('Could not load game.json. Run with: python -m http.server'); return; }
+  try { G = await (await fetch('game.json')).json(); document.title = G.title || document.title; } catch (e) { fail('Could not load game.json. Run with: python -m http.server'); return; }
   const CFG = Object.assign({ timerSeconds: 300, hintsTotal: 3, hintsPerRoom: 0, lockoutMs: 3000, idleSec: 40, timerOverlay: false, particleCap: { phone: 60, desktop: 120 } }, G.config);
   document.body.classList.add('tt-' + (CFG.toast || 'pill'), 'pk-' + (CFG.pickup || 'fly'));
   CFG.score = Object.assign({ item: 5, secret: 5, roomReward: 30, finalReward: 50, wrong: 10, hint: 25 }, (G.config || {}).score);
@@ -164,7 +164,7 @@ window.G360 = {
   }
   /* HUD buttons only move above the dialogue box when they would really sit under it (layouts with buttons at the top or on the edges never jump). */
   function dlgClash() {
-    const b = document.body; b.classList.remove('dlg-clash'); const d = $('#dlg'); if (d.hidden) return; const r = d.getBoundingClientRect();
+    const b = document.body; b.classList.remove('dlg-clash'); const d = $('#dlg'); if (d.hidden) return; const r0 = d.getBoundingClientRect(), sk = $('#dSkip'), kr = sk && !sk.hidden && sk.offsetWidth ? sk.getBoundingClientRect() : r0, r = { top: Math.min(r0.top, kr.top), bottom: r0.bottom, left: Math.min(r0.left, kr.left), right: Math.max(r0.right, kr.right) };
     if ([...document.querySelectorAll('.ibtn')].some((x) => { const q = x.getBoundingClientRect(); return q.width && q.bottom > r.top - 6 && q.top < r.bottom && q.right > r.left && q.left < r.right; })) b.classList.add('dlg-clash');
   }
   function pump() { if (D.cur || !D.q.length) return; const s = D.q.shift(); D.cur = s; S.hintPlaying = !!s.hint; showLine(); }
@@ -172,7 +172,7 @@ window.G360 = {
     const s = D.cur, line = DLG[s.ids[s.i]], tok = ++D.tok; s.line = line; clearTimeout(D.timer);
     const spk = G.speakers[line.speaker];
     bust(line.speaker, line.mood); $('#dName').textContent = spk.name; $('#dText').textContent = line.text; $('#dlg').hidden = false;
-    $('#dlg').classList.toggle('amb', !!s.amb); $('#dSkip').hidden = !!s.amb; document.body.classList.add('dlg-open'); if (!window.__dro) { window.__dro = new ResizeObserver(() => { document.body.style.setProperty('--dlgh', $('#dlg').offsetHeight + 'px'); dlgClash(); }); window.__dro.observe($('#dlg')); }
+    $('#dlg').classList.toggle('amb', !!s.amb); $('#dSkip').hidden = !!s.amb; document.body.classList.add('dlg-open'); if (!window.__dro) { window.__dro = new ResizeObserver(() => { const dr = $('#dlg').getBoundingClientRect(), sk = $('#dSkip'), kr = sk && !sk.hidden && sk.offsetWidth ? sk.getBoundingClientRect() : dr; document.body.style.setProperty('--dlgh', Math.max($('#dlg').offsetHeight, Math.round(innerHeight - Math.min(dr.top, kr.top) - 8)) + 'px'); dlgClash(); }); window.__dro.observe($('#dlg')); }
     dlgClash();
     if (line.pausesTimer) S.pause.add('dlg'); else S.pause.delete('dlg');
     const p = Snd.narrate(line, spk), nx = DLG[s.ids[s.i + 1]]; Snd.preload(nx);
@@ -263,12 +263,14 @@ window.G360 = {
     const finds = r.hotspots.filter((h) => h.kind === 'FIND'), st = $('#strip'); st.innerHTML = ''; st.hidden = !finds.length;
     if (finds.length) { st.append(E('small', '', T('findStrip'))); finds.forEach((h) => { const got = S.done.has(h.id), c = E('div', 'sl' + (got ? ' got' : '')); if (got) c.append(itemIcon(h.item)); else c.textContent = '?'; c.title = got ? G.items[h.item].name : '?'; st.append(c); }); }
   }
+  /* marker size follows the zoom; config.markScale {min,max} keeps markers small and steady on phones (default 0.5-0.8: small, never grows when zoomed out) */
+  const markScale = () => { const M = CFG.markScale || {}; return clamp(90 / cam.hfov, M.min != null ? M.min : 0.5, M.max != null ? M.max : 0.8); };
   function tapAt(x, y) {
     if (D.cur && D.cur.line.pausesTimer) { advance(); return; }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4); let best = null, bd = 1e9;
+    const B = basis(), s = markScale(); let best = null, bd = 1e9;
     for (const o of hots) {
       if (!o.vis) continue; const p = proj(o.h.yaw, o.h.pitch, B); if (!p) continue;
-      const d = Math.hypot(p.x - x, p.y - y), rr = (o.h.hitRadius || 36) * s; if (d < rr && d < bd) { bd = d; best = o; }
+      const d = Math.hypot(p.x - x, p.y - y), rr = (o.h.hitRadius || 36) * Math.max(s, 0.8); if (d < rr && d < bd) { bd = d; best = o; }
     }
     if (DEBUG) { const u = unproj(x, y); const t = 'yaw ' + u.yaw.toFixed(1) + ' pitch ' + u.pitch.toFixed(1); $('#dbg').hidden = false; $('#dbg').textContent = t; console.log(t); }
     if (best) hit(best);
@@ -334,7 +336,7 @@ window.G360 = {
   }
   function doInspect(h) {
     const first = !S.done.has(h.id); S.done.add(h.id); let v = 0;
-    const m = openCard({ title: h.title, sub: h.label }), view = E('div', 'view'), dots = E('div', 'dots'), row = E('div', 'row'), note = E('div', 'msg ok');
+    const m = openCard({ title: h.title, sub: h.label, onClose: () => { if (first && h.line) say(h.line); } }), view = E('div', 'view'), dots = E('div', 'dots'), row = E('div', 'row'), note = E('div', 'msg ok');
     const prev = E('button', 'btn ghost', T('inspectPrev')), next = E('button', 'btn', T('inspectNext')); row.append(prev, next);
     m.body.append(view, dots, note, row);
     const render = () => {
@@ -347,7 +349,7 @@ window.G360 = {
         }
       } else note.textContent = '';
     };
-    prev.onclick = () => { v--; render(); }; next.onclick = () => { v++; render(); }; render(); refreshHots(); if (first && h.line) say(h.line);
+    prev.onclick = () => { v--; render(); }; next.onclick = () => { v++; render(); }; render(); refreshHots();
   }
   function doUse(o) {
     const h = o.h;
@@ -428,7 +430,7 @@ window.G360 = {
   const finalRule = (k) => CFG[k] && S.room === ruleRoom(k);
   function renderFinal() {
     const L = $('#lives'), B = $('#boss'), F = $('#fuse'), play = S.phase === 'play';
-    L.hidden = !(play && finalRule('lives')); if (!L.hidden) L.innerHTML = Array.from({ length: CFG.lives }, (_, i) => '<i class="' + (i < S.lives ? 'on' : '') + '"></i>').join('');
+    L.hidden = !(play && finalRule('lives')) || !!CFG.threat; document.body.dataset.threat = play && finalRule('lives') && CFG.threat ? String(CFG.lives - S.lives) : '0'; if (!L.hidden) L.innerHTML = Array.from({ length: CFG.lives }, (_, i) => '<i class="' + (i < S.lives ? 'on' : '') + '"></i>').join('');
     B.hidden = !(play && finalRule('boss')); if (!B.hidden) { const b = CFG.boss, p = S.boss || { f: 1, t: '' }; B.innerHTML = '<span>' + (b.name || '') + '</span><div><u style="width:' + Math.round(p.f * 100) + '%"></u></div><small>' + (p.t || '') + '</small>'; }
     F.hidden = !(play && finalRule('fuse') && S.fuse != null && S.fuse > 0); if (!F.hidden) F.innerHTML = '<span>' + (CFG.fuse.label || '') + '</span><b>' + fmt(S.fuse) + '</b>';
   }
@@ -536,6 +538,12 @@ window.G360 = {
   /* ---------- input (drag to look, tap to interact) ---------- */
   (function () {
     const st = $('#stage'); let d = null, moved = 0;
+    /* two-finger pinch zoom (same 50-110 range as the wheel; runs first and swallows the drag/tap while pinching) */
+    (function () { const P = new Map(); let p0 = 1, h0 = 0, pinched = false; const dist = () => { const a = [...P.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1; };
+      st.addEventListener('pointerdown', (e) => { P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { pinched = true; p0 = dist(); h0 = cam.hfov; cam.manual = true; cam.vy = cam.vp = 0; } });
+      st.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size >= 2) { cam.hfov = clamp(h0 * p0 / dist(), 50, 110); e.stopImmediatePropagation(); } });
+      const end = (e) => { if (!P.delete(e.pointerId)) return; if (pinched) { e.stopImmediatePropagation(); st.classList.remove('grabbing'); if (!P.size) pinched = false; } };
+      st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end); })();
     st.addEventListener('pointerdown', (e) => { d = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; moved = 0; cam.vy = cam.vp = 0; S.idle = 0; st.setPointerCapture(e.pointerId); st.classList.add('grabbing'); });
     st.addEventListener('pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return; const k = cam.hfov / innerWidth, dx = e.clientX - d.lx, dy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
@@ -563,7 +571,7 @@ window.G360 = {
     }
     if (Math.abs(cam.vy) > 0.05 || Math.abs(cam.vp) > 0.05) { cam.yaw += cam.vy * dt; cam.pitch += cam.vp * dt; const f = Math.pow(0.04, dt); cam.vy *= f; cam.vp *= f; }
     syncCam(); if (viewer) { try { cam.yaw = viewer.getYaw(); cam.pitch = viewer.getPitch(); } catch (e) { } }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4);
+    const B = basis(), s = markScale();
     for (const o of hots) {
       if (!o.vis) { if (o.ar) o.ar.style.display = 'none'; continue; } const p = proj(o.h.yaw, o.h.pitch, B);
       const off = !p || p.x < 0 || p.x > innerWidth || p.y < 0 || p.y > innerHeight, pend = !(G360.kinds[o.h.kind] && G360.kinds[o.h.kind].always) && !S.done.has(o.h.id);
@@ -621,7 +629,7 @@ window.G360 = {
   G360.api = api;
 
   /* ---------- boot ---------- */
-  fx.init(CFG.particleCap); $('#scoreV').textContent = 0; refreshHint(); $('#timerV').textContent = fmt(S.time);
+  G360.musicVol = CFG.musicVol; fx.init(CFG.particleCap); $('#scoreV').textContent = 0; refreshHint(); $('#timerV').textContent = fmt(S.time);
   const fade = E('div'); fade.id = 'fade'; fade.style.cssText = 'position:absolute;inset:0;z-index:76;background:#000;opacity:0;pointer-events:none;transition:opacity .6s'; $('#app').append(fade);
   const skipAll = async () => { for (let n = 0; n < 60 && (D.cur || D.q.length); n++) { endSeq(); await sleep(20); } };
   const armAudio = () => { const go = () => { Snd.start(); Snd.setRoom(0, A.music); }; go(); addEventListener('pointerdown', go, { once: true }); };   // debug jumps: audio + narration stay on (the browser needs one tap to unlock sound)

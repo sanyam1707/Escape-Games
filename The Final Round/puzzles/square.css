@@ -1,0 +1,5 @@
+/* square: raised-bed look (theme tokens). Flowers are drawn glyphs; given cells are pre-planted and fixed. */
+.sqgrid{display:grid;gap:6px;max-width:340px;margin:8px auto;padding:10px;background:#3d2a1b;border:5px solid #8b6a43;border-radius:10px;box-shadow:inset 0 0 18px rgba(0,0,0,.55)}
+.sqgrid .sq{aspect-ratio:1;min-height:44px;padding:4px;border:2px solid rgba(0,0,0,.35);border-radius:8px;background:radial-gradient(circle at 50% 40%,#5a3d27,#3b2818);display:flex;align-items:center;justify-content:center;color:var(--papyrus)}
+.sqgrid .sq .g{width:80%;height:80%}
+.sqgrid .sq.given{background:radial-gradient(circle at 50% 40%,#6b4a30,#4a3321);border-style:dashed;border-color:rgba(255,255,255,.18)}

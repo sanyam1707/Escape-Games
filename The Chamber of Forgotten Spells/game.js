@@ -17,7 +17,7 @@ window.G360 = {
   const fail = (msg) => { const d = E('pre', '', msg); d.style.cssText = 'position:fixed;z-index:999;inset:0;background:#300;color:#fff;padding:16px;overflow:auto;font:13px monospace;white-space:pre-wrap'; document.body.append(d); };
 
   let G;
-  try { G = await (await fetch('game.json')).json(); } catch (e) { fail('Could not load game.json. Run with: python -m http.server'); return; }
+  try { G = await (await fetch('game.json')).json(); document.title = G.title || document.title; } catch (e) { fail('Could not load game.json. Run with: python -m http.server'); return; }
   const CFG = Object.assign({ timerSeconds: 300, hintsTotal: 3, hintsPerRoom: 0, lockoutMs: 3000, idleSec: 40, timerOverlay: false, particleCap: { phone: 60, desktop: 120 } }, G.config);
   document.body.classList.add('tt-' + (CFG.toast || 'pill'), 'pk-' + (CFG.pickup || 'fly'));
   CFG.score = Object.assign({ item: 5, secret: 5, roomReward: 30, finalReward: 50, wrong: 10, hint: 25 }, (G.config || {}).score);
@@ -97,7 +97,7 @@ window.G360 = {
   /* ---------- state ---------- */
   const S = {
     phase: 'title', room: 0, score: 0, hints: CFG.hintsTotal, time: CFG.timerSeconds, items: [], used: new Set(), done: new Set(), clues: [], truths: [],
-    pause: new Set(), wrongN: {}, hintAt: {}, roomDone: {}, held: null, idle: 0, lockUntil: 0, ps: {}, newBadge: 0, started: false, hintPlaying: false, secrets: new Set(), quiet: 0
+    pause: new Set(), wrongN: {}, hintAt: {}, roomDone: {}, held: null, idle: 0, lockUntil: 0, ps: {}, newBadge: 0, started: false, hintPlaying: false, secrets: new Set(), quiet: 0, lives: 0, fuse: null
   };
   const cam = { yaw: 0, pitch: 0, hfov: 100, vy: 0, vp: 0, manual: false };
   let viewer = null, hots = [], exitHot = null, shownSec = -1;
@@ -135,7 +135,14 @@ window.G360 = {
     card.append(x); const body = E('div', 'body'); card.append(body); back.append(card); $('#layer').append(back);
     const m = { back, card, body, closed: false, restart: o.restart, close() { if (m.closed) return; m.closed = true; back.remove(); modals.splice(modals.indexOf(m), 1); if (o.onClose) o.onClose(); updateBlock(); } };
     back.addEventListener('pointerdown', (e) => { if (e.target === back) m.close(); });
-    x.onclick = () => m.close(); modals.push(m); updateBlock(); return m;
+    x.onclick = () => m.close(); modals.push(m); updateBlock();
+    // desktop: shrink an over-tall panel to fit the window instead of making the player scroll (phones keep their normal scroll)
+    if (!/book/.test(o.cls || '')) {
+      let t = 0; const fit = () => { if (m.closed) return; body.style.zoom = ''; if (innerWidth < 700) return; const over = () => card.scrollHeight - card.clientHeight > 2; if (!over()) return; let lo = 0.5, hi = 1; for (let i = 0; i < 7; i++) { const z = (lo + hi) / 2; body.style.zoom = z; if (over()) hi = z; else lo = z; } body.style.zoom = lo.toFixed(3); };
+      const q = () => { cancelAnimationFrame(t); t = requestAnimationFrame(fit); };
+      new MutationObserver(q).observe(body, { childList: true, subtree: true }); addEventListener('resize', q); q(); setTimeout(q, 400);
+    }
+    return m;
   }
   const closeAll = () => { while (modals.length) modals[modals.length - 1].close(); };
 
@@ -157,7 +164,7 @@ window.G360 = {
   }
   /* HUD buttons only move above the dialogue box when they would really sit under it (layouts with buttons at the top or on the edges never jump). */
   function dlgClash() {
-    const b = document.body; b.classList.remove('dlg-clash'); const d = $('#dlg'); if (d.hidden) return; const r = d.getBoundingClientRect();
+    const b = document.body; b.classList.remove('dlg-clash'); const d = $('#dlg'); if (d.hidden) return; const r0 = d.getBoundingClientRect(), sk = $('#dSkip'), kr = sk && !sk.hidden && sk.offsetWidth ? sk.getBoundingClientRect() : r0, r = { top: Math.min(r0.top, kr.top), bottom: r0.bottom, left: Math.min(r0.left, kr.left), right: Math.max(r0.right, kr.right) };
     if ([...document.querySelectorAll('.ibtn')].some((x) => { const q = x.getBoundingClientRect(); return q.width && q.bottom > r.top - 6 && q.top < r.bottom && q.right > r.left && q.left < r.right; })) b.classList.add('dlg-clash');
   }
   function pump() { if (D.cur || !D.q.length) return; const s = D.q.shift(); D.cur = s; S.hintPlaying = !!s.hint; showLine(); }
@@ -165,7 +172,7 @@ window.G360 = {
     const s = D.cur, line = DLG[s.ids[s.i]], tok = ++D.tok; s.line = line; clearTimeout(D.timer);
     const spk = G.speakers[line.speaker];
     bust(line.speaker, line.mood); $('#dName').textContent = spk.name; $('#dText').textContent = line.text; $('#dlg').hidden = false;
-    $('#dlg').classList.toggle('amb', !!s.amb); $('#dSkip').hidden = !!s.amb; document.body.classList.add('dlg-open'); if (!window.__dro) { window.__dro = new ResizeObserver(() => { document.body.style.setProperty('--dlgh', $('#dlg').offsetHeight + 'px'); dlgClash(); }); window.__dro.observe($('#dlg')); }
+    $('#dlg').classList.toggle('amb', !!s.amb); $('#dSkip').hidden = !!s.amb; document.body.classList.add('dlg-open'); if (!window.__dro) { window.__dro = new ResizeObserver(() => { const dr = $('#dlg').getBoundingClientRect(), sk = $('#dSkip'), kr = sk && !sk.hidden && sk.offsetWidth ? sk.getBoundingClientRect() : dr; document.body.style.setProperty('--dlgh', Math.max($('#dlg').offsetHeight, Math.round(innerHeight - Math.min(dr.top, kr.top) - 8)) + 'px'); dlgClash(); }); window.__dro.observe($('#dlg')); }
     dlgClash();
     if (line.pausesTimer) S.pause.add('dlg'); else S.pause.delete('dlg');
     const p = Snd.narrate(line, spk), nx = DLG[s.ids[s.i + 1]]; Snd.preload(nx);
@@ -256,12 +263,14 @@ window.G360 = {
     const finds = r.hotspots.filter((h) => h.kind === 'FIND'), st = $('#strip'); st.innerHTML = ''; st.hidden = !finds.length;
     if (finds.length) { st.append(E('small', '', T('findStrip'))); finds.forEach((h) => { const got = S.done.has(h.id), c = E('div', 'sl' + (got ? ' got' : '')); if (got) c.append(itemIcon(h.item)); else c.textContent = '?'; c.title = got ? G.items[h.item].name : '?'; st.append(c); }); }
   }
+  /* marker size follows the zoom; config.markScale {min,max} keeps markers small and steady on phones (default 0.5-0.8: small, never grows when zoomed out) */
+  const markScale = () => { const M = CFG.markScale || {}; return clamp(90 / cam.hfov, M.min != null ? M.min : 0.5, M.max != null ? M.max : 0.8); };
   function tapAt(x, y) {
     if (D.cur && D.cur.line.pausesTimer) { advance(); return; }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4); let best = null, bd = 1e9;
+    const B = basis(), s = markScale(); let best = null, bd = 1e9;
     for (const o of hots) {
       if (!o.vis) continue; const p = proj(o.h.yaw, o.h.pitch, B); if (!p) continue;
-      const d = Math.hypot(p.x - x, p.y - y), rr = (o.h.hitRadius || 36) * s; if (d < rr && d < bd) { bd = d; best = o; }
+      const d = Math.hypot(p.x - x, p.y - y), rr = (o.h.hitRadius || 36) * Math.max(s, 0.8); if (d < rr && d < bd) { bd = d; best = o; }
     }
     if (DEBUG) { const u = unproj(x, y); const t = 'yaw ' + u.yaw.toFixed(1) + ' pitch ' + u.pitch.toFixed(1); $('#dbg').hidden = false; $('#dbg').textContent = t; console.log(t); }
     if (best) hit(best);
@@ -327,7 +336,7 @@ window.G360 = {
   }
   function doInspect(h) {
     const first = !S.done.has(h.id); S.done.add(h.id); let v = 0;
-    const m = openCard({ title: h.title, sub: h.label }), view = E('div', 'view'), dots = E('div', 'dots'), row = E('div', 'row'), note = E('div', 'msg ok');
+    const m = openCard({ title: h.title, sub: h.label, onClose: () => { if (first && h.line) say(h.line); } }), view = E('div', 'view'), dots = E('div', 'dots'), row = E('div', 'row'), note = E('div', 'msg ok');
     const prev = E('button', 'btn ghost', T('inspectPrev')), next = E('button', 'btn', T('inspectNext')); row.append(prev, next);
     m.body.append(view, dots, note, row);
     const render = () => {
@@ -340,11 +349,11 @@ window.G360 = {
         }
       } else note.textContent = '';
     };
-    prev.onclick = () => { v--; render(); }; next.onclick = () => { v++; render(); }; render(); refreshHots(); if (first && h.line) say(h.line);
+    prev.onclick = () => { v--; render(); }; next.onclick = () => { v++; render(); }; render(); refreshHots();
   }
   function doUse(o) {
     const h = o.h;
-    if (S.held !== h.needs && S.items.includes(h.needs)) setHeld(h.needs);   // owning the item is enough: no need to 'hold' it first
+    // never auto-apply: the player must pick the item in the Book (Hold to use) and then tap here
     if (S.held !== h.needs) { toast(S.held ? T('useNothing') : T('needItem')); return; }
     S.done.add(h.id); if (!h.keep) { S.items.splice(S.items.indexOf(h.needs), 1); S.used.add(h.needs); } else S.used.add('_' + h.needs);
     S.held = null; $('#holdchip').hidden = true; refreshHots(); toast(G.items[h.needs].name + ' - ' + T('usedUp').toLowerCase(), 'good'); if (h.line) say(h.line);
@@ -413,8 +422,19 @@ window.G360 = {
     o = o || {}; const r = R(); S.wrongN[S.room] = (S.wrongN[S.room] || 0) + 1;
     if (!o.free) { addScore(-CFG.score.wrong); S.lockUntil = Date.now() + (o.lockoutMs || CFG.lockoutMs); btns.forEach((b) => applyLock(b, b.dataset.label)); } else fx.sfx('bad');
     if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = text || ''; }
+    if (finalRule('lives') && S.lives > 0 && !o.free) { S.lives--; renderFinal(); if (S.lives <= 0) { endScreen('death'); return; } }
     say(r.wrong[Math.min(S.wrongN[S.room] - 1, r.wrong.length - 1)]);
   }
+  /* ---------- final-room rules (all optional, data-driven in game.json config): lives (3 wrong answers = death), boss (health bar that drops as stages are solved), fuse (extra countdown that starts when the room opens) ---------- */
+  const ruleRoom = (k) => { const c = CFG[k]; if (!c) return -1; const n = (typeof c === 'object' && c.room) || CFG[k + 'Room']; return n ? n - 1 : LAST; };
+  const finalRule = (k) => CFG[k] && S.room === ruleRoom(k);
+  function renderFinal() {
+    const L = $('#lives'), B = $('#boss'), F = $('#fuse'), play = S.phase === 'play';
+    L.hidden = !(play && finalRule('lives')) || !!CFG.threat; document.body.dataset.threat = play && finalRule('lives') && CFG.threat ? String(CFG.lives - S.lives) : '0'; if (!L.hidden) L.innerHTML = Array.from({ length: CFG.lives }, (_, i) => '<i class="' + (i < S.lives ? 'on' : '') + '"></i>').join('');
+    B.hidden = !(play && finalRule('boss')); if (!B.hidden) { const b = CFG.boss, p = S.boss || { f: 1, t: '' }; B.innerHTML = '<span>' + (b.name || '') + '</span><div><u style="width:' + Math.round(p.f * 100) + '%"></u></div><small>' + (p.t || '') + '</small>'; }
+    F.hidden = !(play && finalRule('fuse') && S.fuse != null && S.fuse > 0); if (!F.hidden) F.innerHTML = '<span>' + (CFG.fuse.label || '') + '</span><b>' + fmt(S.fuse) + '</b>';
+  }
+  function bossSet(done, total, text) { S.boss = { f: Math.max(0, 1 - done / total), t: text || '' }; renderFinal(); }
   const mkConfirm = (label) => { const b = E('button', 'btn', label || T('confirm')); b.dataset.label = b.textContent; return b; };
 
   /* ---------- panels (puzzle modules register with G360.panel) ---------- */
@@ -450,10 +470,14 @@ window.G360 = {
   async function loadRoom(i) {
     S.room = i; const st0 = G.rooms[i].start || {}; cam.yaw = st0.yaw || 0; cam.pitch = st0.pitch != null ? st0.pitch : 8; S.quiet = 0; const r = R(); loadPano(r);
     buildHots(); $('#objR').textContent = T('objective');
-    cam.vy = cam.vp = 0; syncCam(); G360.hooks.roomLoaded.forEach((f) => f(r, i, api)); await sleep(400);
+    renderFinal(); cam.vy = cam.vp = 0; syncCam(); G360.hooks.roomLoaded.forEach((f) => f(r, i, api)); await sleep(400);
   }
   async function playEnter() {
-    const r = R(); S.idle = 0; const b = $('#banner'); b.className = 'b-' + (CFG.banner || 'box'); b.innerHTML = `<h3>${r.id}. ${r.name}</h3><p>${r.objective}</p>`; b.hidden = false;
+    const r = R(); S.idle = 0;
+    if (finalRule('lives') && !S.livesSet) { S.livesSet = true; S.lives = CFG.lives; }
+    if (finalRule('fuse') && S.fuse == null) S.fuse = CFG.fuse.seconds;
+    if (finalRule('boss') && !S.boss) S.boss = { f: 1, t: '' }; renderFinal();
+    const b = $('#banner'); b.className = 'b-' + (CFG.banner || 'box'); b.innerHTML = `<h3>${r.id}. ${r.name}</h3><p>${r.objective}</p>`; b.hidden = false;
     const x = E('button', 'xbtn', '<svg class="ico"><use href="#i-x"/></svg>'); x.onclick = () => b.hidden = true; b.append(x);
     await say(r.enter, { hold: true });
     G360.hooks.roomEntered.forEach((f) => f(r, S.room, api));
@@ -462,10 +486,14 @@ window.G360 = {
   /* ---------- ending ---------- */
   /* ending screen effect chosen with the story choice (option.fx): "seal" = teal glow that closes into a dark vignette, "open" = warm light that floods outward. A soft fade, no flashing. Stays under the ending text. */
   function endFx(k) { if (!k) return; const d = E('div', 'endfx ' + k); $('#screens').prepend(d); }
+  const cond = (c) => (c.secret == null || S.secrets.has(c.secret)) && (c.flag == null || S.done.has(c.flag) || S.secrets.has(c.flag)) && (c.noFlag == null || !(S.done.has(c.noFlag) || S.secrets.has(c.noFlag))) && (c.scoreMin == null || S.score >= c.scoreMin) && (c.hintsMin == null || S.hints >= c.hintsMin) && (c.livesMin == null || S.lives >= c.livesMin) && (c.item == null || S.items.includes(c.item) || S.used.has(c.item));
   async function cinematic() {
     $('#banner').hidden = true;   // steps: "text" (tap to continue) | {say:[ids]} | {choose:{prompt,options:[{label,text?,cinematic:[steps],win?:{title,text,button}}]}} (a story choice, not scored)
     const run = async (steps) => { for (const step of steps) {
       if (typeof step === 'string') await new Promise((res) => { const c = E('div', 'scr cine', `<div class="box">${step}<small>${T('tapContinue')}</small></div>`); c.onclick = () => { c.remove(); res(); }; $('#screens').append(c); });
+      else if (step.fx) endFx(step.fx);   // a screen effect on its own: bloom split gold sepia blood glitch streak sting seal open
+      else if (step.win) S.endWin = step.win;   // sets the end-screen title/text/button (single ending or per condition)
+      else if (step.if) await run(cond(step.if) ? (step.then || []) : (step.else || []));   // keys (all must hold): secret (an INSPECT secret really found, not just viewed), flag, noFlag, scoreMin, hintsMin, livesMin, item
       else if (step.choose) {
         const o = await new Promise((res) => { const c = E('div', 'scr cine choose', `<div class="box">${step.choose.prompt}</div>`), bx = c.firstChild; step.choose.options.forEach((op) => { const bt = E('button', 'btn big', op.label); bt.disabled = true; setTimeout(() => { bt.disabled = false; }, 800); bt.onclick = () => { c.remove(); res(op); }; bx.append(bt); }); $('#screens').append(c); });
         S.endWin = o.win; endFx(o.fx); await run(o.cinematic || []);
@@ -475,9 +503,9 @@ window.G360 = {
     S.pause.delete('ending'); const w = fx.win(); endScreen('win', w);
   }
   function endScreen(kind) {
-    if (S.phase === 'end') return; S.phase = 'end'; Snd.cancelVoice(); closeAll(); updateBlock(); $('#hud').hidden = true; endSeq(); $('#dlg').hidden = true; Snd.stopMusic(); const e = Object.assign({}, G.endScreens[kind] || G.endScreens.timeup, kind === 'win' ? S.endWin : null);
-    if (kind === 'timeup') fx.timeUp();
-    const delay = kind === 'timeup' ? 3200 : 0;
+    if (S.phase === 'end') return; S.phase = 'end'; Snd.cancelVoice(); closeAll(); updateBlock(); $('#hud').hidden = true; ['lives', 'boss', 'fuse'].forEach((k) => $('#' + k).hidden = true); endSeq(); $('#dlg').hidden = true; Snd.stopMusic(); const e = Object.assign({}, G.endScreens[kind] || G.endScreens.timeup, kind === 'win' ? S.endWin : null);
+    if (kind === 'timeup' || kind === 'fuse') fx.timeUp(); if (kind === 'death') { fx.sfx('death'); endFx((G.endScreens.death || {}).fx || 'blood'); }
+    const delay = kind === 'timeup' || kind === 'fuse' ? 3200 : kind === 'death' ? 2600 : 0;
     setTimeout(() => {
       const s = E('div', 'scr end ' + kind, `<h1>${e.title}</h1><p>${e.text}</p>` + (kind === 'win' ? `<div class="big-score">${S.score} ${T('scoreName')}</div>` : ''));
       const b = E('button', 'btn big', e.button); b.onclick = () => location.reload(); s.append(b); $('#screens').append(s);
@@ -510,6 +538,12 @@ window.G360 = {
   /* ---------- input (drag to look, tap to interact) ---------- */
   (function () {
     const st = $('#stage'); let d = null, moved = 0;
+    /* two-finger pinch zoom (same 50-110 range as the wheel; runs first and swallows the drag/tap while pinching) */
+    (function () { const P = new Map(); let p0 = 1, h0 = 0, pinched = false; const dist = () => { const a = [...P.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1; };
+      st.addEventListener('pointerdown', (e) => { P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { pinched = true; p0 = dist(); h0 = cam.hfov; cam.manual = true; cam.vy = cam.vp = 0; } });
+      st.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size >= 2) { cam.hfov = clamp(h0 * p0 / dist(), 50, 110); e.stopImmediatePropagation(); } });
+      const end = (e) => { if (!P.delete(e.pointerId)) return; if (pinched) { e.stopImmediatePropagation(); st.classList.remove('grabbing'); if (!P.size) pinched = false; } };
+      st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end); })();
     st.addEventListener('pointerdown', (e) => { d = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; moved = 0; cam.vy = cam.vp = 0; S.idle = 0; st.setPointerCapture(e.pointerId); st.classList.add('grabbing'); });
     st.addEventListener('pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return; const k = cam.hfov / innerWidth, dx = e.clientX - d.lx, dy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
@@ -527,6 +561,7 @@ window.G360 = {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (S.phase === 'play' && S.pause.size === 0) {   // open panels and clue cards never stop the clock; only S.pause entries do (menu, intro, ending, pausing dialogue)
       S.time -= dt; if (S.time <= 0) { S.time = 0; timeUp(); }
+      if (S.fuse > 0 && finalRule('fuse')) { S.fuse -= dt; if (S.fuse <= 0) { S.fuse = 0; endSeq(); closeAll(); endScreen('fuse'); } else if (Math.ceil(S.fuse) !== S.fuseShown) { S.fuseShown = Math.ceil(S.fuse); renderFinal(); } }
       S.quiet += dt; S.idle += dt; if (G.idle && S.idle >= CFG.idleSec && !D.cur && !modals.length) { S.idle = 0; say(G.idle); }
     }
     const sec = Math.ceil(S.time);
@@ -536,7 +571,7 @@ window.G360 = {
     }
     if (Math.abs(cam.vy) > 0.05 || Math.abs(cam.vp) > 0.05) { cam.yaw += cam.vy * dt; cam.pitch += cam.vp * dt; const f = Math.pow(0.04, dt); cam.vy *= f; cam.vp *= f; }
     syncCam(); if (viewer) { try { cam.yaw = viewer.getYaw(); cam.pitch = viewer.getPitch(); } catch (e) { } }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4);
+    const B = basis(), s = markScale();
     for (const o of hots) {
       if (!o.vis) { if (o.ar) o.ar.style.display = 'none'; continue; } const p = proj(o.h.yaw, o.h.pitch, B);
       const off = !p || p.x < 0 || p.x > innerWidth || p.y < 0 || p.y > innerHeight, pend = !(G360.kinds[o.h.kind] && G360.kinds[o.h.kind].always) && !S.done.has(o.h.id);
@@ -590,11 +625,11 @@ window.G360 = {
   }
 
   /* ---------- api for puzzle modules ---------- */
-  const api = { $, E, G, S, CFG, T, TF, fx, Snd, glyph, toast, say, sleep, clamp, addScore, solve, wrong, mkConfirm, applyLock, openCard, closeAll, R, roomSolved, itemIcon, giveItem, refreshHots, loadRoom, endScreen, cam, proj, basis, angDiff, frozen, HAS, hots: () => hots };
+  const api = { bossSet, $, E, G, S, CFG, T, TF, fx, Snd, glyph, toast, say, sleep, clamp, addScore, solve, wrong, mkConfirm, applyLock, openCard, closeAll, R, roomSolved, itemIcon, giveItem, refreshHots, loadRoom, endScreen, cam, proj, basis, angDiff, frozen, HAS, hots: () => hots };
   G360.api = api;
 
   /* ---------- boot ---------- */
-  fx.init(CFG.particleCap); $('#scoreV').textContent = 0; refreshHint(); $('#timerV').textContent = fmt(S.time);
+  G360.musicVol = CFG.musicVol; fx.init(CFG.particleCap); $('#scoreV').textContent = 0; refreshHint(); $('#timerV').textContent = fmt(S.time);
   const fade = E('div'); fade.id = 'fade'; fade.style.cssText = 'position:absolute;inset:0;z-index:76;background:#000;opacity:0;pointer-events:none;transition:opacity .6s'; $('#app').append(fade);
   const skipAll = async () => { for (let n = 0; n < 60 && (D.cur || D.q.length); n++) { endSeq(); await sleep(20); } };
   const armAudio = () => { const go = () => { Snd.start(); Snd.setRoom(0, A.music); }; go(); addEventListener('pointerdown', go, { once: true }); };   // debug jumps: audio + narration stay on (the browser needs one tap to unlock sound)

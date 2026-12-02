@@ -1,0 +1,1796 @@
+{
+ "id": "finalround",
+ "title": "Final Round",
+ "tagline": "Four games. One prize. One way out.",
+ "modules": [
+  "choice",
+  "code",
+  "order",
+  "square",
+  "freeze",
+  "gears",
+  "alibi"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "fly",
+  "toast": "ribbon",
+  "banner": "box",
+  "onePuzzle": false,
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Prize Money",
+  "hint": "Hint",
+  "casebook": "Player Notes",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Evidence",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No evidence yet. Clear a room to learn the truth.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New evidence in your notes",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "The Arena, a place with no name, tonight",
+  "heading": "Final Round",
+  "paras": [
+   "Kai Rowan and Tessa Vale woke in a dormitory with four hundred fifty-six other players, all in numbered tracksuits, all in debt. A masked Host promises a fortune to whoever wins four childhood games.",
+   "The losers are never seen again. The two friends spot a flaw in every game, and a voice on a tape whispers that the Host hides a ledger.",
+   "Beat the four games, find the Host and open the vault, all within five minutes."
+  ],
+  "layout": "dossier",
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues go into your Player Notes. Open them any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it with the X. Wrong answers cost 10 Prize Money and a short wait.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, 25 Prize Money each. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "kai": {
+   "name": "Kai Rowan",
+   "pitch": 0.92,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#5FB89A",
+   "initial": "K"
+  },
+  "tessa": {
+   "name": "Tessa Vale",
+   "pitch": 1.12,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#6FA8E0",
+   "initial": "T"
+  },
+  "host": {
+   "name": "The Host",
+   "pitch": 0.6,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#E8688A",
+   "initial": "H"
+  },
+  "ro": {
+   "name": "Captain Ro",
+   "pitch": 0.75,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#E0A24A",
+   "initial": "R"
+  },
+  "pip": {
+   "name": "Pip, Player 067",
+   "pitch": 1.45,
+   "rate": 1.15,
+   "gender": "f",
+   "color": "#C58AE0",
+   "initial": "P"
+  },
+  "doll": {
+   "name": "The Doll",
+   "pitch": 1.6,
+   "rate": 0.8,
+   "gender": "f",
+   "color": "#F08A3A",
+   "initial": "D"
+  },
+  "insider": {
+   "name": "The Insider",
+   "pitch": 0.85,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#9AD0C8",
+   "initial": "I"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C9B58A",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "tessa",
+   "text": "Four hundred beds, and every sleeper wears a number. This is no hostel.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "kai",
+   "text": "Debt letter, a free ticket, a masked guard at the door. We should have run.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "host",
+   "text": "Welcome, players. Four games, one prize, and only one rule: win.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "tessa",
+   "text": "Look around again, Kai. The room is hiding something we can use.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "kai",
+   "text": "Every locker wears a shape stamp. Nothing here is decoration.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "host",
+   "text": "Players, the lockers decide who sleeps tonight. Solve the wall, quietly.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "pip",
+   "text": "Psst! I am player sixty-seven. Those floor shapes matter. Trust me.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "kai",
+   "text": "A brass bunk key, hidden under a pillow. Somebody wanted it found.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.f.key.mp3"
+  },
+  {
+   "id": "r1.f.lid",
+   "speaker": "tessa",
+   "text": "A sugar-tin lid stamped with a star. Even the snacks are marked.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.f.lid.mp3"
+  },
+  {
+   "id": "r1.f.tag",
+   "speaker": "kai",
+   "text": "A tracksuit tag with our numbers. They planned this long ago.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.f.tag.mp3"
+  },
+  {
+   "id": "r1.l.poster",
+   "speaker": "tessa",
+   "text": "The rules poster. Each shape appears once in every row and column.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.l.poster.mp3"
+  },
+  {
+   "id": "r1.l.stencil",
+   "speaker": "pip",
+   "text": "Psst! Circle, triangle, square, star. Those four stamps are the locker lock.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.l.stencil.mp3"
+  },
+  {
+   "id": "r1.i.bunk",
+   "speaker": "pip",
+   "text": "Psst! Those scratches are a message from the players before us.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1.i.bunk.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "pip",
+   "text": "Start with the row that already has three stamps. The last one is forced.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "host",
+   "text": "A wrong stamp, player. The guards dislike noise.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "tessa",
+   "text": "Each shape once per row and per column. Check the stamped ones.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.wrong.2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "kai",
+   "text": "The locker clicks open. A hatch to the next hall.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "host",
+   "text": "Well done, player two-one-seven. The next game is outside.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "tessa",
+   "text": "Rules written plainly on a wall. Remember that, Kai. Their rules are the weak spot.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r1.discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "kai",
+   "text": "A giant doll, a painted sky, and real cameras on the poles.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "doll",
+   "text": "Red light, green light... little players, do not let me catch you moving.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "ro",
+   "text": "Captain Ro. Cross when she sings. Freeze when she turns. Simple.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.whistle",
+   "speaker": "tessa",
+   "text": "A silver whistle. The guards start every round with one of these.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.f.whistle.mp3"
+  },
+  {
+   "id": "r2.f.card",
+   "speaker": "kai",
+   "text": "A guard schedule card. The doll turns on a timer, not by magic.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2.f.card.mp3"
+  },
+  {
+   "id": "r2.f.lens",
+   "speaker": "tessa",
+   "text": "A cracked sensor lens. Her eyes are cameras, nothing more.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.f.lens.mp3"
+  },
+  {
+   "id": "r2.l.doll",
+   "speaker": "kai",
+   "text": "She sings, hits a last note, then stares. I can learn that rhythm.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2.l.doll.mp3"
+  },
+  {
+   "id": "r2.l.tally",
+   "speaker": "tessa",
+   "text": "Chalk tallies by the hut. Hundreds who guessed the rhythm wrong.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.l.tally.mp3"
+  },
+  {
+   "id": "r2.i.fence",
+   "speaker": "kai",
+   "text": "A gap behind the hut. Hold that thought for later.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2.i.fence.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "pip",
+   "text": "Psst! Let go on the last note, not after. She is faster than you.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "doll",
+   "text": "I saw that, little player. Back to the start line.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "tessa",
+   "text": "Release the moment the song ends. Do not wait for her to turn.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.wrong.2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "kai",
+   "text": "Made it. My legs are shaking, but I made it.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "ro",
+   "text": "Tch. Fine, move along. The bridge hall is next.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "tessa",
+   "text": "She was a machine on a timer. Everything here is a machine on a timer.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2.discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "tessa",
+   "text": "A glass bridge over a deep drop. I do not like this at all.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "host",
+   "text": "The winch has been... tampered with. Fix it, or step carefully.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "ro",
+   "text": "Winch room is on the right. I did not tell you that.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.crank",
+   "speaker": "kai",
+   "text": "A brass crank handle. It looks made for the winch socket.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.f.crank.mp3"
+  },
+  {
+   "id": "r3.f.cog",
+   "speaker": "tessa",
+   "text": "A spare cog, worn smooth. Every tooth will count here.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.f.cog.mp3"
+  },
+  {
+   "id": "r3.f.oil",
+   "speaker": "kai",
+   "text": "An oil can, still full. Somebody cared about this machine.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.f.oil.mp3"
+  },
+  {
+   "id": "r3.l.note",
+   "speaker": "tessa",
+   "text": "The engineer notes how two gears add up between the pegs.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.l.note.mp3"
+  },
+  {
+   "id": "r3.l.tape",
+   "speaker": "insider",
+   "text": "This is the Insider. The Host keeps a ledger in the VIP lounge. Find it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.l.tape.mp3"
+  },
+  {
+   "id": "r3.i.glass",
+   "speaker": "kai",
+   "text": "Look at these tiles. Someone scratched a map under one.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3.i.glass.mp3"
+  },
+  {
+   "id": "r3.u.winch",
+   "speaker": "kai",
+   "text": "It fits. Now we only need the right gears.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3.u.winch.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "pip",
+   "text": "Check the dashed numbers. Two tooth counts must add up to each one.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "host",
+   "text": "Careful, players. Brass gears are expensive, and you are not.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "pip",
+   "text": "The bridge gear must turn the same way as the crank. Try again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.wrong.2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "tessa",
+   "text": "The bridge lowers and locks. Solid glass, all the way across.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "ro",
+   "text": "Go. The Host is not what he promised me. Hurry.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "kai",
+   "text": "The staff walk this bridge every night. The Host decides who falls.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3.discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "kai",
+   "text": "Gold masks on the wall, a vault in the corner. This is his lounge.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "host",
+   "text": "At last. Sit, players. The VIPs wish to see who thinks they are clever.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "insider",
+   "text": "He sits among his guests tonight. Find the Host, then open the vault.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.f.key",
+   "speaker": "tessa",
+   "text": "A ledger key, small and brass. Still warm from a hand.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.f.key.mp3"
+  },
+  {
+   "id": "r4.f.mask",
+   "speaker": "kai",
+   "text": "A gold mask piece. It matches the Lion on the wall.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.f.mask.mp3"
+  },
+  {
+   "id": "r4.f.tape",
+   "speaker": "insider",
+   "text": "That tape is mine. Play it when the Host is not listening.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.f.tape.mp3"
+  },
+  {
+   "id": "r4.l.seats",
+   "speaker": "tessa",
+   "text": "A seating card. Four seats, four masked guests, and two rules.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.l.seats.mp3"
+  },
+  {
+   "id": "r4.l.guard",
+   "speaker": "ro",
+   "text": "My guard log. Two more rules about where the VIPs sit tonight.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4.l.guard.mp3"
+  },
+  {
+   "id": "r4.l.page1",
+   "speaker": "kai",
+   "text": "Ledger page one. The vault code uses the guests seat numbers.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.l.page1.mp3"
+  },
+  {
+   "id": "r4.l.page2",
+   "speaker": "tessa",
+   "text": "Page two. The guests were announced in a fixed order.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.l.page2.mp3"
+  },
+  {
+   "id": "r4.i.mercy",
+   "speaker": "tessa",
+   "text": "A gold-edged page. Something is written here that he hid.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.i.mercy.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "insider",
+   "text": "Place the guests first. The vault code is built from their seat numbers.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "host",
+   "text": "Wrong again. Some players never learn to stop, do they?",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "tessa",
+   "text": "Read the rules again. One answer fits all four, and only one.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.wrong.2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "kai",
+   "text": "The Lion at the desk. The Host sat among his guests all along.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "host",
+   "text": "Clever, players. But a ledger cannot hurt me.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r4.right.2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "tessa",
+   "text": "Now the vault. Page one and two tell us the code.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4.discuss.mp3"
+  },
+  {
+   "id": "end.h1",
+   "speaker": "host",
+   "text": "You solved my arena, players. Now choose: the vault holds every debt.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.h1.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "kai",
+   "text": "Four hundred fifty-six contracts. The prize is paid from our own debts.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "tessa",
+   "text": "Then we decide what happens to them. Together.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.2.mp3"
+  },
+  {
+   "id": "end.a1",
+   "speaker": "tessa",
+   "text": "We have the money. And four hundred fifty-five people still in bunks.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end.a1.mp3"
+  },
+  {
+   "id": "end.a2",
+   "speaker": "host",
+   "text": "The winners always leave. That is why they come back.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.a2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "kai",
+   "text": "Every contract, erased. Let the numbers burn.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/end.b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "insider",
+   "text": "You did what nobody dared to. Thank you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.b2.mp3"
+  },
+  {
+   "id": "end.c1",
+   "speaker": "tessa",
+   "text": "Pull the master switch, Kai. No more rounds.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end.c1.mp3"
+  },
+  {
+   "id": "end.c2",
+   "speaker": "ro",
+   "text": "Lights out. Go home, everyone. It is over.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.c2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "host",
+   "text": "Round two begins at dawn.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/end.hook.mp3"
+  }
+ ],
+ "items": {
+  "bunk_key": {
+   "name": "Bunk Key",
+   "material": "Brass",
+   "text": "A brass key from under a pillow. The tag says it opens a bunk locker, but nobody here owns a locker.",
+   "icon": "box"
+  },
+  "tin_lid": {
+   "name": "Sugar Tin Lid",
+   "material": "Tin",
+   "text": "A candy tin lid with a star stamped in the sugar. The staff reward a star shape with food.",
+   "icon": "box"
+  },
+  "suit_tag": {
+   "name": "Suit Tag",
+   "material": "Cloth",
+   "text": "A sewn tag with player number 217. Our numbers were chosen long before we came.",
+   "icon": "box"
+  },
+  "silver_whistle": {
+   "name": "Silver Whistle",
+   "material": "Steel",
+   "text": "A guard whistle. The doll answers to its pitch, so the guards control the rounds.",
+   "icon": "box"
+  },
+  "guard_card": {
+   "name": "Guard Schedule Card",
+   "material": "Paper",
+   "text": "A card of round times. The doll sings, pauses and turns on a fixed rhythm.",
+   "icon": "box"
+  },
+  "sensor_lens": {
+   "name": "Cracked Sensor Lens",
+   "material": "Glass",
+   "text": "A lens from the doll's camera eye. Cracked, so she cannot see sharp for a moment.",
+   "icon": "box"
+  },
+  "crank_handle": {
+   "name": "Crank Handle",
+   "material": "Brass",
+   "text": "A heavy brass crank handle with a square socket tip. It fits the winch.",
+   "icon": "box",
+   "usable": true
+  },
+  "brass_cog": {
+   "name": "Brass Cog",
+   "material": "Brass",
+   "text": "A spare gear, worn smooth. The tooth count is stamped on its face.",
+   "icon": "box"
+  },
+  "oil_can": {
+   "name": "Oil Can",
+   "material": "Steel",
+   "text": "A can of fine machine oil. Gears turn smoothly when someone loves them.",
+   "icon": "box"
+  },
+  "ledger_key": {
+   "name": "Ledger Key",
+   "material": "Brass",
+   "text": "A small brass key. It opens the Host's ledger, kept on the desk.",
+   "icon": "box"
+  },
+  "gold_mask": {
+   "name": "Gold Mask Piece",
+   "material": "Gold",
+   "text": "A cheek piece in gold. It fits the Lion mask on the wall.",
+   "icon": "box"
+  },
+  "cassette": {
+   "name": "Cassette Tape",
+   "material": "Plastic",
+   "text": "A cassette labelled: for whoever gets this far. The Insider left it.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Host's games run on written rules. Whoever reads the rules plainly can beat them.",
+  "The doll is a machine on a timer. A timer can be learned, and a machine cannot change its mind.",
+  "The glass bridge is safe for the staff. The Host chooses who falls.",
+  "The prize is paid from the players' own debts. The Host never planned for anyone to win."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Tap a locker to cycle the stamp. Each shape once in every row and column.",
+   "symbols": [
+    "Circle",
+    "Triangle",
+    "Square",
+    "Star"
+   ],
+   "answer": [
+    [
+     "Triangle",
+     "Star",
+     "Circle",
+     "Square"
+    ],
+    [
+     "Circle",
+     "Square",
+     "Triangle",
+     "Star"
+    ],
+    [
+     "Square",
+     "Circle",
+     "Star",
+     "Triangle"
+    ],
+    [
+     "Star",
+     "Triangle",
+     "Square",
+     "Circle"
+    ]
+   ],
+   "givens": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "confirm": "Stamp the lock",
+   "wrongText": "The stamps break a rule. A shape repeats in a row or column."
+  },
+  "r2": {
+   "help": "Hold the button to run. Let go the moment the song ends. Reach the finish line.",
+   "length": 100,
+   "speed": 22,
+   "runner": "217",
+   "warn": 800,
+   "grace": 220,
+   "pattern": [
+    {
+     "go": 3200,
+     "stop": 2000
+    },
+    {
+     "go": 2600,
+     "stop": 2200
+    },
+    {
+     "go": 2000,
+     "stop": 2000
+    }
+   ],
+   "labels": {
+    "go": "She sings. Run!",
+    "warn": "The song is ending...",
+    "stop": "FREEZE! She is watching.",
+    "caught": "She saw you move. Back to the start line.",
+    "hold": "Hold to run",
+    "ok": "You crossed the line!"
+   }
+  },
+  "r3": {
+   "help": "Each number on the dashed links is the two gears' tooth counts added together. Tap a spare gear, then a peg. Tap a placed gear to take it off.",
+   "goal": "Crank = 12 teeth. The bridge gear must turn the same way, once for every two crank turns.",
+   "pegs": [
+    [
+     0,
+     20.7
+    ],
+    [
+     19.6,
+     14.7
+    ],
+    [
+     6.8,
+     12.1
+    ],
+    [
+     30.3,
+     1.5
+    ],
+    [
+     51.3,
+     0
+    ]
+   ],
+   "crank": 12,
+   "spares": [
+    10,
+    12,
+    18,
+    24,
+    16
+   ],
+   "end": 4,
+   "target": {
+    "teeth": 24,
+    "dir": 1
+   },
+   "endLabel": "Bridge",
+   "showSums": true,
+   "sumLinks": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "texts": {
+    "overlap": "Two gears crash together.",
+    "jam": "The gears jam. Nothing turns.",
+    "loose": "A gear is not in the train. Connect it or take it off.",
+    "open": "The bridge gear is not connected to the crank yet.",
+    "speed": "The bridge gear turns, but at the wrong speed.",
+    "direction": "The bridge gear turns the wrong way.",
+    "go": "Turn the crank",
+    "ok": "The bridge gear turns the right way at the right speed!"
+   }
+  },
+  "r4a": {
+   "title": "Who Is the Host?",
+   "rows": [
+    "Lion",
+    "Tiger",
+    "Bull",
+    "Eagle"
+   ],
+   "cols": [
+    "Sofa",
+    "Balcony",
+    "Desk",
+    "Doorway"
+   ],
+   "icons": [
+    "L",
+    "T",
+    "B",
+    "E"
+   ],
+   "answer": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "rules": [
+    [
+     "in",
+     1,
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     "lt",
+     2,
+     0
+    ],
+    [
+     "not",
+     3,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "adj",
+     0,
+     1
+    ]
+   ],
+   "help": "Tap a box to cycle empty, cross (no), tick (yes). Each masked guest sat in exactly one seat. Your notes hold the rules.",
+   "confirm": "Seal the seating",
+   "wrongText": "The seating breaks a rule. Check the seating card and the guard log.",
+   "okText": "The Lion sits at the desk. He is the Host."
+  },
+  "r4b": {
+   "help": "Turn each wheel to a seat number. Page one and page two tell you which.",
+   "length": 4,
+   "symbols": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "wrongText": "The vault stays shut. Check the seat numbers and the announcing order."
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Dormitory",
+   "accent": "#d46c49",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Solve the locker wall before the guards come.",
+   "objectiveReady": "The locker wall is ready. Stamp the lock.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The hatch opens. The playground waits."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Bunk key",
+     "yaw": 160.9,
+     "pitch": -28.8,
+     "item": "bunk_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.lid",
+     "kind": "FIND",
+     "label": "Sugar tin lid",
+     "yaw": -83.2,
+     "pitch": -11.7,
+     "item": "tin_lid",
+     "line": "r1.f.lid"
+    },
+    {
+     "id": "r1.f.tag",
+     "kind": "FIND",
+     "label": "Suit tag",
+     "yaw": -167.6,
+     "pitch": -27.0,
+     "item": "suit_tag",
+     "line": "r1.f.tag"
+    },
+    {
+     "id": "r1.l.poster",
+     "kind": "LEARN",
+     "label": "Rules poster",
+     "yaw": -2.2,
+     "pitch": 22.5,
+     "title": "Rules poster",
+     "text": "LOCKER WALL RULES. Four stamps: circle, triangle, square, star. Every row and every column must hold each stamp exactly once. Stamped lockers cannot be changed.",
+     "line": "r1.l.poster"
+    },
+    {
+     "id": "r1.l.stencil",
+     "kind": "LEARN",
+     "label": "Floor stencils",
+     "yaw": -97.9,
+     "pitch": -41.6,
+     "title": "Floor stencils",
+     "text": "Pip whispers: the four painted shapes on the floor are the only stamps the lock accepts. Nobody gets a fifth one.",
+     "line": "r1.l.stencil"
+    },
+    {
+     "id": "r1.i.bunk",
+     "kind": "INSPECT",
+     "label": "Bunk frame",
+     "yaw": 67.5,
+     "pitch": -5.6,
+     "title": "The bunk frame",
+     "views": [
+      "<div class=\"insp\">Thousands of tiny scratches cover the metal frame, one set for every night someone spent here.</div>",
+      "<div class=\"insp\">Deep in the paint, a single arrow points to the far corridor door.</div>"
+     ],
+     "secret": "Scratched under the bunk: 'The east door is never locked.'",
+     "line": "r1.i.bunk"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Locker wall",
+     "yaw": 0.0,
+     "pitch": 0.0,
+     "panel": "square",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.key",
+      "r1.f.lid",
+      "r1.f.tag",
+      "r1.l.poster",
+      "r1.l.stencil",
+      "r1.i.bunk"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -127.1,
+    "pitch": 9.0,
+    "label": "To the playground"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Playground",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Cross the field while the doll watches.",
+   "objectiveReady": "You know her rhythm. Run to the finish line.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The gate to the bridge hall opens."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.whistle",
+     "kind": "FIND",
+     "label": "Silver whistle",
+     "yaw": -109.8,
+     "pitch": -51.3,
+     "item": "silver_whistle",
+     "line": "r2.f.whistle"
+    },
+    {
+     "id": "r2.f.card",
+     "kind": "FIND",
+     "label": "Guard card",
+     "yaw": 118.1,
+     "pitch": -28.6,
+     "item": "guard_card",
+     "line": "r2.f.card"
+    },
+    {
+     "id": "r2.f.lens",
+     "kind": "FIND",
+     "label": "Sensor lens",
+     "yaw": 83.7,
+     "pitch": -11.9,
+     "item": "sensor_lens",
+     "line": "r2.f.lens"
+    },
+    {
+     "id": "r2.l.doll",
+     "kind": "LEARN",
+     "label": "The doll",
+     "yaw": 0.0,
+     "pitch": 33.8,
+     "title": "The doll's song",
+     "text": "The song lasts about three seconds, then a last note, then the doll turns and stares for two. Later rounds get shorter. Stop on the last note, not after.",
+     "line": "r2.l.doll"
+    },
+    {
+     "id": "r2.l.tally",
+     "kind": "LEARN",
+     "label": "Chalk tally",
+     "yaw": -54.5,
+     "pitch": 1.1,
+     "title": "Chalk tally",
+     "text": "Tally marks on the guard hut. Every mark is a player who kept moving after the last note.",
+     "line": "r2.l.tally"
+    },
+    {
+     "id": "r2.i.fence",
+     "kind": "INSPECT",
+     "label": "Fence gap",
+     "yaw": 56.2,
+     "pitch": 5.6,
+     "title": "The fence",
+     "views": [
+      "<div class=\"insp\">The chain-link fence behind the hut looks solid from the field.</div>",
+      "<div class=\"insp\">A section has been cut and bent back, then tied with wire.</div>"
+     ],
+     "secret": "A scrap of cloth on the wire: a tracksuit with number 067. Pip came this way.",
+     "line": "r2.i.fence"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Finish line",
+     "yaw": 0.0,
+     "pitch": -42.8,
+     "panel": "freeze",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.whistle",
+      "r2.f.card",
+      "r2.f.lens",
+      "r2.l.doll",
+      "r2.l.tally",
+      "r2.i.fence"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -137.2,
+    "pitch": 10.1,
+    "label": "To the bridge hall"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Bridge Hall",
+   "accent": "#49b2d4",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Fix the winch so the glass bridge lowers.",
+   "objectiveReady": "The crank fits. Set the gears.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The bridge locks. The VIP door glows."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.crank",
+     "kind": "FIND",
+     "label": "Crank handle",
+     "yaw": 135.0,
+     "pitch": -6.8,
+     "item": "crank_handle",
+     "line": "r3.f.crank"
+    },
+    {
+     "id": "r3.f.cog",
+     "kind": "FIND",
+     "label": "Brass cog",
+     "yaw": 171.0,
+     "pitch": 32.6,
+     "item": "brass_cog",
+     "line": "r3.f.cog"
+    },
+    {
+     "id": "r3.f.oil",
+     "kind": "FIND",
+     "label": "Oil can",
+     "yaw": 169.9,
+     "pitch": 4.5,
+     "item": "oil_can",
+     "line": "r3.f.oil"
+    },
+    {
+     "id": "r3.l.note",
+     "kind": "LEARN",
+     "label": "Engineer note",
+     "yaw": -166.5,
+     "pitch": 14.6,
+     "title": "Engineer's note",
+     "text": "Each dashed link shows the two gears' teeth added together. The crank has 12 teeth. The bridge gear must have 24 teeth and turn the same way.",
+     "line": "r3.l.note"
+    },
+    {
+     "id": "r3.l.tape",
+     "kind": "LEARN",
+     "label": "Warning light",
+     "yaw": -101.2,
+     "pitch": 50.6,
+     "title": "The Insider's tape",
+     "text": "A voice on tape: \"The Host keeps a ledger in his lounge, behind the bridge. The prize is paid with your own debts. Find the page that proves it.\"",
+     "line": "r3.l.tape"
+    },
+    {
+     "id": "r3.i.glass",
+     "kind": "INSPECT",
+     "label": "Glass tiles",
+     "yaw": 0.0,
+     "pitch": -27.0,
+     "title": "The glass tiles",
+     "views": [
+      "<div class=\"insp\">Each glass tile is thick and cold. Far below, shapes of old machines glow in the dark.</div>",
+      "<div class=\"insp\">One tile has a faint chalk drawing on its underside: a path along the left edge.</div>"
+     ],
+     "secret": "A tile sketch: the staff walk the left edge. Every pane there is solid.",
+     "line": "r3.i.glass"
+    },
+    {
+     "id": "r3.u.winch",
+     "kind": "USE",
+     "label": "Winch socket",
+     "yaw": 132.8,
+     "pitch": 12.4,
+     "needs": "crank_handle",
+     "line": "r3.u.winch"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Winch gears",
+     "yaw": 110.2,
+     "pitch": 22.5,
+     "panel": "gears",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.crank",
+      "r3.f.cog",
+      "r3.f.oil",
+      "r3.l.note",
+      "r3.l.tape",
+      "r3.i.glass",
+      "r3.u.winch"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -34.9,
+    "pitch": 31.0,
+    "label": "To the VIP door"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Host's Lounge",
+   "accent": "#d46c49",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Find the Host among his guests, then open the vault.",
+   "objectiveReady": "The ledger is open. Read the pages and open the vault.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.key",
+     "kind": "FIND",
+     "label": "Ledger key",
+     "yaw": 87.8,
+     "pitch": -41.6,
+     "item": "ledger_key",
+     "line": "r4.f.key"
+    },
+    {
+     "id": "r4.f.mask",
+     "kind": "FIND",
+     "label": "Gold mask piece",
+     "yaw": 96.8,
+     "pitch": 22.5,
+     "item": "gold_mask",
+     "line": "r4.f.mask"
+    },
+    {
+     "id": "r4.f.tape",
+     "kind": "FIND",
+     "label": "Cassette",
+     "yaw": 167.6,
+     "pitch": -27.0,
+     "item": "cassette",
+     "line": "r4.f.tape"
+    },
+    {
+     "id": "r4.l.seats",
+     "kind": "LEARN",
+     "label": "Seating card",
+     "yaw": -118.1,
+     "pitch": -25.9,
+     "title": "Seating card",
+     "text": "Seats are numbered Sofa 1, Balcony 2, Desk 3, Doorway 4. RULE: the Tiger sits on the balcony or at the doorway. RULE: the Bull's seat number is lower than the Lion's.",
+     "line": "r4.l.seats"
+    },
+    {
+     "id": "r4.l.guard",
+     "kind": "LEARN",
+     "label": "Guard log",
+     "yaw": 1.1,
+     "pitch": -27.0,
+     "title": "Captain Ro's guard log",
+     "text": "RULE: the Eagle is never on the sofa or the balcony. RULE: the Lion sits right beside the Tiger (their seat numbers differ by one).",
+     "line": "r4.l.guard"
+    },
+    {
+     "id": "r4.p1",
+     "kind": "PANEL",
+     "label": "Mask wall",
+     "yaw": -135.0,
+     "pitch": 32.6,
+     "panel": "alibi",
+     "puzzle": "r4a",
+     "after": [
+      "r4.f.key",
+      "r4.f.mask",
+      "r4.f.tape",
+      "r4.l.seats",
+      "r4.l.guard"
+     ]
+    },
+    {
+     "id": "r4.l.page1",
+     "kind": "LEARN",
+     "label": "Ledger page one",
+     "yaw": 68.6,
+     "pitch": -20.3,
+     "title": "Ledger page one",
+     "text": "The vault code is the four seat numbers of the masked guests (Sofa 1, Balcony 2, Desk 3, Doorway 4).",
+     "line": "r4.l.page1",
+     "after": [
+      "r4.p1"
+     ]
+    },
+    {
+     "id": "r4.l.page2",
+     "kind": "LEARN",
+     "label": "Ledger page two",
+     "yaw": 121.5,
+     "pitch": -25.2,
+     "title": "Ledger page two",
+     "text": "The guests were announced in this order: Lion, Eagle, Bull, Tiger. Enter their seat numbers in that order.",
+     "line": "r4.l.page2",
+     "after": [
+      "r4.p1"
+     ]
+    },
+    {
+     "id": "r4.i.mercy",
+     "kind": "INSPECT",
+     "label": "Gold-edged page",
+     "yaw": 96.8,
+     "pitch": -31.5,
+     "title": "The gold-edged page",
+     "views": [
+      "<div class=\"insp\">A page edged in gold, hidden under the ledger cover. It lists every player's debt, row after row.</div>",
+      "<div class=\"insp\">At the bottom, a clause: \"If every player releases the Host's debt contract at once, all debts end.\"</div>"
+     ],
+     "secret": "The mercy clause: if the vault holds every contract, one command can erase them all.",
+     "line": "r4.i.mercy",
+     "after": [
+      "r4.p1"
+     ]
+    },
+    {
+     "id": "r4.p2",
+     "kind": "PANEL",
+     "label": "Prize vault",
+     "yaw": 150.8,
+     "pitch": 7.9,
+     "panel": "code",
+     "puzzle": "r4b",
+     "after": [
+      "r4.p1",
+      "r4.l.page1",
+      "r4.l.page2",
+      "r4.i.mercy"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The vault swings open. No gold bars, only a glowing screen: four hundred fifty-six debt contracts, and the prize account behind them.",
+  {
+   "say": [
+    "end.h1",
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The vault is open. What will Kai and Tessa do?",
+    "options": [
+     {
+      "label": "Take the prize and leave",
+      "fx": "open",
+      "cinematic": [
+       "Kai lifts the case of money. The exit opens at the end of the corridor, and the other players stay behind in their bunks.",
+       {
+        "say": [
+         "end.a1",
+         "end.a2"
+        ]
+       },
+       {
+        "win": {
+         "title": "The Winners Walk Out",
+         "text": "You leave with the prize. The money is real, and so are the four hundred fifty-five faces you left behind.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Free every player's debt",
+      "fx": "seal",
+      "cinematic": [
+       "Tessa selects every contract on the screen. Kai holds the key to the vault and turns it. The numbers start to fall.",
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       {
+        "if": {
+         "secret": "r4.i.mercy"
+        },
+        "then": [
+         {
+          "fx": "gold"
+         },
+         "The mercy clause was written in the ledger, and now it fires. Every contract in the arena is erased at once.",
+         {
+          "win": {
+           "title": "Every Debt Erased",
+           "text": "The mercy clause turns every contract to ash. All four hundred fifty-six players walk out free, you and Tessa among them.",
+           "button": "Play Again"
+          }
+         }
+        ],
+        "else": [
+         {
+          "win": {
+           "title": "Part of the Debt Erased",
+           "text": "The vault wipes the contracts it can reach, but not all. Many players walk free, and many do not.",
+           "button": "Play Again"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Shut the games down",
+      "fx": "seal",
+      "cinematic": [
+       "Kai pulls the master switch. The lights fall, the dolls stop and the Host's guards put down their weapons.",
+       {
+        "say": [
+         "end.c1",
+         "end.c2"
+        ]
+       },
+       {
+        "win": {
+         "title": "The Games Go Dark",
+         "text": "The arena falls silent and the players walk out into daylight. The prize stays locked away, and the Host vanishes.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "The arena fades behind you.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Siren Sounds",
+   "text": "Five minutes are gone. The guards walk you back to your bunk, and your number is struck from the list.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "kai_calm",
+   "kai_cheerful",
+   "kai_determined",
+   "kai_worried",
+   "tessa_calm",
+   "tessa_cheerful",
+   "tessa_determined",
+   "tessa_worried",
+   "host_calm",
+   "host_determined",
+   "ro_calm",
+   "ro_worried",
+   "pip_worried",
+   "pip_cheerful",
+   "doll_calm",
+   "doll_determined",
+   "insider_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "bunk_key",
+   "tin_lid",
+   "suit_tag",
+   "silver_whistle",
+   "guard_card",
+   "sensor_lens",
+   "crank_handle",
+   "brass_cog",
+   "oil_can",
+   "ledger_key",
+   "gold_mask",
+   "cassette"
+  ],
+  "sheets": {
+   "kai_busts.png": "kai_calm kai_cheerful kai_determined kai_worried",
+   "tessa_busts.png": "tessa_calm tessa_cheerful tessa_determined tessa_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items2.png": "silver_whistle guard_card sensor_lens",
+   "items4.png": "ledger_key gold_mask cassette"
+  },
+  "sizes": {}
+ },
+ "glyphs": {
+  "Circle": "<circle cx=\"24\" cy=\"24\" r=\"14\"/>",
+  "Triangle": "<path d=\"M24 8L41 38H7z\"/>",
+  "Square": "<rect x=\"10\" y=\"10\" width=\"28\" height=\"28\" rx=\"1\"/>",
+  "Star": "<path d=\"M24 6l5.4 11.2 12.2 1.6-8.9 8.5 2.2 12.2L24 33.8 13.1 39.5l2.2-12.2-8.9-8.5 12.2-1.6z\"/>"
+ }
+}

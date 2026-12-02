@@ -70,8 +70,9 @@ body.dlg-open .back{padding-bottom:168px}
 .card h2{margin:0 36px 4px 4px;font:700 20px var(--head);color:var(--gold);letter-spacing:.05em}
 .card .sub{margin:0 4px 12px;font-size:17px;color:var(--sand);font-style:italic}
 .card p{margin:0 0 10px;font-size:19px;line-height:1.3}
-.xbtn{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);background:var(--bg3);color:var(--sand);display:grid;place-items:center;z-index:2;padding:0}
-.xbtn .ico{width:22px;height:22px}
+.xbtn{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--edge);background:var(--bg3);color:var(--sand);display:grid;place-items:center;z-index:2;padding:0}
+.xbtn .ico{width:18px;height:18px}
+.book .xbtn{top:2px;right:10px}
 .xbtn:hover{background:var(--bg3)}
 .btn{min-height:46px;padding:8px 22px;border-radius:10px;border:2px solid var(--gold2);background:linear-gradient(180deg,var(--gold),var(--edge));color:var(--bg2);font:700 16px var(--head);letter-spacing:.06em;box-shadow:0 3px 0 var(--bg3),0 6px 14px rgba(0,0,0,.5)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bg3)}
@@ -480,3 +481,106 @@ body.modal-open #dName{left:12px!important}
 body.modal-open #dlg:not(.amb) #dTap{display:none}
 /* panel action buttons stay pinned at the bottom of the card, always reachable */
 .card .body .row:last-child,.card>.row:last-child{position:sticky;bottom:-12px;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg2) 35%);z-index:2}
+
+/* ==MISSION LAYOUTS== game.json -> mission.layout: bottom (default) | center | split | top | dossier | ornate. Same text, different page; every game picks a different one (looks_used.json). */
+@keyframes mFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* center: dim vignette, centred column, lines appear one by one (Cursed Hunter / Enigma) */
+.scr.brief.m-center{justify-content:center;align-items:center}
+.m-center::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--bg) 90%,transparent),color-mix(in srgb,var(--bg) 58%,transparent) 72%,color-mix(in srgb,var(--bg) 40%,transparent))}
+.m-center .txt{background:none;text-align:center;padding:24px;display:flex;flex-direction:column;align-items:center;margin:auto}
+.m-center h2{font-weight:400;letter-spacing:.1em;margin-bottom:14px}.m-center p{opacity:0;animation:mFade 1s forwards}
+.m-center p:nth-of-type(1){animation-delay:.3s}.m-center p:nth-of-type(2){animation-delay:1.4s}.m-center p:nth-of-type(3){animation-delay:2.5s}.m-center p:nth-of-type(n+4){animation-delay:3.4s}
+/* top: title block at the top, the art breathes in the middle, button at the foot (Twisted Wonderland) */
+.scr.brief.m-top{justify-content:flex-start}
+.m-top .txt{display:flex;flex-direction:column;min-height:100%;padding-top:calc(34px + env(safe-area-inset-top));background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,transparent) 0,color-mix(in srgb,var(--bg) 80%,transparent) 55%,transparent)}
+.m-top h2{font-size:clamp(32px,9vw,52px)}.m-top .btn{margin-top:auto;align-self:center;margin-bottom:8px}
+/* dossier: stamped kicker, ruled lines revealed one by one, bottom (Enigma / Hollowmere file) */
+.m-dossier .kick{display:inline-block;border:2px solid var(--sand);padding:3px 10px;transform:rotate(-2deg);margin-bottom:6px;color:var(--gold)}
+.m-dossier h2{font-size:clamp(22px,6vw,32px);letter-spacing:.14em;text-transform:uppercase}
+.m-dossier p{border-left:3px solid var(--gold);padding-left:12px;opacity:0;animation:mFade .9s forwards}
+.m-dossier p:nth-of-type(1){animation-delay:.2s}.m-dossier p:nth-of-type(2){animation-delay:1.1s}.m-dossier p:nth-of-type(3){animation-delay:2s}
+/* ornate: centred scroll with flourishes between the paragraphs (Olympus / Throne) */
+.m-ornate .txt{text-align:center}.m-ornate h2{font-weight:400}
+.m-ornate h2::before,.m-ornate h2::after{content:"";display:block;width:8px;height:8px;background:var(--sand);transform:rotate(45deg);margin:10px auto}
+.m-ornate p{font-style:italic}.m-ornate p+p::before{content:"";display:block;width:6px;height:6px;background:var(--sand);opacity:.7;transform:rotate(45deg);margin:2px auto 10px}
+/* split: landscape = text column on the left, art on the right; portrait = like bottom (Throne / Paradox) */
+@media (min-aspect-ratio:11/10){
+  .scr.brief.m-split{justify-content:center}
+  .m-split .txt{margin:0 auto 0 0;max-width:min(46vw,520px);min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:24px 34px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 96%,transparent) 62%,transparent)}
+}
+@media (max-height:520px){.m-top .txt{min-height:0}.m-center .txt{padding:12px 22px}}
+
+/* ==ROOM BANNER VARIANTS== game.json -> config.banner: box (default) | titlecard | ribbon | caption | stamp | plaque. Shown when a room is entered; the fading ones leave by themselves. */
+@keyframes bIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1}}@keyframes bOut{to{opacity:0;visibility:hidden}}
+#banner.b-titlecard:not([hidden]),#banner.b-ribbon:not([hidden]),#banner.b-caption:not([hidden]),#banner.b-stamp:not([hidden]),#banner.b-plaque:not([hidden]){display:block}
+#banner.b-titlecard,#banner.b-ribbon,#banner.b-caption,#banner.b-stamp{pointer-events:none;animation:bIn .7s,bOut 1s 5.5s forwards}
+#banner.b-titlecard .xbtn,#banner.b-ribbon .xbtn,#banner.b-caption .xbtn,#banner.b-stamp .xbtn{display:none}
+/* titlecard: big centred room title with flourish lines, no box */
+#banner.b-titlecard{top:24%;width:min(560px,92vw);padding:0;background:none;border:0;box-shadow:none;text-align:center}
+#banner.b-titlecard h3{font-size:clamp(26px,7.5vw,42px);font-weight:400;color:var(--gold2);text-shadow:0 2px 12px #000,0 0 26px #000;letter-spacing:.08em;margin:0}
+#banner.b-titlecard h3::before,#banner.b-titlecard h3::after{content:"";display:block;height:2px;width:70%;margin:8px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#banner.b-titlecard p{font-size:clamp(17px,4.4vw,21px);font-style:italic;text-shadow:0 1px 8px #000,0 0 16px #000}
+/* ribbon: a banner band across the screen */
+#banner.b-ribbon{top:30%;left:0;transform:none;width:100%;border-radius:0;border:0;border-block:2px solid var(--gold);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bg) 92%,transparent) 12%,color-mix(in srgb,var(--bg) 92%,transparent) 88%,transparent);padding:12px 12% 12px;text-align:center;box-shadow:none}
+/* caption: cinematic lower-third text with an accent rule */
+#banner.b-caption{top:auto;bottom:34%;left:18px;transform:none;width:min(420px,80vw);padding:2px 0 2px 14px;background:none;border:0;border-left:3px solid var(--accent);border-radius:0;box-shadow:none;text-shadow:0 1px 8px #000,0 0 16px #000}
+/* stamp: a tilted rubber-stamp mark */
+#banner.b-stamp{top:26%;width:min(360px,80vw);text-align:center;background:color-mix(in srgb,var(--bg) 55%,transparent);border:3px double var(--accent);border-radius:6px;transform:translateX(-50%) rotate(-4deg);padding:10px 14px;box-shadow:none}
+#banner.b-stamp h3{text-transform:uppercase;letter-spacing:.16em}
+/* plaque: engraved plate (stays until closed) */
+#banner.b-plaque{border:3px double var(--gold);border-radius:4px;text-align:center;padding:12px 40px 12px;background:linear-gradient(var(--bg3),var(--bg))}
+#banner.b-plaque h3{text-transform:uppercase;letter-spacing:.14em}
+@media (max-width:520px){#banner.b-titlecard{left:calc(50% - 36px);width:calc(100vw - 100px)}}
+
+/* ending effects (cinematic choice option.fx) */
+.endfx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.endfx.seal{background:radial-gradient(circle at 50% 50%,transparent 0,rgba(4,18,16,.55) 45%,rgba(2,8,8,.92) 100%);background-size:100% 100%;animation:fxSeal 3.2s ease-out both}
+.endfx.seal::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(120,255,220,.55),transparent 55%);animation:fxSealGlow 3.2s ease-out both}
+.endfx.open{background:radial-gradient(circle at 50% 45%,rgba(255,226,160,.5),rgba(255,170,80,.22) 40%,transparent 72%);animation:fxOpen 3.6s ease-out both}
+.endfx.open::after{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,226,160,.16) 0 4deg,transparent 4deg 14deg);animation:fxRays 8s linear infinite;mask-image:radial-gradient(circle at 50% 45%,#000,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 70%)}
+@keyframes fxSeal{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+@keyframes fxSealGlow{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.2)}}
+@keyframes fxOpen{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes fxRays{to{transform:rotate(360deg)}}
+
+/* desktop: puzzle panels get a wider card so boards sit beside their controls instead of stacking (and scrolling) */
+@media (min-width:900px){.card:not(.book):has(.pbody,.sightwrap,.alibiboard,.tri,.tm,.sb,.pf,.cf,.sp,.rv){width:min(900px,100%)}}
+
+/* ---- final-room rules: lives pips, boss bar, fuse chip (config.lives / config.boss / config.fuse): a small column on the left edge, clear of the HUD, the goal chip and the dialogue ---- */
+#lives,#boss,#fuse{position:absolute;left:8px;z-index:30;pointer-events:none;display:flex;align-items:center;gap:6px;font:700 11px var(--head);letter-spacing:.08em;color:var(--sand);text-transform:uppercase;padding:5px 9px;border-radius:10px;border:1px solid var(--edge);background:rgba(0,0,0,.55)}
+#lives{top:26%;gap:7px}
+#lives i{width:13px;height:13px;transform:rotate(45deg);border:2px solid var(--gold);background:transparent;border-radius:3px;transition:background .3s}
+#lives i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#boss{top:calc(26% + 36px);flex-direction:column;align-items:stretch;gap:3px;width:130px}
+#boss div{width:100%;height:8px;border-radius:5px;border:1px solid var(--edge);background:rgba(0,0,0,.55);overflow:hidden}
+#boss u{display:block;height:100%;background:linear-gradient(90deg,#8d1c1c,#e0554e);transition:width .8s ease;text-decoration:none}
+#boss small{font-size:9px;opacity:.85}
+#fuse{top:calc(26% + 100px);flex-direction:column;gap:1px;align-items:flex-start}
+#fuse b{color:#ff8a7a;font-size:15px;font-variant-numeric:tabular-nums}
+
+/* ---- ending screen effects (soft, never flashing): bloom split gold sepia blood glitch streak sting ---- */
+.endfx.bloom{background:radial-gradient(circle at 50% 50%,rgba(255,244,214,.55),rgba(255,210,140,.18) 50%,transparent 75%);animation:fxOpen 4s ease-out both}
+.endfx.split{background:linear-gradient(90deg,rgba(0,0,0,.55) 0 49.7%,rgba(255,255,255,.35) 49.7% 50.3%,rgba(0,0,0,.55) 50.3%);animation:fxOpen 2.5s ease-out both}
+.endfx.gold{background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(255,210,100,.4) 100%);box-shadow:inset 0 0 90px rgba(255,200,80,.5);animation:fxOpen 3.6s ease-out both}
+.endfx.sepia{background:rgba(120,84,40,.45);backdrop-filter:grayscale(.9) sepia(.6);-webkit-backdrop-filter:grayscale(.9) sepia(.6);animation:fxOpen 3.2s ease-out both}
+.endfx.blood{background:radial-gradient(circle at 50% 50%,transparent 20%,rgba(120,0,0,.55) 65%,rgba(20,0,0,.95) 100%);animation:fxBeat 1.8s ease-in-out infinite}
+.endfx.glitch{background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px);backdrop-filter:contrast(1.15) saturate(.6);animation:fxOpen 2s ease-out both}
+.endfx.glitch::after{content:"";position:absolute;left:0;right:0;height:14%;background:linear-gradient(transparent,rgba(160,255,255,.12),transparent);animation:fxScan 3.2s linear infinite}
+.endfx.streak{background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.1) 22px 24px,transparent 24px 60px);animation:fxStreak 1.6s linear infinite}
+.endfx.sting{background:radial-gradient(circle at 50% 50%,transparent 30%,rgba(0,0,0,.85) 100%);animation:fxZoom 6s ease-out both}
+@keyframes fxBeat{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes fxScan{from{top:-15%}to{top:105%}}
+@keyframes fxStreak{from{background-position:0 0}to{background-position:-120px 0}}
+@keyframes fxZoom{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+
+/* ---- config.threat: no lives counter; every wrong answer in the lives room brings the predator closer (body[data-threat]=1,2). Soft, slow, no flashing or shaking. ---- */
+#app::before,#app::after,.back::before,.back::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity 1.6s}
+body[data-threat="1"] #app::before,body[data-threat="2"] #app::before,body[data-threat="1"] .back::before,body[data-threat="2"] .back::before{opacity:1;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(90,8,4,.5) 100%);animation:thrBeat 4.2s ease-in-out infinite}
+body[data-threat="2"] #app::before,body[data-threat="2"] .back::before{background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(110,6,2,.72) 100%);animation-duration:2.6s}
+body[data-threat="2"] #app::after,body[data-threat="2"] .back::after{opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23ffb23a'%3E%3Cellipse cx='62' cy='50' rx='15' ry='7'/%3E%3Cellipse cx='138' cy='50' rx='15' ry='7'/%3E%3C/g%3E%3Cg fill='%23140600'%3E%3Cellipse cx='62' cy='50' rx='3' ry='7'/%3E%3Cellipse cx='138' cy='50' rx='3' ry='7'/%3E%3C/g%3E%3C/svg%3E") no-repeat 50% 22%/min(70vw,360px); animation:thrEyes 5s ease-in-out infinite}
+@keyframes thrBeat{0%,100%{opacity:.55}50%{opacity:1}}@keyframes thrEyes{0%,100%{filter:brightness(.8)}50%{filter:brightness(1.2)}}
+.back{isolation:isolate}.back::before,.back::after{z-index:-1}
+
+/* compact dialogue while a card is open: the name is a plain gold line INSIDE the box (never a tag hanging below the screen edge) */
+body.modal-open #dName{position:static!important;clip-path:none!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--gold)!important;padding:0!important;margin:0 0 2px!important;font-size:12px!important;display:block}
+body.modal-open #dlg{bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(680px,calc(100% - 16px))!important}

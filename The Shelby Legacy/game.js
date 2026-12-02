@@ -164,7 +164,7 @@ window.G360 = {
   }
   /* HUD buttons only move above the dialogue box when they would really sit under it (layouts with buttons at the top or on the edges never jump). */
   function dlgClash() {
-    const b = document.body; b.classList.remove('dlg-clash'); const d = $('#dlg'); if (d.hidden) return; const r = d.getBoundingClientRect();
+    const b = document.body; b.classList.remove('dlg-clash'); const d = $('#dlg'); if (d.hidden) return; const r0 = d.getBoundingClientRect(), sk = $('#dSkip'), kr = sk && !sk.hidden && sk.offsetWidth ? sk.getBoundingClientRect() : r0, r = { top: Math.min(r0.top, kr.top), bottom: r0.bottom, left: Math.min(r0.left, kr.left), right: Math.max(r0.right, kr.right) };
     if ([...document.querySelectorAll('.ibtn')].some((x) => { const q = x.getBoundingClientRect(); return q.width && q.bottom > r.top - 6 && q.top < r.bottom && q.right > r.left && q.left < r.right; })) b.classList.add('dlg-clash');
   }
   function pump() { if (D.cur || !D.q.length) return; const s = D.q.shift(); D.cur = s; S.hintPlaying = !!s.hint; showLine(); }
@@ -172,7 +172,7 @@ window.G360 = {
     const s = D.cur, line = DLG[s.ids[s.i]], tok = ++D.tok; s.line = line; clearTimeout(D.timer);
     const spk = G.speakers[line.speaker];
     bust(line.speaker, line.mood); $('#dName').textContent = spk.name; $('#dText').textContent = line.text; $('#dlg').hidden = false;
-    $('#dlg').classList.toggle('amb', !!s.amb); $('#dSkip').hidden = !!s.amb; document.body.classList.add('dlg-open'); if (!window.__dro) { window.__dro = new ResizeObserver(() => { document.body.style.setProperty('--dlgh', $('#dlg').offsetHeight + 'px'); dlgClash(); }); window.__dro.observe($('#dlg')); }
+    $('#dlg').classList.toggle('amb', !!s.amb); $('#dSkip').hidden = !!s.amb; document.body.classList.add('dlg-open'); if (!window.__dro) { window.__dro = new ResizeObserver(() => { const dr = $('#dlg').getBoundingClientRect(), sk = $('#dSkip'), kr = sk && !sk.hidden && sk.offsetWidth ? sk.getBoundingClientRect() : dr; document.body.style.setProperty('--dlgh', Math.max($('#dlg').offsetHeight, Math.round(innerHeight - Math.min(dr.top, kr.top) - 8)) + 'px'); dlgClash(); }); window.__dro.observe($('#dlg')); }
     dlgClash();
     if (line.pausesTimer) S.pause.add('dlg'); else S.pause.delete('dlg');
     const p = Snd.narrate(line, spk), nx = DLG[s.ids[s.i + 1]]; Snd.preload(nx);
@@ -263,12 +263,14 @@ window.G360 = {
     const finds = r.hotspots.filter((h) => h.kind === 'FIND'), st = $('#strip'); st.innerHTML = ''; st.hidden = !finds.length;
     if (finds.length) { st.append(E('small', '', T('findStrip'))); finds.forEach((h) => { const got = S.done.has(h.id), c = E('div', 'sl' + (got ? ' got' : '')); if (got) c.append(itemIcon(h.item)); else c.textContent = '?'; c.title = got ? G.items[h.item].name : '?'; st.append(c); }); }
   }
+  /* marker size follows the zoom; config.markScale {min,max} keeps markers small and steady on phones (default 0.5-0.8: small, never grows when zoomed out) */
+  const markScale = () => { const M = CFG.markScale || {}; return clamp(90 / cam.hfov, M.min != null ? M.min : 0.5, M.max != null ? M.max : 0.8); };
   function tapAt(x, y) {
     if (D.cur && D.cur.line.pausesTimer) { advance(); return; }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4); let best = null, bd = 1e9;
+    const B = basis(), s = markScale(); let best = null, bd = 1e9;
     for (const o of hots) {
       if (!o.vis) continue; const p = proj(o.h.yaw, o.h.pitch, B); if (!p) continue;
-      const d = Math.hypot(p.x - x, p.y - y), rr = (o.h.hitRadius || 36) * s; if (d < rr && d < bd) { bd = d; best = o; }
+      const d = Math.hypot(p.x - x, p.y - y), rr = (o.h.hitRadius || 36) * Math.max(s, 0.8); if (d < rr && d < bd) { bd = d; best = o; }
     }
     if (DEBUG) { const u = unproj(x, y); const t = 'yaw ' + u.yaw.toFixed(1) + ' pitch ' + u.pitch.toFixed(1); $('#dbg').hidden = false; $('#dbg').textContent = t; console.log(t); }
     if (best) hit(best);
@@ -536,6 +538,12 @@ window.G360 = {
   /* ---------- input (drag to look, tap to interact) ---------- */
   (function () {
     const st = $('#stage'); let d = null, moved = 0;
+    /* two-finger pinch zoom (same 50-110 range as the wheel; runs first and swallows the drag/tap while pinching) */
+    (function () { const P = new Map(); let p0 = 1, h0 = 0, pinched = false; const dist = () => { const a = [...P.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1; };
+      st.addEventListener('pointerdown', (e) => { P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { pinched = true; p0 = dist(); h0 = cam.hfov; cam.manual = true; cam.vy = cam.vp = 0; } });
+      st.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size >= 2) { cam.hfov = clamp(h0 * p0 / dist(), 50, 110); e.stopImmediatePropagation(); } });
+      const end = (e) => { if (!P.delete(e.pointerId)) return; if (pinched) { e.stopImmediatePropagation(); st.classList.remove('grabbing'); if (!P.size) pinched = false; } };
+      st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end); })();
     st.addEventListener('pointerdown', (e) => { d = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; moved = 0; cam.vy = cam.vp = 0; S.idle = 0; st.setPointerCapture(e.pointerId); st.classList.add('grabbing'); });
     st.addEventListener('pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return; const k = cam.hfov / innerWidth, dx = e.clientX - d.lx, dy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
@@ -563,7 +571,7 @@ window.G360 = {
     }
     if (Math.abs(cam.vy) > 0.05 || Math.abs(cam.vp) > 0.05) { cam.yaw += cam.vy * dt; cam.pitch += cam.vp * dt; const f = Math.pow(0.04, dt); cam.vy *= f; cam.vp *= f; }
     syncCam(); if (viewer) { try { cam.yaw = viewer.getYaw(); cam.pitch = viewer.getPitch(); } catch (e) { } }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4);
+    const B = basis(), s = markScale();
     for (const o of hots) {
       if (!o.vis) { if (o.ar) o.ar.style.display = 'none'; continue; } const p = proj(o.h.yaw, o.h.pitch, B);
       const off = !p || p.x < 0 || p.x > innerWidth || p.y < 0 || p.y > innerHeight, pend = !(G360.kinds[o.h.kind] && G360.kinds[o.h.kind].always) && !S.done.has(o.h.id);

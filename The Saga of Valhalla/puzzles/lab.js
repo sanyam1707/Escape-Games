@@ -42,6 +42,7 @@ const Panels = (() => {
       return e;
     }
     const cellPx = () => board.clientWidth / d.cols;
+    const zf = () => (board.offsetWidth ? board.getBoundingClientRect().width / board.offsetWidth : 1);   // panel body can be CSS-zoomed on short screens: rect px are zoomed, layout px are not
     function render() {
       board.querySelectorAll('.crate').forEach((e) => e.remove()); tray.innerHTML = ''; const c = cellPx();
       const bo = shape('O', d.bolted, c, 'bolted'); bo.style.left = bo.style.top = '0'; bo.style.cursor = 'not-allowed'; bo.title = d.bolted_label; board.appendChild(bo);
@@ -51,12 +52,12 @@ const Panels = (() => {
         if (p.pos) { node.style.left = p.pos.x * c + 'px'; node.style.top = p.pos.y * c + 'px'; board.appendChild(node); } else tray.appendChild(node);
         let grab = null, prev = null;
         dragify(node, {
-          start(ev) { const r = node.getBoundingClientRect(); const sc = p.pos ? 1 : 1 / .62; grab = { x: (ev.clientX - r.left) * sc, y: (ev.clientY - r.top) * sc }; prev = p.pos; const n2 = shape(k, cells, c, 'drag'); n2.style.position = 'fixed'; document.body.appendChild(n2); node._g = n2; node.style.opacity = .3; },
+          start(ev) { const r = node.getBoundingClientRect(); const sc = (p.pos ? 1 : 1 / .62) / zf(); grab = { x: (ev.clientX - r.left) * sc, y: (ev.clientY - r.top) * sc }; prev = p.pos; const n2 = shape(k, cells, c, 'drag'); n2.style.position = 'fixed'; document.body.appendChild(n2); node._g = n2; node.style.opacity = .3; },
           move(ev) { const g = node._g; g.style.left = ev.clientX - grab.x + 'px'; g.style.top = ev.clientY - grab.y + 'px'; },
           end(ev, dragged) {
             if (node._g) { node._g.remove(); node._g = null; }
             if (dragged) {
-              const br = board.getBoundingClientRect(); const gx = Math.round((ev.clientX - grab.x - br.left) / c), gy = Math.round((ev.clientY - grab.y - br.top) / c);
+              const br = board.getBoundingClientRect(), z = zf(); const gx = Math.round((ev.clientX - grab.x - br.left) / z / c), gy = Math.round((ev.clientY - grab.y - br.top) / z / c);
               const over = ev.clientX > br.left - c && ev.clientX < br.right + c && ev.clientY > br.top - c && ev.clientY < br.bottom + c;
               if (over && fits(k, { x: gx, y: gy })) p.pos = { x: gx, y: gy }; else if (!over) p.pos = null; else p.pos = prev;
             } else {

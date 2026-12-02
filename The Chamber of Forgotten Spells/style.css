@@ -70,8 +70,9 @@ body.dlg-open .back{padding-bottom:168px}
 .card h2{margin:0 36px 4px 4px;font:700 20px var(--head);color:var(--gold);letter-spacing:.05em}
 .card .sub{margin:0 4px 12px;font-size:17px;color:var(--sand);font-style:italic}
 .card p{margin:0 0 10px;font-size:19px;line-height:1.3}
-.xbtn{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);background:var(--bg3);color:var(--sand);display:grid;place-items:center;z-index:2;padding:0}
-.xbtn .ico{width:22px;height:22px}
+.xbtn{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--edge);background:var(--bg3);color:var(--sand);display:grid;place-items:center;z-index:2;padding:0}
+.xbtn .ico{width:18px;height:18px}
+.book .xbtn{top:2px;right:10px}
 .xbtn:hover{background:var(--bg3)}
 .btn{min-height:46px;padding:8px 22px;border-radius:10px;border:2px solid var(--gold2);background:linear-gradient(180deg,var(--gold),var(--edge));color:var(--bg2);font:700 16px var(--head);letter-spacing:.06em;box-shadow:0 3px 0 var(--bg3),0 6px 14px rgba(0,0,0,.5)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bg3)}
@@ -541,3 +542,45 @@ body.modal-open #dlg:not(.amb) #dTap{display:none}
 @keyframes fxSealGlow{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.2)}}
 @keyframes fxOpen{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @keyframes fxRays{to{transform:rotate(360deg)}}
+
+/* desktop: puzzle panels get a wider card so boards sit beside their controls instead of stacking (and scrolling) */
+@media (min-width:900px){.card:not(.book):has(.pbody,.sightwrap,.alibiboard,.tri,.tm,.sb,.pf,.cf,.sp,.rv){width:min(900px,100%)}}
+
+/* ---- final-room rules: lives pips, boss bar, fuse chip (config.lives / config.boss / config.fuse): a small column on the left edge, clear of the HUD, the goal chip and the dialogue ---- */
+#lives,#boss,#fuse{position:absolute;left:8px;z-index:30;pointer-events:none;display:flex;align-items:center;gap:6px;font:700 11px var(--head);letter-spacing:.08em;color:var(--sand);text-transform:uppercase;padding:5px 9px;border-radius:10px;border:1px solid var(--edge);background:rgba(0,0,0,.55)}
+#lives{top:26%;gap:7px}
+#lives i{width:13px;height:13px;transform:rotate(45deg);border:2px solid var(--gold);background:transparent;border-radius:3px;transition:background .3s}
+#lives i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#boss{top:calc(26% + 36px);flex-direction:column;align-items:stretch;gap:3px;width:130px}
+#boss div{width:100%;height:8px;border-radius:5px;border:1px solid var(--edge);background:rgba(0,0,0,.55);overflow:hidden}
+#boss u{display:block;height:100%;background:linear-gradient(90deg,#8d1c1c,#e0554e);transition:width .8s ease;text-decoration:none}
+#boss small{font-size:9px;opacity:.85}
+#fuse{top:calc(26% + 100px);flex-direction:column;gap:1px;align-items:flex-start}
+#fuse b{color:#ff8a7a;font-size:15px;font-variant-numeric:tabular-nums}
+
+/* ---- ending screen effects (soft, never flashing): bloom split gold sepia blood glitch streak sting ---- */
+.endfx.bloom{background:radial-gradient(circle at 50% 50%,rgba(255,244,214,.55),rgba(255,210,140,.18) 50%,transparent 75%);animation:fxOpen 4s ease-out both}
+.endfx.split{background:linear-gradient(90deg,rgba(0,0,0,.55) 0 49.7%,rgba(255,255,255,.35) 49.7% 50.3%,rgba(0,0,0,.55) 50.3%);animation:fxOpen 2.5s ease-out both}
+.endfx.gold{background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(255,210,100,.4) 100%);box-shadow:inset 0 0 90px rgba(255,200,80,.5);animation:fxOpen 3.6s ease-out both}
+.endfx.sepia{background:rgba(120,84,40,.45);backdrop-filter:grayscale(.9) sepia(.6);-webkit-backdrop-filter:grayscale(.9) sepia(.6);animation:fxOpen 3.2s ease-out both}
+.endfx.blood{background:radial-gradient(circle at 50% 50%,transparent 20%,rgba(120,0,0,.55) 65%,rgba(20,0,0,.95) 100%);animation:fxBeat 1.8s ease-in-out infinite}
+.endfx.glitch{background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px);backdrop-filter:contrast(1.15) saturate(.6);animation:fxOpen 2s ease-out both}
+.endfx.glitch::after{content:"";position:absolute;left:0;right:0;height:14%;background:linear-gradient(transparent,rgba(160,255,255,.12),transparent);animation:fxScan 3.2s linear infinite}
+.endfx.streak{background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.1) 22px 24px,transparent 24px 60px);animation:fxStreak 1.6s linear infinite}
+.endfx.sting{background:radial-gradient(circle at 50% 50%,transparent 30%,rgba(0,0,0,.85) 100%);animation:fxZoom 6s ease-out both}
+@keyframes fxBeat{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes fxScan{from{top:-15%}to{top:105%}}
+@keyframes fxStreak{from{background-position:0 0}to{background-position:-120px 0}}
+@keyframes fxZoom{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+
+/* ---- config.threat: no lives counter; every wrong answer in the lives room brings the predator closer (body[data-threat]=1,2). Soft, slow, no flashing or shaking. ---- */
+#app::before,#app::after,.back::before,.back::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity 1.6s}
+body[data-threat="1"] #app::before,body[data-threat="2"] #app::before,body[data-threat="1"] .back::before,body[data-threat="2"] .back::before{opacity:1;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(90,8,4,.5) 100%);animation:thrBeat 4.2s ease-in-out infinite}
+body[data-threat="2"] #app::before,body[data-threat="2"] .back::before{background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(110,6,2,.72) 100%);animation-duration:2.6s}
+body[data-threat="2"] #app::after,body[data-threat="2"] .back::after{opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23ffb23a'%3E%3Cellipse cx='62' cy='50' rx='15' ry='7'/%3E%3Cellipse cx='138' cy='50' rx='15' ry='7'/%3E%3C/g%3E%3Cg fill='%23140600'%3E%3Cellipse cx='62' cy='50' rx='3' ry='7'/%3E%3Cellipse cx='138' cy='50' rx='3' ry='7'/%3E%3C/g%3E%3C/svg%3E") no-repeat 50% 22%/min(70vw,360px); animation:thrEyes 5s ease-in-out infinite}
+@keyframes thrBeat{0%,100%{opacity:.55}50%{opacity:1}}@keyframes thrEyes{0%,100%{filter:brightness(.8)}50%{filter:brightness(1.2)}}
+.back{isolation:isolate}.back::before,.back::after{z-index:-1}
+
+/* compact dialogue while a card is open: the name is a plain gold line INSIDE the box (never a tag hanging below the screen edge) */
+body.modal-open #dName{position:static!important;clip-path:none!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--gold)!important;padding:0!important;margin:0 0 2px!important;font-size:12px!important;display:block}
+body.modal-open #dlg{bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(680px,calc(100% - 16px))!important}

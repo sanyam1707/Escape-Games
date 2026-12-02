@@ -572,3 +572,15 @@ body.modal-open #dlg:not(.amb) #dTap{display:none}
 @keyframes fxScan{from{top:-15%}to{top:105%}}
 @keyframes fxStreak{from{background-position:0 0}to{background-position:-120px 0}}
 @keyframes fxZoom{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+
+/* ---- config.threat: no lives counter; every wrong answer in the lives room brings the predator closer (body[data-threat]=1,2). Soft, slow, no flashing or shaking. ---- */
+#app::before,#app::after,.back::before,.back::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity 1.6s}
+body[data-threat="1"] #app::before,body[data-threat="2"] #app::before,body[data-threat="1"] .back::before,body[data-threat="2"] .back::before{opacity:1;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(90,8,4,.5) 100%);animation:thrBeat 4.2s ease-in-out infinite}
+body[data-threat="2"] #app::before,body[data-threat="2"] .back::before{background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(110,6,2,.72) 100%);animation-duration:2.6s}
+body[data-threat="2"] #app::after,body[data-threat="2"] .back::after{opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23ffb23a'%3E%3Cellipse cx='62' cy='50' rx='15' ry='7'/%3E%3Cellipse cx='138' cy='50' rx='15' ry='7'/%3E%3C/g%3E%3Cg fill='%23140600'%3E%3Cellipse cx='62' cy='50' rx='3' ry='7'/%3E%3Cellipse cx='138' cy='50' rx='3' ry='7'/%3E%3C/g%3E%3C/svg%3E") no-repeat 50% 22%/min(70vw,360px); animation:thrEyes 5s ease-in-out infinite}
+@keyframes thrBeat{0%,100%{opacity:.55}50%{opacity:1}}@keyframes thrEyes{0%,100%{filter:brightness(.8)}50%{filter:brightness(1.2)}}
+.back{isolation:isolate}.back::before,.back::after{z-index:-1}
+
+/* compact dialogue while a card is open: the name is a plain gold line INSIDE the box (never a tag hanging below the screen edge) */
+body.modal-open #dName{position:static!important;clip-path:none!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--gold)!important;padding:0!important;margin:0 0 2px!important;font-size:12px!important;display:block}
+body.modal-open #dlg{bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(680px,calc(100% - 16px))!important}

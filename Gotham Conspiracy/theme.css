@@ -1,0 +1,63 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#0b0f15; --bg2:#121a24; --bg3:#1b2735;      /* darkest -> lighter panel tones */
+  --gold:#79b8dc; --gold2:#c8e4f4;                  /* main accent + light accent */
+  --edge:#34536a; --edge2:#4f7f9e; --edge3:#2a4358; /* borders */
+  --mute:#5b7385; --sand:#9fb3c2; --papyrus:#e8eef2;/* muted / secondary text / main text */
+  --turq:#e0553f; --accent:#e0553f;                 /* secondary accent, objective label */
+  --bad2:#ffa79a; --good2:#b5f0cf; --fx1:#c8e4f4; --fx2:#9fb3c2;
+  --head:"Oswald",Georgia,serif; --body:"Barlow",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: RIGHT STACK (Cursed Hunter / Paradox Academy). Big boxed clock top-left, small score pill top-right, the goal as a dark plaque, and a vertical stack of labelled square buttons down the right edge. Good for: gothic, detective, academy, dark fantasy, anything with a thick border look. */
+:root{--dock:0px;--r-btn:9px;--r-pill:999px;--r-timer:8px;--btn:58px;--icon-pad:6px;--btn-bg:linear-gradient(color-mix(in srgb,var(--bg3) 90%,#000),var(--bg));--btn-bd:2px solid var(--edge2);--btn-sh:inset 0 0 8px rgba(0,0,0,.7),0 3px 8px rgba(0,0,0,.6);--bar-bg:none;--bar-bd:0}
+#bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 0;height:auto;box-shadow:none}
+#timer{order:0;padding:3px 18px 3px;font-size:30px;border:3px solid var(--edge2);background:linear-gradient(var(--bg2),var(--bg))}
+#score{order:1;font-size:16px}
+#btns{position:fixed;right:8px;top:calc(104px + env(safe-area-inset-top));flex-direction:column;gap:8px;z-index:46}
+.ibtn{width:58px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ibtn .ico,.ibtn .hudico{position:static;width:24px;height:24px;max-width:none}
+.ibtn::after{content:attr(aria-label);font:600 9px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--sand)}
+#objective{margin:8px 78px 0 10px;width:auto;max-width:none;text-align:left;border-radius:8px;border:2px solid var(--edge3);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:6px 12px;font-size:15px;font-weight:600}
+#strip{margin:6px 78px 0 10px;background:none;border:0;padding:0}
+
+/* TAPS: rune tablets (Cursed Hunter). A small dark carved tablet with a metal rim; round for looking closer. Good for: gothic, occult, ancient stone, horror. */
+.hs.learn>i,.hs.use>i{width:26px;height:32px;left:-13px;top:-16px;border-radius:5px 5px 12px 12px;background:linear-gradient(#2a211a,#0e0a08);border:2px solid var(--edge2);color:var(--gold2);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 35%,transparent),inset 0 0 6px #000;opacity:.92}
+.hs.inspect>i{width:28px;height:28px;left:-14px;top:-14px;border-radius:50%;background:#0e0a08;border:2px solid var(--edge2);color:var(--gold2);opacity:.92}
+.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs .ico{width:14px;height:14px}
+.hs.panel>i{width:28px;height:28px;left:-14px;top:-14px;background:linear-gradient(#3a2a12,#120c06);border:2px solid var(--gold);border-radius:4px;transform:rotate(45deg) scale(var(--s,1))}.hs.panel>i .ico{transform:rotate(-45deg)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: INLINE NAME + FLOATING SKIP CHIP (Cursed Hunter / Paradox Academy / 13 Keys). No name tab: the name is the coloured first line of the text. Skip is a rounded chip floating above the top-right edge; the "tap" hint blinks bottom-right. Good for: gothic, academy, detective, dark fantasy. */
+#dName{position:static;display:block;margin:0 0 2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--gold);font:700 15px var(--head);letter-spacing:.09em;text-transform:uppercase}
+#dSkip{top:-44px;right:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--sand) 55%,transparent);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--sand);font:600 13px var(--head)}
+#dTap{animation:flick 1.8s infinite}
+
+/* BOOK: PAPER LEDGER (Cursed Hunter / Legacy of Olympus / Hollowmere). A light paper page with dark ink inside a double frame; tabs are dark leather tabs whose active one turns into the paper; notes have a coloured left edge. Good for: detective, gothic, myth, history. */
+.book{background:linear-gradient(180deg,color-mix(in srgb,var(--papyrus) 88%,var(--sand)),color-mix(in srgb,var(--papyrus) 70%,var(--sand)));color:var(--bg);border:3px solid var(--bg);outline:1px solid var(--gold);outline-offset:-8px;border-radius:6px}
+.tabs{background:var(--bg);border-bottom:0;padding-bottom:0}.tab{background:var(--bg3);color:var(--sand);border-color:var(--edge)}.tab.on{background:color-mix(in srgb,var(--papyrus) 88%,var(--sand));color:var(--bg);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.35);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);box-shadow:none}.book .irow{border-left:5px solid var(--turq)}.book .note,.book .truth{border-left:5px solid var(--gold)}
+.book .irow h4,.book .irow p,.book .truth span,.book .note{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 80%,var(--bg))}.book .prow{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}.book .prow b{color:var(--bg)}.book .empty{color:var(--bg)}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Oswald";font-weight:400;font-style:normal;src:url(assets/fonts/oswald-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Oswald";font-weight:700;font-style:normal;src:url(assets/fonts/oswald-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:700;font-style:normal;src:url(assets/fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:400;font-style:italic;src:url(assets/fonts/barlow-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+/* game tweak: bigger HUD icons in the stack */
+.ibtn{height:64px}.ibtn .ico,.ibtn .hudico{width:36px;height:36px}

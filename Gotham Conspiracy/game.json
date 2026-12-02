@@ -1,0 +1,1503 @@
+{
+ "id": "gothamconspiracy",
+ "title": "Gotham Conspiracy",
+ "tagline": "The Ringmaster has wired Gloamhaven to a ticking show. Five minutes to stop the curtain.",
+ "modules": [
+  "choice",
+  "sweep",
+  "ladder",
+  "pour",
+  "rose",
+  "cowbull",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "ring",
+  "toast": "plate",
+  "banner": "box"
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Vigil",
+  "hint": "Hint",
+  "casebook": "Case Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Case Notes",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Gloamhaven, midnight",
+  "heading": "Gotham Conspiracy",
+  "paras": [
+   "Gloamhaven is going dark, block by block. Behind it stands the Hollow Crown, officials who sell the city its own safety, and its voice is the Ringmaster, a white-masked showman who leaves a puzzle at every crime.",
+   "You are Rook, the Night Watch, and Iris Vale, your partner on the wires. Follow his trail from the rooftops to the archive, the plant and the Gilded Opera.",
+   "He has wired the whole grid to one ticking clock. You have five minutes."
+  ],
+  "layout": "ornate",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Glowing tablets can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Things you find go into Items. Clues go into your Case Book. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room ends with one puzzle. Close it any time with the X. Wrong answers cost Vigil.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Vigil. Watch the clock: the grid fails in five minutes.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "rook": {
+   "name": "Rook",
+   "pitch": 0.8,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#6FB7D8",
+   "initial": "R"
+  },
+  "iris": {
+   "name": "Iris",
+   "pitch": 1.2,
+   "rate": 1.08,
+   "gender": "f",
+   "color": "#B6E36B",
+   "initial": "I"
+  },
+  "ringmaster": {
+   "name": "The Ringmaster",
+   "pitch": 0.95,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#E2574C",
+   "initial": "M"
+  },
+  "penhallow": {
+   "name": "Mr. Penhallow",
+   "pitch": 0.7,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C9C2AD",
+   "initial": "P"
+  },
+  "quill": {
+   "name": "Detective Quill",
+   "pitch": 1.0,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#E3A857",
+   "initial": "Q"
+  },
+  "halloway": {
+   "name": "Councilman Halloway",
+   "pitch": 0.85,
+   "rate": 0.92,
+   "gender": "m",
+   "color": "#A99BD8",
+   "initial": "H"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#9FB4C4",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "ringmaster",
+   "text": "Good evening, Gloamhaven. Tonight's show is about trust, and every seat is already sold.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "iris",
+   "text": "That voice again. Every blackout this week started with that voice, Rook.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "rook",
+   "text": "Then we follow it from the rooftops down to his stage.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "iris",
+   "text": "Keep looking, Rook. He never leaves a room without a signature.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "rook",
+   "text": "The old signal station. Whoever lit this roof last left us a message.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "ringmaster",
+   "text": "Welcome, Night Watch. Light my seven crowns and the curtain rises for you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.hook",
+   "speaker": "rook",
+   "text": "My spare grapple. Every rooftop in Gloamhaven is one swing apart.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_hook.mp3"
+  },
+  {
+   "id": "r1.f.lens",
+   "speaker": "iris",
+   "text": "A signal lens. This searchlight could finally throw a clean beam.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_lens.mp3"
+  },
+  {
+   "id": "r1.f.ticket",
+   "speaker": "iris",
+   "text": "A show ticket torn in half, stamped with a crown. He invited us.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_ticket.mp3"
+  },
+  {
+   "id": "r1.l.gargoyle",
+   "speaker": "rook",
+   "text": "A crown burned into the stone. There are more along the skyline.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_gargoyle.mp3"
+  },
+  {
+   "id": "r1.l.radio",
+   "speaker": "ringmaster",
+   "text": "Seven crowns on seven roofs. Light them all, then bow from brightest to faintest.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_radio.mp3"
+  },
+  {
+   "id": "r1.i.tank",
+   "speaker": "rook",
+   "text": "A crown coin wedged under the water tank. Odd place to hide it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_i_tank.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "penhallow",
+   "text": "Master Rook, drag the beam slowly. Light all seven crowns, then join the brightest to the faintest.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "iris",
+   "text": "Wrong order. The brightest crown goes first, Rook.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "penhallow",
+   "text": "Master Rook, mind the size of each crown. Begin with the largest.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "iris",
+   "text": "The beam points at the old police archive. He is telling us where to go.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "penhallow",
+   "text": "I shall unlock the roof hatch from here, Master Rook. Do mind the stairs.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "rook",
+   "text": "Crowns on every roof. The Hollow Crown is not a gang, Iris. It is an arrangement.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "iris",
+   "text": "The police archive. Somebody in this building has been feeding him files.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "quill",
+   "text": "Night Watch? Detective Quill. The case file you want is locked behind that typewriter.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.key",
+   "speaker": "rook",
+   "text": "An evidence key tagged with a crown. The office stamp reads Halloway.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_key.mp3"
+  },
+  {
+   "id": "r2.f.powder",
+   "speaker": "quill",
+   "text": "Fingerprint powder. Dust it on whoever touched those typewriter keys.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_powder.mp3"
+  },
+  {
+   "id": "r2.f.photo",
+   "speaker": "rook",
+   "text": "A photo of the Crown council. One face has been scratched out.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_photo.mp3"
+  },
+  {
+   "id": "r2.l.tape",
+   "speaker": "halloway",
+   "text": "Keep the mole inside the force, Ringmaster. Nobody checks the man at the top.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_tape.mp3"
+  },
+  {
+   "id": "r2.l.note",
+   "speaker": "quill",
+   "text": "My note: start at MASK, end where the traitor hides. One letter per step.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_note.mp3"
+  },
+  {
+   "id": "r2.i.card",
+   "speaker": "rook",
+   "text": "A card pinned to the shelf: Act One, a mask above the rest.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_i_card.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "quill",
+   "text": "Change one letter at a time, MASK to MOLE. Every step must be a real word.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "quill",
+   "text": "Not a word the tablet knows, Night Watch. Try again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "ringmaster",
+   "text": "Tsk. Even my easiest riddle stumps you. The crowd grows bored.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "iris",
+   "text": "MOLE. A traitor inside the police, just like the tape said.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "quill",
+   "text": "The stairs are clear. Vale Plant is next. I will cover the street above you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "rook",
+   "text": "A mole, a councilman's key and a scratched face. The Crown has a seat at the top.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "penhallow",
+   "text": "Master Rook, Vale Plant feeds the city's water. Do take care around the vats.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "rook",
+   "text": "Green water and warning stripes. He poisoned the main, Iris.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "ringmaster",
+   "text": "Four units cure the town. Three or five poison it. Measure carefully, Watchers.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.f.wheel",
+   "speaker": "iris",
+   "text": "A spare valve wheel. These pipes do not turn without one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_wheel.mp3"
+  },
+  {
+   "id": "r3.f.mask",
+   "speaker": "rook",
+   "text": "A gas mask. If the air turns, we at least keep breathing.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_mask.mp3"
+  },
+  {
+   "id": "r3.f.card",
+   "speaker": "iris",
+   "text": "A plant keycard signed D. Halloway. The councilman owns this place.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_card.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "penhallow",
+   "text": "The logbook, Master Rook: four units of antidote. The flasks hold three and five.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_log.mp3"
+  },
+  {
+   "id": "r3.l.horn",
+   "speaker": "ringmaster",
+   "text": "Pour, pour, pour, little hero. The whole town drinks what you decide.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_horn.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "penhallow",
+   "text": "Fill the big flask, pour into the small one, and consider what is left.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "iris",
+   "text": "That is not four. Check the gauge numbers again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "penhallow",
+   "text": "Exactly four units, sir, or the water stays poisoned.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "rook",
+   "text": "Four units, exactly. The water main runs clean again.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "ringmaster",
+   "text": "Bravo! But the finale waits at the Gilded Opera, and the clock is real.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "iris",
+   "text": "Halloway owns the plant and the key. He is not only a mole, he is the Crown.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "ringmaster",
+   "text": "Welcome to the Gilded Opera. The bomb is on stage, and your seats are front row.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "rook",
+   "text": "He wired the whole grid to that clock. Iris, we have to move fast.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "halloway",
+   "text": "You are too late, Night Watch. The Crown does not lose.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.f.anchor",
+   "speaker": "rook",
+   "text": "A grapple anchor. It will bite into the stage floor ring.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_anchor.mp3"
+  },
+  {
+   "id": "r4.f.cutter",
+   "speaker": "iris",
+   "text": "Wire cutters. Quick work for a bomb with a ribbon of wires.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_cutter.mp3"
+  },
+  {
+   "id": "r4.f.program",
+   "speaker": "iris",
+   "text": "An opera program, with the final act circled in red ink.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_program.mp3"
+  },
+  {
+   "id": "r4.f.shard",
+   "speaker": "rook",
+   "text": "A shard of porcelain from his mask. Hair dye clings to the edge.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_shard.mp3"
+  },
+  {
+   "id": "r4.l.floor",
+   "speaker": "iris",
+   "text": "The floor compass: anchors go East, North, West. Crown before the card.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_floor.mp3"
+  },
+  {
+   "id": "r4.l.hat",
+   "speaker": "ringmaster",
+   "text": "The mask opens my act and the key closes it. Hat, bell and ring, never.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_hat.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "iris",
+   "text": "Mask first, key last, the crown before the card. Then name the Crown's partner.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "rook",
+   "text": "The mechanism rejects it. Read the notes in the Case Book.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "halloway",
+   "text": "Careful, Night Watch. Every wrong guess is one tick closer.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "iris",
+   "text": "The clock is slowing. One wire left, and then there is nobody to blame.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "rook",
+   "text": "All the keys led to one man. Halloway sold the city to the Crown.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "rook",
+   "text": "The bomb is cold. The grid is ours again, Iris.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "iris",
+   "text": "And Halloway confessed to an entire opera house of empty seats.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_2.mp3"
+  },
+  {
+   "id": "end.3",
+   "speaker": "halloway",
+   "text": "You cannot prove a word. The Crown owns every court in Gloamhaven.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_3.mp3"
+  },
+  {
+   "id": "end.4",
+   "speaker": "ringmaster",
+   "text": "Unmask me, Night Watch. The audience waits to see how this ends.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_4.mp3"
+  },
+  {
+   "id": "end.law.1",
+   "speaker": "quill",
+   "text": "Both of them, Night Watch. I have every wire and every word from tonight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_law_1.mp3"
+  },
+  {
+   "id": "end.law.2",
+   "speaker": "rook",
+   "text": "No kills. Not tonight, not ever. The city will see the truth in court.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_law_2.mp3"
+  },
+  {
+   "id": "end.ven.1",
+   "speaker": "ringmaster",
+   "text": "Now you play my game, Night Watch. Is this the hero's choice?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end_ven_1.mp3"
+  },
+  {
+   "id": "end.ven.2",
+   "speaker": "iris",
+   "text": "Rook, stop! If he falls, the Crown only picks another mask.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_ven_2.mp3"
+  },
+  {
+   "id": "ep.rook",
+   "speaker": "rook",
+   "text": "Gloamhaven sleeps tonight. I will not, not until the last mask is found.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_ep_rook.mp3"
+  },
+  {
+   "id": "ep.iris",
+   "speaker": "iris",
+   "text": "Then I will keep the wires warm for you, Rook. Always.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_ep_iris.mp3"
+  }
+ ],
+ "items": {
+  "hook": {
+   "name": "Grapple Hook",
+   "material": "Steel",
+   "text": "A spare grapple with a coiled line. Every rooftop of Gloamhaven is one swing from the next.",
+   "icon": "box"
+  },
+  "lens": {
+   "name": "Signal Lens",
+   "material": "Glass",
+   "text": "A thick round lens for the searchlight. It throws a beam that the whole skyline can see.",
+   "icon": "box"
+  },
+  "ticket": {
+   "name": "Torn Show Ticket",
+   "material": "Paper",
+   "text": "Half a ticket stamped with a tiny crown. Seat number torn away: the Ringmaster invited you.",
+   "icon": "box"
+  },
+  "evkey": {
+   "name": "Evidence Key",
+   "material": "Brass",
+   "text": "A brass key tagged with a crown. The tag is stamped from the office of Councilman Halloway.",
+   "icon": "box"
+  },
+  "powder": {
+   "name": "Fingerprint Powder",
+   "material": "Powder",
+   "text": "A tin of grey powder. Anyone who touched the typewriter last left a print.",
+   "icon": "box"
+  },
+  "photo": {
+   "name": "Council Photo",
+   "material": "Paper",
+   "text": "A photo of the Crown council at dinner. One face has been scratched out with a pin.",
+   "icon": "box"
+  },
+  "wheel": {
+   "name": "Valve Wheel",
+   "material": "Iron",
+   "text": "A heavy spare wheel for the plant valves. Its rim is stamped VALE with a green smear.",
+   "icon": "box"
+  },
+  "gasmask": {
+   "name": "Gas Mask",
+   "material": "Rubber",
+   "text": "A tough rubber gas mask with round lenses. The plant's emergency stock, barely used.",
+   "icon": "box"
+  },
+  "keycard": {
+   "name": "Plant Keycard",
+   "material": "Plastic",
+   "text": "A keycard for Vale Plant. It is signed D. Halloway, the owner.",
+   "icon": "box"
+  },
+  "anchor": {
+   "name": "Grapple Anchor",
+   "material": "Steel",
+   "text": "A claw anchor that bites into stage planks. Perfect for the compass ring.",
+   "icon": "box"
+  },
+  "cutter": {
+   "name": "Wire Cutters",
+   "material": "Steel",
+   "text": "Red-handled cutters for thin wires. A bomb is mostly thin wires.",
+   "icon": "box"
+  },
+  "program": {
+   "name": "Opera Program",
+   "material": "Paper",
+   "text": "The Gilded Opera program. Act Three is circled in red ink and signed: Compliments of the Council.",
+   "icon": "box"
+  },
+  "shard": {
+   "name": "Mask Shard",
+   "material": "Porcelain",
+   "text": "A sliver of the Ringmaster's white mask. Silver hair dye clings to the broken edge.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Ringmaster signs every crime with a crown, and the crowns pointed to the police archive.",
+  "A mole inside the police feeds the Ringmaster files. Councilman Halloway's key opened the case.",
+  "The water main was poisoned by a plant owned by Halloway. Four units of antidote cured it.",
+  "Councilman Halloway is the Ringmaster's partner. The Hollow Crown is a pact of officials."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Drag the beam over the rooftops to light every crown mark.",
+   "joinHelp": "All seven crowns are lit. Join them from the brightest to the faintest.",
+   "radius": 16,
+   "stars": [
+    {
+     "x": 14,
+     "y": 14,
+     "s": 2.6
+    },
+    {
+     "x": 30,
+     "y": 40,
+     "s": 1.5
+    },
+    {
+     "x": 44,
+     "y": 16,
+     "s": 4.7
+    },
+    {
+     "x": 60,
+     "y": 44,
+     "s": 1.0
+    },
+    {
+     "x": 70,
+     "y": 15,
+     "s": 3.9
+    },
+    {
+     "x": 86,
+     "y": 34,
+     "s": 2.0
+    },
+    {
+     "x": 50,
+     "y": 30,
+     "s": 3.2
+    }
+   ],
+   "wrongText": "Not that order. The brightest crown comes first."
+  },
+  "r2": {
+   "help": "Change MASK into MOLE one letter at a time. Tap a letter of the last word, then a key. Every step must be a real word.",
+   "start": "MASK",
+   "target": "MOLE",
+   "maxSteps": 6,
+   "words": [
+    "MASK",
+    "MARK",
+    "MARE",
+    "MORE",
+    "MOLE",
+    "MAST",
+    "MOST",
+    "MOLD",
+    "MILE",
+    "MALE",
+    "MADE",
+    "MARS",
+    "MASH",
+    "CASK",
+    "TASK",
+    "MIRE",
+    "MINE",
+    "MORN",
+    "MARL"
+   ]
+  },
+  "r3": {
+   "help": "Measure exactly four units of antidote. Fill, empty and pour between the flasks, then confirm.",
+   "caps": [
+    3,
+    5
+   ],
+   "target": 4,
+   "names": [
+    "Small flask",
+    "Big flask"
+   ],
+   "movesLabel": "Pours",
+   "confirm": "Seal the antidote",
+   "wrongText": "That is not four units. The gauge stays red."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "rose",
+     "title": "Anchors",
+     "help": "Place the three anchors on the floor compass in the order the stage plan gives. Look in your Case Book.",
+     "answer": [
+      "East",
+      "North",
+      "West"
+     ],
+     "wrongText": "The anchors slip. Read the stage plan again."
+    },
+    {
+     "panel": "cowbull",
+     "title": "Bomb code",
+     "help": "Choose four different glyphs. Use the clues in your Case Book.",
+     "symbols": [
+      "Crown",
+      "Mask",
+      "Card",
+      "Hat",
+      "Bell",
+      "Key",
+      "Ring"
+     ],
+     "answer": [
+      "Mask",
+      "Crown",
+      "Card",
+      "Key"
+     ],
+     "tries": 6
+    },
+    {
+     "panel": "choice",
+     "title": "The partner",
+     "help": "Who is the Ringmaster's partner in the Hollow Crown? Use what you found in all four rooms.",
+     "options": [
+      {
+       "label": "Detective Mara Quill"
+      },
+      {
+       "label": "Councilman Halloway"
+      },
+      {
+       "label": "Mr. Penhallow"
+      },
+      {
+       "label": "The plant foreman"
+      }
+     ],
+     "answer": 1,
+     "cols": 2,
+     "wrong": {
+      "0": "Quill fought the Crown all night. Her name is on none of the keys.",
+      "2": "Penhallow only ever warned you. No crown is stamped on him.",
+      "3": "The foreman only works for the owner. Who signed the keycard?"
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Rooftop Signal Station",
+   "accent": "#5BA8D0",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Light the seven crown marks with the searchlight.",
+   "objectiveReady": "The beam points the way. Take the roof door.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The beam points to the archive. The roof hatch opens."
+   },
+   "hotspots": [
+    {
+     "id": "r1.hook",
+     "kind": "FIND",
+     "label": "Grapple hook",
+     "yaw": 119,
+     "pitch": -11,
+     "item": "hook",
+     "line": "r1.f.hook"
+    },
+    {
+     "id": "r1.lens",
+     "kind": "FIND",
+     "label": "Signal lens",
+     "yaw": -136,
+     "pitch": -53,
+     "item": "lens",
+     "line": "r1.f.lens"
+    },
+    {
+     "id": "r1.ticket",
+     "kind": "FIND",
+     "label": "Torn ticket",
+     "yaw": 120,
+     "pitch": -50,
+     "item": "ticket",
+     "line": "r1.f.ticket"
+    },
+    {
+     "id": "r1.gargoyle",
+     "kind": "LEARN",
+     "label": "Scorched gargoyle",
+     "yaw": -142,
+     "pitch": -2,
+     "title": "The burned crown",
+     "text": "A crown is burned into the gargoyle's stone chest. Beneath it, scratched small: \"Seven in all. Light them, then join them.\"",
+     "line": "r1.l.gargoyle"
+    },
+    {
+     "id": "r1.radio",
+     "kind": "LEARN",
+     "label": "Radio box",
+     "yaw": -31,
+     "pitch": -9,
+     "title": "The Ringmaster's radio note",
+     "text": "The box replays his voice: \"Seven crowns on seven roofs. Light them all with the beam, then trace them from the brightest to the faintest.\"",
+     "line": "r1.l.radio"
+    },
+    {
+     "id": "r1.tank",
+     "kind": "INSPECT",
+     "label": "Water tank",
+     "yaw": 42,
+     "pitch": 52,
+     "title": "The water tank",
+     "line": "r1.i.tank",
+     "views": [
+      "<div class=\"insp\">Rust, rivets and a leaning ladder. Something small glints where the leg meets the roof.</div>",
+      "<div class=\"insp\">A coin lies wedged under the tank leg, a crown stamped on one side.</div>"
+     ],
+     "secret": "On the coin's back, scratched fine: \"The archive sits under the old precinct.\""
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Searchlight",
+     "yaw": -79,
+     "pitch": 4,
+     "panel": "sweep",
+     "puzzle": "r1",
+     "after": [
+      "r1.hook",
+      "r1.lens",
+      "r1.ticket",
+      "r1.gargoyle",
+      "r1.radio",
+      "r1.tank"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 85,
+    "pitch": -7,
+    "label": "Down the roof stairs"
+   },
+   "start": {
+    "yaw": -30,
+    "pitch": -4
+   }
+  },
+  {
+   "id": 2,
+   "name": "Police Archive Basement",
+   "accent": "#7DBB6E",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Open the sealed case file: change MASK into MOLE.",
+   "objectiveReady": "The case is open. Take the stairs.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The case file unlocks. The stairs are clear."
+   },
+   "hotspots": [
+    {
+     "id": "r2.key",
+     "kind": "FIND",
+     "label": "Evidence key",
+     "yaw": 34,
+     "pitch": -27,
+     "item": "evkey",
+     "line": "r2.f.key"
+    },
+    {
+     "id": "r2.powder",
+     "kind": "FIND",
+     "label": "Powder tin",
+     "yaw": 88,
+     "pitch": -5,
+     "item": "powder",
+     "line": "r2.f.powder"
+    },
+    {
+     "id": "r2.photo",
+     "kind": "FIND",
+     "label": "Council photo",
+     "yaw": 25,
+     "pitch": 14,
+     "item": "photo",
+     "line": "r2.f.photo"
+    },
+    {
+     "id": "r2.tape",
+     "kind": "LEARN",
+     "label": "Reel recorder",
+     "yaw": 83,
+     "pitch": 10,
+     "title": "The reel tape",
+     "text": "A reel recorder plays a call between the Ringmaster and a smooth voice: \"Keep the mole inside the force. Nobody checks the man at the top.\"",
+     "line": "r2.l.tape"
+    },
+    {
+     "id": "r2.note",
+     "kind": "LEARN",
+     "label": "Sticky note",
+     "yaw": -70,
+     "pitch": 16,
+     "title": "Quill's note",
+     "text": "A yellow note on the cage reads: \"The sealed case answers to a word ladder. Start at MASK. End where the traitor hides. One letter at a time.\"",
+     "line": "r2.l.note"
+    },
+    {
+     "id": "r2.card",
+     "kind": "INSPECT",
+     "label": "Pinned card",
+     "yaw": -171,
+     "pitch": 17,
+     "title": "The pinned card",
+     "line": "r2.i.card",
+     "views": [
+      "<div class=\"insp\">A diamond playing card is pinned to a box. Across the face, in red ink: \"Act One\".</div>",
+      "<div class=\"insp\">On the back, a tiny drawing: a white mask sitting above a row of ordinary faces.</div>"
+     ],
+     "secret": "Underneath the drawing, a line of red ink: \"The mole wears a council ring.\""
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Typewriter",
+     "yaw": 9,
+     "pitch": -8,
+     "panel": "ladder",
+     "puzzle": "r2",
+     "after": [
+      "r2.key",
+      "r2.powder",
+      "r2.photo",
+      "r2.tape",
+      "r2.note",
+      "r2.card"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -137,
+    "pitch": -5,
+    "label": "Down the green stairs"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Vale Chemical Plant",
+   "accent": "#86C34A",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Measure exactly four units of antidote for the water main.",
+   "objectiveReady": "The main runs clean. Take the corridor.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The main runs clean. The corridor door opens."
+   },
+   "hotspots": [
+    {
+     "id": "r3.wheel",
+     "kind": "FIND",
+     "label": "Spare valve wheel",
+     "yaw": 155,
+     "pitch": -15,
+     "item": "wheel",
+     "line": "r3.f.wheel"
+    },
+    {
+     "id": "r3.mask",
+     "kind": "FIND",
+     "label": "Gas mask",
+     "yaw": 97,
+     "pitch": 9,
+     "item": "gasmask",
+     "line": "r3.f.mask"
+    },
+    {
+     "id": "r3.card",
+     "kind": "FIND",
+     "label": "Plant keycard",
+     "yaw": 47,
+     "pitch": -43,
+     "item": "keycard",
+     "line": "r3.f.card"
+    },
+    {
+     "id": "r3.log",
+     "kind": "LEARN",
+     "label": "Shift logbook",
+     "yaw": 81,
+     "pitch": -28,
+     "title": "The shift logbook",
+     "text": "The last entry reads: \"Antidote dose: exactly four units. Small flask holds three, big flask holds five. No marks on the glass. Order from the Councilman.\"",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.horn",
+     "kind": "LEARN",
+     "label": "Loudspeaker horn",
+     "yaw": 92,
+     "pitch": 54,
+     "title": "The jingle",
+     "text": "The horn hums a jingle: \"Three too few, five too many. Four makes the city well again. Four, only four.\"",
+     "line": "r3.l.horn"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Antidote flasks",
+     "yaw": -138,
+     "pitch": -14,
+     "panel": "pour",
+     "puzzle": "r3",
+     "after": [
+      "r3.wheel",
+      "r3.mask",
+      "r3.card",
+      "r3.log",
+      "r3.horn"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -8,
+    "pitch": -12,
+    "label": "Down the corridor"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Gilded Opera House",
+   "accent": "#D9533F",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Defuse the Ringmaster's bomb: anchors, code, and the name of his partner.",
+   "objectiveReady": "",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.anchor",
+     "kind": "FIND",
+     "label": "Grapple anchor",
+     "yaw": -122,
+     "pitch": -57,
+     "item": "anchor",
+     "line": "r4.f.anchor"
+    },
+    {
+     "id": "r4.cutter",
+     "kind": "FIND",
+     "label": "Wire cutters",
+     "yaw": -63,
+     "pitch": -7,
+     "item": "cutter",
+     "line": "r4.f.cutter"
+    },
+    {
+     "id": "r4.program",
+     "kind": "FIND",
+     "label": "Opera program",
+     "yaw": 144,
+     "pitch": -58,
+     "item": "program",
+     "line": "r4.f.program"
+    },
+    {
+     "id": "r4.shard",
+     "kind": "FIND",
+     "label": "Mask shard",
+     "yaw": 136,
+     "pitch": -44,
+     "item": "shard",
+     "line": "r4.f.shard"
+    },
+    {
+     "id": "r4.floor",
+     "kind": "LEARN",
+     "label": "Stage floor compass",
+     "yaw": 45,
+     "pitch": -36,
+     "title": "The stage plan",
+     "text": "Brass letters on the floor ring: \"Rig the anchors East, then North, then West, the way the show leaves town.\" Under it, in pencil: \"In the final program the crown stands before the card.\"",
+     "line": "r4.l.floor"
+    },
+    {
+     "id": "r4.hat",
+     "kind": "LEARN",
+     "label": "Ringmaster's hat",
+     "yaw": 115,
+     "pitch": -27,
+     "title": "The unfinished speech",
+     "text": "Folded in the hat: \"The mask opens my act and the key closes it. The hat, the bell and the ring were never part of my show...\"",
+     "line": "r4.l.hat"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The bomb",
+     "yaw": 0,
+     "pitch": 9,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.anchor",
+      "r4.cutter",
+      "r4.program",
+      "r4.shard",
+      "r4.floor",
+      "r4.hat"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The last wire parts. The great clock on the stage slows, shudders and stops. Across Gloamhaven the streetlights flicker back on, street by street.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  "Councilman Halloway steps out of the curtains, the Ringmaster's white mask in his hand. Behind him, a figure in a ringmaster's coat laughs softly.",
+  {
+   "say": [
+    "end.3",
+    "end.4"
+   ]
+  },
+  {
+   "fx": "split"
+  },
+  {
+   "choose": {
+    "prompt": "The Hollow Crown is at your mercy. What will Rook do?",
+    "options": [
+     {
+      "label": "Hand them to Detective Quill and the law",
+      "fx": "seal",
+      "cinematic": [
+       "Rook binds the Ringmaster to the rail. Quill's sirens fill the Gilded Opera as officers pour through the doors.",
+       {
+        "say": [
+         "end.law.1",
+         "end.law.2"
+        ]
+       },
+       {
+        "say": [
+         "ep.rook",
+         "ep.iris"
+        ]
+       },
+       "In the rubble beside the stage, a second white mask lies on a playing card. Red ink on the card: ACT TWO.",
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The City Decides",
+       "text": "Halloway and the Ringmaster face a real court, with the grid back on and the Hollow Crown in the open. Somewhere in the rubble, a second mask is waiting.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Let the falling rigging decide",
+      "fx": "sepia",
+      "cinematic": [
+       "Rook lets the rigging chain run. The great beam swings down toward the Ringmaster.",
+       {
+        "say": [
+         "end.ven.1",
+         "end.ven.2"
+        ]
+       },
+       {
+        "say": [
+         "ep.rook",
+         "ep.iris"
+        ]
+       },
+       "Rook catches the chain a heartbeat too late. When the dust clears, only a white mask and a playing card remain. Red ink: ACT TWO.",
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The Curtain Falls Hard",
+       "text": "The Crown loses its Ringmaster, but not its secrets. The grid is safe, the city is quiet, and a second mask lies in the dust.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Show Is Over",
+   "text": "The grid is safe.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Curtain Falls",
+   "text": "The great clock strikes. Gloamhaven goes dark, block by block, and the Ringmaster takes his bow.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "sizes": {},
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "rook_calm",
+   "rook_cheerful",
+   "rook_determined",
+   "rook_worried",
+   "iris_calm",
+   "iris_cheerful",
+   "iris_determined",
+   "iris_worried",
+   "ringmaster",
+   "penhallow",
+   "quill",
+   "halloway",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "hook",
+   "lens",
+   "ticket",
+   "evkey",
+   "powder",
+   "photo",
+   "wheel",
+   "gasmask",
+   "keycard",
+   "anchor",
+   "cutter",
+   "program",
+   "shard"
+  ],
+  "sheets": {
+   "rook_busts.png": "rook_calm rook_cheerful rook_determined rook_worried",
+   "iris_busts.png": "iris_calm iris_cheerful iris_determined iris_worried",
+   "cast_busts.png": "ringmaster penhallow quill halloway",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "hook lens ticket evkey",
+   "items2.png": "powder photo wheel gasmask",
+   "items3.png": "keycard anchor cutter program",
+   "items4.png": "shard"
+  }
+ },
+ "glyphs": {
+  "Crown": "<path d=\"M8 36L8 16L18 26L24 10L30 26L40 16L40 36Z\"/><path d=\"M8 41H40\"/>",
+  "Mask": "<path d=\"M8 14Q24 8 40 14Q40 34 24 42Q8 34 8 14Z\"/><circle cx=\"17\" cy=\"21\" r=\"3\"/><circle cx=\"31\" cy=\"21\" r=\"3\"/><path d=\"M18 31Q24 35 30 31\"/>",
+  "Card": "<rect x=\"12\" y=\"6\" width=\"24\" height=\"36\" rx=\"3\"/><path d=\"M24 14L30 24L24 34L18 24Z\"/>",
+  "Hat": "<path d=\"M13 10H35V32H13Z\"/><path d=\"M6 37H42\"/><path d=\"M13 27H35\"/>",
+  "Bell": "<path d=\"M14 34Q14 12 24 10Q34 12 34 34Z\"/><path d=\"M10 34H38\"/><path d=\"M21 40H27\"/>",
+  "Key": "<circle cx=\"15\" cy=\"16\" r=\"7\"/><path d=\"M20 21L38 39M30 31L35 26M35 36L40 31\"/>",
+  "Ring": "<circle cx=\"24\" cy=\"29\" r=\"12\"/><path d=\"M18 14L24 6L30 14L24 18Z\"/>"
+ }
+}

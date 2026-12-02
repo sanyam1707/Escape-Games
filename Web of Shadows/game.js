@@ -538,6 +538,12 @@ window.G360 = {
   /* ---------- input (drag to look, tap to interact) ---------- */
   (function () {
     const st = $('#stage'); let d = null, moved = 0;
+    /* two-finger pinch zoom (same 50-110 range as the wheel; runs first and swallows the drag/tap while pinching) */
+    (function () { const P = new Map(); let p0 = 1, h0 = 0, pinched = false; const dist = () => { const a = [...P.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1; };
+      st.addEventListener('pointerdown', (e) => { P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { pinched = true; p0 = dist(); h0 = cam.hfov; cam.manual = true; cam.vy = cam.vp = 0; } });
+      st.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size >= 2) { cam.hfov = clamp(h0 * p0 / dist(), 50, 110); e.stopImmediatePropagation(); } });
+      const end = (e) => { if (!P.delete(e.pointerId)) return; if (pinched) { e.stopImmediatePropagation(); st.classList.remove('grabbing'); if (!P.size) pinched = false; } };
+      st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end); })();
     st.addEventListener('pointerdown', (e) => { d = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; moved = 0; cam.vy = cam.vp = 0; S.idle = 0; st.setPointerCapture(e.pointerId); st.classList.add('grabbing'); });
     st.addEventListener('pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return; const k = cam.hfov / innerWidth, dx = e.clientX - d.lx, dy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);

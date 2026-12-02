@@ -1,9 +1,9 @@
 /* venn: sort tokens into zones (e.g. Hero / Both / Villain). Tap a token, then tap a zone (or tap the tray to take it back).
-   game.json: puzzles.<key> = { help, zones:[{id,label}] (2-3 zones), tokens:[{id,label,zone}], wrongText?, confirm?, noPenalty? } */
+   game.json: puzzles.<key> = { rings?:true (zones = left ring / overlap / right ring, drawn as two overlapping rings), help, zones:[{id,label}] (2-3 zones), tokens:[{id,label,zone}], wrongText?, confirm?, noPenalty? } */
 G360.panel('venn', (b, h, m, P, a) => {
   const { E, S } = a; const st = (S.ps[h.id] = S.ps[h.id] || { pl: {} }); let sel = null;
   if (P.help) b.append(E('p', 'help', P.help));
-  const zw = E('div', 'pgrid'), tray = E('div', 'row'), msg = E('div', 'msg'), ok = a.mkConfirm(P.confirm);
+  const zw = E('div', 'pgrid' + (P.rings ? ' vrings' : '')), tray = E('div', 'row'), msg = E('div', 'msg'), ok = a.mkConfirm(P.confirm);
   zw.style.gridTemplateColumns = 'repeat(' + P.zones.length + ',1fr)'; tray.style.flexWrap = 'wrap';
   const chip = (t) => { const c = E('button', 'opt' + (sel === t.id ? ' sel' : ''), '<span>' + t.label + '</span>'); c.style.cssText = 'padding:6px 10px;font-size:13px;min-height:44px'; c.onclick = (e) => { e.stopPropagation(); if (sel && sel !== t.id && st.pl[t.id]) return put(sel, st.pl[t.id]); sel = sel === t.id ? null : t.id; draw(); }; return c; };   /* a held trait tapped onto a placed one joins its circle */
   const put = (id, z) => { if (!id) return; if (z) st.pl[id] = z; else delete st.pl[id]; sel = null; msg.textContent = ''; draw(); };

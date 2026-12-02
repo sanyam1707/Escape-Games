@@ -1,4 +1,4 @@
-/* order: tap the pieces in the right order, then confirm.  game.json: puzzles.<key> = { help, items:[{id,label,glyph?}], answer:[id,...], confirm?, noPenalty? } */
+/* order: tap the pieces in the right order, then confirm.  game.json: puzzles.<key> = { help, items:[{id,label,glyph?}], answer:[id,...], confirm?, noPenalty?, feedback? ("{n} of 6 in the right socket") } */
 G360.panel('order', (b, h, m, P, a) => {
   const { E, S } = a; const st = (S.ps[h.id] = S.ps[h.id] || { seq: [] });
   if (P.help) b.append(E('p', 'help', P.help));
@@ -12,7 +12,7 @@ G360.panel('order', (b, h, m, P, a) => {
     P.items.forEach((it) => { const bt = E('button', 'opt', face(it)); bt.disabled = st.seq.includes(it.id); bt.onclick = () => { st.seq.push(it.id); msg.textContent = ''; draw(); }; pool.append(bt); });
     ok.disabled = st.seq.length < P.items.length || Date.now() < S.lockUntil;
   }
-  ok.onclick = () => { if (st.seq.join() === P.answer.join()) return a.solve(h, m); a.fx.puff(innerWidth / 2, innerHeight * 0.6); st.seq = []; draw(); a.wrong([ok], msg, P.wrongText || '', { free: P.noPenalty }); };
+  ok.onclick = () => { if (st.seq.join() === P.answer.join()) return a.solve(h, m); const nOk = st.seq.filter((x, i) => x === P.answer[i]).length; a.fx.puff(innerWidth / 2, innerHeight * 0.6); st.seq = []; draw(); a.wrong([ok], msg, P.feedback ? P.feedback.replace('{n}', nOk) : (P.wrongText || ''), { free: P.noPenalty }); };
   rs.onclick = () => { st.seq = []; msg.textContent = ''; draw(); };
   const row = E('div', 'row'); row.append(rs, ok); b.append(slots, pool, msg, row); draw(); a.applyLock(ok, ok.dataset.label);
 }, (P) => {
