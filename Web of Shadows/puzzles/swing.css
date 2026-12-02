@@ -1,0 +1,15 @@
+/* swing: subway tunnel side view, amber hooks, red-ringed hero, tendrils on the tracks */
+.swgsvg{display:block;width:100%;max-height:42vh;margin:6px auto;border:3px solid var(--edge2);border-radius:12px;touch-action:manipulation;box-shadow:inset 0 0 26px #000;background:#0b1119}
+.swgtiles line{stroke:#1d2a33;stroke-width:.3}.swgbeam{fill:#251a10}
+.swgtrack rect{fill:#14120c}.swgtrack line{stroke:#3a3426;stroke-width:.8}
+.swgtend path{fill:none;stroke:#000;stroke-width:2.2;stroke-linecap:round;transform-origin:50% 100%;animation:swgsway 2.4s ease-in-out infinite}.swgtend .eye{fill:#ff3050}
+@keyframes swgsway{0%,100%{transform:skewX(-5deg)}50%{transform:skewX(6deg)}}
+.swgledge rect{fill:#2a2418;stroke:var(--gold);stroke-width:.5}.swgledge text{fill:var(--gold2);font:700 3.2px var(--head);letter-spacing:.2em}
+.swghook circle:nth-child(2){fill:#e7a64c;stroke:#fff3d0;stroke-width:.4}.swghook line{stroke:#6b5a3a;stroke-width:.8}.swghook .ring{fill:rgba(231,166,76,.05);stroke:rgba(231,166,76,.35);stroke-width:.35;stroke-dasharray:1.2 1}
+.swghook.now circle:nth-child(2){fill:#fff}.swgsvg.sense .swghook.now .ring{stroke:#7dff9a;stroke-width:.7;stroke-dasharray:none}
+.swgweb{stroke:#f4f8ff;stroke-width:.55;stroke-linecap:round;opacity:0}.swgtrail{fill:none;stroke:rgba(255,255,255,.5);stroke-width:.4;stroke-dasharray:.8 1.2}
+.swghero .halo{fill:none;stroke:var(--gold);stroke-width:.7}.swghero .bod{fill:#101826;stroke:#fff;stroke-width:.4}.swgsvg.sense .swghero .halo{stroke:#7dff9a;stroke-width:1.2}
+.swghero.fell{opacity:.15;transition:opacity .6s}
+.swgmsg{min-height:26px;text-align:center;font:700 15px var(--head);color:var(--gold2)}.swgmsg.bad{color:var(--bad2)}.swgmsg.ok{color:var(--good2)}
+.swgbtn{min-height:64px;width:100%;max-width:420px;font-size:22px;letter-spacing:.14em;touch-action:manipulation}
+@media (max-height:520px){.help:has(~ .swgsvg){display:none}.swgsvg{max-height:46vh;margin:2px auto}.swgbtn{min-height:44px;font-size:18px}.swgmsg{min-height:18px;font-size:13px}}

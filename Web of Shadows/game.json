@@ -1,0 +1,1937 @@
+{
+ "id": "webofshadows",
+ "title": "Web of Shadows",
+ "tagline": "A living shadow is eating the city's lights. Spin your way to the Spire.",
+ "modules": [
+  "untangle",
+  "shadow",
+  "swing",
+  "order",
+  "webfight",
+  "bossflow"
+ ],
+ "config": {
+  "timerSeconds": 600,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "pop",
+  "toast": "ribbon",
+  "banner": "plaque",
+  "lives": 3,
+  "musicVol": 0.09,
+  "markScale": {
+   "min": 0.62,
+   "max": 0.7
+  }
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Threads",
+  "hint": "Hint",
+  "casebook": "Scanner",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Gear",
+  "tabTruths": "Intel",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No intel yet. Clear a room to learn something.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New intel in your Scanner",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Status",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Brightwater City, tonight",
+  "heading": "Web of Shadows",
+  "paras": [
+   "Kestrel Labs lost control of the Umbra, a living black shadow that feeds on light and fear. It is crawling through every cable in Brightwater.",
+   "You are Wren, the masked web-slinger, and Dev, her gadget-mad partner. Cross a rooftop, a lab and a subway to reach the Spire. Dr. Silas Marrow waits there with the switch.",
+   "Bring the beacon back before ten minutes run out, or the whole city goes dark."
+  ],
+  "layout": "center",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the small markers to search, read and use.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Gear you pick up and clues you read are saved in your Scanner.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Threads.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Threads. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "wren": {
+   "name": "Wren",
+   "pitch": 1.15,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#ff6b7e",
+   "initial": "W"
+  },
+  "dev": {
+   "name": "Dev",
+   "pitch": 0.9,
+   "rate": 1.08,
+   "gender": "m",
+   "color": "#ffae4d",
+   "initial": "D"
+  },
+  "marrow": {
+   "name": "Dr. Marrow",
+   "pitch": 0.55,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#b58cff",
+   "initial": "M"
+  },
+  "loom": {
+   "name": "Loom",
+   "pitch": 1.0,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#5fe0ff",
+   "initial": "L"
+  },
+  "lena": {
+   "name": "Inspector Park",
+   "pitch": 1.0,
+   "rate": 0.98,
+   "gender": "f",
+   "color": "#7fb4ff",
+   "initial": "P"
+  },
+  "nyx": {
+   "name": "Nyx",
+   "pitch": 1.05,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#e06bff",
+   "initial": "N"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#c8c8d4",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "wren",
+   "text": "Dev, the whole city is going dark. The Umbra is eating the grid.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "dev",
+   "text": "Then we cut its web. Courier Tower roof first. Swing!",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "loom",
+   "text": "Loom here. Stuck? Tap the small markers again, they hide good things.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "wren",
+   "text": "Courier Tower roof. Cables are knotted round the whole substation.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "marrow",
+   "text": "Good evening, Brightwater. Sleep now. Fear ends when the lights end.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "lena",
+   "text": "Wren, Dev, Park here. The blackout starts on that roof. Hurry.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_3.mp3"
+  },
+  {
+   "id": "r1.f.cart",
+   "speaker": "wren",
+   "text": "Web fluid, still sealed. I was running dry, thank you.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_f_cart.mp3"
+  },
+  {
+   "id": "r1.f.drone",
+   "speaker": "dev",
+   "text": "A press drone. Its camera sees the whole skyline. Handy.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_f_drone.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "dev",
+   "text": "A fuse key. Somebody locked this feed on purpose.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_f_key.mp3"
+  },
+  {
+   "id": "r1.l.bc",
+   "speaker": "wren",
+   "text": "Marrow's broadcast. The Courier Tower dies first. Remember that.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_l_bc.mp3"
+  },
+  {
+   "id": "r1.l.lena",
+   "speaker": "lena",
+   "text": "Untie Marrow's cables, Wren. No crossings, and the beacon feed wakes.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_l_lena.mp3"
+  },
+  {
+   "id": "r1.i.photo",
+   "speaker": "wren",
+   "text": "My old photo of Marrow's lab. The Umbra shrank under bright light.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_i_photo.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "dev",
+   "text": "No crossings left! The feed is alive again!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "marrow",
+   "text": "Impossible. Who is untying my web?",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "wren",
+   "text": "The Umbra hates light. The Spire beacon could burn it out.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "dev",
+   "text": "Drag a knot until its red cables turn green. Start with the middle one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "wren",
+   "text": "Not like that. Look again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "dev",
+   "text": "Think again. Steady hands.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "dev",
+   "text": "Kestrel Biolab. The Umbra was born in this very room.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "loom",
+   "text": "Loom online. Umbra mass detected. Please avoid the black floor.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "marrow",
+   "text": "Welcome home, children. Everything here is mine to forgive.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_3.mp3"
+  },
+  {
+   "id": "r2.f.card",
+   "speaker": "dev",
+   "text": "A lab keycard. Marrow's own face is printed on it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_f_card.mp3"
+  },
+  {
+   "id": "r2.f.uv",
+   "speaker": "wren",
+   "text": "A UV lamp. The Umbra flinches from this, I bet.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_f_uv.mp3"
+  },
+  {
+   "id": "r2.f.vial",
+   "speaker": "loom",
+   "text": "Sample vial secured. Loom will study the Umbra for you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_f_vial.mp3"
+  },
+  {
+   "id": "r2.l.memo",
+   "speaker": "marrow",
+   "text": "Memo: the grid dies in order. Courier Tower first, then this Biolab.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_memo.mp3"
+  },
+  {
+   "id": "r2.l.scan",
+   "speaker": "loom",
+   "text": "Scan done. The cage glyph is three lenses: crescent, claw, blade.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_scan.mp3"
+  },
+  {
+   "id": "r2.use",
+   "speaker": "wren",
+   "text": "Card accepted. The lamp rig hums awake.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_use.mp3"
+  },
+  {
+   "id": "r2.i.draw",
+   "speaker": "dev",
+   "text": "A child's drawing. A girl, a tall man, and a black blob smiling.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_i_draw.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "wren",
+   "text": "The cage is open. The sample is safe in the glass.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "loom",
+   "text": "Umbra sample contained. One of its eyes is watching us.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "dev",
+   "text": "Marrow built it to save his daughter. Now it is eating the city.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "loom",
+   "text": "Turn each ring until its colour fills the dashed glyph. Count the fits.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "wren",
+   "text": "The shadow is off. Turn another ring.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "dev",
+   "text": "Close. Match the dashed shape.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "wren",
+   "text": "The Hollow Line. The tendrils are thick down here.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "nyx",
+   "text": "Navy and crimson. Watch your step, hero. The wall is awake.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "marrow",
+   "text": "Every tunnel hums with my Umbra. You cannot outrun a shadow.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.f.reel",
+   "speaker": "wren",
+   "text": "A spare web-line reel. Good for a long dash.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_f_reel.mp3"
+  },
+  {
+   "id": "r3.f.lantern",
+   "speaker": "dev",
+   "text": "A tunnel lantern. Warm light. The Umbra hates it.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_f_lantern.mp3"
+  },
+  {
+   "id": "r3.f.pass",
+   "speaker": "lena",
+   "text": "A transit pass. Touch it to the turnstile, it opens the service gate.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_f_pass.mp3"
+  },
+  {
+   "id": "r3.l.nyx",
+   "speaker": "nyx",
+   "text": "Swing, let go on the upswing, and the web catches the next hook.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_l_nyx.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "lena",
+   "text": "Log says the Hollow Line failed third. Only the Spire still glows.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_l_log.mp3"
+  },
+  {
+   "id": "r3.use",
+   "speaker": "dev",
+   "text": "Pass accepted. The turnstile clunks open.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_use.mp3"
+  },
+  {
+   "id": "r3.i.tag",
+   "speaker": "wren",
+   "text": "A graffiti tag. Nyx has been down here since the first blackout.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_i_tag.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "nyx",
+   "text": "Not bad, Red. Not bad at all. I might follow you up.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "dev",
+   "text": "We made it across! Wren, that swing was incredible.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "wren",
+   "text": "Nyx wears a piece of the Umbra. We should keep her close.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "loom",
+   "text": "Wait for the swing to rise toward the next hook, then tap Release. Falling is free.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "wren",
+   "text": "Too early. Wait for the upswing.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "dev",
+   "text": "Watch the arc toward the next hook.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "wren",
+   "text": "The Spire. The beacon is choking in black ooze.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "marrow",
+   "text": "You came to watch the city sleep, little spinners? You are too late.",
+   "pausesTimer": false,
+   "mood": "umbra",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "nyx",
+   "text": "I am in. The Umbra hates me enough already.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.enter.4",
+   "speaker": "loom",
+   "text": "Beacon feed is failing. Anchor the web, then end this.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_4.mp3"
+  },
+  {
+   "id": "r4.f.key",
+   "speaker": "wren",
+   "text": "A brass beacon key. It hums with stored light.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_f_key.mp3"
+  },
+  {
+   "id": "r4.f.gun",
+   "speaker": "dev",
+   "text": "An anchor gun. It will pin the web to any tower.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r4_f_gun.mp3"
+  },
+  {
+   "id": "r4.f.cell",
+   "speaker": "wren",
+   "text": "A power cell. Still warm. The beacon needs this.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_f_cell.mp3"
+  },
+  {
+   "id": "r4.f.chip",
+   "speaker": "dev",
+   "text": "My override chip! Marrow stole it from my tablet.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r4_f_chip.mp3"
+  },
+  {
+   "id": "r4.l.log",
+   "speaker": "marrow",
+   "text": "Log: to restore the grid, anchor in reverse. The last tower to die comes first.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_l_log.mp3"
+  },
+  {
+   "id": "r4.l.nyx",
+   "speaker": "nyx",
+   "text": "Red lane means danger. Dodge, then hit him while he is open.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_l_nyx.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "dev",
+   "text": "He is down! The beacon is waking up!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "marrow",
+   "text": "Stop... it burns... the light...",
+   "pausesTimer": false,
+   "mood": "umbra",
+   "audioFile": "assets/audio/voice/dlg_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.duel.1",
+   "speaker": "marrow",
+   "text": "You anchored my web. Clever. But you cannot unmake what I have become.",
+   "pausesTimer": false,
+   "mood": "umbra",
+   "audioFile": "assets/audio/voice/dlg_r4_duel_1.mp3"
+  },
+  {
+   "id": "r4.duel.2",
+   "speaker": "wren",
+   "text": "You turned your own fear into a monster, Marrow. I am ending it tonight.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_duel_2.mp3"
+  },
+  {
+   "id": "r4.duel.3",
+   "speaker": "marrow",
+   "text": "Then come, little spinner. Let the shadow show you how it feels to fall.",
+   "pausesTimer": false,
+   "mood": "umbra",
+   "audioFile": "assets/audio/voice/dlg_r4_duel_3.mp3"
+  },
+  {
+   "id": "r4.duel.4",
+   "speaker": "dev",
+   "text": "Wren, he is all Umbra now. Stay on your toes. I am right behind you.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_duel_4.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "wren",
+   "text": "The web holds. Now we finish this, together.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "loom",
+   "text": "The grid died Courier, Biolab, Hollow Line, Spire. Anchor it in reverse.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "wren",
+   "text": "That tower is not first. Check Marrow's log.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "dev",
+   "text": "Reverse order, Wren. Last to die, first to light.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "end.marrow",
+   "speaker": "marrow",
+   "text": "The light... Emma... I only wanted her safe.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_marrow.mp3"
+  },
+  {
+   "id": "end.gold",
+   "speaker": "marrow",
+   "text": "Thank you for the drawing. Tell Emma I am sorry. The Umbra lets go.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_gold.mp3"
+  },
+  {
+   "id": "end.lena",
+   "speaker": "lena",
+   "text": "Park here. The grid is back and the lights are coming on all over town.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_lena.mp3"
+  },
+  {
+   "id": "end.a1",
+   "speaker": "wren",
+   "text": "Seal it inside the beacon. The light will hold it down.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_a1.mp3"
+  },
+  {
+   "id": "end.a2",
+   "speaker": "loom",
+   "text": "I will watch the lens every night. It will not slip out.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_a2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "nyx",
+   "text": "Give the Umbra to me. I can carry it and keep the city safe.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "wren",
+   "text": "Fine. But the first time it whispers, you tell us.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_b2.mp3"
+  },
+  {
+   "id": "end.c1",
+   "speaker": "wren",
+   "text": "Burn it out. Every last thread, with the whole beacon.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_c1.mp3"
+  },
+  {
+   "id": "end.c2",
+   "speaker": "dev",
+   "text": "Then hold on. This will be the brightest night Brightwater ever had.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_c2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "loom",
+   "text": "Wren, a single black thread, drifting over a rooftop in another city.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "web_cartridge": {
+   "name": "Web Cartridge",
+   "material": "Glass",
+   "text": "A sealed cartridge of silver web fluid, ready for the wrist shooters.",
+   "icon": "box"
+  },
+  "roof_drone": {
+   "name": "Press Drone",
+   "material": "Carbon",
+   "text": "A little camera drone left on the roof. Its lens still shows the skyline.",
+   "icon": "box"
+  },
+  "fuse_key": {
+   "name": "Fuse Key",
+   "material": "Steel",
+   "text": "A small steel key for the substation fuse cabinet. Someone locked it on purpose.",
+   "icon": "box"
+  },
+  "lab_keycard": {
+   "name": "Lab Keycard",
+   "material": "Plastic",
+   "text": "Dr. Marrow's own keycard. It wakes the lamp rig and the cage panel.",
+   "icon": "box",
+   "usable": true
+  },
+  "uv_lamp": {
+   "name": "UV Lamp",
+   "material": "Plastic",
+   "text": "A handheld lamp that glows violet. The Umbra shrinks from it.",
+   "icon": "box"
+  },
+  "sample_vial": {
+   "name": "Umbra Sample",
+   "material": "Glass",
+   "text": "A vial of swirling black ooze. Loom wants to study it.",
+   "icon": "box"
+  },
+  "web_reel": {
+   "name": "Web-Line Reel",
+   "material": "Silk",
+   "text": "A spare reel of strong web line for a long dash.",
+   "icon": "box"
+  },
+  "tunnel_lantern": {
+   "name": "Tunnel Lantern",
+   "material": "Brass",
+   "text": "A battered lantern with a warm amber glow. Shadows hate it.",
+   "icon": "box"
+  },
+  "transit_pass": {
+   "name": "Transit Pass",
+   "material": "Plastic",
+   "text": "A blue staff pass. It opens the turnstile to the service gate.",
+   "icon": "box",
+   "usable": true
+  },
+  "beacon_key": {
+   "name": "Beacon Key",
+   "material": "Brass",
+   "text": "A heavy brass key that hums with stored light.",
+   "icon": "box"
+  },
+  "anchor_gun": {
+   "name": "Anchor Gun",
+   "material": "Steel",
+   "text": "A chunky gun that pins web cables to a tower.",
+   "icon": "box"
+  },
+  "power_cell": {
+   "name": "Power Cell",
+   "material": "Alloy",
+   "text": "A glowing red power cell. The beacon needs one.",
+   "icon": "box"
+  },
+  "override_chip": {
+   "name": "Dev's Override Chip",
+   "material": "Silicon",
+   "text": "Dev's chip that Marrow stole. It overrides the Umbra's hold on the grid.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Umbra spreads through cables and lights. Cut its web and it weakens.",
+  "The Umbra is afraid of light. Marrow's blackout goes in order, tower by tower.",
+  "Nyx wears a piece of the Umbra. It whispers, but it can be resisted.",
+  "Only the Spire beacon's full light can burn the Umbra out of the city's web."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Drag the knots. Cables turn green when they stop crossing. Untangle every cable.",
+   "nodes": [
+    [
+     26,
+     34
+    ],
+    [
+     70,
+     60
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     30,
+     60
+    ],
+    [
+     50,
+     84
+    ],
+    [
+     74,
+     34
+    ],
+    [
+     50,
+     60
+    ],
+    [
+     12,
+     78
+    ],
+    [
+     50,
+     10
+    ],
+    [
+     88,
+     78
+    ]
+   ],
+   "edges": [
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "solution": [
+    [
+     50,
+     10
+    ],
+    [
+     12,
+     78
+    ],
+    [
+     88,
+     78
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     30,
+     60
+    ],
+    [
+     70,
+     60
+    ],
+    [
+     50,
+     84
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     74,
+     34
+    ],
+    [
+     50,
+     60
+    ]
+   ]
+  },
+  "r2": {
+   "help": "Turn each ring (tap the dial or use the arrows). Fill the dashed glyph with the three coloured shadows.",
+   "wall": "Projector wall",
+   "rings": [
+    {
+     "name": "Outer ring: crescent",
+     "color": "#ff4d6d",
+     "shape": "arc",
+     "answer": 0,
+     "start": 3
+    },
+    {
+     "name": "Middle ring: claw",
+     "color": "#4dd2ff",
+     "shape": "claw",
+     "answer": 0,
+     "start": 5
+    },
+    {
+     "name": "Inner ring: blade",
+     "color": "#ffd24d",
+     "shape": "blade",
+     "answer": 4,
+     "start": 1
+    }
+   ]
+  },
+  "r3": {
+   "help": "Swing on your web line. Tap RELEASE on the upswing so the arc carries you to the next hook. Land on the far ledge. Falling is free.",
+   "meImg": "assets/cut/wren_determined.png",
+   "goalLabel": "LIFT",
+   "start": {
+    "a": 0,
+    "L": 22,
+    "th": -1.6
+   },
+   "g": 60,
+   "catch": 11,
+   "floor": 50,
+   "assistAfter": 2,
+   "anchors": [
+    {
+     "x": 25,
+     "y": 6
+    },
+    {
+     "x": 39,
+     "y": 6
+    },
+    {
+     "x": 53,
+     "y": 6
+    }
+   ],
+   "goal": {
+    "x": 67,
+    "y": 40
+   },
+   "labels": {
+    "release": "RELEASE",
+    "fall": "The tendrils snatch you! Back to the first hook.",
+    "ok": "You land on the ledge!",
+    "sense": "SPIDER-SENSE: release now!"
+   }
+  },
+  "r4": {
+   "first": {
+    "panel": "order",
+    "help": "Fire your anchors at the four towers. Which tower first? Marrow's log says how to restore the grid.",
+    "items": [
+     {
+      "id": "courier",
+      "label": "Courier Tower"
+     },
+     {
+      "id": "spire",
+      "label": "Kestrel Spire"
+     },
+     {
+      "id": "biolab",
+      "label": "Kestrel Biolab"
+     },
+     {
+      "id": "hollow",
+      "label": "Hollow Line"
+     }
+    ],
+    "answer": [
+     "spire",
+     "hollow",
+     "biolab",
+     "courier"
+    ],
+    "confirm": "Anchor the web",
+    "feedback": "{n} of 4 anchors hold."
+   },
+   "fight": {
+    "panel": "webfight",
+    "help": "Tap to strike. Swipe left or right to leave a red lane, swipe up to jump the low sweep. Hit Marrow when he is OPEN for double damage.",
+    "me": "Wren",
+    "foe": "Marrow-Umbra",
+    "meImg": "assets/cut/wren_determined.png",
+    "foeImg": "assets/cut/marrow_umbra.png",
+    "meHp": 4,
+    "phases": [
+     {
+      "name": "Tendril Storm",
+      "hp": 30,
+      "warn": 1100,
+      "gap": 900,
+      "expo": 2400,
+      "pats": [
+       "lash",
+       "lash",
+       "pair",
+       "sweep"
+      ],
+      "line": "Red lane means danger. Move!"
+     },
+     {
+      "name": "Black Armor",
+      "hp": 34,
+      "warn": 850,
+      "gap": 700,
+      "expo": 1900,
+      "pats": [
+       "lash",
+       "pair",
+       "sweep",
+       "chain"
+      ],
+      "line": "The Umbra armours up. Faster!"
+     },
+     {
+      "name": "The Whole Shadow",
+      "hp": 40,
+      "warn": 700,
+      "gap": 500,
+      "expo": 1500,
+      "pats": [
+       "pair",
+       "chain",
+       "sweep",
+       "wide"
+      ],
+      "line": "Everything at once. Use your Sense!"
+     }
+    ]
+   },
+   "intro": {
+    "say": [
+     "r4.duel.1",
+     "r4.duel.2",
+     "r4.duel.3",
+     "r4.duel.4"
+    ],
+    "vs": {
+     "title": "VS",
+     "left": {
+      "name": "Wren",
+      "img": "assets/cut/wren_determined.png"
+     },
+     "right": {
+      "name": "Marrow-Umbra",
+      "img": "assets/cut/marrow_umbra.png"
+     }
+    },
+    "rules": {
+     "title": "How to fight",
+     "button": "FIGHT!",
+     "rows": [
+      {
+       "icon": "tap",
+       "text": "<b>Tap</b> the arena (or STRIKE) to hit Marrow."
+      },
+      {
+       "icon": "swipe",
+       "text": "Red lanes are danger. <b>Swipe left or right</b> (or use the arrows) to leave the lane before the strike."
+      },
+      {
+       "icon": "jump",
+       "text": "A yellow low sweep needs a <b>jump</b>: swipe up or tap JUMP."
+      },
+      {
+       "icon": "open",
+       "text": "When Marrow shows OPEN, your hits do <b>double damage</b>."
+      },
+      {
+       "icon": "web",
+       "text": "<b>WEB</b> pins him and cancels his next attacks. It needs time to recharge."
+      },
+      {
+       "icon": "sense",
+       "text": "Near-miss dodges fill <b>SENSE</b>. Full bar: slow motion and triple damage."
+      },
+      {
+       "icon": "clock",
+       "text": "The clock keeps running. If your hearts run out, the shadow wins."
+      }
+     ]
+    }
+   }
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Courier Tower Rooftop",
+   "accent": "#c4172f",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Untangle the cables at the substation.",
+   "objectiveReady": "The feed is alive. Take the stairs down.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The beacon feed wakes. The stairs are clear."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.cart",
+     "kind": "FIND",
+     "label": "Web cartridge",
+     "yaw": 94,
+     "pitch": -31,
+     "item": "web_cartridge",
+     "line": "r1.f.cart"
+    },
+    {
+     "id": "r1.f.drone",
+     "kind": "FIND",
+     "label": "Press drone",
+     "yaw": 43,
+     "pitch": -31,
+     "item": "roof_drone",
+     "line": "r1.f.drone"
+    },
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Fuse key",
+     "yaw": -162,
+     "pitch": -9,
+     "item": "fuse_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.l.bc",
+     "kind": "LEARN",
+     "label": "Billboard screen",
+     "yaw": 88,
+     "pitch": 31,
+     "title": "Marrow's blackout broadcast",
+     "text": "The billboard loops Marrow's voice: 'Citizens of Brightwater, sleep. At nightfall the Courier Tower goes dark first. Fear no more.'",
+     "line": "r1.l.bc"
+    },
+    {
+     "id": "r1.l.lena",
+     "kind": "LEARN",
+     "label": "Radio note",
+     "yaw": 135,
+     "pitch": -13,
+     "title": "Inspector Park's radio note",
+     "text": "Park's note on the vent: Marrow knotted every cable round the substation. Untie them so none crosses another, and the beacon feed will wake.",
+     "line": "r1.l.lena"
+    },
+    {
+     "id": "r1.i.photo",
+     "kind": "INSPECT",
+     "label": "Press badge",
+     "yaw": -70,
+     "pitch": -25,
+     "title": "Wren's press badge",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A press badge half-buried in a puddle. Wren's own face smiles from it.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">On the back is a photo of Marrow's lab. Black ooze shrinks from a bright lamp in the corner.</div>"
+     ],
+     "secret": "Wren's old photo: the Umbra shrinks from bright light. Light is the way to beat it.",
+     "line": "r1.i.photo"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Substation",
+     "yaw": -9,
+     "pitch": 0,
+     "panel": "untangle",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.cart",
+      "r1.f.drone",
+      "r1.f.key",
+      "r1.l.bc",
+      "r1.l.lena",
+      "r1.i.photo"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -117,
+    "pitch": -25,
+    "label": "Stairs down"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Kestrel Biolab",
+   "accent": "#4dd2ff",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Wake the lamp rig and open the cage.",
+   "objectiveReady": "The glyph is whole. Go through the cage.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The cage opens. A way down appears."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.card",
+     "kind": "FIND",
+     "label": "Lab keycard",
+     "yaw": 112,
+     "pitch": 0,
+     "item": "lab_keycard",
+     "line": "r2.f.card"
+    },
+    {
+     "id": "r2.f.uv",
+     "kind": "FIND",
+     "label": "UV lamp",
+     "yaw": 162,
+     "pitch": 24,
+     "item": "uv_lamp",
+     "line": "r2.f.uv"
+    },
+    {
+     "id": "r2.f.vial",
+     "kind": "FIND",
+     "label": "Sample vial",
+     "yaw": -2,
+     "pitch": -6,
+     "item": "sample_vial",
+     "line": "r2.f.vial"
+    },
+    {
+     "id": "r2.l.memo",
+     "kind": "LEARN",
+     "label": "Pinned memo",
+     "yaw": 160,
+     "pitch": 33,
+     "title": "Marrow's memo",
+     "text": "Memo: the grid dies in order, tower by tower. The Courier Tower first, then this Kestrel Biolab. The Umbra follows the cables.",
+     "line": "r2.l.memo"
+    },
+    {
+     "id": "r2.l.scan",
+     "kind": "LEARN",
+     "label": "Monitor wall",
+     "yaw": 104,
+     "pitch": 14,
+     "title": "Loom's scan",
+     "text": "Loom's scan: the cage lock reads a glyph made by three coloured lenses. The outer ring casts the crescent, the middle ring the claw, the inner ring the blade.",
+     "line": "r2.l.scan"
+    },
+    {
+     "id": "r2.use",
+     "kind": "USE",
+     "label": "Cage panel",
+     "yaw": -55,
+     "pitch": 5,
+     "needs": "lab_keycard",
+     "line": "r2.use"
+    },
+    {
+     "id": "r2.i.draw",
+     "kind": "INSPECT",
+     "label": "Child's drawing",
+     "yaw": 148,
+     "pitch": -38,
+     "title": "A child's drawing",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A crayon drawing is pinned under the bench: a little girl, a tall man in a white coat and a black blob with a smile.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">The girl has a name written above her in wobbly letters: <b>EMMA</b>. The black blob is holding her hand.</div>"
+     ],
+     "secret": "Emma's drawing: Marrow did this for his daughter. Under the shadow he is still a father who can be reached.",
+     "line": "r2.i.draw"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Lamp rig",
+     "yaw": 63,
+     "pitch": 16,
+     "panel": "shadow",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.card",
+      "r2.f.uv",
+      "r2.f.vial",
+      "r2.l.memo",
+      "r2.l.scan",
+      "r2.use",
+      "r2.i.draw"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -81,
+    "pitch": -13,
+    "label": "Cage tunnel"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Hollow Line Subway",
+   "accent": "#e7a64c",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Swing across the tunnel to the service ledge.",
+   "objectiveReady": "You made it across. Take the service lift.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The service lift grinds open."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.reel",
+     "kind": "FIND",
+     "label": "Web-line reel",
+     "yaw": 0,
+     "pitch": -30,
+     "item": "web_reel",
+     "line": "r3.f.reel"
+    },
+    {
+     "id": "r3.f.lantern",
+     "kind": "FIND",
+     "label": "Lantern",
+     "yaw": -88,
+     "pitch": 11,
+     "item": "tunnel_lantern",
+     "line": "r3.f.lantern"
+    },
+    {
+     "id": "r3.f.pass",
+     "kind": "FIND",
+     "label": "Transit pass",
+     "yaw": 65,
+     "pitch": 0,
+     "item": "transit_pass",
+     "line": "r3.f.pass"
+    },
+    {
+     "id": "r3.l.nyx",
+     "kind": "LEARN",
+     "label": "Sketch on the tiles",
+     "yaw": -18,
+     "pitch": 18,
+     "title": "Nyx's rhythm sketch",
+     "text": "Chalk on the tiles in Nyx's hand: the maintenance hooks hang over the tracks. Swing, let go on the upswing, and the web snaps to the next hook. The tendrils below grab anything that falls.",
+     "line": "r3.l.nyx"
+    },
+    {
+     "id": "r3.l.log",
+     "kind": "LEARN",
+     "label": "Maintenance log",
+     "yaw": 82,
+     "pitch": 6,
+     "title": "Maintenance log",
+     "text": "Log: Hollow Line power failed third, after the Courier Tower and the Biolab. Only the Kestrel Spire still glows. It will be the last to fall.",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.use",
+     "kind": "USE",
+     "label": "Turnstile gate",
+     "yaw": 18,
+     "pitch": -9,
+     "needs": "transit_pass",
+     "line": "r3.use"
+    },
+    {
+     "id": "r3.i.tag",
+     "kind": "INSPECT",
+     "label": "Graffiti tag",
+     "yaw": 108,
+     "pitch": 18,
+     "title": "Nyx's tag",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A spray-painted tag on the tiles: a half-black spiral with sharp purple edges.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Underneath, scratched small: <b>It whispers at night. I do not listen. Mostly.</b></div>"
+     ],
+     "secret": "Nyx's tag: she wears a piece of the Umbra and hears it whisper. She is fighting it, not serving it.",
+     "line": "r3.i.tag"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Maintenance hooks",
+     "yaw": -137,
+     "pitch": 2,
+     "panel": "swing",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.reel",
+      "r3.f.lantern",
+      "r3.f.pass",
+      "r3.l.nyx",
+      "r3.l.log",
+      "r3.use",
+      "r3.i.tag"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 120,
+    "pitch": 0,
+    "label": "Far tunnel"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Kestrel Spire Beacon Deck",
+   "accent": "#c4172f",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Anchor the web, then face Marrow-Umbra.",
+   "objectiveReady": "The beacon is yours.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3",
+    "r4.enter.4"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.key",
+     "kind": "FIND",
+     "label": "Beacon key",
+     "yaw": -108,
+     "pitch": -45,
+     "item": "beacon_key",
+     "line": "r4.f.key"
+    },
+    {
+     "id": "r4.f.gun",
+     "kind": "FIND",
+     "label": "Anchor gun",
+     "yaw": 150,
+     "pitch": -4,
+     "item": "anchor_gun",
+     "line": "r4.f.gun"
+    },
+    {
+     "id": "r4.f.cell",
+     "kind": "FIND",
+     "label": "Power cell",
+     "yaw": -157,
+     "pitch": -31,
+     "item": "power_cell",
+     "line": "r4.f.cell"
+    },
+    {
+     "id": "r4.f.chip",
+     "kind": "FIND",
+     "label": "Override chip",
+     "yaw": 70,
+     "pitch": -40,
+     "item": "override_chip",
+     "line": "r4.f.chip"
+    },
+    {
+     "id": "r4.l.log",
+     "kind": "LEARN",
+     "label": "Console log",
+     "yaw": 84,
+     "pitch": -22,
+     "title": "Marrow's last log",
+     "text": "Marrow's log: to restore the grid, the web must be anchored in reverse. The last tower to die must be anchored first. Do not let the Umbra learn it.",
+     "line": "r4.l.log"
+    },
+    {
+     "id": "r4.l.nyx",
+     "kind": "LEARN",
+     "label": "Note on the tower",
+     "yaw": -67,
+     "pitch": 18,
+     "title": "Nyx's note",
+     "text": "Nyx's note: Marrow's tendrils glow red before they strike. Swipe out of the lane, jump the low sweep, and hit him hard when he is OPEN. A web-shot pins him. A full Sense bar slows time.",
+     "line": "r4.l.nyx"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Beacon console",
+     "yaw": 65,
+     "pitch": -18,
+     "panel": "bossflow",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.key",
+      "r4.f.gun",
+      "r4.f.cell",
+      "r4.f.chip",
+      "r4.l.log",
+      "r4.l.nyx"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The anchors catch. The beacon blazes red, then white, and the Umbra screams out of Marrow in long black threads.",
+  {
+   "say": [
+    "end.marrow"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r2.i.draw"
+   },
+   "then": [
+    {
+     "fx": "gold"
+    },
+    "Wren holds up Emma's drawing. Marrow's eyes clear for one breath, and the Umbra loosens its hold.",
+    {
+     "say": [
+      "end.gold"
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "end.lena"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The Umbra is trapped in the beacon light. What do Wren and Dev do with it?",
+    "options": [
+     {
+      "label": "Seal it in the beacon",
+      "fx": "seal",
+      "cinematic": [
+       {
+        "say": [
+         "end.a1",
+         "end.a2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Light Holds",
+         "text": "The Umbra sleeps inside the great lamp. Brightwater wakes to a quiet dawn, and Loom keeps watch.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Wear its power",
+      "fx": "split",
+      "cinematic": [
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Shadow Walks",
+         "text": "Nyx carries the Umbra's strength and its whisper. The city is safe, but every hero now watches her back.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Burn it out",
+      "fx": "bloom",
+      "cinematic": [
+       {
+        "say": [
+         "end.c1",
+         "end.c2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Brightest Night",
+         "text": "The whole beacon fires. Every thread of the Umbra burns away and Brightwater glows like day.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The City Lives",
+   "text": "Brightwater sees the sun again.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Lights Go Out",
+   "text": "Ten minutes are gone. The Umbra reaches the Spire and Brightwater falls into shadow.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "Swallowed by the Shadow",
+   "text": "The Umbra closes over the beacon deck. Marrow smiles as the last light dies.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "wren_calm",
+   "wren_cheerful",
+   "wren_determined",
+   "wren_worried",
+   "dev_calm",
+   "dev_cheerful",
+   "dev_determined",
+   "dev_worried",
+   "marrow_calm",
+   "marrow_determined",
+   "marrow_worried",
+   "marrow_umbra",
+   "loom_calm",
+   "loom_worried",
+   "lena_calm",
+   "lena_worried",
+   "nyx_calm",
+   "nyx_determined",
+   "nyx_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "web_cartridge",
+   "roof_drone",
+   "fuse_key",
+   "lab_keycard",
+   "uv_lamp",
+   "sample_vial",
+   "web_reel",
+   "tunnel_lantern",
+   "transit_pass",
+   "beacon_key",
+   "anchor_gun",
+   "power_cell",
+   "override_chip"
+  ],
+  "sheets": {
+   "wren_busts.png": "wren_calm wren_cheerful wren_determined wren_worried",
+   "dev_busts.png": "dev_calm dev_cheerful dev_determined dev_worried",
+   "marrow_busts.png": "marrow_calm marrow_determined marrow_worried marrow_umbra",
+   "lena_busts.png": "lena_calm lena_worried",
+   "nyx_busts.png": "nyx_calm nyx_determined nyx_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "web_cartridge roof_drone fuse_key",
+   "items2.png": "lab_keycard uv_lamp sample_vial",
+   "items3.png": "web_reel tunnel_lantern transit_pass"
+  },
+  "sizes": {}
+ }
+}

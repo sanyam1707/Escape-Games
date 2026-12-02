@@ -1,0 +1,66 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#080b14; --bg2:#101726; --bg3:#1a2438;      /* darkest -> lighter panel tones */
+  --gold:#e0314b; --gold2:#ffa3b0;                  /* main accent + light accent */
+  --edge:#6e1b2c; --edge2:#a8283f; --edge3:#4a1522; /* borders */
+  --mute:#6b7694; --sand:#9aa6c4; --papyrus:#eef2fb;/* muted / secondary text / main text */
+  --turq:#5fe0ff; --accent:#e0314b;                 /* secondary accent, objective label */
+  --bad2:#ff9aa6; --good2:#b8f5d0; --fx1:#ffa3b0; --fx2:#9aa6c4;
+  --head:Barlow,Arial,sans-serif; --body:Barlow,Arial,sans-serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: TECH LABELS (Otherworld Files / Enigma-style signals). Two square boxes top-left with tiny caps labels over the numbers, an orange-edged goal bar, and text-labelled square buttons in a row at the bottom-left. Good for: sci-fi, 80s mystery, labs, radio/signal, spy. */
+:root{--dock:84px;--r-btn:0;--r-pill:0;--r-timer:0;--btn:56px;--icon-pad:6px;--btn-bg:rgba(8,10,16,.85);--btn-bd:2px solid var(--gold);--btn-sh:none;--bar-bg:none;--bar-bd:0}
+#bar{display:flex;justify-content:flex-start;align-items:stretch;gap:8px;height:auto;padding:8px 10px 0;box-shadow:none}
+#timer,#score{height:46px;min-width:0;padding:0 12px;border-radius:0;flex-direction:column;justify-content:center;align-items:flex-start;gap:0}
+#timer{order:0;display:flex;font:700 20px var(--head);text-align:left;letter-spacing:.06em}
+#timer::before{content:"TIME";font:600 8px var(--head);letter-spacing:.2em;color:var(--sand)}
+#score{order:1;font-size:20px}
+#score .ico,#score .hudico{display:none}
+#score::before{content:attr(title);font:600 8px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+#objective{margin:8px 10px 0;width:auto;max-width:none;text-align:left;border:0;border-left:4px solid var(--gold);border-radius:0;background:rgba(6,8,14,.82);padding:6px 10px;font-size:14px;font-weight:600}
+#strip{margin:6px 10px 0 10px;background:none;border:0;padding:0;justify-content:flex-start}
+#btns{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:8px;z-index:46}
+.ibtn{width:70px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ibtn .ico,.ibtn .hudico{position:static;width:24px;height:24px;max-width:none}
+.ibtn::after{content:attr(aria-label);font:700 8px var(--head);letter-spacing:.04em;max-width:66px;text-align:center;line-height:1.1;text-transform:uppercase;color:var(--papyrus)}
+@media(max-height:480px){:root{--dock:0px}#btns{left:auto;right:8px;bottom:8px}}
+
+/* TAPS: glyph discs (Paradox Academy / Forbidden Game). A small dark disc with a thin coloured edge and a tiny icon inside: gold = read, teal = look closer, green = use, diamond = puzzle. Good for: academy, adventure, anything that likes clear icons. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:color-mix(in srgb,var(--bg) 78%,transparent);border:2px solid var(--gold);color:var(--gold);opacity:.95;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hs .ico{width:15px;height:15px}
+.hs.inspect>i{border-color:var(--turq);color:var(--turq);border-style:solid}.hs.use>i{border-color:#7dff9a;color:#7dff9a;border-style:dashed}
+.hs.panel>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:6px;border:2px solid var(--gold2)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: POINTED STICKER NAME + ROUND SKIP (Throne / Enigma / Otherworld). The name is a pointed label stuck across the bottom of the bust; Skip is a round 44px button inside the top-right corner. Good for: comics, spy, sci-fi, adventure with big busts. */
+#dlg #dBody{padding-right:54px}
+#dName{left:6px;top:auto;bottom:-12px;padding:4px 20px 3px 12px;border:0;border-radius:0;background:var(--gold);color:var(--bg);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);box-shadow:none;font:700 12px var(--head);letter-spacing:.12em;z-index:2}
+#dSkip{top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--bg2);border:2px solid var(--gold);color:var(--gold2);font:700 10px var(--head);letter-spacing:.04em}
+
+/* BOOK: GLASS LOG (Eternal Timeline / Paradox Academy). A frosted glass panel; transparent tabs with an outline when active; entries are rows with a framed icon chip and a thin accent edge. Good for: sci-fi, time travel, academy, modern, bright panoramas. */
+.book{background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--edge2);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.tabs{border-bottom:1px solid var(--edge3);gap:4px}.tab{background:none;border:1px solid transparent;border-radius:999px;color:var(--sand);text-transform:uppercase;letter-spacing:.1em;font-size:12px;padding:8px 14px}.tab.on{background:color-mix(in srgb,var(--gold) 16%,transparent);border-color:var(--gold);color:var(--gold2);box-shadow:none}
+.irow,.truth,.note{background:color-mix(in srgb,var(--bg) 50%,transparent);border:1px solid var(--edge3);border-left:3px solid var(--gold);border-radius:12px}.irow .itemico{width:54px;height:54px;padding:5px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--edge3)}
+
+/* ==/PRESETS== */
+
+/* local fonts for this game */
+@font-face{font-family:Oswald;font-weight:400;src:url(assets/fonts/oswald-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Oswald;font-weight:700;src:url(assets/fonts/oswald-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;font-style:italic;src:url(assets/fonts/barlow-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(assets/fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+
+/* token tweak: larger art icons in the labelled HUD buttons */
+.ibtn .ico,.ibtn .hudico{width:36px;height:36px}

@@ -1,0 +1,55 @@
+@font-face{font-family:Oswald;font-weight:400;font-style:normal;src:url(assets/fonts/oswald-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Oswald;font-weight:700;font-style:normal;src:url(assets/fonts/oswald-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;font-style:normal;src:url(assets/fonts/barlow-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;font-style:normal;src:url(assets/fonts/barlow-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;font-style:italic;src:url(assets/fonts/barlow-latin-400-italic.woff2) format('woff2');font-display:swap}
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette: cold slate night + rust orange (survival, the Fall) */
+  --bg:#0e1113; --bg2:#171c1e; --bg3:#252c2f;
+  --gold:#d9783c; --gold2:#f3c9a6;
+  --edge:#5a4030; --edge2:#a8643a; --edge3:#3e2d22;
+  --mute:#6a7c86; --sand:#b4b0a8; --papyrus:#ece7df;
+  --turq:#5fa287; --accent:#d9783c;
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f3c9a6; --fx2:#b4b0a8;
+  --head:Oswald,"Arial Narrow",sans-serif; --body:Barlow,Arial,sans-serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: stone plates (Last Labyrinth / Otherworld / Enigma). Boxed score + timer plates, square buttons. Good for: ruins, labs, bunkers, tech-noir. */
+:root{--r-btn:6px;--r-pill:6px;--r-timer:6px;--btn-bg:linear-gradient(180deg,color-mix(in srgb,var(--bg3) 90%,#fff 6%),var(--bg2));--btn-bd:2px solid var(--edge2);--btn-sh:inset 0 1px 0 rgba(255,255,255,.12),0 3px 6px rgba(0,0,0,.55);--bar-bg:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.25));--bar-bd:0}
+.pill{font-family:var(--head);letter-spacing:.04em}
+#timer{font-size:24px;letter-spacing:.1em}
+
+/* TAPS: dot + caption (Eternal Timeline / 13 Forgotten Keys). A tiny glowing dot with its name on a small chip beside it; puzzles are a small diamond. Good for: detective, modern, photoreal scenes where icons would look cartoonish. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:12px;height:12px;left:-6px;top:-6px;border:2px solid var(--gold2);background:var(--gold);border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 26%,transparent),0 0 10px var(--gold);opacity:1;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico,.hs.panel>i .ico{display:none}
+.hs.inspect>i{background:transparent}.hs.use>i{background:var(--turq);border-color:var(--turq);box-shadow:0 0 0 4px color-mix(in srgb,var(--turq) 26%,transparent)}
+.hs.panel>i{width:16px;height:16px;left:-8px;top:-8px;border-radius:2px;transform:rotate(45deg) scale(var(--s,1))}
+.hs b{top:12px;padding:1px 7px;border-radius:8px;background:rgba(0,0,0,.6);font-size:11px}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: CORNER SKIP (Cursed Castle / Enigma Protocol). Name is a small uppercase line; Skip is a pill INSIDE the top-right corner of the box (nothing floats outside); the text keeps clear of it. Good for: castles, spy, tech, anything with a tight screen. */
+#dlg #dBody{padding-right:62px}
+#dName{position:static;display:block;margin:0 0 2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--gold);font:700 12px var(--head);letter-spacing:.16em}
+#dSkip{top:8px;right:8px;min-height:28px;padding:1px 12px;border-radius:999px;background:var(--bg);border:1.5px solid var(--edge2);color:var(--gold2);font:700 11px var(--head)}
+
+/* BOOK: TAPED NOTEPAD (Otherworld Files / Garden of Hidden Secrets). A ruled paper pad stuck up with two tape strips, slightly tilted; tabs are rounded sticky labels; every entry is a scrap with a dashed edge. Good for: kids, cosy, outdoors, field journals, investigators. */
+.book{transform:rotate(-.5deg);background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--mute) 40%,transparent) 27px 28px),color-mix(in srgb,var(--papyrus) 82%,var(--sand));color:var(--bg);border:3px solid var(--bg);border-radius:6px;overflow:visible}
+.book::before,.book::after{content:"";display:block!important;position:absolute;width:72px;height:22px;top:-12px;background:color-mix(in srgb,var(--gold2) 60%,transparent);z-index:3;border:0;border-radius:0;opacity:1}.book::before{left:22px;transform:rotate(-6deg)}.book::after{right:22px;left:auto;bottom:auto;transform:rotate(5deg)}
+.tabs{border-bottom:2px dashed var(--bg);padding-top:16px}.tab{border-radius:16px 2px 16px 2px;background:color-mix(in srgb,var(--gold) 55%,var(--papyrus));color:var(--bg);border:2px solid var(--bg)}.tab.on{background:var(--papyrus);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.4);border:1.5px dashed color-mix(in srgb,var(--bg) 55%,transparent);color:var(--bg);border-radius:4px;box-shadow:none}
+.book .irow h4,.book .irow p,.book .truth span,.book .note,.book .prow,.book .prow b,.book .empty{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 75%,var(--bg))}.book .truth span{font-style:italic}.book .prow{border-bottom:1px dashed var(--bg)}
+
+/* ==/PRESETS== */
+
+/* game tweak: name label only as wide as its text so it never sits under Skip */
+#dName{width:fit-content;max-width:calc(100% - 90px)}

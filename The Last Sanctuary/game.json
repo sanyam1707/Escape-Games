@@ -1,0 +1,1815 @@
+{
+ "id": "thelastsanctuary",
+ "title": "The Last Sanctuary",
+ "tagline": "One night. One road. One gate.",
+ "modules": [
+  "choice",
+  "lab",
+  "strand",
+  "ricochet",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "fly",
+  "toast": "pill",
+  "banner": "caption",
+  "fuse": {
+   "seconds": 90,
+   "label": "The gate is failing"
+  },
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Rations",
+  "hint": "Hint",
+  "casebook": "Field Notes",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Gear",
+  "tabTruths": "Rules",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No rules yet. Clear a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New rule in your Field Notes",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Status",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Highway 9, eleven months after the Fall",
+  "heading": "The Last Sanctuary",
+  "paras": [
+   "Eleven months after the Fall, a radio voice promises Haven's Rest: a walled town and the last batch of a cure for the Turned.",
+   "You are Mara Quill and Jonah Reyes. Cross a dead gas station, a field clinic and a wrecked overpass, then reach the gate.",
+   "Warden Crane wants that gate shut for good. Reach it before seven minutes run out."
+  ],
+  "layout": "top",
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the small labels to search, read and use.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items you pick up and clues you read are saved in your Field Notes.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Rations.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Rations. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "mara": {
+   "name": "Mara",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#8fd18a",
+   "initial": "M"
+  },
+  "jonah": {
+   "name": "Jonah",
+   "pitch": 0.8,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#e3a24c",
+   "initial": "J"
+  },
+  "crane": {
+   "name": "Warden Crane",
+   "pitch": 0.6,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#d9604f",
+   "initial": "C"
+  },
+  "pip": {
+   "name": "Pip",
+   "pitch": 1.5,
+   "rate": 1.1,
+   "gender": "m",
+   "color": "#6fb4e0",
+   "initial": "P"
+  },
+  "vale": {
+   "name": "Dr. Vale",
+   "pitch": 1.0,
+   "rate": 0.92,
+   "gender": "f",
+   "color": "#b9a6e8",
+   "initial": "V"
+  },
+  "rook": {
+   "name": "Rook",
+   "pitch": 0.9,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#c9c9c0",
+   "initial": "R"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#c8c0b0",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "mara",
+   "text": "The radio says Haven's Rest has the cure. Eleven miles of dark road.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "jonah",
+   "text": "Then I drive. You watch the road, and keep your eyes open.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "pip",
+   "text": "Pip here. Stuck? Tap the small labels again, they hide good stuff.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "mara",
+   "text": "Dead Mile Station. The pickup runs, if we find its key.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "crane",
+   "text": "Welcome to my road, children. Haven's Rest has no room for strays.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "jonah",
+   "text": "Truck key, buried in the toolbox. Now the old girl might start.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_f_key.mp3"
+  },
+  {
+   "id": "r1.f.light",
+   "speaker": "mara",
+   "text": "A flashlight with good batteries. Dark rooms will not scare me now.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_f_light.mp3"
+  },
+  {
+   "id": "r1.f.flare",
+   "speaker": "pip",
+   "text": "Flares! The walkers hate bright light. Keep it close, okay?",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_f_flare.mp3"
+  },
+  {
+   "id": "r1.l.pip",
+   "speaker": "pip",
+   "text": "I wrote our seats down. Jonah drives, and Tess sits right beside him.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_l_pip.mp3"
+  },
+  {
+   "id": "r1.l.map",
+   "speaker": "mara",
+   "text": "Tess marked the map. Pip must never sit next to her.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_l_map.mp3"
+  },
+  {
+   "id": "r1.i.draw",
+   "speaker": "pip",
+   "text": "That is my picture of Haven's Rest. I think it is a bad place.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_i_draw.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "mara",
+   "text": "Everyone is seated and the engine turns over. We are moving.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "pip",
+   "text": "We are on the road! A real truck ride, like camping!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "jonah",
+   "text": "Tess says Haven's Rest sealed its gate last week. Why would they?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "pip",
+   "text": "Seat one is the driver, then go clockwise. Pip never sits next to Tess.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "jonah",
+   "text": "That seating will not work. Somebody ends up fighting back there.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "pip",
+   "text": "No, no! Check the notes. Seat one drives, then clockwise!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "mara",
+   "text": "A field clinic. Dr. Vale's cure lab was here, I know this tent.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "crane",
+   "text": "The doctor stole my cure. That cold box answers only to me.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.card",
+   "speaker": "jonah",
+   "text": "A lab keycard, chewed by some dog. The stripe still looks fine.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_f_card.mp3"
+  },
+  {
+   "id": "r2.f.gloves",
+   "speaker": "mara",
+   "text": "Sterile gloves. If anyone is bitten, I will keep it clean.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_f_gloves.mp3"
+  },
+  {
+   "id": "r2.f.rack",
+   "speaker": "jonah",
+   "text": "An empty vial rack. The labels spell out the antibody bases.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_f_rack.mp3"
+  },
+  {
+   "id": "r2.l.memo",
+   "speaker": "vale",
+   "text": "Ines Vale, day nine. A pairs with T, C pairs with G, always.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_memo.mp3"
+  },
+  {
+   "id": "r2.l.chart",
+   "speaker": "mara",
+   "text": "The sequence chart marks rungs three and six as the strong pairs.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_chart.mp3"
+  },
+  {
+   "id": "r2.i.bin",
+   "speaker": "mara",
+   "text": "Crane signed this order. He shut the gate on the wounded.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_i_bin.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "mara",
+   "text": "The cold box opens. Vale's cure sample is here, still frozen.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "vale",
+   "text": "If you hear this, you found my lab. Take the sample to the gate.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "jonah",
+   "text": "Crane lied. The cure is not for sale, it is for everyone.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "vale",
+   "text": "Fill every gap. Each base on top has its partner below, and G is rare.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "mara",
+   "text": "The strand will not seal. Some rungs do not pair.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "crane",
+   "text": "Careful with my doctor's work. That cold box remembers mistakes.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "jonah",
+   "text": "The bridge is jammed solid. One wrong noise brings the dead up.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "rook",
+   "text": "Turn back, scavengers. This pile is mine, and so is the road beyond.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.f.bottles",
+   "speaker": "jonah",
+   "text": "Glass bottles. Perfect for throwing noise far away from us.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_f_bottles.mp3"
+  },
+  {
+   "id": "r3.f.rope",
+   "speaker": "rook",
+   "text": "Take the rope. I have more, and I still beat you here.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_f_rope.mp3"
+  },
+  {
+   "id": "r3.f.cutters",
+   "speaker": "jonah",
+   "text": "Bolt cutters! That chain on the ladder is about to lose.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_f_cutters.mp3"
+  },
+  {
+   "id": "r3.l.atlas",
+   "speaker": "jonah",
+   "text": "The road atlas shows a service road below. A shortcut to the gate.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_l_atlas.mp3"
+  },
+  {
+   "id": "r3.l.scrawl",
+   "speaker": "rook",
+   "text": "Read my warning. Horns in order, and make the last one stop the bottle.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_l_scrawl.mp3"
+  },
+  {
+   "id": "r3.use",
+   "speaker": "jonah",
+   "text": "Snap! The chain drops away. The ladder is free.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_use.mp3"
+  },
+  {
+   "id": "r3.i.photo",
+   "speaker": "jonah",
+   "text": "A trucker's family photo. They never made it to Haven's Rest.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_i_photo.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "jonah",
+   "text": "The horns pull them away. We can climb down the ladder now.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "rook",
+   "text": "Huh. Not bad. I will follow, but do not expect thanks.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "mara",
+   "text": "Rook knows this road. Maybe he knows what Crane is hiding.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "rook",
+   "text": "Bounce the bottle off a car. Truck, then van, then sedan, and stop.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "mara",
+   "text": "Too soft or too hard. The walkers are looking up at us.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "rook",
+   "text": "That bottle shattered on nothing! Aim at the cars, not the sky!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "mara",
+   "text": "Haven's Rest. The gate is failing, and the dead are leaning on it.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "crane",
+   "text": "I told you not to come. Now watch my gate fall.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "pip",
+   "text": "Mara! The east fence broke! Fill the gap before they pour in!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.f.lever",
+   "speaker": "jonah",
+   "text": "The gate lever. Heavy, but I can hold it down.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_f_lever.mp3"
+  },
+  {
+   "id": "r4.f.chain",
+   "speaker": "mara",
+   "text": "A spare chain. We can bind the gate halves together.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_f_chain.mp3"
+  },
+  {
+   "id": "r4.f.lamp",
+   "speaker": "jonah",
+   "text": "A signal lamp. We can flash for help if this goes wrong.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_f_lamp.mp3"
+  },
+  {
+   "id": "r4.f.case",
+   "speaker": "vale",
+   "text": "The cure case is sealed. Open it only for someone who needs it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_f_case.mp3"
+  },
+  {
+   "id": "r4.l.log",
+   "speaker": "crane",
+   "text": "My Gate Law: any wound, gate shut. No exceptions. Mercy gets people killed.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_l_log.mp3"
+  },
+  {
+   "id": "r4.l.vale",
+   "speaker": "vale",
+   "text": "A bite turns in hours. A full day without fever, and it was never a bite.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_l_vale.mp3"
+  },
+  {
+   "id": "r4.i.ledger",
+   "speaker": "mara",
+   "text": "His ledger. Every survivor Crane locked out, night after night.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_i_ledger.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "jonah",
+   "text": "The fence holds and the gate stands. Now we choose who comes in.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "crane",
+   "text": "Impossible! That gate was built to keep you out!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "mara",
+   "text": "We cannot undo what Crane did. But we choose what happens next.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "pip",
+   "text": "Fill the whole gap, the post stays in the corner. Then follow Vale.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "jonah",
+   "text": "That piece does not fit. The hole is still open.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "pip",
+   "text": "No, no! A day with no fever means safe. Read Vale's note!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "end.crane",
+   "speaker": "crane",
+   "text": "You cannot decide this. Haven's Rest belongs to me.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_crane.mp3"
+  },
+  {
+   "id": "end.gold",
+   "speaker": "rook",
+   "text": "Told you he was rotten. Look, even his guards are turning on him.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_gold.mp3"
+  },
+  {
+   "id": "end.a1",
+   "speaker": "mara",
+   "text": "Open it. Check every arm, but let in whoever is not bitten.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_a1.mp3"
+  },
+  {
+   "id": "end.a2",
+   "speaker": "pip",
+   "text": "Look at them all! There are so many people out there!",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_a2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "jonah",
+   "text": "Keep the wall shut. We hold until dawn and count who is left.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "rook",
+   "text": "Safe inside, and a hundred faces still outside. I do not like it.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_b2.mp3"
+  },
+  {
+   "id": "end.c1",
+   "speaker": "jonah",
+   "text": "Take the cure and go. Vale's work should save more than one town.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_c1.mp3"
+  },
+  {
+   "id": "end.c2",
+   "speaker": "rook",
+   "text": "Then drive fast. I will cover the road behind you.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_c2.mp3"
+  },
+  {
+   "id": "end.d1",
+   "speaker": "jonah",
+   "text": "I will lead them off with the truck horn. Mara, you open the gate.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_d1.mp3"
+  },
+  {
+   "id": "end.d2",
+   "speaker": "mara",
+   "text": "Come back, Jonah. Promise me. Come back before sunrise.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_d2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "pip",
+   "text": "Mara! The radio! A new signal, from Sanctuary Two, across the river!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "truck_key": {
+   "name": "Truck Key",
+   "material": "Steel",
+   "text": "A greasy key on a dog tag. It starts the pickup at the pumps.",
+   "icon": "box"
+  },
+  "flashlight": {
+   "name": "Flashlight",
+   "material": "Aluminium",
+   "text": "A heavy torch with good batteries. Walkers hate steady light.",
+   "icon": "box"
+  },
+  "road_flare": {
+   "name": "Road Flare",
+   "material": "Paper",
+   "text": "A red flare that burns bright and hot. Pip says the walkers hate it.",
+   "icon": "box"
+  },
+  "lab_keycard": {
+   "name": "Lab Keycard",
+   "material": "Plastic",
+   "text": "A chewed keycard with a clean stripe. It opens Dr. Vale's cold box.",
+   "icon": "box"
+  },
+  "sterile_gloves": {
+   "name": "Sterile Gloves",
+   "material": "Latex",
+   "text": "Sealed gloves. Mara can treat a wound without making it worse.",
+   "icon": "box"
+  },
+  "vial_rack": {
+   "name": "Vial Rack",
+   "material": "Plastic",
+   "text": "An empty rack. Its labels list the four bases: A, C, G and T.",
+   "icon": "box"
+  },
+  "glass_bottles": {
+   "name": "Glass Bottles",
+   "material": "Glass",
+   "text": "Empty bottles. They shatter loudly, and the dead come to the sound.",
+   "icon": "box"
+  },
+  "rope_coil": {
+   "name": "Rope Coil",
+   "material": "Hemp",
+   "text": "Thirty feet of tough rope. Useful for any climb or tie-down.",
+   "icon": "box"
+  },
+  "bolt_cutters": {
+   "name": "Bolt Cutters",
+   "material": "Steel",
+   "text": "Long red handles and a hungry jaw. Chains do not stand a chance.",
+   "icon": "box",
+   "usable": true
+  },
+  "gate_lever": {
+   "name": "Gate Lever",
+   "material": "Iron",
+   "text": "A heavy iron lever from the gate winch. It moves the gate halves.",
+   "icon": "box"
+  },
+  "spare_chain": {
+   "name": "Spare Chain",
+   "material": "Iron",
+   "text": "A length of heavy chain. It can bind the gate halves tight.",
+   "icon": "box"
+  },
+  "signal_lamp": {
+   "name": "Signal Lamp",
+   "material": "Brass",
+   "text": "A hand lamp for flashing signals across the dark.",
+   "icon": "box"
+  },
+  "cure_case": {
+   "name": "Cure Case",
+   "material": "Steel",
+   "text": "Dr. Vale's sealed case. It holds the last batch of the cure.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "A full truck is a safe truck: every person has a seat, and the seats keep the peace.",
+  "An antibody only binds in true pairs: A with T, and C with G.",
+  "Noise is a tool. Lure the dead away, and the living can move.",
+  "A bite turns in hours. A full day without fever means a person is still a person."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "Convoy Roster",
+   "names": [
+    "Mara",
+    "Jonah",
+    "Pip",
+    "Tess"
+   ],
+   "answer": [
+    "Jonah",
+    "Tess",
+    "Mara",
+    "Pip"
+   ],
+   "skylight": "Windshield",
+   "help": "Drag a name card to a seat, or tap a card and then a seat. Seat 1 is the driver. Seats go clockwise round the cab.",
+   "check": "Check the seats",
+   "needAll": "Seat all four first.",
+   "reset": "Clear seats",
+   "ok": "The seats are right. The engine catches.",
+   "rules": "Each name sits in one seat only. All four seats must be filled before you press Check."
+  },
+  "r2": {
+   "title": "Antibody Match",
+   "help": "Tap a gap, then tap a base to fill it. Complete both strands of the ladder, then seal it.",
+   "rungs": [
+    [
+     null,
+     "G"
+    ],
+    [
+     null,
+     "A"
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     "T"
+    ],
+    [
+     "G",
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     "C",
+     null
+    ]
+   ],
+   "rules": [
+    {
+     "type": "kind",
+     "rung": 3,
+     "kind": "strong"
+    },
+    {
+     "type": "kind",
+     "rung": 6,
+     "kind": "strong"
+    },
+    {
+     "type": "count",
+     "strand": "top",
+     "base": "G",
+     "n": 1
+    }
+   ],
+   "confirm": "Seal the strand",
+   "clear": "Clear gaps",
+   "gapsLeft": "Gaps left",
+   "badPairs": "The cold box buzzes. {n} rungs do not pair.",
+   "badRules": "Every rung pairs, but Vale's sequence notes are broken."
+  },
+  "r3": {
+   "title": "Noise Lure",
+   "help": "Set the angle and the power, then throw a bottle. It must bounce to the car horns in order and stop on the last one.",
+   "w": 100,
+   "h": 60,
+   "start": [
+    50,
+    54
+   ],
+   "mirrors": [
+    [
+     68,
+     22,
+     56,
+     50
+    ],
+    [
+     11,
+     22,
+     2,
+     34
+    ]
+   ],
+   "targets": [
+    {
+     "id": "red",
+     "x": 56,
+     "y": 35,
+     "label": "Truck",
+     "color": "#ff5a4d"
+    },
+    {
+     "id": "blue",
+     "x": 67,
+     "y": 13,
+     "label": "Van",
+     "color": "#5ab4ff"
+    },
+    {
+     "id": "green",
+     "x": 91,
+     "y": 36,
+     "label": "Sedan",
+     "color": "#6fd36f"
+    }
+   ],
+   "order": [
+    "red",
+    "blue",
+    "green"
+   ],
+   "lengths": [
+    40,
+    70,
+    100,
+    130,
+    160
+   ],
+   "r": 4.5,
+   "step": 5,
+   "startAngle": 90,
+   "angle": "Angle",
+   "power": "Power",
+   "throw": "Throw bottle",
+   "hitText": "Horns hit: {n}. Wrong order, or the bottle did not stop on the sedan.",
+   "missText": "The bottle shattered and no horn sounded."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "crate",
+     "title": "Seal the Breach",
+     "help": "Tap a piece to turn it. Drag it into the gap. Fill every square.",
+     "cols": 5,
+     "rows": 4,
+     "bolted": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "pieces": {
+      "I": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "S": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "L": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "J": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "solution": [
+      "OOJJJ",
+      "OOLSJ",
+      "LLLSS",
+      "IIIIS"
+     ],
+     "lock": "Brace the fence",
+     "reset": "Clear the gap",
+     "bolted_label": "Gate post",
+     "rules": "Pieces cannot overlap, stick out of the gap, or move the gate post. You can turn pieces but not flip them."
+    },
+    {
+     "panel": "choice",
+     "title": "The Bite Rule",
+     "help": "A girl at the fence shows a bandaged arm. She was hurt a full day ago and has no fever. Do you open the gate?",
+     "options": [
+      {
+       "label": "Open it: a full day with no fever means she was never bitten"
+      },
+      {
+       "label": "Keep it shut: any wound means a bite"
+      },
+      {
+       "label": "Wait for Crane to decide"
+      },
+      {
+       "label": "Open it only if she hands over her food"
+      }
+     ],
+     "answer": 0,
+     "wrong": {
+      "1": "That is Crane's law. Read what Vale wrote about a full day.",
+      "2": "Crane would shut the gate on her. Trust the science.",
+      "3": "A survivor is not a trade. Check the doctor's note."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Dead Mile Gas Station",
+   "accent": "#d9863c",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Seat everyone in the truck.",
+   "objectiveReady": "The seats are clear. Use the truck.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The engine catches. The road is open."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Truck key",
+     "yaw": -63,
+     "pitch": -34,
+     "item": "truck_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.light",
+     "kind": "FIND",
+     "label": "Flashlight",
+     "yaw": -160,
+     "pitch": 14,
+     "item": "flashlight",
+     "line": "r1.f.light"
+    },
+    {
+     "id": "r1.f.flare",
+     "kind": "FIND",
+     "label": "Road flare",
+     "yaw": 58,
+     "pitch": -17,
+     "item": "road_flare",
+     "line": "r1.f.flare"
+    },
+    {
+     "id": "r1.l.pip",
+     "kind": "LEARN",
+     "label": "Pip's note",
+     "yaw": 16,
+     "pitch": 4,
+     "title": "Pip's seat note",
+     "text": "Pip's note taped to the pump: Jonah drives, so he takes seat 1. Tess is hurt, so she rides in the next seat clockwise, close to the driver.",
+     "line": "r1.l.pip"
+    },
+    {
+     "id": "r1.l.map",
+     "kind": "LEARN",
+     "label": "Route map",
+     "yaw": -76,
+     "pitch": 22,
+     "title": "Tess's route map",
+     "text": "Tess wrote on the map in pencil: Pip must never sit beside me, we fight over the radio. Mara takes whichever seat is left.",
+     "line": "r1.l.map"
+    },
+    {
+     "id": "r1.i.draw",
+     "kind": "INSPECT",
+     "label": "Crayon drawing",
+     "yaw": -81,
+     "pitch": -20,
+     "title": "Pip's drawing",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A child's crayon drawing is taped under the counter.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">It shows a tall gate and a man holding a huge key. Pip wrote: <b>NO ONE ELSE</b>.</div>"
+     ],
+     "secret": "Pip's drawing: a tall gate, a man with a huge key, and the words NO ONE ELSE. Haven's Rest was never open to everyone.",
+     "line": "r1.i.draw"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "The truck",
+     "yaw": 40,
+     "pitch": 2,
+     "panel": "seating",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.key",
+      "r1.f.light",
+      "r1.f.flare",
+      "r1.l.pip",
+      "r1.l.map",
+      "r1.i.draw"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 140,
+    "pitch": -6,
+    "label": "Drive on"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Cedar Field Clinic",
+   "accent": "#4fa58a",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Open Dr. Vale's cold box.",
+   "objectiveReady": "The sequence is clear. Use the cold box.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The cold box opens. The cure sample is yours."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.card",
+     "kind": "FIND",
+     "label": "Lab keycard",
+     "yaw": -34,
+     "pitch": -28,
+     "item": "lab_keycard",
+     "line": "r2.f.card"
+    },
+    {
+     "id": "r2.f.gloves",
+     "kind": "FIND",
+     "label": "Sterile gloves",
+     "yaw": 76,
+     "pitch": -14,
+     "item": "sterile_gloves",
+     "line": "r2.f.gloves"
+    },
+    {
+     "id": "r2.f.rack",
+     "kind": "FIND",
+     "label": "Vial rack",
+     "yaw": 4,
+     "pitch": -8,
+     "item": "vial_rack",
+     "line": "r2.f.rack"
+    },
+    {
+     "id": "r2.l.memo",
+     "kind": "LEARN",
+     "label": "Vale's memo",
+     "yaw": 12,
+     "pitch": 16,
+     "title": "Vale's memo on the whiteboard",
+     "text": "Dr. Vale: A pairs with T, and C pairs with G, always. In the antibody's top strand, the base G appears only once.",
+     "line": "r2.l.memo"
+    },
+    {
+     "id": "r2.l.chart",
+     "kind": "LEARN",
+     "label": "Sequence chart",
+     "yaw": 56,
+     "pitch": 13,
+     "title": "Sequence chart on the cabinet",
+     "text": "A chart pinned inside the cabinet: Rungs 3 and 6 of the antibody are the strong pairs, the tight C and G bonds.",
+     "line": "r2.l.chart"
+    },
+    {
+     "id": "r2.i.bin",
+     "kind": "INSPECT",
+     "label": "Paper bin",
+     "yaw": 65,
+     "pitch": -29,
+     "title": "Crumpled orders",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A bin full of crumpled orders. One has a heavy signature.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">It is signed <b>E. Crane</b>: any wounded survivor is to be locked out at once.</div>"
+     ],
+     "secret": "Crane's signed order: lock out every survivor with a wound. Record them as lost.",
+     "line": "r2.i.bin"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Cold box",
+     "yaw": -44,
+     "pitch": 8,
+     "panel": "strand",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.card",
+      "r2.f.gloves",
+      "r2.f.rack",
+      "r2.l.memo",
+      "r2.l.chart",
+      "r2.i.bin"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -96,
+    "pitch": 4,
+    "label": "Tent flap"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Overpass Pileup",
+   "accent": "#d9783c",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Lure the walkers away from the bridge.",
+   "objectiveReady": "The route is clear. Use the car alarms.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The horde drifts away. The ladder is free."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.bottles",
+     "kind": "FIND",
+     "label": "Glass bottles",
+     "yaw": -148,
+     "pitch": -48,
+     "item": "glass_bottles",
+     "line": "r3.f.bottles"
+    },
+    {
+     "id": "r3.f.rope",
+     "kind": "FIND",
+     "label": "Rope",
+     "yaw": -116,
+     "pitch": -56,
+     "item": "rope_coil",
+     "line": "r3.f.rope"
+    },
+    {
+     "id": "r3.f.cutters",
+     "kind": "FIND",
+     "label": "Bolt cutters",
+     "yaw": 160,
+     "pitch": -6,
+     "item": "bolt_cutters",
+     "line": "r3.f.cutters"
+    },
+    {
+     "id": "r3.l.atlas",
+     "kind": "LEARN",
+     "label": "Road atlas",
+     "yaw": -120,
+     "pitch": 18,
+     "title": "Road atlas page",
+     "text": "A page torn from a road atlas, circled in red: a service road runs under the overpass, straight to Haven's Rest.",
+     "line": "r3.l.atlas"
+    },
+    {
+     "id": "r3.l.scrawl",
+     "kind": "LEARN",
+     "label": "Rook's warning",
+     "yaw": -72,
+     "pitch": 18,
+     "title": "Rook's scrawl on the truck",
+     "text": "Rook scratched into the burnt truck: Set off the horns in order. The Truck first, then the Van, then the Sedan. The bottle has to stop on the Sedan.",
+     "line": "r3.l.scrawl"
+    },
+    {
+     "id": "r3.use",
+     "kind": "USE",
+     "label": "Chained ladder",
+     "yaw": 132,
+     "pitch": -19,
+     "needs": "bolt_cutters",
+     "line": "r3.use"
+    },
+    {
+     "id": "r3.i.photo",
+     "kind": "INSPECT",
+     "label": "Family photo",
+     "yaw": -158,
+     "pitch": -4,
+     "title": "Trucker's photo",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A faded family photo is tucked in the sun visor of a wrecked car.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">On the back: <b>Crane turned us away at the gate. Go to the river.</b></div>"
+     ],
+     "secret": "On the back of the photo: Crane turned us away at the gate. Go to the river.",
+     "line": "r3.i.photo"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Car alarms",
+     "yaw": -48,
+     "pitch": 13,
+     "panel": "ricochet",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.bottles",
+      "r3.f.rope",
+      "r3.f.cutters",
+      "r3.l.atlas",
+      "r3.l.scrawl",
+      "r3.use",
+      "r3.i.photo"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 114,
+    "pitch": -38,
+    "label": "Down the ladder"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Haven's Rest Gate",
+   "accent": "#c0473f",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Hold the gate and decide who comes in.",
+   "objectiveReady": "The gate is ready. Use the breach.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.lever",
+     "kind": "FIND",
+     "label": "Gate lever",
+     "yaw": -22,
+     "pitch": -10,
+     "item": "gate_lever",
+     "line": "r4.f.lever"
+    },
+    {
+     "id": "r4.f.chain",
+     "kind": "FIND",
+     "label": "Spare chain",
+     "yaw": -84,
+     "pitch": 39,
+     "item": "spare_chain",
+     "line": "r4.f.chain"
+    },
+    {
+     "id": "r4.f.lamp",
+     "kind": "FIND",
+     "label": "Signal lamp",
+     "yaw": -139,
+     "pitch": 15,
+     "item": "signal_lamp",
+     "line": "r4.f.lamp"
+    },
+    {
+     "id": "r4.f.case",
+     "kind": "FIND",
+     "label": "Cure case",
+     "yaw": 168,
+     "pitch": -40,
+     "item": "cure_case",
+     "line": "r4.f.case"
+    },
+    {
+     "id": "r4.l.log",
+     "kind": "LEARN",
+     "label": "Gate logbook",
+     "yaw": 146,
+     "pitch": -24,
+     "title": "Gate logbook: Crane's law",
+     "text": "The logbook's first page, in Crane's hand: Anyone at the gate with a wound is shut out. No exceptions, no checks, no mercy.",
+     "line": "r4.l.log"
+    },
+    {
+     "id": "r4.l.vale",
+     "kind": "LEARN",
+     "label": "Vale's last memo",
+     "yaw": 10,
+     "pitch": 26,
+     "title": "Vale's last memo: the bite rule",
+     "text": "Dr. Vale: A bite turns a person within hours. If a full day has passed and there is no fever, the wound was not a bite and the person is safe.",
+     "line": "r4.l.vale"
+    },
+    {
+     "id": "r4.i.ledger",
+     "kind": "INSPECT",
+     "label": "Locked case",
+     "yaw": 40,
+     "pitch": -28,
+     "title": "Crane's hidden ledger",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Under a pile of pallets sits a locked footlocker. The latch is rusted through.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Inside is a ledger: <b>names of survivors Crane locked out</b>, night after night.</div>"
+     ],
+     "secret": "Crane's hidden ledger lists every survivor he locked out. Dozens of names, and many marked with the same word: shut.",
+     "line": "r4.i.ledger"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The breach",
+     "yaw": 80,
+     "pitch": -6,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.lever",
+      "r4.f.chain",
+      "r4.f.lamp",
+      "r4.f.case",
+      "r4.l.log",
+      "r4.l.vale",
+      "r4.i.ledger"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The breach is sealed, the chain is tight, and the horde stalls at the fence. Over the loudspeaker, Crane's voice cracks.",
+  {
+   "say": [
+    "end.crane"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r4.i.ledger"
+   },
+   "then": [
+    {
+     "fx": "gold"
+    },
+    "Mara holds up the ledger for the whole wall to see. The guards turn their rifles from the gate to the tower.",
+    {
+     "say": [
+      "end.gold"
+     ]
+    }
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The gate is yours. What do Mara and Jonah do?",
+    "options": [
+     {
+      "label": "Open the gate for everyone",
+      "fx": "open",
+      "cinematic": [
+       {
+        "say": [
+         "end.a1",
+         "end.a2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Gate Opens",
+         "text": "Haven's Rest takes in every survivor who is not bitten. It is crowded and frightened, but Crane's law is dead.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Keep the wall shut",
+      "fx": "seal",
+      "cinematic": [
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Wall Holds",
+         "text": "The gate stays shut and the town survives the night. Outside, the lost still knock, and nobody sleeps.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Take the cure and leave",
+      "fx": "streak",
+      "cinematic": [
+       {
+        "say": [
+         "end.c1",
+         "end.c2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Cure Goes North",
+         "text": "Mara and Jonah drive into the dawn with the last batch of the cure, and a road no one has cleared yet.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Lead the horde away",
+      "fx": "sepia",
+      "cinematic": [
+       {
+        "say": [
+         "end.d1",
+         "end.d2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       },
+       {
+        "win": {
+         "title": "The Long Way Round",
+         "text": "Jonah's horn draws the dead off into the dark. The gate stands and Haven's Rest sleeps, but his truck has not come back.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Gate Holds",
+   "text": "Haven's Rest stands for one more night.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Dawn Finds the Road",
+   "text": "Seven minutes are gone. The night swallows Dead Mile and the cure never reaches the gate.",
+   "button": "Try Again"
+  },
+  "fuse": {
+   "title": "The Gate Falls",
+   "text": "The fence gives way and the dead pour in. Crane's wall was never going to hold.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "mara_calm",
+   "mara_cheerful",
+   "mara_determined",
+   "mara_worried",
+   "jonah_calm",
+   "jonah_cheerful",
+   "jonah_determined",
+   "jonah_worried",
+   "crane_calm",
+   "crane_determined",
+   "crane_worried",
+   "pip_calm",
+   "pip_cheerful",
+   "pip_worried",
+   "vale_calm",
+   "vale_worried",
+   "rook_calm",
+   "rook_determined",
+   "rook_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "truck_key",
+   "flashlight",
+   "road_flare",
+   "lab_keycard",
+   "sterile_gloves",
+   "vial_rack",
+   "glass_bottles",
+   "rope_coil",
+   "bolt_cutters",
+   "gate_lever",
+   "spare_chain",
+   "signal_lamp",
+   "cure_case"
+  ],
+  "sheets": {
+   "mara_busts.png": "mara_calm mara_cheerful mara_determined mara_worried",
+   "jonah_busts.png": "jonah_calm jonah_cheerful jonah_determined jonah_worried",
+   "crane_busts.png": "crane_calm crane_determined crane_worried",
+   "pip_busts.png": "pip_calm pip_cheerful pip_worried",
+   "vale_busts.png": "vale_calm vale_worried",
+   "rook_busts.png": "rook_calm rook_determined rook_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "truck_key flashlight road_flare",
+   "items2.png": "lab_keycard sterile_gloves vial_rack",
+   "items3.png": "glass_bottles rope_coil bolt_cutters",
+   "items4.png": "gate_lever spare_chain signal_lamp cure_case"
+  }
+ }
+}
