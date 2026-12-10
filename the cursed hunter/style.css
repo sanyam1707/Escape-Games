@@ -321,3 +321,6 @@ body.paused #panelLayer{visibility:hidden}
   .phead .iron span.lbl{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs .core{scale:.72}

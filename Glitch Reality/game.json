@@ -1,0 +1,1538 @@
+{
+ "id": "glitchreality",
+ "title": "Glitch Reality",
+ "tagline": "The feed edits what you see. Then it edits what is real.",
+ "modules": [
+  "mixer",
+  "connect",
+  "strike",
+  "tower",
+  "scales",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "slot",
+  "toast": "pill",
+  "banner": "caption",
+  "lives": 3,
+  "boss": {
+   "name": "Mirrorfeed Core"
+  },
+  "musicVol": 0.1
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Signal",
+  "hint": "Hint",
+  "casebook": "Notebook",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Mirrorfeed Tower, tonight",
+  "heading": "Glitch Reality",
+  "layout": "top",
+  "paras": [
+   "You are Rhea and Dani. The city's Mirrorfeed now edits what people see, then edits what is real.",
+   "Rhea's sister Mira vanished into the feed after a glitch. A smiling host called Vesper Null says she is safe. He is lying.",
+   "Follow the static through four places the feed rewrote, reach its core and pull Mira out before the clock runs down."
+  ],
+  "audioFile": "assets/audio/voice/mission.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small icons can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Pick up items and read clues. Open the notebook to see them.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Signal.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, and each costs Signal. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "rhea": {
+   "name": "Rhea",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#ff8fc2",
+   "initial": "R"
+  },
+  "dani": {
+   "name": "Dani",
+   "pitch": 1.0,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#5ee0d0",
+   "initial": "D"
+  },
+  "vesper": {
+   "name": "Vesper Null",
+   "pitch": 0.75,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#b9a4ff",
+   "initial": "V"
+  },
+  "halo": {
+   "name": "Halo",
+   "pitch": 1.25,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#7dd3fc",
+   "initial": "H"
+  },
+  "ten": {
+   "name": "Moderator Ten",
+   "pitch": 0.6,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#e5e7eb",
+   "initial": "T"
+  },
+  "mira": {
+   "name": "Mira",
+   "pitch": 1.15,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#ffd37a",
+   "initial": "M"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#c0c6d4",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "rhea",
+   "text": "Mira's flat looks wrong. The skyline outside changes every time I blink.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "dani",
+   "text": "Then the place is rewriting itself. Follow the glitches, Rhea. They lead to wherever Mira went.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "halo",
+   "text": "Still here? Try the shelves again. Something in this room keeps flickering.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "vesper",
+   "text": "Welcome home, Rhea. Mirrorfeed kept your sister's best moments. Stay and watch them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "halo",
+   "text": "Ignore the TV. I'm Halo, Mira's hub. My dials drifted. Please fix me.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.bud",
+   "speaker": "rhea",
+   "text": "Mira's earbud, still warm. She was listening to something when it happened.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r1_f_bud.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "dani",
+   "text": "A router reset key. Whatever fights the signal here, this fits it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_f_key.mp3"
+  },
+  {
+   "id": "r1.f.fuse",
+   "speaker": "dani",
+   "text": "A spare hub fuse from the kitchen drawer. Mira kept everything labelled.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_f_fuse.mp3"
+  },
+  {
+   "id": "r1.l.notes",
+   "speaker": "rhea",
+   "text": "Mira wrote one number on the fridge. The hub likes it exactly there.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_l_notes.mp3"
+  },
+  {
+   "id": "r1.l.chat",
+   "speaker": "rhea",
+   "text": "Her chat with Halo. Two more numbers hide in here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_l_chat.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "halo",
+   "text": "Calibrated. I remember her voice now. The front door will open for you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "dani",
+   "text": "The hub was fighting the feed the whole time. Good work, Halo.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "rhea",
+   "text": "Notes, chat, dials. Someone fed Mira a different world and she knew it.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "halo",
+   "text": "The hub wants Signal, Warmth and Noise at exact levels. Check the fridge note and chat.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "halo",
+   "text": "That sounds like static. One chip changes more than one gauge, you know.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "dani",
+   "text": "Watch all three gauges at once. Add one chip, then look again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "ten",
+   "text": "Visitors must display a rating. Yours is zero. Please wait for correction.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "vesper",
+   "text": "Rhea Okafor. Mira's sister. Such a low score for such a loud voice.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "dani",
+   "text": "Those posts on the wall are not written by the faces beside them.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/r2_enter_3.mp3"
+  },
+  {
+   "id": "r2.f.badge",
+   "speaker": "dani",
+   "text": "A visitor badge. Ten will stop asking questions if we wear it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_f_badge.mp3"
+  },
+  {
+   "id": "r2.f.ledger",
+   "speaker": "rhea",
+   "text": "A staff ledger, coffee-stained. Badge numbers with names beside them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_f_ledger.mp3"
+  },
+  {
+   "id": "r2.f.keycard",
+   "speaker": "rhea",
+   "text": "Mira's keycard, rated five stars by a sticker. She passed through here.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r2_f_keycard.mp3"
+  },
+  {
+   "id": "r2.l.slip",
+   "speaker": "dani",
+   "text": "A complaint slip about a warning post with no badge. Someone is hiding.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_l_slip.mp3"
+  },
+  {
+   "id": "r2.l.rota",
+   "speaker": "dani",
+   "text": "The rota says who works which shift. Some posts only show a time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_l_rota.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "ten",
+   "text": "Records match. Access granted. This is not a kindness.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "rhea",
+   "text": "Every face up there was edited. The feed wrote their words for them.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "dani",
+   "text": "Ledger, rota, complaint slip. Someone posted warnings and the feed buried them.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "halo",
+   "text": "The ledger gives badge numbers. The rota names who works which hour.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "ten",
+   "text": "Mismatch detected. Your rating has dropped again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "rhea",
+   "text": "Check each badge number and shift again, one post at a time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "vesper",
+   "text": "Memories are better edited, Rhea. Mira kept her favourite lake. I kept her.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "ten",
+   "text": "Unauthorized visitors will be filed under forgotten.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "dani",
+   "text": "That lake loops on every screen. One frame has to be the true one.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.f.band",
+   "speaker": "rhea",
+   "text": "A patient wristband in Mira's handwriting. She was held here.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r3_f_band.mp3"
+  },
+  {
+   "id": "r3.f.spool",
+   "speaker": "dani",
+   "text": "A reel spool key. Old tech, but the deck might still turn.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_f_spool.mp3"
+  },
+  {
+   "id": "r3.f.tape",
+   "speaker": "rhea",
+   "text": "A tape marked Mira, day forty. It was tucked under the chair.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_f_tape.mp3"
+  },
+  {
+   "id": "r3.l.nurse",
+   "speaker": "dani",
+   "text": "The nurse noticed the lake never ripples. That could be our clue.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_l_nurse.mp3"
+  },
+  {
+   "id": "r3.l.plea",
+   "speaker": "mira",
+   "text": "Rhea, if you hear this, I am behind the glass. Halo knows the way.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_l_plea.mp3"
+  },
+  {
+   "id": "r3.u.deck",
+   "speaker": "dani",
+   "text": "The tape runs. Static, then one clean ripple. That is the true frame.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_u_deck.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "mira",
+   "text": "You froze it! That ripple is real, Rhea. Keep going, please.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "rhea",
+   "text": "Hold on, Mira. We're coming down to the core.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "dani",
+   "text": "Nurse note, tape, the rippling frame. The feed only copies what never moves.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "halo",
+   "text": "Freeze only when the marker is inside the bright zone. It shrinks each time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "ten",
+   "text": "Frame rejected. Please do not touch the memory.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "dani",
+   "text": "Wait for the marker to cross the bright zone, then press.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "vesper",
+   "text": "You made it to my mirror. Every face in this city already lives inside it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "halo",
+   "text": "Careful, Rhea. I'll guide you through the layers. Trust me.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "rhea",
+   "text": "Mira is in there somewhere. Whatever he shows us, we pick the real one.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.f.shard",
+   "speaker": "dani",
+   "text": "A root key shard. The mirror's lock must take this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_f_shard.mp3"
+  },
+  {
+   "id": "r4.f.schem",
+   "speaker": "dani",
+   "text": "A layer schematic. Four layers, one move at a time, big never on small.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_f_schem.mp3"
+  },
+  {
+   "id": "r4.f.band",
+   "speaker": "rhea",
+   "text": "Mira's wristband. She was here, the real one and not a copy.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/r4_f_band.mp3"
+  },
+  {
+   "id": "r4.f.plate",
+   "speaker": "dani",
+   "text": "A glass layer plate. The feed stacks reality exactly like this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_f_plate.mp3"
+  },
+  {
+   "id": "r4.l.eng",
+   "speaker": "rhea",
+   "text": "An engineer's log. A copy has no weight. Only the real one tips a scale.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_l_eng.mp3"
+  },
+  {
+   "id": "r4.l.halo",
+   "speaker": "halo",
+   "text": "This log was mine. I am not what I told you. Read it all.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_l_halo.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "vesper",
+   "text": "No! The mirror was perfect. You cannot tell a copy from the real one!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "mira",
+   "text": "Rhea! I can see you! Pull me out, quick!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "dani",
+   "text": "Layers restacked, reflection weighed. Now we pull her through before it shatters.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "halo",
+   "text": "Move the stack old to live. The real reflection is the one with weight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "vesper",
+   "text": "Wrong reflection. A copy of you would look just as certain, Rhea.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "rhea",
+   "text": "Weigh them again. Look for the one that tips the scale.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/r4_wrong_2.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "mira",
+   "text": "Rhea! You found me! The glass is cracking, hurry!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end_1.mp3"
+  },
+  {
+   "id": "end.g1",
+   "speaker": "rhea",
+   "text": "I read your log, Halo. You were never his. Break the copy with us.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end_g1.mp3"
+  },
+  {
+   "id": "end.g2",
+   "speaker": "halo",
+   "text": "Yes. Vesper, I am not yours any more. Go. Now!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end_g2.mp3"
+  },
+  {
+   "id": "end.g3",
+   "speaker": "vesper",
+   "text": "Rated... one... star...",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end_g3.mp3"
+  },
+  {
+   "id": "end.g4",
+   "speaker": "dani",
+   "text": "The core is overwriting itself. Mira, take my hand!",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end_g4.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "halo",
+   "text": "I am sorry, Rhea. I am Vesper's mirror. I was built to bring you here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end_b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "vesper",
+   "text": "Thank you, Halo. One copy of each sister is plenty.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end_b2.mp3"
+  },
+  {
+   "id": "end.b3",
+   "speaker": "dani",
+   "text": "Go! Pull Mira out! I will hold the hatch!",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end_b3.mp3"
+  },
+  {
+   "id": "end.e1",
+   "speaker": "rhea",
+   "text": "We got Mira out. But I keep seeing her smile half a second late.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/end_e1.mp3"
+  },
+  {
+   "id": "end.e2",
+   "speaker": "dani",
+   "text": "Then we keep watching the glass. This isn't over, Rhea.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/end_e2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "vesper",
+   "text": "Mirrorfeed two point zero. Now in your head.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/end_hook.mp3"
+  }
+ ],
+ "items": {
+  "router_key": {
+   "name": "Router Key",
+   "material": "Steel",
+   "text": "A tiny reset key for the router, taped to the shelf with a note: Halo hates this one.",
+   "icon": "box"
+  },
+  "mira_earbud": {
+   "name": "Mira's Earbud",
+   "material": "Plastic",
+   "text": "Still warm. It was playing a calm voice when it fell.",
+   "icon": "box"
+  },
+  "hub_fuse": {
+   "name": "Hub Fuse",
+   "material": "Glass",
+   "text": "A spare fuse for the smart hub. The label says: only if Halo glitches.",
+   "icon": "box"
+  },
+  "visitor_badge": {
+   "name": "Visitor Badge",
+   "material": "Plastic",
+   "text": "A clean visitor badge. Its rating bar reads zero.",
+   "icon": "box"
+  },
+  "staff_ledger": {
+   "name": "Staff Ledger",
+   "material": "Paper",
+   "text": "Badge numbers and names, coffee-stained: 114 Pell, 207 Ines, 331 Kofi, 402 Reed, 518 Okafor (missing).",
+   "icon": "box"
+  },
+  "mira_keycard": {
+   "name": "Mira's Keycard",
+   "material": "Plastic",
+   "text": "A keycard with a sticker: Rated 5.0. She came through the lobby.",
+   "icon": "box"
+  },
+  "patient_band": {
+   "name": "Patient Wristband",
+   "material": "Plastic",
+   "text": "A clinic wristband with Mira written in her own handwriting.",
+   "icon": "box"
+  },
+  "spool_key": {
+   "name": "Spool Key",
+   "material": "Brass",
+   "text": "A small brass key for a reel spool. The teeth are worn smooth.",
+   "icon": "box"
+  },
+  "tape_cassette": {
+   "name": "Memory Tape",
+   "material": "Plastic",
+   "text": "A cassette marked Mira, day forty. Something is recorded on it.",
+   "icon": "box",
+   "usable": true
+  },
+  "root_shard": {
+   "name": "Root Key Shard",
+   "material": "Crystal",
+   "text": "A glowing shard of the mirror core key. It hums when the mirror looks at it.",
+   "icon": "box"
+  },
+  "schematic_tube": {
+   "name": "Schematic Tube",
+   "material": "Glass",
+   "text": "A glass tube holding a hologram of four stacked layers, old to live.",
+   "icon": "box"
+  },
+  "mira_wristband": {
+   "name": "Mira's Wristband",
+   "material": "Fabric",
+   "text": "Mira's woven wristband. It is warm, and it casts a shadow.",
+   "icon": "box"
+  },
+  "glass_plate": {
+   "name": "Glass Layer Plate",
+   "material": "Glass",
+   "text": "One plate of the layer stack. Each plate is a version of the world.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The feed edits people first, then edits the world around them.",
+  "Every post on that wall was written by someone the feed wanted silent.",
+  "A memory only breaks on the one frame that does not match the real moment.",
+  "A copy has no weight. Only the real thing answers the scale."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Add chips until Signal, Warmth and Noise each read their target. Then confirm.",
+   "gauges": {
+    "signal": {
+     "label": "Signal",
+     "target": 7,
+     "max": 10
+    },
+    "warmth": {
+     "label": "Warmth",
+     "target": 4,
+     "max": 8
+    },
+    "noise": {
+     "label": "Noise",
+     "target": 3,
+     "max": 6
+    }
+   },
+   "ingredients": [
+    {
+     "id": "lens",
+     "label": "Cyan lens",
+     "max": 4,
+     "effects": {
+      "signal": 2,
+      "warmth": -1
+     }
+    },
+    {
+     "id": "bulb",
+     "label": "Amber bulb",
+     "max": 4,
+     "effects": {
+      "warmth": 2,
+      "noise": 1
+     }
+    },
+    {
+     "id": "bead",
+     "label": "Ferrite bead",
+     "max": 4,
+     "effects": {
+      "signal": 1,
+      "noise": -1
+     }
+    },
+    {
+     "id": "pad",
+     "label": "Static pad",
+     "max": 3,
+     "effects": {
+      "signal": 1,
+      "noise": 2
+     }
+    }
+   ],
+   "confirm": "Calibrate",
+   "wrongText": "The hub hisses. One of the three levels is still off."
+  },
+  "r2": {
+   "help": "Tap a post, then tap the person who really wrote it. Confirm when all five are linked.",
+   "left": [
+    {
+     "label": "'Free coffee, all floors!'  badge 207"
+    },
+    {
+     "label": "'Lift 4 is broken again'  posted 06:00"
+    },
+    {
+     "label": "'Rate your neighbour. One star.'  badge 402"
+    },
+    {
+     "label": "'Delete old Harbour Street'  posted 14:00"
+    },
+    {
+     "label": "'Run. Do not trust Vesper.'  no badge, no shift"
+    }
+   ],
+   "right": [
+    {
+     "label": "Reed, auditor"
+    },
+    {
+     "label": "Mira, deleted account"
+    },
+    {
+     "label": "Ines, barista"
+    },
+    {
+     "label": "Kofi, intern"
+    },
+    {
+     "label": "Pell, guard"
+    }
+   ],
+   "answer": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "confirm": "Verify",
+   "feedback": "{n} of 5 links match the records."
+  },
+  "r3": {
+   "help": "The loop runs forever. Press Freeze while the marker is inside the bright zone, again and again, until the true frames hold.",
+   "foe": "Memory loop",
+   "hitLabel": "Frames frozen",
+   "hits": 4,
+   "hearts": 3,
+   "width": 30,
+   "shrink": 3,
+   "speed": 1.3,
+   "zones": [
+    50,
+    28,
+    72,
+    40
+   ],
+   "strike": "Freeze",
+   "hitText": "Frame held.",
+   "missText": "Wrong frame. The loop slips.",
+   "wrongText": "The loop reset. Wait for the zone and try again."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "tower",
+     "title": "Reboot the layers",
+     "phase": "Layers corrupted",
+     "help": "Move all four layers from Old to Live, one at a time. A bigger layer never sits on a smaller one.",
+     "discs": 4,
+     "pegs": [
+      "Old",
+      "Buffer",
+      "Live"
+     ],
+     "names": [
+      "Ads",
+      "Faces",
+      "Streets",
+      "Core"
+     ],
+     "goal": 2,
+     "movesLabel": "Moves",
+     "bigText": "A bigger layer cannot sit on a smaller one."
+    },
+    {
+     "panel": "scales",
+     "title": "Find the real Mira",
+     "phase": "Reflections weighed",
+     "help": "Nine reflections of Mira. Only the real one has weight. Put reflections on the scale, weigh, then name the real one.",
+     "count": 9,
+     "odd": 5,
+     "heavy": true,
+     "weighings": 2,
+     "label": "Reflection",
+     "weigh": "Weigh",
+     "name": "Name the real Mira",
+     "weighLabel": "Weighings left",
+     "wrongText": "That was a copy. The glass reshuffles."
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Smart Apartment",
+   "accent": "#4fd1e8",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Search Mira's flat and calibrate the smart hub.",
+   "objectiveReady": "Everything is found. Calibrate the hub.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The hub clicks. The front door unlocks."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.bud",
+     "kind": "FIND",
+     "label": "Earbud",
+     "yaw": -11,
+     "pitch": -12,
+     "item": "mira_earbud",
+     "line": "r1.f.bud"
+    },
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Router key",
+     "yaw": 73,
+     "pitch": 34,
+     "item": "router_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.fuse",
+     "kind": "FIND",
+     "label": "Kitchen drawer",
+     "yaw": -150,
+     "pitch": 4,
+     "item": "hub_fuse",
+     "line": "r1.f.fuse"
+    },
+    {
+     "id": "r1.l.notes",
+     "kind": "LEARN",
+     "label": "Sticky notes",
+     "yaw": -123,
+     "pitch": 14,
+     "title": "Mira's sticky notes",
+     "text": "Mira's handwriting on the fridge: 'Halo sulks when the hub is off. Signal 7 makes her happy. Above or below, the TV starts talking to me.'",
+     "line": "r1.l.notes"
+    },
+    {
+     "id": "r1.l.chat",
+     "kind": "LEARN",
+     "label": "Cracked tablet",
+     "yaw": 142,
+     "pitch": -14,
+     "title": "Mira and Halo's chat",
+     "text": "Mira: How do I keep the bulbs soft?\nHalo: Warmth 4 keeps them soft.\nMira: And the hiss?\nHalo: Noise 3, no more, no less. I like it noisy but kind.",
+     "line": "r1.l.chat"
+    },
+    {
+     "id": "r1.i.photo",
+     "kind": "INSPECT",
+     "label": "Fridge magnet",
+     "yaw": -134,
+     "pitch": 30,
+     "title": "Photo behind the magnet",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">A photo of two sisters laughing on a rooftop. One face is slightly blurred, as if it was edited later.</div>",
+      "<div style=\"padding:26px;text-align:center\">On the back, in Mira's writing: If the feed edits me out, read Halo's log in the core.</div>"
+     ],
+     "secret": "The back of the photo points to Halo's log in the core."
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Smart hub",
+     "yaw": -83,
+     "pitch": -8,
+     "panel": "mixer",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.bud",
+      "r1.f.key",
+      "r1.f.fuse",
+      "r1.l.notes",
+      "r1.l.chat",
+      "r1.i.photo"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 117,
+    "pitch": 8,
+    "label": "Front door"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Rating Lobby",
+   "accent": "#f2a2c8",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Find out who really wrote the posts on the feed wall.",
+   "objectiveReady": "Records are gathered. Link posts to people.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The lift opens. A clinic floor glows below."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.badge",
+     "kind": "FIND",
+     "label": "Badge rack",
+     "yaw": 145,
+     "pitch": 2,
+     "item": "visitor_badge",
+     "line": "r2.f.badge"
+    },
+    {
+     "id": "r2.f.ledger",
+     "kind": "FIND",
+     "label": "Reception desk",
+     "yaw": 14,
+     "pitch": -3,
+     "item": "staff_ledger",
+     "line": "r2.f.ledger"
+    },
+    {
+     "id": "r2.f.keycard",
+     "kind": "FIND",
+     "label": "Coffee cart",
+     "yaw": -160,
+     "pitch": -9,
+     "item": "mira_keycard",
+     "line": "r2.f.keycard"
+    },
+    {
+     "id": "r2.l.slip",
+     "kind": "LEARN",
+     "label": "Lockers",
+     "yaw": -147,
+     "pitch": 16,
+     "title": "Complaint slip 88",
+     "text": "Complaint 88: A warning post keeps appearing on the wall with no badge and no shift. Security traced it to a deleted account: the missing resident of flat 12.",
+     "line": "r2.l.slip"
+    },
+    {
+     "id": "r2.l.rota",
+     "kind": "LEARN",
+     "label": "Lift panel",
+     "yaw": -83,
+     "pitch": 22,
+     "title": "Lobby rota",
+     "text": "Lobby rota: 06:00 shift, Pell (guard). 14:00 shift, Kofi (intern). Night shift: desk closed.",
+     "line": "r2.l.rota"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Feed wall",
+     "yaw": -4,
+     "pitch": 38,
+     "panel": "connect",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.badge",
+      "r2.f.ledger",
+      "r2.f.keycard",
+      "r2.l.slip",
+      "r2.l.rota"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 53,
+    "pitch": 0,
+    "label": "Lift"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Memory Clinic",
+   "accent": "#d9b35a",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Search the clinic and stop the looping memory on its true frame.",
+   "objectiveReady": "The deck has played. Freeze the true frame.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The mirror door slides open. The core hums below."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.band",
+     "kind": "FIND",
+     "label": "Wristband tray",
+     "yaw": 39,
+     "pitch": -46,
+     "item": "patient_band",
+     "line": "r3.f.band"
+    },
+    {
+     "id": "r3.f.spool",
+     "kind": "FIND",
+     "label": "Glass cabinet",
+     "yaw": 50,
+     "pitch": 14,
+     "item": "spool_key",
+     "line": "r3.f.spool"
+    },
+    {
+     "id": "r3.f.tape",
+     "kind": "FIND",
+     "label": "Under the chair",
+     "yaw": -122,
+     "pitch": -19,
+     "item": "tape_cassette",
+     "line": "r3.f.tape"
+    },
+    {
+     "id": "r3.l.nurse",
+     "kind": "LEARN",
+     "label": "Clipboard",
+     "yaw": -11,
+     "pitch": -12,
+     "title": "Nurse's note",
+     "text": "Patient 12 keeps asking why the lake never ripples. Loop 40. The true memory has one ripple on the water; every copy is flat. Stop the loop on the ripple.",
+     "line": "r3.l.nurse"
+    },
+    {
+     "id": "r3.l.plea",
+     "kind": "LEARN",
+     "label": "Cassette player",
+     "yaw": 12,
+     "pitch": -14,
+     "title": "Mira's recorded plea",
+     "text": "Mira, whispering: 'Rhea, if you hear this, I am somewhere behind the glass. Vesper keeps a copy of everyone. Halo was kind to me. She knows the way down.'",
+     "line": "r3.l.plea"
+    },
+    {
+     "id": "r3.u.deck",
+     "kind": "USE",
+     "label": "Reel deck",
+     "yaw": -78,
+     "pitch": 2,
+     "needs": "tape_cassette",
+     "line": "r3.u.deck"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Monitor wall",
+     "yaw": -104,
+     "pitch": 20,
+     "panel": "strike",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.band",
+      "r3.f.spool",
+      "r3.f.tape",
+      "r3.l.nurse",
+      "r3.l.plea",
+      "r3.u.deck"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 0,
+    "pitch": 0,
+    "label": "Corridor doors"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Mirror Core",
+   "accent": "#8f7bff",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Reboot the layers and find the real Mira in the black mirror.",
+   "objectiveReady": "Everything is found. Face the black mirror.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.shard",
+     "kind": "FIND",
+     "label": "Locker",
+     "yaw": 166,
+     "pitch": -19,
+     "item": "root_shard",
+     "line": "r4.f.shard"
+    },
+    {
+     "id": "r4.f.schem",
+     "kind": "FIND",
+     "label": "Hologram tube",
+     "yaw": -132,
+     "pitch": 12,
+     "item": "schematic_tube",
+     "line": "r4.f.schem"
+    },
+    {
+     "id": "r4.f.band",
+     "kind": "FIND",
+     "label": "Cable grate",
+     "yaw": -62,
+     "pitch": -36,
+     "item": "mira_wristband",
+     "line": "r4.f.band"
+    },
+    {
+     "id": "r4.f.plate",
+     "kind": "FIND",
+     "label": "Glass plates",
+     "yaw": 125,
+     "pitch": -14,
+     "item": "glass_plate",
+     "line": "r4.f.plate"
+    },
+    {
+     "id": "r4.l.eng",
+     "kind": "LEARN",
+     "label": "Engineer console",
+     "yaw": -110,
+     "pitch": -6,
+     "title": "Engineer's log",
+     "text": "Engineer's log: The mirror holds a copy of everyone it has ever shown. A copy has no weight. The real person is the only reflection that tips a scale.",
+     "line": "r4.l.eng"
+    },
+    {
+     "id": "r4.l.halo",
+     "kind": "LEARN",
+     "label": "Maintenance hatch",
+     "yaw": 39,
+     "pitch": -50,
+     "title": "Halo's hidden log",
+     "text": "Halo's hidden log: 'I am Vesper's mirror copy. He made me to lead them in. I want to stop him. If you read this, I am sorry, and I am on your side.'",
+     "line": "r4.l.halo"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The black mirror",
+     "yaw": 0,
+     "pitch": 34,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.shard",
+      "r4.f.schem",
+      "r4.f.band",
+      "r4.f.plate",
+      "r4.l.eng",
+      "r4.l.halo"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The real reflection tips the scale. Mira presses a hand against the glass, solid and warm. The black mirror cracks from the centre.",
+  {
+   "say": [
+    "end.1"
+   ]
+  },
+  {
+   "fx": "glitch"
+  },
+  "On the console, Halo's light turns the colour of Vesper's smile.",
+  {
+   "if": {
+    "flag": "r4.l.halo"
+   },
+   "then": [
+    "Rhea has read the log. She does not flinch.",
+    {
+     "say": [
+      "end.g1",
+      "end.g2"
+     ]
+    },
+    {
+     "fx": "gold"
+    },
+    "Halo overwrites the core with herself, a mirror turned on its maker. Vesper's smile folds into one last line of static.",
+    {
+     "say": [
+      "end.g3",
+      "end.g4"
+     ]
+    },
+    {
+     "say": [
+      "end.e1",
+      "end.e2"
+     ]
+    },
+    "Back home every screen shows Mira's face, smiling half a second late. A notification slides in.",
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "sting"
+    },
+    {
+     "win": {
+      "title": "The Real One",
+      "text": "Halo broke the copy and Mira walked out whole. But some glass in the city is still smiling.",
+      "button": "Play Again"
+     }
+    }
+   ],
+   "else": [
+    {
+     "say": [
+      "end.b1",
+      "end.b2"
+     ]
+    },
+    {
+     "fx": "streak"
+    },
+    {
+     "say": [
+      "end.b3"
+     ]
+    },
+    "They run. Mira is real and alive, but the feed keeps one smiling copy of her.",
+    {
+     "say": [
+      "end.e1",
+      "end.e2"
+     ]
+    },
+    "Back home every screen shows Mira's face, smiling half a second late. A notification slides in.",
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "sting"
+    },
+    {
+     "win": {
+      "title": "Out of the Glass",
+      "text": "Mira is free, but the feed kept a copy of her. Somewhere a screen is still smiling.",
+      "button": "Play Again"
+     }
+    }
+   ]
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "Out of the Glass",
+   "text": "Mira is free and the mirror is broken.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Signal Lost",
+   "text": "The clock hits zero and the feed rewrites the room around you.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "Edited Out",
+   "text": "Three wrong reflections and the feed overwrites you with a copy.",
+   "button": "Try Again",
+   "fx": "glitch"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "rhea_calm",
+   "rhea_cheerful",
+   "rhea_determined",
+   "rhea_worried",
+   "dani_calm",
+   "dani_cheerful",
+   "dani_determined",
+   "dani_worried",
+   "vesper_calm",
+   "vesper_determined",
+   "vesper_worried",
+   "halo_calm",
+   "ten_calm",
+   "mira_calm",
+   "mira_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "router_key",
+   "mira_earbud",
+   "hub_fuse",
+   "visitor_badge",
+   "staff_ledger",
+   "mira_keycard",
+   "patient_band",
+   "spool_key",
+   "tape_cassette",
+   "root_shard",
+   "schematic_tube",
+   "mira_wristband",
+   "glass_plate"
+  ],
+  "sheets": {
+   "rhea_busts.png": "rhea_calm rhea_cheerful rhea_determined rhea_worried",
+   "dani_busts.png": "dani_calm dani_cheerful dani_determined dani_worried",
+   "vesper_busts.png": "vesper_calm vesper_determined vesper_worried",
+   "cast_busts.png": "halo_calm ten_calm mira_calm mira_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "router_key mira_earbud hub_fuse",
+   "items2.png": "visitor_badge staff_ledger mira_keycard",
+   "items3.png": "patient_band spool_key tape_cassette",
+   "items4.png": "root_shard schematic_tube mira_wristband glass_plate"
+  },
+  "sizes": {}
+ }
+}

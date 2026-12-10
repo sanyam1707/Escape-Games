@@ -1,0 +1,54 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#0c0a14; --bg2:#151222; --bg3:#241d3a;      /* darkest -> lighter panel tones */
+  --gold:#ff5fd0; --gold2:#ffc2ee;                  /* main accent (glitch magenta) + light accent */
+  --edge:#6b2f8a; --edge2:#8a45b8; --edge3:#4a2468; /* borders */
+  --mute:#7a6f99; --sand:#b9b2d4; --papyrus:#eeeafc;/* muted / secondary text / main text */
+  --turq:#5ee0e8; --accent:#ff5fd0;                 /* secondary accent, objective label */
+  --bad2:#ff9aa8; --good2:#9ff0d0; --fx1:#ffc2ee; --fx2:#b9b2d4;
+  --head:"Chakra Petch",Georgia,serif; --body:"Rajdhani",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: float minimal (Eternal Timeline / 13 Forgotten Keys). No bar, thin outlined chips floating over the picture; the scene stays bright. Good for: detective, mystery, modern interiors, photoreal panoramas. */
+:root{--r-btn:10px;--r-pill:10px;--r-timer:10px;--btn-bg:rgba(8,10,14,.5);--btn-bd:1px solid color-mix(in srgb,var(--gold) 70%,transparent);--btn-sh:none;--bar-bg:none;--bar-bd:0}
+#bar{box-shadow:none}
+.pill,#timer{font-weight:500;letter-spacing:.08em}
+#timer{font-size:22px}
+
+/* TAPS: glyph discs (Paradox Academy / Forbidden Game). A small dark disc with a thin coloured edge and a tiny icon inside: gold = read, teal = look closer, green = use, diamond = puzzle. Good for: academy, adventure, anything that likes clear icons. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:color-mix(in srgb,var(--bg) 78%,transparent);border:2px solid var(--gold);color:var(--gold);opacity:.95;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hs .ico{width:15px;height:15px}
+.hs.inspect>i{border-color:var(--turq);color:var(--turq);border-style:solid}.hs.use>i{border-color:#7dff9a;color:#7dff9a;border-style:dashed}
+.hs.panel>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:6px;border:2px solid var(--gold2)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: POINTED STICKER NAME + ROUND SKIP (Throne / Enigma / Otherworld). The name is a pointed label stuck across the bottom of the bust; Skip is a round 44px button inside the top-right corner. Good for: comics, spy, sci-fi, adventure with big busts. */
+#dlg #dBody{padding-right:54px}
+#dName{left:6px;top:auto;bottom:-12px;padding:4px 20px 3px 12px;border:0;border-radius:0;background:var(--gold);color:var(--bg);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);box-shadow:none;font:700 12px var(--head);letter-spacing:.12em;z-index:2}
+#dSkip{top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--bg2);border:2px solid var(--gold);color:var(--gold2);font:700 10px var(--head);letter-spacing:.04em}
+
+/* BOOK: BOTTOM SHEET (Kingdom Beyond the Door). The book rises from the bottom like a sheet; flat underline tabs with no boxes; notes are soft cards. Good for: magic, fairy tale, modern, mobile-first looks. */
+.back:has(.book){align-items:flex-end;padding:calc(var(--hudh) + 20px) 0 0 0}
+.book{width:min(600px,100%)!important;height:min(82vh,720px);max-height:none!important;border-radius:20px 20px 0 0;border-bottom:0;background:linear-gradient(180deg,var(--bg3),var(--bg2));animation:slideU .3s ease-out}
+@keyframes slideU{from{transform:translateY(50px);opacity:0}}
+.book::before{content:"";display:block!important;width:44px;height:5px;margin:8px auto 0;border-radius:3px;background:var(--mute)}
+.tabs{border-bottom:1px solid var(--edge3);padding:6px 56px 0 10px;gap:0}.tab{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:44px;padding:6px 4px}.tab.on{background:none;color:var(--gold2);border-bottom-color:var(--gold);box-shadow:none}
+.bk{max-height:calc(100% - 70px)!important}.irow,.truth,.note{border-radius:14px}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Chakra Petch";font-weight:400;font-style:normal;src:url(assets/fonts/chakra-petch-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-style:normal;src:url(assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:400;font-style:normal;src:url(assets/fonts/rajdhani-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:700;font-style:normal;src:url(assets/fonts/rajdhani-latin-700-normal.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */

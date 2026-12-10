@@ -325,3 +325,6 @@ body.paused .modal .panelbox, body.paused #dlg { visibility: hidden; }
 #app.flicker::after { content: ""; position: absolute; inset: 0; z-index: 85; pointer-events: none; background: radial-gradient(ellipse, transparent 30%, rgba(150,10,10,.65)); animation: scare 1.3s steps(1) both; }
 #app.flicker { animation: shake .5s 2; }
 @keyframes scare { 0% { opacity: 1; background-color: rgba(0,0,0,.85); } 12% { opacity: .2; } 25% { opacity: 1; background-color: rgba(0,0,0,.6); } 40% { opacity: .1; } 55% { opacity: .9; } 70% { opacity: .3; } 85% { opacity: .7; } 100% { opacity: 0; } }
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs{scale:.72}

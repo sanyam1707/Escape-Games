@@ -228,3 +228,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-he
 @keyframes dpulse{0%{opacity:calc(.35*var(--lv))}100%{opacity:calc(.12*var(--lv))}}
 #app.hit{animation:hitshake .45s}
 @keyframes hitshake{20%{transform:translate(calc(-3px*var(--lv)),calc(2px*var(--lv)))}60%{transform:translate(calc(3px*var(--lv)),calc(-2px*var(--lv)))}}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs{width:32px;height:32px}.hs.sprite{width:52px;height:52px}.hs.exit{font-size:19px}
+.hs.sprite{width:44px;height:44px}

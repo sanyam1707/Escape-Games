@@ -1,0 +1,3 @@
+BGM: "Happy Adventure (Loop)", OpenGameArt.org, https://opengameart.org/content/happy-adventure-loop
+License: CC0 1.0 (public domain). No credit required; noted here for the record.
+Author: fluffrabbit

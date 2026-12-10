@@ -1,0 +1,1700 @@
+{
+ "id": "hiddenleaflegacy",
+ "title": "Hidden Leaf Legacy",
+ "tagline": "Stop the rogue ninja before the Storm Dragon wakes.",
+ "modules": [
+  "sigil",
+  "maze",
+  "connect",
+  "tower",
+  "bladerush",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "light",
+  "toast": "pill",
+  "banner": "titlecard",
+  "boss": {
+   "name": "Daigo Kagero"
+  },
+  "lives": 3,
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Chakra",
+  "hint": "Hint",
+  "casebook": "Scroll Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Legacy",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No legacy yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Maple Hollow, the night before the festival",
+  "heading": "Hidden Leaf Legacy",
+  "paras": [
+   "Maple Hollow hides in the crowns of giant maples. Its greatest secret is the Legacy Scroll, a seal that keeps the Storm Dragon asleep beneath the old shrine.",
+   "Tonight the rogue ninja Daigo Kagero stole it. You are Kaito and Rin, young shinobi of the village, and his trail leads from the academy to the forest, the archive and the Dragon Shrine.",
+   "He will break the seal at midnight. You have seven minutes."
+  ],
+  "layout": "bottom",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small rings can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Things you find go into Items. Clues go into your Scroll Book. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room ends with one puzzle. Close it any time with the X. Wrong answers cost Chakra.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Chakra. Watch the clock: the seal breaks in seven minutes.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "kaito": {
+   "name": "Kaito Moriya",
+   "pitch": 0.9,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#F08A3C",
+   "initial": "K"
+  },
+  "rin": {
+   "name": "Rin Haruka",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#E0556A",
+   "initial": "R"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C9B8A8",
+   "initial": "N"
+  },
+  "kagero": {
+   "name": "Daigo Kagero",
+   "pitch": 0.6,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#B02A3A",
+   "initial": "D"
+  },
+  "ren": {
+   "name": "Ren Ashiro",
+   "pitch": 1.0,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#6FA8DC",
+   "initial": "R"
+  },
+  "tsubaki": {
+   "name": "Master Tsubaki",
+   "pitch": 1.15,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#9CC48A",
+   "initial": "M"
+  },
+  "umeko": {
+   "name": "Sensei Umeko",
+   "pitch": 1.2,
+   "rate": 0.92,
+   "gender": "f",
+   "color": "#D9B36B",
+   "initial": "S"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "kaito",
+   "text": "The Legacy Scroll is gone, Rin. Kagero took it right off the shrine.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_00_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "rin",
+   "text": "Then we follow his trail now. Midnight is when the seal breaks.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_01_open_2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "tsubaki",
+   "text": "Hurry, you two. The old seal weakens with every minute. Start at the academy.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_02_open_3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "rin",
+   "text": "Look again, Kaito. Something small is hiding in this room.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_03_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "kaito",
+   "text": "Our old classroom. Kagero taught here once, before he turned.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_04_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "kagero",
+   "text": "Class is in session, little leaves. Pass my test or never leave.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_05_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "ren",
+   "text": "Tch. Try not to trip over your own feet, Kaito.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_06_r1_enter_3.mp3"
+  },
+  {
+   "id": "r1.f.smoke",
+   "speaker": "kaito",
+   "text": "A smoke bomb. Perfect for getting out of a tight spot fast.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_07_r1_f_smoke.mp3"
+  },
+  {
+   "id": "r1.f.kunai",
+   "speaker": "rin",
+   "text": "A kunai hidden in the pencil tin. Someone trained here after hours.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_08_r1_f_kunai.mp3"
+  },
+  {
+   "id": "r1.f.tag",
+   "speaker": "kaito",
+   "text": "A teacher key tag. Sensei Umeko always kept the best secrets locked.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_09_r1_f_tag.mp3"
+  },
+  {
+   "id": "r1.l.board",
+   "speaker": "rin",
+   "text": "Three moves chalked here: swirl, bolt, star. I must learn them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_10_r1_l_board.mp3"
+  },
+  {
+   "id": "r1.l.page",
+   "speaker": "umeko",
+   "text": "Watch first, move second. A kata drawn from memory is a kata learned.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_11_r1_l_page.mp3"
+  },
+  {
+   "id": "r1.i.photo",
+   "speaker": "kaito",
+   "text": "Our team photo. And that boy in the middle is Kagero, smiling.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_12_r1_i_photo.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "rin",
+   "text": "The slate lit up. The desk drawer is open, and the way out too.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_13_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "kagero",
+   "text": "You remember your kata. Good. Come find me, and bring courage.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_14_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "kaito",
+   "text": "Kagero called this class a test. He wants us to follow him.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_15_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "umeko",
+   "text": "Watch the green dot. Every move starts there and is one single stroke.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_16_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "kaito",
+   "text": "Not quite. Watch the move again and follow the green dot.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_17_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "ren",
+   "text": "Slow down. Draw it big and in one stroke, like a real kata.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_18_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "rin",
+   "text": "The training forest. Kagero rigged every path in here with wires.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_19_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "tsubaki",
+   "text": "Rin, my hawk sees traps in the fog. Tread softly and read the logs.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_20_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.cutter",
+   "speaker": "kaito",
+   "text": "Wire cutters, left on the log. Rigged wires will not stop us now.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_21_r2_f_cutter.mp3"
+  },
+  {
+   "id": "r2.f.tag",
+   "speaker": "rin",
+   "text": "A paper tag from a trap. Kagero rigs them in every training ground.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_22_r2_f_tag.mp3"
+  },
+  {
+   "id": "r2.f.flask",
+   "speaker": "kaito",
+   "text": "A water flask on the bridge post. I am thirstier than I thought.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_23_r2_f_flask.mp3"
+  },
+  {
+   "id": "r2.l.log",
+   "speaker": "rin",
+   "text": "Scratch marks on the post. They map the safe path through the fog.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_24_r2_l_log.mp3"
+  },
+  {
+   "id": "r2.l.note",
+   "speaker": "kagero",
+   "text": "Still following me? The fog hides more than you know. Mind your step.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_25_r2_l_note.mp3"
+  },
+  {
+   "id": "r2.use",
+   "speaker": "rin",
+   "text": "Snip! The gate wire is gone. The path to the grove is open.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_26_r2_use.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "kaito",
+   "text": "We made it through the fog without a single trap. Not bad, Rin.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_27_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "kagero",
+   "text": "You walked my maze like students. Next, the archive. Try to keep up.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_28_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "rin",
+   "text": "Every trap led us deeper. He wants us to see what he plans.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_29_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "tsubaki",
+   "text": "The log post scratches show the safe route. Follow them in the fog.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_30_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "kaito",
+   "text": "A trap! Back to the start. Watch the fog, Rin.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_31_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "tsubaki",
+   "text": "We walked into a wire. Check the scratches and walk slower.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_32_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "kaito",
+   "text": "The Hall of Scrolls. Every clan banner hangs here, and every crest.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_33_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "ren",
+   "text": "The cabinet answers to clan nature, not colour. Fools guess by banner.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_34_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "kagero",
+   "text": "A crow brings you my scroll. Open the cabinet and meet my gift.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_35_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.f.crest",
+   "speaker": "kaito",
+   "text": "A brass crest. It is the old Tide clan swirl, polished smooth.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_36_r3_f_crest.mp3"
+  },
+  {
+   "id": "r3.f.brush",
+   "speaker": "rin",
+   "text": "An ink brush, still wet. Someone was writing here a minute ago.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_37_r3_f_brush.mp3"
+  },
+  {
+   "id": "r3.f.seal",
+   "speaker": "kaito",
+   "text": "A wax seal stamp. Leaf-marked, from the village head office itself.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_38_r3_f_seal.mp3"
+  },
+  {
+   "id": "r3.l.ledger",
+   "speaker": "rin",
+   "text": "The clan ledger. It says which clans hold which jutsu natures.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_39_r3_l_ledger.mp3"
+  },
+  {
+   "id": "r3.l.umeko",
+   "speaker": "umeko",
+   "text": "The Sun clan moves like the wind. The Tide clan fears no fire.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_40_r3_l_umeko.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "rin",
+   "text": "The cabinet clicked open. Each clan holds its own nature at last.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_41_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "ren",
+   "text": "Not bad, you two. Tsubaki wants you at the shrine. Go, I will follow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_42_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "kaito",
+   "text": "Kagero is gathering every clan nature. He plans to wake the dragon.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_43_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "ren",
+   "text": "Two clues rule out clans. Sun and Blossom are not Fire or Earth.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_44_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "kaito",
+   "text": "The cabinet buzzes. Those clan links do not match the ledger.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_45_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "umeko",
+   "text": "Think again. Match each clan to the nature the clues allow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_46_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "rin",
+   "text": "The Dragon Shrine. The seal is cracked and the sky is angry.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_47_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "tsubaki",
+   "text": "Stack the three seal rings on the right post. Then end this, young ones.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_48_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "kagero",
+   "text": "Welcome to the end of your village. Watch the old dragon rise.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_49_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.f.rope",
+   "speaker": "rin",
+   "text": "A rope charm from the torii. Shrine guardians tied one to every post.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_50_r4_f_rope.mp3"
+  },
+  {
+   "id": "r4.f.oil",
+   "speaker": "kaito",
+   "text": "Lantern oil. The stone lanterns keep the old guardians awake.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_51_r4_f_oil.mp3"
+  },
+  {
+   "id": "r4.f.bell",
+   "speaker": "rin",
+   "text": "The shrine bell. One ring would call every shinobi in the valley.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_52_r4_f_bell.mp3"
+  },
+  {
+   "id": "r4.f.shard",
+   "speaker": "kaito",
+   "text": "A piece of a leaf headband. It is cracked, just like the seal.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_53_r4_f_shard.mp3"
+  },
+  {
+   "id": "r4.l.verse",
+   "speaker": "rin",
+   "text": "The verse says the rings go on the Moon post, small to great.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_54_r4_l_verse.mp3"
+  },
+  {
+   "id": "r4.l.scroll",
+   "speaker": "tsubaki",
+   "text": "A Legacy Scroll fragment. The village was built on this promise, young ones.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_55_r4_l_scroll.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "kaito",
+   "text": "The rings are set! Kagero, hand over the scroll and end this.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_56_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "kagero",
+   "text": "Then fight me, little leaf. Show me what the village made of you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_57_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "tsubaki",
+   "text": "We are almost there. Cut every blade he throws, Kaito.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_58_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "tsubaki",
+   "text": "Move the rings to the Moon post, one at a time, small to great.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_59_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "kaito",
+   "text": "The rings slipped! Do not let the seal fail again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_60_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "tsubaki",
+   "text": "Steady, Kaito. Cut every blade before it reaches you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_61_r4_wrong_2.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "kaito",
+   "text": "The seal holds, and the dragon sleeps again. We did it, Rin.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_62_end_1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "rin",
+   "text": "Together, as always. The village will wake up to a calm morning.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_63_end_2.mp3"
+  },
+  {
+   "id": "end.k",
+   "speaker": "kagero",
+   "text": "The scroll is safe. But a legacy is never finished, little leaf.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_64_end_k.mp3"
+  },
+  {
+   "id": "end.ren",
+   "speaker": "ren",
+   "text": "Do not think I helped. I only kept the way clear for you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_65_end_ren.mp3"
+  },
+  {
+   "id": "end.g1",
+   "speaker": "kaito",
+   "text": "Kagero, look at this photo. You were laughing with us once.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_66_end_g1.mp3"
+  },
+  {
+   "id": "end.g2",
+   "speaker": "kagero",
+   "text": "That boy is gone. But you remind me of him. Take the scroll.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_67_end_g2.mp3"
+  },
+  {
+   "id": "end.n1",
+   "speaker": "kaito",
+   "text": "The seal is closed. It cost us something, though.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_68_end_n1.mp3"
+  },
+  {
+   "id": "ep.kaito",
+   "speaker": "kaito",
+   "text": "Next year I will pass the exam with the loudest smile in the village.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_69_ep_kaito.mp3"
+  },
+  {
+   "id": "ep.rin",
+   "speaker": "rin",
+   "text": "And I will be right behind you, ready for the next trouble.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_70_ep_rin.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "narrator",
+   "text": "On the far cliff, a second masked figure holds half of the Legacy Scroll.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_71_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "smoke_bomb": {
+   "name": "Smoke Bomb",
+   "material": "Clay",
+   "text": "A clay ball that bursts into thick grey smoke. Every academy student learns to throw one.",
+   "icon": "box"
+  },
+  "kunai": {
+   "name": "Training Kunai",
+   "material": "Iron",
+   "text": "A short black kunai with a worn grip, left in the pencil tin by someone who trained after hours.",
+   "icon": "box"
+  },
+  "key_tag": {
+   "name": "Teacher's Key Tag",
+   "material": "Brass",
+   "text": "A small brass tag stamped with a leaf. It once opened the scroll shelf.",
+   "icon": "box"
+  },
+  "wire_cutter": {
+   "name": "Wire Cutters",
+   "material": "Steel",
+   "text": "Sturdy cutters left on a log. They can snip a trap wire in one bite.",
+   "icon": "box",
+   "usable": true
+  },
+  "paper_tag": {
+   "name": "Paper Tag",
+   "material": "Paper",
+   "text": "A scorched paper tag with a seal on it. Trap makers use these.",
+   "icon": "box"
+  },
+  "water_flask": {
+   "name": "Water Flask",
+   "material": "Gourd",
+   "text": "A gourd flask left by the bridge. Cool water for a long run.",
+   "icon": "box"
+  },
+  "brass_crest": {
+   "name": "Brass Crest",
+   "material": "Brass",
+   "text": "A brass crest with a swirl: the old Tide clan mark.",
+   "icon": "box"
+  },
+  "ink_brush": {
+   "name": "Ink Brush",
+   "material": "Bamboo",
+   "text": "A bamboo brush still wet with ink. Whoever wrote here left in a hurry.",
+   "icon": "box"
+  },
+  "wax_seal": {
+   "name": "Wax Seal Stamp",
+   "material": "Bronze",
+   "text": "A stamp with the leaf of the village head office.",
+   "icon": "box"
+  },
+  "rope_charm": {
+   "name": "Rope Charm",
+   "material": "Straw",
+   "text": "A twisted straw charm tied to a torii post by the shrine guardians.",
+   "icon": "box"
+  },
+  "lantern_oil": {
+   "name": "Lantern Oil",
+   "material": "Clay",
+   "text": "A jar of oil that keeps the old stone lanterns burning through the storm.",
+   "icon": "box"
+  },
+  "shrine_bell": {
+   "name": "Shrine Bell",
+   "material": "Bronze",
+   "text": "A small bronze bell. Its ring can be heard across the valley.",
+   "icon": "box"
+  },
+  "headband_shard": {
+   "name": "Headband Shard",
+   "material": "Cloth",
+   "text": "A broken piece of a leaf headband, cracked at the edge like the seal.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Kagero stole the Legacy Scroll to open the seal at midnight. He studied here once.",
+  "The forest was rigged by Kagero. His traps follow the paths he learned as a boy.",
+  "Each clan holds one chakra nature. Kagero wants all four natures to wake the dragon.",
+  "The rings, the verse and the shrine answer to one promise: protect the village."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Watch each ninja move on the slate, then draw it from memory with one stroke.",
+   "shapes": [
+    {
+     "name": "Wind Swirl",
+     "points": [
+      [
+       50,
+       44
+      ],
+      [
+       53,
+       43
+      ],
+      [
+       57,
+       45
+      ],
+      [
+       60,
+       48
+      ],
+      [
+       61,
+       53
+      ],
+      [
+       60,
+       59
+      ],
+      [
+       55,
+       64
+      ],
+      [
+       48,
+       66
+      ],
+      [
+       40,
+       65
+      ],
+      [
+       33,
+       60
+      ],
+      [
+       29,
+       51
+      ],
+      [
+       30,
+       41
+      ],
+      [
+       35,
+       32
+      ],
+      [
+       44,
+       25
+      ],
+      [
+       56,
+       24
+      ],
+      [
+       68,
+       28
+      ],
+      [
+       77,
+       38
+      ],
+      [
+       81,
+       52
+      ],
+      [
+       78,
+       66
+      ],
+      [
+       69,
+       79
+      ],
+      [
+       54,
+       85
+      ],
+      [
+       37,
+       85
+      ],
+      [
+       22,
+       76
+      ],
+      [
+       12,
+       61
+      ],
+      [
+       9,
+       43
+      ],
+      [
+       15,
+       24
+      ],
+      [
+       30,
+       10
+      ],
+      [
+       50,
+       4
+      ]
+     ],
+     "mirror": true,
+     "say": "Watch the move. Start at the green dot and spiral outward."
+    },
+    {
+     "name": "Thunder Strike",
+     "points": [
+      [
+       64,
+       6
+      ],
+      [
+       30,
+       48
+      ],
+      [
+       58,
+       50
+      ],
+      [
+       34,
+       94
+      ]
+     ],
+     "say": "Watch the move. One sharp bolt from the top."
+    },
+    {
+     "name": "Star Blade",
+     "points": [
+      [
+       50,
+       10
+      ],
+      [
+       75,
+       86
+      ],
+      [
+       10,
+       39
+      ],
+      [
+       90,
+       39
+      ],
+      [
+       25,
+       86
+      ]
+     ],
+     "closed": true,
+     "say": "Watch the move. One stroke draws the whole star."
+    }
+   ],
+   "rounds": 3,
+   "tolerance": 0.2,
+   "watchMs": 2600,
+   "ready": "I am ready",
+   "again": "Show again",
+   "moveLabel": "Move",
+   "wrongText": "Not quite. Watch the move again.",
+   "okText": "Well drawn!"
+  },
+  "r2": {
+   "help": "Walk the foggy grove with the arrows. Traps send you back to the start. Check your Scroll Book.",
+   "rows": [
+    "#########",
+    "#S...x..#",
+    "#.##.##.#",
+    "#.#...#.#",
+    "#.#.#.#.#",
+    "#...x..E#",
+    "#########"
+   ],
+   "fog": 1,
+   "trapText": "A tripwire! Back to the start.",
+   "trapMark": "!",
+   "labels": {
+    "start": "Start",
+    "exit": "Gate"
+   }
+  },
+  "r3": {
+   "help": "Link each clan crest to its chakra nature. Link them all, then confirm. Check your Scroll Book.",
+   "left": [
+    {
+     "label": "Sun disc"
+    },
+    {
+     "label": "Tide swirl"
+    },
+    {
+     "label": "Mountain"
+    },
+    {
+     "label": "Blossom"
+    }
+   ],
+   "right": [
+    {
+     "label": "Fire"
+    },
+    {
+     "label": "Water"
+    },
+    {
+     "label": "Earth"
+    },
+    {
+     "label": "Wind"
+    }
+   ],
+   "answer": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "confirm": "Confirm",
+   "feedback": "{n} links are right",
+   "wrongText": "The cabinet stays shut. Check the clues in your Scroll Book."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "tower",
+     "title": "Seal rings",
+     "phase": "The seal",
+     "help": "Move the whole stack of seal rings to the post the verse names. One ring at a time, never a bigger ring on a smaller one.",
+     "discs": 3,
+     "pegs": [
+      "Wind post",
+      "Moon post",
+      "Storm post"
+     ],
+     "names": [
+      "Small",
+      "Middle",
+      "Great"
+     ],
+     "goal": 1,
+     "maxMoves": 18,
+     "movesLabel": "Moves",
+     "wrongText": "The rings fall and the seal flickers. Start the stack again."
+    },
+    {
+     "panel": "bladerush",
+     "title": "Duel",
+     "phase": "Kagero",
+     "help": "Kagero hurls blades from every side. Tap or swipe them before they reach you. Every cut hurts him.",
+     "foe": "Daigo Kagero",
+     "foeImg": "assets/cut/kagero_determined.png",
+     "meImg": "assets/cut/kaito_determined.png",
+     "meHp": 3,
+     "sprites": {
+      "kunai": "assets/cut/kunai.png",
+      "tag": "assets/cut/paper_tag.png",
+      "bomb": "assets/cut/smoke_bomb.png"
+     },
+     "phases": [
+      {
+       "name": "Opening",
+       "hp": 6,
+       "every": 1100,
+       "travel": 3000,
+       "mix": {
+        "kunai": 1
+       }
+      },
+      {
+       "name": "Storm",
+       "hp": 8,
+       "every": 850,
+       "travel": 2500,
+       "mix": {
+        "kunai": 3,
+        "tag": 2,
+        "bomb": 1
+       }
+      },
+      {
+       "name": "Last stand",
+       "hp": 10,
+       "every": 650,
+       "travel": 2200,
+       "mix": {
+        "kunai": 3,
+        "tag": 3,
+        "bomb": 2
+       }
+      }
+     ],
+     "labels": {
+      "begin": "Begin",
+      "lost": "The blades overwhelm you. Start again."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Moonlit Academy",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Watch the three ninja moves, then draw them.",
+   "objectiveReady": "The slate lit up. Take the way out.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The slate lights up. The back door opens."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.smoke",
+     "kind": "FIND",
+     "label": "Smoke bomb",
+     "yaw": -67,
+     "pitch": 6,
+     "item": "smoke_bomb",
+     "line": "r1.f.smoke"
+    },
+    {
+     "id": "r1.f.kunai",
+     "kind": "FIND",
+     "label": "Pencil tin",
+     "yaw": -19,
+     "pitch": -6,
+     "item": "kunai",
+     "line": "r1.f.kunai"
+    },
+    {
+     "id": "r1.f.tag",
+     "kind": "FIND",
+     "label": "Key tag",
+     "yaw": 67,
+     "pitch": -19,
+     "item": "key_tag",
+     "line": "r1.f.tag"
+    },
+    {
+     "id": "r1.l.board",
+     "kind": "LEARN",
+     "label": "Chalkboard kata",
+     "yaw": -22,
+     "pitch": 23,
+     "title": "The three kata moves",
+     "text": "Three moves are chalked here: the Wind Swirl, the Thunder Strike and the Star Blade. The slate shows each move once. Watch it, then draw it from memory in one stroke.",
+     "line": "r1.l.board"
+    },
+    {
+     "id": "r1.l.page",
+     "kind": "LEARN",
+     "label": "Torn homework",
+     "yaw": -124,
+     "pitch": -22,
+     "title": "Umeko's note",
+     "text": "Sensei Umeko wrote: watch first, move second. A kata you can draw from memory is a kata you own. Start every move where the green dot shows.",
+     "line": "r1.l.page"
+    },
+    {
+     "id": "r1.i.photo",
+     "kind": "INSPECT",
+     "label": "Old team photo",
+     "yaw": 60,
+     "pitch": 19,
+     "title": "The old photo",
+     "views": [
+      "<div class=\"insp\">A framed photo of three young students and a smiling teacher. The faces are scratched in one corner.</div>",
+      "<div class=\"insp\">On the back, in neat ink: \"Team Seven, Kagero, Umeko, Hisao. Forever a team.\"</div>"
+     ],
+     "secret": "Daigo Kagero was Umeko's student, and he once belonged to a team. Maybe he still remembers it.",
+     "line": "r1.i.photo"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Kata slate",
+     "yaw": 0,
+     "pitch": -16,
+     "panel": "sigil",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.smoke",
+      "r1.f.kunai",
+      "r1.f.tag",
+      "r1.l.board",
+      "r1.l.page",
+      "r1.i.photo"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -92,
+    "pitch": 8,
+    "label": "Back door"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Maple Training Forest",
+   "accent": "#d46c49",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Cross the foggy grove to the far gate.",
+   "objectiveReady": "The grove is clear. Take the trail.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The far gate swings open. A trail leads on."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.cutter",
+     "kind": "FIND",
+     "label": "Wire cutters",
+     "yaw": 126,
+     "pitch": -35,
+     "item": "wire_cutter",
+     "line": "r2.f.cutter"
+    },
+    {
+     "id": "r2.f.tag",
+     "kind": "FIND",
+     "label": "Paper tag",
+     "yaw": 1,
+     "pitch": -3,
+     "item": "paper_tag",
+     "line": "r2.f.tag"
+    },
+    {
+     "id": "r2.f.flask",
+     "kind": "FIND",
+     "label": "Water flask",
+     "yaw": -118,
+     "pitch": -2,
+     "item": "water_flask",
+     "line": "r2.f.flask"
+    },
+    {
+     "id": "r2.l.log",
+     "kind": "LEARN",
+     "label": "Scratched post",
+     "yaw": 162,
+     "pitch": 33,
+     "title": "Safe path through the grove",
+     "text": "The scratches read: from the start go RIGHT three steps, DOWN two, RIGHT one, DOWN two, then RIGHT two to the gate. Never step on a tripwire.",
+     "line": "r2.l.log"
+    },
+    {
+     "id": "r2.l.note",
+     "kind": "LEARN",
+     "label": "Kunai note",
+     "yaw": 54,
+     "pitch": 22,
+     "title": "Kagero's note",
+     "text": "Kagero pinned a kunai note to the trunk: \"I set two wires on the nearest roads. The long way round is the safe one.\"",
+     "line": "r2.l.note"
+    },
+    {
+     "id": "r2.use",
+     "kind": "USE",
+     "label": "Wire gate",
+     "yaw": 85,
+     "pitch": 10,
+     "needs": "wire_cutter",
+     "line": "r2.use"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Foggy grove",
+     "yaw": 4,
+     "pitch": -18,
+     "panel": "maze",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.cutter",
+      "r2.f.tag",
+      "r2.f.flask",
+      "r2.l.log",
+      "r2.l.note",
+      "r2.use"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 105,
+    "pitch": -4,
+    "label": "Forest trail"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Hall of Scrolls",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Link every clan crest to its chakra nature.",
+   "objectiveReady": "The cabinet is open. Take the arch.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The cabinet clicks open. The east arch is free."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.crest",
+     "kind": "FIND",
+     "label": "Scroll pile",
+     "yaw": -110,
+     "pitch": -18,
+     "item": "brass_crest",
+     "line": "r3.f.crest"
+    },
+    {
+     "id": "r3.f.brush",
+     "kind": "FIND",
+     "label": "Brush pot",
+     "yaw": 28,
+     "pitch": -16,
+     "item": "ink_brush",
+     "line": "r3.f.brush"
+    },
+    {
+     "id": "r3.f.seal",
+     "kind": "FIND",
+     "label": "Side table",
+     "yaw": 146,
+     "pitch": -16,
+     "item": "wax_seal",
+     "line": "r3.f.seal"
+    },
+    {
+     "id": "r3.l.ledger",
+     "kind": "LEARN",
+     "label": "Clan ledger",
+     "yaw": -27,
+     "pitch": -18,
+     "title": "The clan ledger",
+     "text": "Four clans, four natures: Fire, Water, Earth and Wind. The Sun clan and the Blossom clan hold neither Fire nor Earth. Banner colours mean nothing.",
+     "line": "r3.l.ledger"
+    },
+    {
+     "id": "r3.l.umeko",
+     "kind": "LEARN",
+     "label": "Pinned slip",
+     "yaw": -90,
+     "pitch": -8,
+     "title": "Umeko's slip",
+     "text": "Sensei Umeko pinned a slip: the Sun clan moves like the wind, and the Tide clan does not touch fire.",
+     "line": "r3.l.umeko"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Clan cabinet",
+     "yaw": 81,
+     "pitch": 0,
+     "panel": "connect",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.crest",
+      "r3.f.brush",
+      "r3.f.seal",
+      "r3.l.ledger",
+      "r3.l.umeko"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -172,
+    "pitch": 2,
+    "label": "East arch"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Dragon Shrine",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Stack the seal rings, then cut down Kagero's blades.",
+   "objectiveReady": "",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.rope",
+     "kind": "FIND",
+     "label": "Torii charm",
+     "yaw": -164,
+     "pitch": 40,
+     "item": "rope_charm",
+     "line": "r4.f.rope"
+    },
+    {
+     "id": "r4.f.oil",
+     "kind": "FIND",
+     "label": "Oil jar",
+     "yaw": 47,
+     "pitch": -20,
+     "item": "lantern_oil",
+     "line": "r4.f.oil"
+    },
+    {
+     "id": "r4.f.bell",
+     "kind": "FIND",
+     "label": "Shrine bell",
+     "yaw": 72,
+     "pitch": 37,
+     "item": "shrine_bell",
+     "line": "r4.f.bell"
+    },
+    {
+     "id": "r4.f.shard",
+     "kind": "FIND",
+     "label": "Torn cloth",
+     "yaw": 16,
+     "pitch": -33,
+     "item": "headband_shard",
+     "line": "r4.f.shard"
+    },
+    {
+     "id": "r4.l.verse",
+     "kind": "LEARN",
+     "label": "Dragon relief",
+     "yaw": -4,
+     "pitch": 40,
+     "title": "The shrine verse",
+     "text": "\"Small to great, rings of the seal, climb the Moon post and the storm will heal.\" The Moon post is the middle one.",
+     "line": "r4.l.verse"
+    },
+    {
+     "id": "r4.l.scroll",
+     "kind": "LEARN",
+     "label": "Left pillar",
+     "yaw": -58,
+     "pitch": -6,
+     "title": "Legacy Scroll fragment",
+     "text": "The fragment reads: the seal is a promise between villagers, not a wall. A promise can be remade by those who still keep it.",
+     "line": "r4.l.scroll"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Seal altar",
+     "yaw": 0,
+     "pitch": -7,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.rope",
+      "r4.f.oil",
+      "r4.f.bell",
+      "r4.f.shard",
+      "r4.l.verse",
+      "r4.l.scroll"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The last ring locks into place. Kagero falls to one knee as the Legacy Scroll blazes between you.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "say": [
+    "end.k"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r1.i.photo"
+   },
+   "then": [
+    "Kaito lifts the old team photo into the lightning. Kagero stares at it and the mask begins to crack.",
+    {
+     "say": [
+      "end.g1",
+      "end.g2"
+     ]
+    },
+    {
+     "say": [
+      "end.ren"
+     ]
+    },
+    {
+     "say": [
+      "ep.kaito",
+      "ep.rin"
+     ]
+    },
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "gold"
+    },
+    {
+     "win": {
+      "title": "The Promise Remade",
+      "text": "Kagero lays the scroll on the altar and walks to the village to face judgement. The Storm Dragon sleeps, and the old team is whole in memory.",
+      "button": "Play Again"
+     }
+    }
+   ],
+   "else": [
+    "The Legacy Scroll flares and drags Kagero into the seal. The dragon sleeps, but the village keeps the cost.",
+    {
+     "say": [
+      "end.n1"
+     ]
+    },
+    {
+     "say": [
+      "end.ren"
+     ]
+    },
+    {
+     "say": [
+      "ep.kaito",
+      "ep.rin"
+     ]
+    },
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "bloom"
+    },
+    {
+     "win": {
+      "title": "The Seal Holds",
+      "text": "Kagero is sealed away and the Storm Dragon sleeps. Maple Hollow is safe tonight, but a second masked figure holds half of the scroll.",
+      "button": "Play Again"
+     }
+    }
+   ]
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "Hidden Leaf Legacy",
+   "text": "The seal holds and the village is safe.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Midnight Falls",
+   "text": "The clock strikes twelve. The seal shatters and the Storm Dragon opens its eyes above Maple Hollow.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "Kagero's Strike",
+   "text": "Kagero hurls you to the stones. The seal breaks, and the storm sweeps over Maple Hollow.",
+   "button": "Try Again",
+   "fx": "blood"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "kaito_calm",
+   "kaito_cheerful",
+   "kaito_determined",
+   "kaito_worried",
+   "rin_calm",
+   "rin_cheerful",
+   "rin_determined",
+   "rin_worried",
+   "kagero_calm",
+   "kagero_determined",
+   "ren_calm",
+   "tsubaki_calm",
+   "umeko_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "smoke_bomb",
+   "kunai",
+   "key_tag",
+   "wire_cutter",
+   "paper_tag",
+   "water_flask",
+   "brass_crest",
+   "ink_brush",
+   "wax_seal",
+   "rope_charm",
+   "lantern_oil",
+   "shrine_bell",
+   "headband_shard"
+  ],
+  "sheets": {
+   "kaito_busts.png": "kaito_calm kaito_cheerful kaito_determined kaito_worried",
+   "rin_busts.png": "rin_calm rin_cheerful rin_determined rin_worried",
+   "cast_busts.png": "kagero_calm kagero_determined ren_calm tsubaki_calm umeko_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "smoke_bomb kunai key_tag wire_cutter",
+   "items2.png": "paper_tag water_flask brass_crest",
+   "items3.png": "ink_brush wax_seal rope_charm",
+   "items4.png": "lantern_oil shrine_bell headband_shard"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#0c1a13; --bg2:#13281d; --bg3:#1d3b2a;      /* darkest -> lighter panel tones */
+  --gold:#8fd65a; --gold2:#e0f7bd;                  /* main accent + light accent */
+  --edge:#2f6b43; --edge2:#4a9a62; --edge3:#2a5a3a; /* borders */
+  --mute:#5b7f66; --sand:#a9c7b0; --papyrus:#eef7e8;/* muted / secondary text / main text */
+  --turq:#e8c547; --accent:#8fd65a;                 /* secondary accent, objective label */
+  --bad2:#ffb0a8; --good2:#d6f5b0; --fx1:#e0f7bd; --fx2:#e8c547;
+  --head:Cinzel,Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: double frame (Eldoria / Throne of Ashes). Heavy double-line borders and round stone buttons with count badges. Good for: kingdoms, castles, epics, sacred places. */
+:root{--r-btn:50%;--r-pill:4px;--r-timer:4px;--btn:50px;--btn-bg:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--bg3) 85%,#fff 10%),var(--bg));--btn-bd:4px double var(--edge2);--btn-sh:inset 0 0 8px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.6);--bar-bg:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.2));--bar-bd:3px double var(--edge2)}
+.pill,#timer{border-radius:4px}
+.ibtn em{border-width:2px;background:var(--gold)}
+
+/* TAPS: light orbs (Kingdom Beyond the Door). A small soft orb of light with a bright core; a little diamond for use, a halo ring for puzzles. Good for: magic, dreams, spirits, fairy worlds. */
+.hs.learn>i,.hs.inspect>i{width:22px;height:22px;left:-11px;top:-11px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--gold2) 34%,color-mix(in srgb,var(--gold) 45%,transparent) 62%,transparent 74%);box-shadow:0 0 14px var(--gold);opacity:.95;animation:glow 2.8s ease-in-out infinite;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico,.hs.panel>i .ico{display:none}
+.hs.use>i{width:20px;height:20px;left:-10px;top:-10px;border:2px solid var(--turq);background:color-mix(in srgb,var(--turq) 28%,transparent);border-radius:3px;transform:rotate(45deg) scale(var(--s,1));box-shadow:0 0 10px var(--turq)}
+.hs.panel>i{width:32px;height:32px;left:-16px;top:-16px;background:none;border:2px solid var(--gold2);border-radius:50%;transform:scale(var(--s,1));box-shadow:0 0 14px var(--gold),inset 0 0 10px var(--gold)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: NAME TAB + SKIP CHIP (Legacy of Olympus / Twisted Wonderland). The name sits on a dark square tab on the top edge of the box; Skip is a small square chip floating above the top-right corner; the "tap" hint pulses bottom-left. Good for: myth, storybook, parchment looks. */
+#dName{left:calc(var(--bw) + 10px);top:-27px;padding:4px 16px 3px;border-radius:4px 4px 0 0;background:var(--bg);color:var(--gold2);border:2px solid var(--gold);border-bottom:0;font:700 13px var(--head);letter-spacing:.14em;box-shadow:none}
+#dSkip{top:-38px;right:6px;min-height:30px;padding:2px 14px;border-radius:4px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--gold);color:var(--gold2);font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase}
+#dTap{text-align:left;animation:pulse 1.6s infinite}
+/* phones: the name tab must never run under the Skip chip */
+@media (max-width:520px){#dName{max-width:calc(100% - var(--bw) - 96px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;letter-spacing:.05em;padding:4px 10px 3px;box-sizing:border-box}}
+
+/* BOOK: RIBBON BOOKMARKS (new; voyage logbook). A chart-paper page with a graticule; the tabs are ribbon bookmarks that hang over the TOP edge of the page with a notched tail; items are tiles with big art; notes are numbered discs. Good for: maps, voyages, journals, libraries, explorers. */
+.book{overflow:visible;margin-top:30px;background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--sand) 9%,transparent) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,color-mix(in srgb,var(--sand) 9%,transparent) 31px 32px),linear-gradient(180deg,var(--bg3),var(--bg2));border:3px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--turq),0 14px 40px rgba(0,0,0,.75)}
+.tabs{border:0;padding:0 58px 0 18px;gap:10px;position:relative;top:-30px;height:0;align-items:flex-start;z-index:3}
+.tab{min-width:84px;min-height:64px;padding:10px 10px 22px;border:0;border-radius:3px 3px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 55%,var(--bg)));color:var(--bg);font-size:12px;letter-spacing:.06em;line-height:1.1}
+.tab.on{background:linear-gradient(180deg,var(--turq),color-mix(in srgb,var(--turq) 60%,var(--bg)));color:#fff;min-height:74px;box-shadow:none}
+.bk{padding-top:58px}
+.bk:has(.irow){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;align-content:start}.bk:has(.irow) h5,.bk:has(.irow) .empty{grid-column:1/-1}
+.irow{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px;border:1.5px solid var(--edge2);border-radius:4px;background:rgba(8,12,30,.55);box-shadow:inset 0 3px 0 var(--gold)}.irow .itemico{width:72px;height:72px}.irow h4{font-size:13px}.irow small{font-size:13px}.irow p{display:none}.irow.sel{border-color:var(--turq);box-shadow:inset 0 3px 0 var(--turq)}
+.truth{align-items:center;border:1.5px solid var(--edge2);border-left:1.5px solid var(--edge2);border-radius:4px;background:rgba(8,12,30,.55)}.truth b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--turq);color:var(--turq);background:var(--bg);font-size:16px}
+.note{border-left:4px solid var(--turq);border-radius:2px 8px 8px 2px;background:rgba(8,12,30,.55)}.note b{color:var(--turq)}.bk h5{color:var(--gold2);border-bottom:1px dashed var(--edge2);padding-bottom:4px}
+
+/* ==/PRESETS== */
+
+/* GAME TAPS: puzzle = golden Triad triangle, USE = bright green diamond (both easy to spot, still small) */
+.hs.panel>i{width:32px;height:32px;left:-16px;top:-16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4L37 35H3z' fill='%23e8c547' stroke='%23fff6c8' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M20 15l6 11H14z' fill='%230c1a13'/%3E%3C/svg%3E") center/contain no-repeat;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 6px #e8c547) drop-shadow(0 0 2px #000);transform:scale(var(--s,1))}
+.hs.use>i{width:26px;height:26px;left:-13px;top:-13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3L37 20 20 37 3 20z' fill='%2340e07a' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%230c1a13'/%3E%3C/svg%3E") center/contain no-repeat;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 6px #40e07a) drop-shadow(0 0 2px #000);transform:scale(var(--s,1));animation:glow 2.4s ease-in-out infinite}

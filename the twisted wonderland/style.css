@@ -437,3 +437,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brass-l); o
 .dbox .who { left: 128px; }
 .dbox .bust-img { max-width: 118px; }
 @media (max-width: 520px) { .dbox { padding-left: 98px; } .dbox .who { left: 98px; } .dbox .bust-img { max-width: 92px; } }
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs .ic{scale:.72}

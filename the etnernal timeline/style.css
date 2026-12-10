@@ -558,3 +558,6 @@ table.grid th { padding: 0; font-size: 13px; }
 #sightui .prog { font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: #F3C77D; }
 .lmtag { font-family: var(--body); font-size: 15px; }
 #sightui .sbar .tip { font-size: 16px; }
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs .hsi{scale:.72}

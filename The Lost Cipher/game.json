@@ -1,0 +1,1495 @@
+{
+ "id": "thelostcipher",
+ "title": "The Lost Cipher",
+ "tagline": "Four trails. One cipher. A treasure the founders hid in plain sight.",
+ "modules": [
+  "lab",
+  "match",
+  "maze",
+  "echo"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "pop",
+  "toast": "plate",
+  "banner": "plaque",
+  "lives": 3,
+  "musicVol": 0.12
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Founders' Marks",
+  "hint": "Hint",
+  "casebook": "Charter Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Trails",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No trails yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New trail in the Charter Book",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Port Hartwell, the night the charter surfaced",
+  "heading": "The Lost Cipher",
+  "paras": [
+   "You are Nora Hale and Eli Cortez, young historians who study the Lantern Society, the secret founders of Port Hartwell.",
+   "A torn charter has surfaced, and treasure broker Lucien Ashgrove wants the founders' hoard before anyone else. Its cipher is split into four trails.",
+   "Read the archive, the steeples, the crypt and the vault before the seven minutes run out."
+  ],
+  "layout": "split",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small tags can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues you find go into your Charter Book. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Founders' Marks.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game and each hint costs Founders' Marks. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "nora": {
+   "name": "Nora Hale",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#E6B07A",
+   "initial": "N"
+  },
+  "eli": {
+   "name": "Eli Cortez",
+   "pitch": 0.85,
+   "rate": 1.02,
+   "gender": "m",
+   "color": "#6FC1D6",
+   "initial": "E"
+  },
+  "ashgrove": {
+   "name": "Lucien Ashgrove",
+   "pitch": 0.7,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#C9C9D6",
+   "initial": "A"
+  },
+  "wren": {
+   "name": "Dr. Wren Okafor",
+   "pitch": 1.0,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#9BD3A8",
+   "initial": "W"
+  },
+  "merrow": {
+   "name": "Elias Merrow",
+   "pitch": 0.8,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#E0C28A",
+   "initial": "M"
+  },
+  "pike": {
+   "name": "Pike",
+   "pitch": 0.75,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#C98D7A",
+   "initial": "P"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#E0C28A",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "nora",
+   "text": "The Lantern Society's charter surfaced tonight, torn in two. Ashgrove already bid on it.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "eli",
+   "text": "Then we read it first. Four trails across Port Hartwell, one cipher, seven minutes.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_open.2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "nora",
+   "text": "Look again. Something in this place is not where it should be.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "nora",
+   "text": "Hartwell Records Hall. The founders kept every secret of this city in here.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "ashgrove",
+   "text": "Charming room, Miss Hale. Pity it will be mine by midnight.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "wren",
+   "text": "Nora, it is Wren. Match the torn seal halves and the first trail opens.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.spec",
+   "speaker": "eli",
+   "text": "Reading spectacles, thick as bottle glass. Merrow wrote his smallest print for these.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.spec.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "nora",
+   "text": "A pewter key from the key chest. It must fit the glass display case.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.key.mp3"
+  },
+  {
+   "id": "r1.f.map",
+   "speaker": "eli",
+   "text": "A map of old Port Hartwell. We will want this once we reach the rooftops.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.map.mp3"
+  },
+  {
+   "id": "r1.l.letter",
+   "speaker": "merrow",
+   "text": "Four trails I leave, four locks I set. Begin where my records sleep.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.l.letter.mp3"
+  },
+  {
+   "id": "r1.l.ledger",
+   "speaker": "wren",
+   "text": "That ledger names three steeples. Remember them. The second trail is up there.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.l.ledger.mp3"
+  },
+  {
+   "id": "r1.i.portrait",
+   "speaker": "eli",
+   "text": "A lantern carved into the frame. The Society was watching from the wall.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.i.portrait.mp3"
+  },
+  {
+   "id": "r1.use",
+   "speaker": "nora",
+   "text": "The case opens. The torn seal halves lie inside, laid out like a puzzle.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.use.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "eli",
+   "text": "Matched! The charter's first line says: look up, between two steeples.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "ashgrove",
+   "text": "Clever. But a clever child still needs a ladder to the roof.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "nora",
+   "text": "Merrow hid the second trail high above the city. We need a better view.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "wren",
+   "text": "Wren here. Flip two cards at a time. Each torn word has a twin half.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "nora",
+   "text": "Not a pair. Those halves do not belong together.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "eli",
+   "text": "Slow down. Remember where each torn edge lay.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.wrong.2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "eli",
+   "text": "Old North Steeple. You can see the whole harbour from this terrace.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "ashgrove",
+   "text": "Enjoy the view. I already stand on a higher roof than you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "pike",
+   "text": "Mr. Ashgrove, I have eyes on the terrace. They have the spyglass.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.spyglass",
+   "speaker": "eli",
+   "text": "A brass spyglass, still sharp. Perfect for reading the other steeples.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.spyglass.mp3"
+  },
+  {
+   "id": "r2.f.compass",
+   "speaker": "nora",
+   "text": "A compass wedged in the parapet. Now we can name every bearing.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.compass.mp3"
+  },
+  {
+   "id": "r2.f.chalk",
+   "speaker": "eli",
+   "text": "Fresh chalk on the stone. Somebody else has been marking this roof.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.f.chalk.mp3"
+  },
+  {
+   "id": "r2.l.rhyme",
+   "speaker": "merrow",
+   "text": "Two steeples keep my secret. One looks south-east, the other south-west.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.l.rhyme.mp3"
+  },
+  {
+   "id": "r2.l.grid",
+   "speaker": "wren",
+   "text": "The old streets run in a nine by nine grid. Columns A to I.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.l.grid.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "nora",
+   "text": "The Founders' Well! Merrow's trail goes down beneath the church.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r2.right.1.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "eli",
+   "text": "A well under a church. The third trail goes underground, Nora.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "wren",
+   "text": "Draw a line from each steeple along its bearing, then pin where they cross.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "nora",
+   "text": "That mark is off the sightline. Check both bearings.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "wren",
+   "text": "Both lines must pass through the spot we pin.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.wrong.2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "nora",
+   "text": "Under the church. Fog, wet stone, and carvings that whisper do not step.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "ashgrove",
+   "text": "Mind the flagstones, Hale. Some of them dislike visitors.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.f.lantern",
+   "speaker": "eli",
+   "text": "An iron lantern with oil left in it. The fog will not beat this.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.lantern.mp3"
+  },
+  {
+   "id": "r3.f.rod",
+   "speaker": "nora",
+   "text": "A prying rod. That sealed grate has not moved in two hundred years.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.rod.mp3"
+  },
+  {
+   "id": "r3.f.rubbing",
+   "speaker": "eli",
+   "text": "A cloth rubbing of the carved verse. Keep it dry, Nora.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.rubbing.mp3"
+  },
+  {
+   "id": "r3.l.verse",
+   "speaker": "merrow",
+   "text": "Walk where I walked. My verse counts every step to the stair.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.l.verse.mp3"
+  },
+  {
+   "id": "r3.l.note",
+   "speaker": "ashgrove",
+   "text": "Turn back, Hale. Every shortcut in that crypt is a trap.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.l.note.mp3"
+  },
+  {
+   "id": "r3.use",
+   "speaker": "eli",
+   "text": "The grate lifts. Merrow scratched the floor plan on the stone below.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.use.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "eli",
+   "text": "We crossed! The stair leads up into a round vault.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r3.right.1.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "nora",
+   "text": "Merrow wrote about a hymn. The last lock answers to sound, not steel.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "wren",
+   "text": "Count the steps from the verse. Dark stones beside you show as warnings.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "nora",
+   "text": "Not that stone. Back to the start of the passage.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "wren",
+   "text": "Follow the verse exactly. East, south, east, north.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.wrong.2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "nora",
+   "text": "The Founders' Vault. All those brass pipes look like a giant organ.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "ashgrove",
+   "text": "At last. Thank you both. I will take it from here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "wren",
+   "text": "Careful! The hymn is carved on the pipes. Merrow's door answers to music.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.f.seal",
+   "speaker": "nora",
+   "text": "A wax seal stamped with the lantern mark. This is Merrow's own press.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.f.seal.mp3"
+  },
+  {
+   "id": "r4.f.token",
+   "speaker": "eli",
+   "text": "A lantern token from the urn. It fits the shape of the lock.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.f.token.mp3"
+  },
+  {
+   "id": "r4.f.letter",
+   "speaker": "merrow",
+   "text": "If you read this, you listened first. Listen again before you choose.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.f.letter.mp3"
+  },
+  {
+   "id": "r4.l.hymn",
+   "speaker": "wren",
+   "text": "The pipes carry Merrow's hymn. Read it, then play it back.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.l.hymn.mp3"
+  },
+  {
+   "id": "r4.l.forged",
+   "speaker": "ashgrove",
+   "text": "My copy of the hymn is on the wheel. Surely it is the real one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.l.forged.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "eli",
+   "text": "The door answers! Merrow's vault is open!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r4.right.1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "nora",
+   "text": "Everything Merrow left is here. Now we must decide what to do with it.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "wren",
+   "text": "Listen to each chime, then press them in the same order. Each round adds one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "nora",
+   "text": "Wrong chime. The vault is listening, Eli!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "eli",
+   "text": "Breathe. Wait for the full hymn, then play it back.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.wrong.2.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "ashgrove",
+   "text": "Merrow's treasure belongs to whoever opens the door. That is me.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "nora",
+   "text": "It belongs to the city, Ashgrove. Merrow left it for everyone.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.2.mp3"
+  },
+  {
+   "id": "end.3",
+   "speaker": "pike",
+   "text": "Boss, I am done. Dr. Okafor's friends are on the stairs.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.3.mp3"
+  },
+  {
+   "id": "end.a.1",
+   "speaker": "wren",
+   "text": "The city will keep it safe. Merrow would be proud, Nora.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.a.1.mp3"
+  },
+  {
+   "id": "end.a.2",
+   "speaker": "eli",
+   "text": "Every lantern in Hartwell will burn for this tonight.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_end.a.2.mp3"
+  },
+  {
+   "id": "end.b.1",
+   "speaker": "eli",
+   "text": "Some secrets are safer under stone. Seal it, Nora.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.b.1.mp3"
+  },
+  {
+   "id": "end.b.2",
+   "speaker": "wren",
+   "text": "Then Merrow's vault sleeps again. I will guard the key.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.b.2.mp3"
+  },
+  {
+   "id": "end.c.1",
+   "speaker": "nora",
+   "text": "Take the map, Ashgrove. Follow it all the way to the harbour.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.c.1.mp3"
+  },
+  {
+   "id": "end.c.2",
+   "speaker": "ashgrove",
+   "text": "At last. You are wiser than you look, Miss Hale.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.c.2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "wren",
+   "text": "Nora, Merrow's last letter mentions a second charter. Another vault.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.hook.mp3"
+  }
+ ],
+ "items": {
+  "spectacles": {
+   "name": "Reading Spectacles",
+   "material": "Glass and brass",
+   "text": "Thick spectacles for the founders' tiny print. Merrow wrote his secrets small.",
+   "icon": "box"
+  },
+  "pewter_key": {
+   "name": "Pewter Key",
+   "material": "Pewter",
+   "text": "A key from the Records Hall key chest. It fits the glass display case.",
+   "icon": "box",
+   "usable": true
+  },
+  "city_map": {
+   "name": "City Map",
+   "material": "Paper",
+   "text": "An old map of Port Hartwell with its steeples and streets in a nine by nine grid.",
+   "icon": "box"
+  },
+  "spyglass": {
+   "name": "Brass Spyglass",
+   "material": "Brass",
+   "text": "A spyglass for reading distant steeples from the rooftop.",
+   "icon": "box"
+  },
+  "compass": {
+   "name": "Brass Compass",
+   "material": "Brass",
+   "text": "A brass compass that names every bearing from north around to north.",
+   "icon": "box"
+  },
+  "chalk": {
+   "name": "Chalk Stub",
+   "material": "Chalk",
+   "text": "A fresh stub of chalk. Someone has been marking the old stones lately.",
+   "icon": "box"
+  },
+  "lantern": {
+   "name": "Iron Lantern",
+   "material": "Iron",
+   "text": "An iron lantern with oil in it. The Society's mark is stamped on the base.",
+   "icon": "box"
+  },
+  "prying_rod": {
+   "name": "Prying Rod",
+   "material": "Iron",
+   "text": "A short iron rod, good for lifting an old sealed grate.",
+   "icon": "box",
+   "usable": true
+  },
+  "rubbing": {
+   "name": "Verse Rubbing",
+   "material": "Cloth",
+   "text": "A cloth rubbing of the verse carved on the crypt pillar.",
+   "icon": "box"
+  },
+  "wax_seal": {
+   "name": "Wax Seal",
+   "material": "Wax",
+   "text": "A wax seal stamped with the lantern mark. Merrow's own press made it.",
+   "icon": "box"
+  },
+  "lantern_token": {
+   "name": "Lantern Token",
+   "material": "Bronze",
+   "text": "A bronze token in the shape of the Society's lantern.",
+   "icon": "box"
+  },
+  "merrow_letter": {
+   "name": "Merrow's Last Letter",
+   "material": "Parchment",
+   "text": "Merrow's final letter. It speaks of a hymn, a choice, and another charter.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Merrow split the cipher into four trails, each hidden in a Port Hartwell landmark.",
+  "The Founders' Well lies where the sightlines of the White Steeple and the Copper Spire cross.",
+  "The crypt path is trapped on purpose. Only Merrow's verse leads safely to the stair.",
+  "The founders' vault opens to a hymn, not to a key."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "The charter's seal was torn in four. Flip two cards at a time and pair each torn half with its twin.",
+   "pairs": [
+    {
+     "a": "LAN",
+     "b": "TERN"
+    },
+    {
+     "a": "AN",
+     "b": "CHOR"
+    },
+    {
+     "a": "FOUN",
+     "b": "DERS"
+    },
+    {
+     "a": "STEE",
+     "b": "PLE"
+    }
+   ],
+   "cols": 4,
+   "seed": 11,
+   "movesLabel": "Turns"
+  },
+  "r2": {
+   "title": "The Founders' Well",
+   "cols": 9,
+   "rows": 9,
+   "landmarks": [
+    {
+     "id": "white",
+     "name": "White Steeple",
+     "cell": "C8",
+     "glyph": "W"
+    },
+    {
+     "id": "copper",
+     "name": "Copper Spire",
+     "cell": "H7",
+     "glyph": "C"
+    }
+   ],
+   "marks": [
+    "F5",
+    "E6",
+    "G4",
+    "G6"
+   ],
+   "answer": "F5",
+   "truthBearings": {
+    "white": 135,
+    "copper": 225
+   },
+   "bearings": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "compassNames": {
+    "0": "N",
+    "45": "NE",
+    "90": "E",
+    "135": "SE",
+    "180": "S",
+    "225": "SW",
+    "270": "W",
+    "315": "NW"
+   },
+   "markGlyph": "+",
+   "pinGlyph": "X",
+   "needItem": "compass",
+   "help": "Columns A-I run left to right, rows 1-9 from the bottom. Tap a steeple, pick a bearing to draw its sightline, then pin the marked spot where both lines cross.",
+   "pickBearing": "Pick a bearing from the {name}",
+   "erase": "Rub out lines",
+   "placePin": "Pin the Well",
+   "pinHelp": "Tap the marked spot where both lines cross.",
+   "needTwo": "Draw both sightlines first.",
+   "needPin": "Find the compass first.",
+   "notMark": "Only a marked spot can be pinned.",
+   "noLine": "no line yet",
+   "lineFrom": "{name}: {deg} degrees",
+   "rules": "Pin the Well only after both sightlines are drawn, and only on a marked spot."
+  },
+  "r3": {
+   "help": "Walk the crypt with the arrows. You can only see the stones next to you. A pale trap stone sends you back to the start.",
+   "rows": [
+    "###########",
+    "#S..#.....#",
+    "#.#.#.###.#",
+    "#.#...#...#",
+    "#.#####.#.#",
+    "#...x...#.#",
+    "###.###.#.#",
+    "#...#...x.E",
+    "###########"
+   ],
+   "fog": 1,
+   "trapMark": "!",
+   "trapText": "A trap stone! You are back at the start of the passage.",
+   "labels": {
+    "start": "Door",
+    "exit": "Stair"
+   }
+  },
+  "r4": {
+   "help": "Listen to the chimes, then press the same pipes in the same order. Each round adds one more.",
+   "pads": [
+    {
+     "label": "Torch"
+    },
+    {
+     "label": "Quill"
+    },
+    {
+     "label": "Key"
+    },
+    {
+     "label": "Star"
+    }
+   ],
+   "sequence": [
+    0,
+    2,
+    1,
+    3,
+    2,
+    0
+   ],
+   "start": 2,
+   "speed": 700,
+   "watch": "Listen",
+   "roundLabel": "Hymn",
+   "wrongText": "Not that chime. The vault falls silent. Listen again.",
+   "okText": "Yes. One more note.",
+   "cols": 4
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Hartwell Records Hall",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Match the torn seal halves.",
+   "objectiveReady": "The charter is whole. Take the way out.",
+   "hint": "r1.hint",
+   "discuss": "r1.discuss",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The charter is whole. A way up opens."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.spec",
+     "kind": "FIND",
+     "label": "Reading spectacles",
+     "yaw": 22.5,
+     "pitch": -23.6,
+     "item": "spectacles",
+     "line": "r1.f.spec"
+    },
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Pewter key",
+     "yaw": 148.1,
+     "pitch": -4.5,
+     "item": "pewter_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.map",
+     "kind": "FIND",
+     "label": "City map",
+     "yaw": 157.5,
+     "pitch": -29.2,
+     "item": "city_map",
+     "line": "r1.f.map"
+    },
+    {
+     "id": "r1.l.letter",
+     "kind": "LEARN",
+     "label": "Merrow's letter",
+     "yaw": -2.2,
+     "pitch": -25.2,
+     "title": "Merrow's first letter",
+     "text": "Elias Merrow wrote: 'I have split my cipher into four trails. The first is torn. Join the halves of my seal, and the road will open.'",
+     "line": "r1.l.letter"
+    },
+    {
+     "id": "r1.l.ledger",
+     "kind": "LEARN",
+     "label": "Society ledger",
+     "yaw": -146.2,
+     "pitch": -21.4,
+     "title": "The Society ledger",
+     "text": "The ledger lists three steeples of Port Hartwell: the White Steeple, the Copper Spire and the Old North Steeple. The second trail is read from the Old North roof.",
+     "line": "r1.l.ledger"
+    },
+    {
+     "id": "r1.i.portrait",
+     "kind": "INSPECT",
+     "label": "Founder portrait",
+     "yaw": -64.1,
+     "pitch": 30.4,
+     "title": "The founder's portrait",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A founder in a dark coat, painted in oils. His hand rests on a closed book.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Carved into the back of the frame: a small lantern, the mark of the Lantern Society.</div>"
+     ],
+     "secret": "A lantern mark was hidden on the back of the portrait frame.",
+     "line": "r1.i.portrait"
+    },
+    {
+     "id": "r1.use",
+     "kind": "USE",
+     "label": "Glass case",
+     "yaw": 67.5,
+     "pitch": -6.8,
+     "needs": "pewter_key",
+     "line": "r1.use"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Torn charter",
+     "yaw": -36.0,
+     "pitch": -23.6,
+     "panel": "match",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.spec",
+      "r1.f.key",
+      "r1.f.map",
+      "r1.l.letter",
+      "r1.l.ledger",
+      "r1.i.portrait",
+      "r1.use"
+     ]
+    }
+   ],
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "exit": {
+    "yaw": -171.0,
+    "pitch": 15.8,
+    "label": "To the rooftop"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Old North Steeple",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Find where the sightlines cross.",
+   "objectiveReady": "The Well is pinned. Take the way out.",
+   "hint": "r2.hint",
+   "discuss": "r2.discuss",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The hatch opens onto a stair going down."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.spyglass",
+     "kind": "FIND",
+     "label": "Brass spyglass",
+     "yaw": -90.0,
+     "pitch": -15.8,
+     "item": "spyglass",
+     "line": "r2.f.spyglass"
+    },
+    {
+     "id": "r2.f.compass",
+     "kind": "FIND",
+     "label": "Compass",
+     "yaw": 93.4,
+     "pitch": -22.1,
+     "item": "compass",
+     "line": "r2.f.compass"
+    },
+    {
+     "id": "r2.f.chalk",
+     "kind": "FIND",
+     "label": "Chalk stub",
+     "yaw": 45.0,
+     "pitch": -47.2,
+     "item": "chalk",
+     "line": "r2.f.chalk"
+    },
+    {
+     "id": "r2.l.rhyme",
+     "kind": "LEARN",
+     "label": "Weathervane rhyme",
+     "yaw": 145.1,
+     "pitch": 50.6,
+     "title": "Merrow's rhyme",
+     "text": "Scratched on the weathervane pole: 'From the White Steeple, look south-east. From the Copper Spire, look south-west. Where the lines cross, the water is old.'",
+     "line": "r2.l.rhyme"
+    },
+    {
+     "id": "r2.l.grid",
+     "kind": "LEARN",
+     "label": "Etched street grid",
+     "yaw": 22.5,
+     "pitch": -72.0,
+     "title": "The street grid",
+     "text": "Wren's note: the old city is a nine by nine grid, columns A to I from the left, rows 1 to 9 from the bottom. The White Steeple stands at C8 and the Copper Spire at H7.",
+     "line": "r2.l.grid"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Surveyor's stone",
+     "yaw": -4.5,
+     "pitch": -32.6,
+     "panel": "triangulation",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.spyglass",
+      "r2.f.compass",
+      "r2.f.chalk",
+      "r2.l.rhyme",
+      "r2.l.grid"
+     ]
+    }
+   ],
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1"
+   ],
+   "exit": {
+    "yaw": 146.2,
+    "pitch": -45.0,
+    "label": "To the crypt"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Crypt Passage",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Cross the crypt by Merrow's verse.",
+   "objectiveReady": "The stair is reached. Take the way out.",
+   "hint": "r3.hint",
+   "discuss": "r3.discuss",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The stair climbs into a golden hall."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.lantern",
+     "kind": "FIND",
+     "label": "Iron lantern",
+     "yaw": 113.6,
+     "pitch": 18.0,
+     "item": "lantern",
+     "line": "r3.f.lantern"
+    },
+    {
+     "id": "r3.f.rod",
+     "kind": "FIND",
+     "label": "Prying rod",
+     "yaw": 133.9,
+     "pitch": -11.2,
+     "item": "prying_rod",
+     "line": "r3.f.rod"
+    },
+    {
+     "id": "r3.f.rubbing",
+     "kind": "FIND",
+     "label": "Cloth rubbing",
+     "yaw": -42.8,
+     "pitch": -33.3,
+     "item": "rubbing",
+     "line": "r3.f.rubbing"
+    },
+    {
+     "id": "r3.l.verse",
+     "kind": "LEARN",
+     "label": "Carved verse",
+     "yaw": -126.0,
+     "pitch": -6.8,
+     "title": "Merrow's carved verse",
+     "text": "Walk where I walked: two steps east, two steps south, two steps east, two steps north, four steps east, six steps south, and one step east to the stair. Beware the pale stones.",
+     "line": "r3.l.verse"
+    },
+    {
+     "id": "r3.l.note",
+     "kind": "LEARN",
+     "label": "A note",
+     "yaw": 117.0,
+     "pitch": -27.0,
+     "title": "A note in Ashgrove's hand",
+     "text": "A note on the crate: 'Hale, Cortez. Turn back. The crypt floor is rigged. Every shortcut is a trap stone that sends you to the start. L. A.'",
+     "line": "r3.l.note"
+    },
+    {
+     "id": "r3.use",
+     "kind": "USE",
+     "label": "Sealed grate",
+     "yaw": 45.0,
+     "pitch": -42.8,
+     "needs": "prying_rod",
+     "line": "r3.use"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Flagstone floor",
+     "yaw": 4.5,
+     "pitch": -47.2,
+     "panel": "maze",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.lantern",
+      "r3.f.rod",
+      "r3.f.rubbing",
+      "r3.l.verse",
+      "r3.l.note",
+      "r3.use"
+     ]
+    }
+   ],
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1"
+   ],
+   "exit": {
+    "yaw": 4.5,
+    "pitch": -2.2,
+    "label": "Up the stair"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Founders' Vault",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Play the hymn to open the vault.",
+   "objectiveReady": "The hymn is ready. Play it at the vault door.",
+   "hint": "r4.hint",
+   "discuss": "r4.discuss",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.seal",
+     "kind": "FIND",
+     "label": "Wax seal",
+     "yaw": -126.0,
+     "pitch": 16.9,
+     "item": "wax_seal",
+     "line": "r4.f.seal"
+    },
+    {
+     "id": "r4.f.token",
+     "kind": "FIND",
+     "label": "Lantern token",
+     "yaw": 126.0,
+     "pitch": 20.2,
+     "item": "lantern_token",
+     "line": "r4.f.token"
+    },
+    {
+     "id": "r4.f.letter",
+     "kind": "FIND",
+     "label": "Merrow's letter",
+     "yaw": -155.2,
+     "pitch": 7.9,
+     "item": "merrow_letter",
+     "line": "r4.f.letter"
+    },
+    {
+     "id": "r4.l.hymn",
+     "kind": "LEARN",
+     "label": "Carved pipes",
+     "yaw": 58.5,
+     "pitch": 31.5,
+     "title": "The hymn on the pipes",
+     "text": "Carved down the brass pipes, from the first note to the last: TORCH, KEY, QUILL, STAR, KEY, TORCH.",
+     "line": "r4.l.hymn"
+    },
+    {
+     "id": "r4.l.forged",
+     "kind": "LEARN",
+     "label": "Forged hymn",
+     "yaw": 0.0,
+     "pitch": -42.8,
+     "title": "Ashgrove's forged copy",
+     "text": "A hymn copied in Ashgrove's hand: STAR, TORCH, QUILL, KEY, STAR, KEY. It does not match the notes carved on the pipes.",
+     "line": "r4.l.forged"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Vault door",
+     "yaw": 0.0,
+     "pitch": 22.5,
+     "panel": "echo",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.seal",
+      "r4.f.token",
+      "r4.f.letter",
+      "r4.l.hymn",
+      "r4.l.forged"
+     ]
+    }
+   ],
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1"
+   ]
+  }
+ ],
+ "cinematic": [
+  "The vault door swings open on a hall of hanging lanterns, and footsteps ring behind you.",
+  {
+   "say": [
+    "end.1",
+    "end.2",
+    "end.3"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The Lantern treasure lies open. What do Nora and Eli do with it?",
+    "options": [
+     {
+      "label": "Return it to the city",
+      "fx": "open",
+      "cinematic": [
+       "Nora and Eli carry Merrow's charter to the city hall, and Hartwell opens the vault to everyone.",
+       {
+        "say": [
+         "end.a.1",
+         "end.a.2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The City's Lantern",
+       "text": "Hartwell keeps its founders' treasure, and Ashgrove leaves empty-handed. But Merrow's last letter mentions a second charter, and somewhere a second vault begins to chime.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Reseal the vault",
+      "fx": "seal",
+      "cinematic": [
+       "Nora sets the wax seal on the door, and the vault sleeps again beneath the church.",
+       {
+        "say": [
+         "end.b.1",
+         "end.b.2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The Sealed Vault",
+       "text": "The treasure stays hidden, and only the Society's friends hold the key. But Merrow's last letter mentions a second charter, and somewhere a second vault begins to chime.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Give Ashgrove a false trail",
+      "fx": "split",
+      "cinematic": [
+       "Eli slides the forged map across the table, and Ashgrove gladly takes it.",
+       {
+        "say": [
+         "end.c.1",
+         "end.c.2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The False Trail",
+       "text": "Ashgrove sails after a treasure that is not there, while Hartwell keeps the real one. But Merrow's last letter mentions a second charter, and somewhere a second vault begins to chime.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Cipher Is Broken",
+   "text": "The Lantern Society's treasure is found.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Trail Goes Cold",
+   "text": "The seven minutes are gone. Ashgrove reaches the vault first and the founders' treasure vanishes.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "The Hymn Falls Silent",
+   "text": "Three wrong chimes and the vault locks for good. Ashgrove's men carry the charter away.",
+   "button": "Try Again",
+   "fx": "sepia"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "nora_calm",
+   "nora_cheerful",
+   "nora_determined",
+   "nora_worried",
+   "eli_calm",
+   "eli_cheerful",
+   "eli_determined",
+   "eli_worried",
+   "ashgrove_calm",
+   "wren_calm",
+   "merrow_calm",
+   "pike_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "spectacles",
+   "pewter_key",
+   "city_map",
+   "spyglass",
+   "compass",
+   "chalk",
+   "lantern",
+   "prying_rod",
+   "rubbing",
+   "wax_seal",
+   "lantern_token",
+   "merrow_letter"
+  ],
+  "sheets": {
+   "nora_busts.png": "nora_calm nora_cheerful nora_determined nora_worried",
+   "eli_busts.png": "eli_calm eli_cheerful eli_determined eli_worried",
+   "cast_busts.png": "ashgrove_calm wren_calm",
+   "cast2_busts.png": "merrow_calm pike_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "spectacles pewter_key city_map spyglass",
+   "items2.png": "compass chalk lantern prying_rod",
+   "items3.png": "rubbing wax_seal lantern_token merrow_letter"
+  },
+  "keepLight": [
+   "nora",
+   "merrow"
+  ]
+ }
+}

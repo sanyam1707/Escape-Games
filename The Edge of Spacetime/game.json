@@ -1,0 +1,1800 @@
+{
+ "id": "theedgeofspacetime",
+ "title": "The Edge of Spacetime",
+ "tagline": "A dying Earth, a wormhole, and one signal that has to cross the edge of spacetime.",
+ "modules": [
+  "diff",
+  "tidetable",
+  "slingshot",
+  "gravsignal",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "glow",
+  "toast": "ribbon",
+  "banner": "caption",
+  "musicVol": 0.08
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Light-Years",
+  "hint": "Hint",
+  "casebook": "Field Log",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Signals",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No signals yet. Clear a room to catch one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New signal in the Field Log",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Dust barn survey station, Earth, the last harvest",
+  "heading": "The Edge of Spacetime",
+  "paras": [
+   "You are Ione Calder, pilot, and Dev Arlen, astrophysicist. The crops are dying, the dust is winning, and strange lines in a barn floor point to a hidden survey station and one last ship, the Odyssey.",
+   "Survey chief Corin Vale has sabotaged the mission and lied about the new world. Near the black hole Gargoyle every hour costs years back home, and only one signal can still cross the edge of spacetime.",
+   "Pass four rooms and send that signal before seven minutes run out, or home runs out of time."
+  ],
+  "layout": "center",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small badges can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Pick up items and read clues. Open the Field Log to see them.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has a puzzle. Close it any time with the X. Wrong answers cost Light-Years.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Light-Years. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "ione": {
+   "name": "Ione",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#e3a54a",
+   "initial": "I"
+  },
+  "dev": {
+   "name": "Dev",
+   "pitch": 0.88,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#5fc3e8",
+   "initial": "D"
+  },
+  "vale": {
+   "name": "Corin Vale",
+   "pitch": 0.72,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#c9d4e8",
+   "initial": "V"
+  },
+  "tally": {
+   "name": "TALLY",
+   "pitch": 0.6,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#9be6a6",
+   "initial": "T"
+  },
+  "pip": {
+   "name": "Pip",
+   "pitch": 1.3,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#f2c4a0",
+   "initial": "P"
+  },
+  "reyes": {
+   "name": "Commander Reyes",
+   "pitch": 0.8,
+   "rate": 0.95,
+   "gender": "f",
+   "color": "#d8a0c8",
+   "initial": "R"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#e3a54a",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "ione",
+   "text": "The dust is winning, Dev. The barn floor is drawing lines, and they point right at us.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_0_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "dev",
+   "text": "Then we follow them. Every hour out there costs years back home. Let us move.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_1_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "tally",
+   "text": "Idle gears detected. Look around again. Something in this room is out of place.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_2_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "vale",
+   "text": "Good evening. This mission is a rescue. Please touch nothing you cannot explain.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_3_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "tally",
+   "text": "Barn station online. The dust lines on the floor are not weather. Check them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_4_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.page",
+   "speaker": "dev",
+   "text": "Coordinates in my own handwriting, dated next week. That should be impossible.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_5_r1_f_page.mp3"
+  },
+  {
+   "id": "r1.f.cap",
+   "speaker": "ione",
+   "text": "A lens cap, rusted shut. The old telescope on its mount could use it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_6_r1_f_cap.mp3"
+  },
+  {
+   "id": "r1.f.jar",
+   "speaker": "dev",
+   "text": "Dust in a jar, and it still drifts into lines. Gravity is writing something.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_7_r1_f_jar.mp3"
+  },
+  {
+   "id": "r1.l.dust",
+   "speaker": "ione",
+   "text": "Short marks and long marks, row after row. Someone is signalling through the floor.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_8_r1_l_dust.mp3"
+  },
+  {
+   "id": "r1.l.radio",
+   "speaker": "vale",
+   "text": "Survey brief, recorded. The crops die, the dust wins. Tell no one about the ship.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_9_r1_l_radio.mp3"
+  },
+  {
+   "id": "r1.u.scope",
+   "speaker": "dev",
+   "text": "Cap off. The star plates look sharper, and some stars have clearly moved.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_10_r1_u_scope.mp3"
+  },
+  {
+   "id": "r1.i.watch",
+   "speaker": "ione",
+   "text": "Pip's pocket watch. Scratched inside the back: I will wait. He was eight.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_11_r1_i_watch.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "tally",
+   "text": "Compare the two plates. Three stars sit in different places. Tap them on either plate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_12_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "ione",
+   "text": "Not that one. Those stars match on both plates.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_13_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "pip",
+   "text": "Look closer, Ione. The small ones are the ones that move.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_14_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "dev",
+   "text": "Three stars bent by something huge. A wormhole is opening above the barn.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_15_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "vale",
+   "text": "Splendid. The Odyssey leaves at dawn. Do be careful what you wish to find.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_16_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "ione",
+   "text": "Dust lines, moved stars, and a watch. Whatever Vale hides, we are going through.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_17_r1_discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "reyes",
+   "text": "Mission log, lander down. Waves arrive every hour. Do not stay on the water.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_18_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "vale",
+   "text": "A water world. Lovely. Do not linger. Time here runs like a stolen watch.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_19_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "tally",
+   "text": "Cabin flooding. The pump generator can run only one pump at a time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_20_r2_enter_3.mp3"
+  },
+  {
+   "id": "r2.f.tag",
+   "speaker": "ione",
+   "text": "A crew tag, Lena Voss. She never made it off this wreck.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_21_r2_f_tag.mp3"
+  },
+  {
+   "id": "r2.f.o2",
+   "speaker": "dev",
+   "text": "An oxygen canister, half full. One more hour here is seven years at home.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_22_r2_f_o2.mp3"
+  },
+  {
+   "id": "r2.f.probe",
+   "speaker": "ione",
+   "text": "A tide gauge probe. It should fit the post out in the water.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_23_r2_f_probe.mp3"
+  },
+  {
+   "id": "r2.l.orders",
+   "speaker": "reyes",
+   "text": "Last orders: seal the cabin, pump by the gauge and never by the clock.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_24_r2_l_orders.mp3"
+  },
+  {
+   "id": "r2.l.log",
+   "speaker": "vale",
+   "text": "Crew log, day nine. I ordered the early lift-off. Some of them stayed behind.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_25_r2_l_log.mp3"
+  },
+  {
+   "id": "r2.u.gauge",
+   "speaker": "dev",
+   "text": "Probe seated. The gauge reads three waves, and the biggest comes last.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_26_r2_u_gauge.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "tally",
+   "text": "One pump at a time. Give the strongest pump to the biggest wave.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_27_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "dev",
+   "text": "Flooded. Keep the water under the red line the whole time.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_28_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "tally",
+   "text": "Pump overload. Re-plan the order. The waves will not wait for us.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_29_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "ione",
+   "text": "The cabin is dry. One hour here cost seven years of Earth. We cannot linger.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_30_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "pip",
+   "text": "Ione? I am older again. Please hurry. The signal is still waiting for you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_31_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "dev",
+   "text": "Vale's log says the water world was never habitable. Next, the ship's bridge.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_32_r2_discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "vale",
+   "text": "Welcome aboard the Odyssey. Please do not touch the star table. It is delicate.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_33_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "tally",
+   "text": "Bridge online. Black hole dead ahead. The star table needs a gravity assist plan.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_34_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.f.chip",
+   "speaker": "dev",
+   "text": "A navigation chip, still warm. The console slot should accept it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_35_r3_f_chip.mp3"
+  },
+  {
+   "id": "r3.f.cell",
+   "speaker": "ione",
+   "text": "A fuel cell. If we swing past the heavy world right, it is enough.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_36_r3_f_cell.mp3"
+  },
+  {
+   "id": "r3.f.card",
+   "speaker": "dev",
+   "text": "Vale's cold-sleep key card. He kept the best seats for himself.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_37_r3_f_card.mp3"
+  },
+  {
+   "id": "r3.l.tally",
+   "speaker": "tally",
+   "text": "Gravity assist: dive close to the heavy world, bend, and leave faster, for free.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_38_r3_l_tally.mp3"
+  },
+  {
+   "id": "r3.l.comms",
+   "speaker": "vale",
+   "text": "Comms log. Everyone will understand later. Some are not meant to arrive at all.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_39_r3_l_comms.mp3"
+  },
+  {
+   "id": "r3.u.slot",
+   "speaker": "ione",
+   "text": "Chip in. The star table wakes with every orbit line. Time to plan a burn.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_40_r3_u_slot.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "tally",
+   "text": "Aim low and wide. Let the heavy world bend your path toward the beacon.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_41_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "ione",
+   "text": "Crashed. Too close to the heavy world. Ease the angle off.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_42_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "dev",
+   "text": "The beacon slid past. Change the power and burn again.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_43_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "dev",
+   "text": "The lander swings round the heavy world and locks onto the beacon!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_44_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "vale",
+   "text": "Impressive. Now you are somewhere I cannot follow. Goodbye, builders.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_45_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "ione",
+   "text": "Vale is frozen on his deck. Ahead is the black hole, and the edge of everything.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_46_r3_discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "vale",
+   "text": "You reached the edge. No one else was ever supposed to arrive.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_47_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "pip",
+   "text": "Ione, I can see you through the wall. Please find the right night.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_48_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "tally",
+   "text": "Anomaly. Every window is a moment from the barn. Choose with care.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_49_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.f.drawing",
+   "speaker": "ione",
+   "text": "My old drawing of the barn at night. Pip kept it on his shelf.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_50_r4_f_drawing.mp3"
+  },
+  {
+   "id": "r4.f.pencil",
+   "speaker": "dev",
+   "text": "My pencil. It drifted here from the barn. Time leaks both ways.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_51_r4_f_pencil.mp3"
+  },
+  {
+   "id": "r4.f.spool",
+   "speaker": "ione",
+   "text": "A spool of golden thread. Time itself, wound up and humming.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_52_r4_f_spool.mp3"
+  },
+  {
+   "id": "r4.l.pip",
+   "speaker": "pip",
+   "text": "Remember my drawing? Lamp lit, a rocket on the shelf, the clock at ten past three.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_53_r4_l_pip.mp3"
+  },
+  {
+   "id": "r4.l.vale",
+   "speaker": "vale",
+   "text": "Final log. The signal must never reach home. Let the dust bury it.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_54_r4_l_vale.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "tally",
+   "text": "First match the night in Pip's drawing. Then send what the dust spelled, dots and dashes.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_55_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "dev",
+   "text": "Wrong moment. Check the lamp, the shelf drawing and the clock.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_56_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "pip",
+   "text": "Almost! A short press is a dot. Hold a little longer for a dash.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_57_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "ione",
+   "text": "The watch hand moves. The dust lines were us, all along.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_58_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "pip",
+   "text": "I see it! Ione, I am following the lines. I am following you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_59_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "dev",
+   "text": "The signal is home. But the lander can still carry one of us through.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_60_r4_discuss.mp3"
+  },
+  {
+   "id": "end.vale",
+   "speaker": "vale",
+   "text": "No. The signal was mine to bury. You were never meant to be heard.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_61_end_vale.mp3"
+  },
+  {
+   "id": "end.a1",
+   "speaker": "ione",
+   "text": "Dev, hold the line. Tell Pip I am coming home the long way.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_62_end_a1.mp3"
+  },
+  {
+   "id": "end.a2",
+   "speaker": "dev",
+   "text": "Ione, no. I will tell him you are the reason the dust stopped.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_63_end_a2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "dev",
+   "text": "Ione, the lander is mine. You were always the one he was waiting for.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_64_end_b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "ione",
+   "text": "Dev, no. Take the watch. It ticks for both of us.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_65_end_b2.mp3"
+  },
+  {
+   "id": "end.g1",
+   "speaker": "pip",
+   "text": "Ione! I held the watch to the glass. The tick is a rope, and I have you!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_66_end_g1.mp3"
+  },
+  {
+   "id": "end.g2",
+   "speaker": "ione",
+   "text": "Dev, we are both on the thread. Nobody is lost, not tonight.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_67_end_g2.mp3"
+  },
+  {
+   "id": "end.s1",
+   "speaker": "pip",
+   "text": "I am old now, but I decoded the dust long ago. Thank you for coming.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_68_end_s1.mp3"
+  },
+  {
+   "id": "end.s2",
+   "speaker": "tally",
+   "text": "Honesty dial at maximum. That was the bravest thing I have logged.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_69_end_s2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "tally",
+   "text": "Incoming signal, in Pip's handwriting. A second ring is turning around Gargoyle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_70_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "notebook_page": {
+   "name": "Notebook Page",
+   "material": "Paper",
+   "text": "A page in Dev's handwriting with coordinates dated next week.",
+   "icon": "box"
+  },
+  "lens_cap": {
+   "name": "Lens Cap",
+   "material": "Brass",
+   "text": "A rusted lens cap for the old telescope on its mount.",
+   "icon": "box",
+   "usable": true
+  },
+  "dust_jar": {
+   "name": "Dust Jar",
+   "material": "Glass",
+   "text": "Dust from the barn floor. It keeps drifting into thin lines.",
+   "icon": "box"
+  },
+  "crew_tag": {
+   "name": "Crew Tag",
+   "material": "Steel",
+   "text": "Lena Voss, lander crew. Salt water has eaten the edges.",
+   "icon": "box"
+  },
+  "oxygen_canister": {
+   "name": "Oxygen Canister",
+   "material": "Steel",
+   "text": "Half full. One more hour on this world is seven years at home.",
+   "icon": "box"
+  },
+  "gauge_probe": {
+   "name": "Gauge Probe",
+   "material": "Brass",
+   "text": "A tide gauge probe that reads the wave schedule from the post.",
+   "icon": "box",
+   "usable": true
+  },
+  "nav_chip": {
+   "name": "Navigation Chip",
+   "material": "Silicon",
+   "text": "A warm chip with the star table's orbit data.",
+   "icon": "box",
+   "usable": true
+  },
+  "fuel_cell": {
+   "name": "Fuel Cell",
+   "material": "Alloy",
+   "text": "Enough fuel for one good gravity assist.",
+   "icon": "box"
+  },
+  "key_card": {
+   "name": "Cold-sleep Key Card",
+   "material": "Plastic",
+   "text": "Corin Vale's key card to the best sleeping pods.",
+   "icon": "box"
+  },
+  "old_drawing": {
+   "name": "Old Drawing",
+   "material": "Paper",
+   "text": "A child's crayon drawing of the barn at night.",
+   "icon": "box"
+  },
+  "dev_pencil": {
+   "name": "Dev's Pencil",
+   "material": "Wood",
+   "text": "The pencil from behind Dev's ear, drifted in from the barn.",
+   "icon": "box"
+  },
+  "thread_spool": {
+   "name": "Thread Spool",
+   "material": "Light",
+   "text": "A spool of golden thread. It hums like time itself.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The dust lines are a message, and the stars above the barn are bending.",
+  "The water world was a lie. Vale ordered an early lift-off and left a crew behind.",
+  "The Odyssey can reach the black hole, but Vale wants the rest of them asleep or lost.",
+  "The signal was sent by Ione and Dev themselves, and it must reach Pip."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Last night's plate and tonight's plate show the same sky, but three stars have been bent by something huge. Tap each star that moved.",
+   "titles": [
+    "Last night's plate",
+    "Tonight's plate"
+   ],
+   "foundLabel": "Stars bent",
+   "missText": "Those stars sit still.",
+   "radius": 11,
+   "shapes": [
+    {
+     "t": "c",
+     "x": 14,
+     "y": 20,
+     "r": 1.8,
+     "c": "#f1f5ff"
+    },
+    {
+     "t": "c",
+     "x": 36,
+     "y": 12,
+     "r": 2.2,
+     "c": "#ffe9b3"
+    },
+    {
+     "t": "c",
+     "x": 22,
+     "y": 42,
+     "r": 2.4,
+     "c": "#b8d8ff"
+    },
+    {
+     "t": "c",
+     "x": 50,
+     "y": 30,
+     "r": 1.6,
+     "c": "#f1f5ff"
+    },
+    {
+     "t": "c",
+     "x": 68,
+     "y": 16,
+     "r": 2,
+     "c": "#ffe9b3"
+    },
+    {
+     "t": "c",
+     "x": 86,
+     "y": 28,
+     "r": 1.8,
+     "c": "#f1f5ff"
+    },
+    {
+     "t": "c",
+     "x": 74,
+     "y": 48,
+     "r": 2.6,
+     "c": "#b8d8ff"
+    },
+    {
+     "t": "c",
+     "x": 10,
+     "y": 72,
+     "r": 2,
+     "c": "#f1f5ff"
+    },
+    {
+     "t": "c",
+     "x": 36,
+     "y": 66,
+     "r": 1.6,
+     "c": "#ffe9b3"
+    },
+    {
+     "t": "c",
+     "x": 56,
+     "y": 58,
+     "r": 2,
+     "c": "#f1f5ff"
+    },
+    {
+     "t": "c",
+     "x": 50,
+     "y": 84,
+     "r": 2.8,
+     "c": "#ffd27a"
+    },
+    {
+     "t": "c",
+     "x": 88,
+     "y": 78,
+     "r": 1.8,
+     "c": "#b8d8ff"
+    },
+    {
+     "t": "c",
+     "x": 90,
+     "y": 58,
+     "r": 1.4,
+     "c": "#f1f5ff"
+    },
+    {
+     "t": "p",
+     "x": 0,
+     "y": 0,
+     "pts": "60,66 74,64 80,72 68,76",
+     "c": "#3a4a6a"
+    }
+   ],
+   "diffs": [
+    {
+     "i": 2,
+     "dx": 10,
+     "dy": -8
+    },
+    {
+     "i": 6,
+     "dx": -9,
+     "dy": 9
+    },
+    {
+     "i": 10,
+     "dx": 12,
+     "dy": -6
+    }
+   ]
+  },
+  "r2": {
+   "help": "Waves hit the cabin on the schedule you see. Drag the three pump blocks along the hours (one pump at a time) so the water never crosses the flood line, then press Run.",
+   "title": "Tide Table",
+   "hours": 12,
+   "start": 1,
+   "limit": 6,
+   "leak": 0.3,
+   "waves": [
+    {
+     "at": 2,
+     "peak": 5,
+     "width": 4,
+     "label": "Wave I"
+    },
+    {
+     "at": 5,
+     "peak": 7,
+     "width": 3,
+     "label": "Wave II"
+    },
+    {
+     "at": 10,
+     "peak": 8,
+     "width": 3,
+     "label": "Wave III"
+    }
+   ],
+   "pumps": [
+    {
+     "name": "Bilge",
+     "power": 3,
+     "len": 2,
+     "at": 8
+    },
+    {
+     "name": "Main",
+     "power": 5,
+     "len": 3,
+     "at": 0
+    },
+    {
+     "name": "Surge",
+     "power": 8,
+     "len": 2,
+     "at": 4
+    }
+   ],
+   "run": "Run",
+   "hourLabel": "h",
+   "floodText": "Flooded at hour {t}. The cabin is lost, try another plan.",
+   "okText": "The cabin stays dry.",
+   "peakLabel": "Highest water",
+   "limitLabel": "FLOOD LINE"
+  },
+  "r3": {
+   "help": "Set the burn angle and power. The heavy world bends the lander's path. Swing round it and pass through the beacon ring without touching a world.",
+   "title": "Star table",
+   "bodies": [
+    {
+     "x": 82,
+     "y": 50,
+     "r": 9,
+     "m": 1400,
+     "name": "Heavy world",
+     "c": "#d8a05a"
+    },
+    {
+     "x": 120,
+     "y": 78,
+     "r": 4,
+     "m": 350,
+     "name": "Ember",
+     "c": "#7fa3c4"
+    }
+   ],
+   "start": {
+    "x": 14,
+    "y": 84
+   },
+   "target": {
+    "x": 146,
+    "y": 16,
+    "r": 5
+   },
+   "angle": {
+    "min": -10,
+    "max": 80,
+    "start": 35
+   },
+   "power": {
+    "min": 8,
+    "max": 40,
+    "start": 20
+   },
+   "burns": 6,
+   "burn": "Burn",
+   "angleLabel": "Angle",
+   "powerLabel": "Power",
+   "left": "Burns left: {n}",
+   "hitText": "Beacon locked!",
+   "crashText": "The lander hit a world.",
+   "missText": "The beacon slid past.",
+   "wrongText": "Out of burns. The star table resets."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "gravsignal",
+     "mode": "locate",
+     "title": "Find the night",
+     "help": "Every window is the barn at another moment. Turn the time dial to the night in Pip's drawing: the lamp lit, the rocket on the shelf, and the clock at ten past three.",
+     "card": "Pip's drawing",
+     "dial": "Time",
+     "lock": "Lock this moment",
+     "wrongText": "The thread does not hold. Wrong moment.",
+     "okText": "That is the night.",
+     "slices": [
+      {
+       "clock": [
+        3,
+        10
+       ],
+       "lamp": false,
+       "art": "rocket",
+       "dust": 0
+      },
+      {
+       "clock": [
+        7,
+        40
+       ],
+       "lamp": true,
+       "art": "star",
+       "dust": 1
+      },
+      {
+       "clock": [
+        3,
+        10
+       ],
+       "lamp": true,
+       "art": "star",
+       "dust": 1
+      },
+      {
+       "clock": [
+        9,
+        25
+       ],
+       "lamp": true,
+       "art": "rocket",
+       "dust": 2
+      },
+      {
+       "clock": [
+        3,
+        10
+       ],
+       "lamp": true,
+       "art": "rocket",
+       "dust": 3
+      },
+      {
+       "clock": [
+        3,
+        50
+       ],
+       "lamp": true,
+       "art": "rocket",
+       "dust": 2
+      },
+      {
+       "clock": [
+        12,
+        5
+       ],
+       "lamp": false,
+       "art": "house",
+       "dust": 3
+      }
+     ],
+     "answer": 4
+    },
+    {
+     "panel": "gravsignal",
+     "mode": "send",
+     "title": "Push the signal",
+     "help": "The watch hand is the only thing gravity can move. Press and hold the pulse: a quick tap is a dot (●), a long hold is a dash (━), and a pause ends a row. Send the four dust rows from your Field Log (note: The dust lines), in order.",
+     "word": "COME",
+     "dashMs": 380,
+     "gapMs": 1000,
+     "hearts": 3,
+     "pulse": "Gravity pulse",
+     "strip": "Pip's strip",
+     "clear": "Clear marks",
+     "okText": "The signal goes through.",
+     "scrambleText": "The letter scrambled. Try that row again.",
+     "wrongText": "The signal collapsed. Start the word again."
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Dust Barn Station",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Search the barn station and find out what the star plates are hiding.",
+   "objectiveReady": "Everything is found. Compare the star plates.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The barn door swings open. The ship waits beyond it."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.page",
+     "kind": "FIND",
+     "label": "Notebook page",
+     "yaw": 22.0,
+     "pitch": -15.0,
+     "item": "notebook_page",
+     "line": "r1.f.page"
+    },
+    {
+     "id": "r1.f.cap",
+     "kind": "FIND",
+     "label": "Lens cap",
+     "yaw": 100.0,
+     "pitch": -28.0,
+     "item": "lens_cap",
+     "line": "r1.f.cap"
+    },
+    {
+     "id": "r1.f.jar",
+     "kind": "FIND",
+     "label": "Dust jar",
+     "yaw": -22.0,
+     "pitch": -27.0,
+     "item": "dust_jar",
+     "line": "r1.f.jar"
+    },
+    {
+     "id": "r1.l.dust",
+     "kind": "LEARN",
+     "label": "Dust lines",
+     "yaw": -68.0,
+     "pitch": -50.0,
+     "title": "The dust lines",
+     "text": "Four rows of marks drift across the floor every night, nearest the door first. ● is a SHORT mark (a quick tap), ━ is a LONG mark (press and hold).\n\nRow 1:  ━ ● ━ ●\nRow 2:  ━ ━ ━\nRow 3:  ━ ━\nRow 4:  ●\n\nThe pattern repeats every night, always the same. Dev thinks it is Morse code: one row is one letter.",
+     "line": "r1.l.dust"
+    },
+    {
+     "id": "r1.l.radio",
+     "kind": "LEARN",
+     "label": "Old radio",
+     "yaw": 40.0,
+     "pitch": -5.4,
+     "title": "Vale's recorded brief",
+     "text": "Survey chief Corin Vale: \"This is a rescue mission. The crops are dying and the dust is winning. Tell no one about the ship. Keep this recording, you will want it later.\"",
+     "line": "r1.l.radio"
+    },
+    {
+     "id": "r1.u.scope",
+     "kind": "USE",
+     "label": "Old telescope",
+     "yaw": 104.0,
+     "pitch": 15.0,
+     "needs": "lens_cap",
+     "line": "r1.u.scope"
+    },
+    {
+     "id": "r1.i.watch",
+     "kind": "INSPECT",
+     "label": "Pip's pocket watch",
+     "yaw": 140.0,
+     "pitch": -13.0,
+     "title": "Pip's pocket watch",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">A brass pocket watch, still ticking. Something is scratched on the back.</div>",
+      "<div style=\"padding:26px;text-align:center\">Scratched inside the back: \"I will wait. Love, Pip.\"</div>"
+     ],
+     "secret": "Scratched inside the watch back: \"I will wait. Love, Pip.\" Ione was sure her little brother had lost it years ago. It is ticking in time with the dust.",
+     "line": "r1.i.watch"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Star plates",
+     "yaw": 18.0,
+     "pitch": 12.0,
+     "panel": "diff",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.page",
+      "r1.f.cap",
+      "r1.f.jar",
+      "r1.l.dust",
+      "r1.l.radio",
+      "r1.u.scope",
+      "r1.i.watch"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -160.0,
+    "pitch": 10.0,
+    "label": "To the Odyssey"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Tidal Wreck",
+   "accent": "#499ad4",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Search the flooded lander and find a way to hold back the waves.",
+   "objectiveReady": "Everything is found. Work the pump controls.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The pumps hold. A hatch opens toward the ship."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.tag",
+     "kind": "FIND",
+     "label": "Crew tag",
+     "yaw": -158.0,
+     "pitch": -14.0,
+     "item": "crew_tag",
+     "line": "r2.f.tag"
+    },
+    {
+     "id": "r2.f.o2",
+     "kind": "FIND",
+     "label": "Oxygen canister",
+     "yaw": -135.6,
+     "pitch": 5.0,
+     "item": "oxygen_canister",
+     "line": "r2.f.o2"
+    },
+    {
+     "id": "r2.f.probe",
+     "kind": "FIND",
+     "label": "Gauge probe",
+     "yaw": 166.0,
+     "pitch": -19.0,
+     "item": "gauge_probe",
+     "line": "r2.f.probe"
+    },
+    {
+     "id": "r2.l.orders",
+     "kind": "LEARN",
+     "label": "Locker plaque",
+     "yaw": -166.0,
+     "pitch": 24.0,
+     "title": "Reyes's last orders",
+     "text": "Commander Reyes, recorded: \"Seal the cabin. Pump by the gauge, never by the clock. One hour on this world is seven years at home. The waves come in threes, and the last one is the biggest.\"",
+     "line": "r2.l.orders"
+    },
+    {
+     "id": "r2.l.log",
+     "kind": "LEARN",
+     "label": "Dashboard screen",
+     "yaw": -40.0,
+     "pitch": -8.0,
+     "title": "Vale's crew log",
+     "text": "Day nine: \"I ordered the early lift-off. The crew who stayed behind bought me time. The water world was never habitable. Nobody must learn that.\"",
+     "line": "r2.l.log"
+    },
+    {
+     "id": "r2.u.gauge",
+     "kind": "USE",
+     "label": "Tide gauge post",
+     "yaw": 105.0,
+     "pitch": 13.0,
+     "needs": "gauge_probe",
+     "line": "r2.u.gauge"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Pump controls",
+     "yaw": 42.0,
+     "pitch": -10.0,
+     "panel": "tidetable",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.tag",
+      "r2.f.o2",
+      "r2.f.probe",
+      "r2.l.orders",
+      "r2.l.log",
+      "r2.u.gauge"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -100.0,
+    "pitch": 14.0,
+    "label": "Out to the Odyssey"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Odyssey Bridge",
+   "accent": "#e3a54a",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Search the bridge and plan the gravity assist on the star table.",
+   "objectiveReady": "Everything is found. Plan the burn on the star table.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The ship slingshots forward. The black hole opens its edge."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.chip",
+     "kind": "FIND",
+     "label": "Navigation chip",
+     "yaw": 82.0,
+     "pitch": -10.0,
+     "item": "nav_chip",
+     "line": "r3.f.chip"
+    },
+    {
+     "id": "r3.f.cell",
+     "kind": "FIND",
+     "label": "Fuel cell",
+     "yaw": 100.0,
+     "pitch": 2.0,
+     "item": "fuel_cell",
+     "line": "r3.f.cell"
+    },
+    {
+     "id": "r3.f.card",
+     "kind": "FIND",
+     "label": "Key card",
+     "yaw": -168.0,
+     "pitch": -4.0,
+     "item": "key_card",
+     "line": "r3.f.card"
+    },
+    {
+     "id": "r3.l.tally",
+     "kind": "LEARN",
+     "label": "TALLY",
+     "yaw": 162.0,
+     "pitch": -27.0,
+     "title": "TALLY on gravity assists",
+     "text": "TALLY's note: \"A gravity assist: dive close to the heavy world, let its pull bend your path, then leave with more speed. Burn too low and you crash. Burn too wide and the beacon slides past. Try an angle low and a power just enough.\"",
+     "line": "r3.l.tally"
+    },
+    {
+     "id": "r3.l.comms",
+     "kind": "LEARN",
+     "label": "Pilot chair",
+     "yaw": -84.0,
+     "pitch": -10.0,
+     "title": "Vale's comms log",
+     "text": "Vale's log: \"Everyone will understand later. The others sleep, and some will not wake. The ship belongs to those who deserve it. Stay out of my way.\"",
+     "line": "r3.l.comms"
+    },
+    {
+     "id": "r3.u.slot",
+     "kind": "USE",
+     "label": "Console slot",
+     "yaw": -134.0,
+     "pitch": -6.0,
+     "needs": "nav_chip",
+     "line": "r3.u.slot"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Star table",
+     "yaw": 0.0,
+     "pitch": -19.0,
+     "panel": "slingshot",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.chip",
+      "r3.f.cell",
+      "r3.f.card",
+      "r3.l.tally",
+      "r3.l.comms",
+      "r3.u.slot"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 150.0,
+    "pitch": 24.0,
+    "label": "Into Gargoyle"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Behind the Barn Wall",
+   "accent": "#7f6adf",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Find the right night and push the signal through to Pip.",
+   "objectiveReady": "Everything is found. Use the time dial.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.drawing",
+     "kind": "FIND",
+     "label": "Old drawing",
+     "yaw": 100.0,
+     "pitch": -22.0,
+     "item": "old_drawing",
+     "line": "r4.f.drawing"
+    },
+    {
+     "id": "r4.f.pencil",
+     "kind": "FIND",
+     "label": "Dev's pencil",
+     "yaw": -100.0,
+     "pitch": -28.0,
+     "item": "dev_pencil",
+     "line": "r4.f.pencil"
+    },
+    {
+     "id": "r4.f.spool",
+     "kind": "FIND",
+     "label": "Thread spool",
+     "yaw": 0.0,
+     "pitch": 4.0,
+     "item": "thread_spool",
+     "line": "r4.f.spool"
+    },
+    {
+     "id": "r4.l.pip",
+     "kind": "LEARN",
+     "label": "Window of the barn",
+     "yaw": -130.0,
+     "pitch": 10.0,
+     "title": "Pip's drawing of the night",
+     "text": "Through the glass, Pip holds up his drawing of the barn at night: the lamp is lit, a rocket sits on the shelf, and the wall clock says ten past three. \"That is the night I waited. Send it then.\"\n\nHe taps the glass: \"Send me the dust rows in order, the same marks you saw in the barn. ● short press, ━ long press, then a pause for the next row.\"",
+     "line": "r4.l.pip"
+    },
+    {
+     "id": "r4.l.vale",
+     "kind": "LEARN",
+     "label": "Window of the cold deck",
+     "yaw": 136.0,
+     "pitch": 10.0,
+     "title": "Vale's last log",
+     "text": "Vale: \"The signal must never reach home. If they send it, the dust stops, and no one will need my ship. Let the dust bury it.\"",
+     "line": "r4.l.vale"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Time dial",
+     "yaw": 10.0,
+     "pitch": -17.0,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.drawing",
+      "r4.f.pencil",
+      "r4.f.spool",
+      "r4.l.pip",
+      "r4.l.vale"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The signal pours through the wall. Down in the barn the dust lines settle, and a boy at a desk sits up.",
+  {
+   "say": [
+    "end.vale"
+   ]
+  },
+  {
+   "fx": "split"
+  },
+  {
+   "choose": {
+    "prompt": "Gargoyle is closing. One lander can still push the signal home. Who rides it?",
+    "options": [
+     {
+      "label": "Ione rides the lander",
+      "fx": "sepia",
+      "cinematic": [
+       "The lander drops toward the dark and the signal pours through its hull.",
+       {
+        "say": [
+         "end.a1",
+         "end.a2"
+        ]
+       },
+       {
+        "if": {
+         "secret": "r1.i.watch"
+        },
+        "then": [
+         {
+          "fx": "gold"
+         },
+         "Pip's watch ticks against the glass. Its tick answers the signal, and the thread of time catches the lander like a rope. Nobody is lost.",
+         {
+          "say": [
+           "end.g1",
+           "end.g2"
+          ]
+         },
+         {
+          "say": [
+           "end.hook"
+          ]
+         },
+         {
+          "fx": "sting"
+         },
+         "Years later a letter arrives in Pip's handwriting, answering the signal. Above Gargoyle a second ring has begun to turn.",
+         {
+          "win": {
+           "title": "Nobody Is Lost",
+           "text": "The watch's tick becomes a rope across spacetime, and both friends come home. A second ring, though, is still turning.",
+           "button": "Play Again"
+          }
+         }
+        ],
+        "else": [
+         {
+          "fx": "sepia"
+         },
+         "Ione rides the dark alone, and the signal arrives. Back in the barn, an old man with a pocket watch looks up at the sky and smiles.",
+         {
+          "say": [
+           "end.s1",
+           "end.s2"
+          ]
+         },
+         {
+          "say": [
+           "end.hook"
+          ]
+         },
+         {
+          "fx": "sting"
+         },
+         "Years later a letter arrives in Pip's handwriting, answering the signal. Above Gargoyle a second ring has begun to turn.",
+         {
+          "win": {
+           "title": "The Signal Home",
+           "text": "One of them is gone, and the dust has stopped. Home is saved, and a second ring is turning.",
+           "button": "Play Again"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Dev rides the lander",
+      "fx": "sepia",
+      "cinematic": [
+       "The lander drops toward the dark and the signal pours through its hull.",
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       {
+        "if": {
+         "secret": "r1.i.watch"
+        },
+        "then": [
+         {
+          "fx": "gold"
+         },
+         "Pip's watch ticks against the glass. Its tick answers the signal, and the thread of time catches the lander like a rope. Nobody is lost.",
+         {
+          "say": [
+           "end.g1",
+           "end.g2"
+          ]
+         },
+         {
+          "say": [
+           "end.hook"
+          ]
+         },
+         {
+          "fx": "sting"
+         },
+         "Years later a letter arrives in Pip's handwriting, answering the signal. Above Gargoyle a second ring has begun to turn.",
+         {
+          "win": {
+           "title": "Nobody Is Lost",
+           "text": "The watch's tick becomes a rope across spacetime, and both friends come home. A second ring, though, is still turning.",
+           "button": "Play Again"
+          }
+         }
+        ],
+        "else": [
+         {
+          "fx": "sepia"
+         },
+         "Dev rides the dark alone, and the signal arrives. Back in the barn, an old man with a pocket watch looks up at the sky and smiles.",
+         {
+          "say": [
+           "end.s1",
+           "end.s2"
+          ]
+         },
+         {
+          "say": [
+           "end.hook"
+          ]
+         },
+         {
+          "fx": "sting"
+         },
+         "Years later a letter arrives in Pip's handwriting, answering the signal. Above Gargoyle a second ring has begun to turn.",
+         {
+          "win": {
+           "title": "The Signal Home",
+           "text": "One of them is gone, and the dust has stopped. Home is saved, and a second ring is turning.",
+           "button": "Play Again"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Signal Home",
+   "text": "The dust stops and home is saved.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Time Is Up",
+   "text": "The hour passes, years vanish at home, and the dust wins.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "ione_calm",
+   "ione_cheerful",
+   "ione_determined",
+   "ione_worried",
+   "dev_calm",
+   "dev_cheerful",
+   "dev_determined",
+   "dev_worried",
+   "vale_calm",
+   "vale_determined",
+   "vale_worried",
+   "tally_calm",
+   "pip_calm",
+   "reyes_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "notebook_page",
+   "lens_cap",
+   "dust_jar",
+   "crew_tag",
+   "oxygen_canister",
+   "gauge_probe",
+   "nav_chip",
+   "fuel_cell",
+   "key_card",
+   "old_drawing",
+   "dev_pencil",
+   "thread_spool"
+  ],
+  "sheets": {
+   "ione_busts.png": "ione_calm ione_cheerful ione_determined ione_worried",
+   "dev_busts.png": "dev_calm dev_cheerful dev_determined dev_worried",
+   "vale_busts.png": "vale_calm vale_determined vale_worried",
+   "cast_busts.png": "tally_calm pip_calm reyes_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "notebook_page lens_cap dust_jar",
+   "items2.png": "crew_tag oxygen_canister gauge_probe",
+   "items3.png": "nav_chip fuel_cell key_card",
+   "items4.png": "old_drawing dev_pencil thread_spool"
+  },
+  "sizes": {},
+  "keepLight": [
+   "vale"
+  ],
+  "gradKey": [
+   "dev_busts.png",
+   "items1.png",
+   "items2.png"
+  ]
+ }
+}

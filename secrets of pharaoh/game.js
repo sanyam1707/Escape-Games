@@ -243,7 +243,7 @@
   }
   function tapAt(x, y) {
     if (D.cur && D.cur.line.pausesTimer) { advance(); return; }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4); let best = null, bd = 1e9;
+    const B = basis(), s = clamp(0.72 * baseHfov() / cam.hfov, 0.4, 0.9); let best = null, bd = 1e9;
     for (const o of hots) {
       if (!o.vis) continue; const p = proj(o.h.yaw, o.h.pitch, B); if (!p) continue;
       const d = Math.hypot(p.x - x, p.y - y), rad_ = (o.h.kind === 'STONE' ? 56 : 36) * s; if (d < rad_ && d < bd) { bd = d; best = o; }
@@ -680,7 +680,7 @@
     }
     if (Math.abs(cam.vy) > 0.05 || Math.abs(cam.vp) > 0.05) { cam.yaw += cam.vy * dt; cam.pitch += cam.vp * dt; const f = Math.pow(0.04, dt); cam.vy *= f; cam.vp *= f; }
     syncCam(); if (viewer) { try { cam.yaw = viewer.getYaw(); cam.pitch = viewer.getPitch(); } catch (e) { } }
-    const B = basis(), s = clamp(90 / cam.hfov, 0.75, 1.4);
+    const B = basis(), s = clamp(0.72 * baseHfov() / cam.hfov, 0.4, 0.9);
     for (const o of hots) {
       if (!o.vis) { if (o.ar) o.ar.style.display = 'none'; continue; } const p = proj(o.h.yaw, o.h.pitch, B);
       const off = !p || p.x < 0 || p.x > innerWidth || p.y < 0 || p.y > innerHeight, pend = o.h.kind !== 'STONE' && !S.done.has(o.h.id);

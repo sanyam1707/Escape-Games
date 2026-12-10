@@ -1,0 +1,50 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#0c1220; --bg2:#141d31; --bg3:#202d48;      /* darkest -> lighter panel tones */
+  --gold:#d49a49; --gold2:#f1d6b1;                  /* main accent + light accent */
+  --edge:#3b5a73; --edge2:#5a88a6; --edge3:#2b4358; /* borders */
+  --mute:#6f7f96; --sand:#a2b0c3; --papyrus:#e8ecf3;/* muted / secondary text / main text */
+  --turq:#5fd0c0; --accent:#5fd0c0;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1d6b1; --fx2:#a2b0c3;
+  --head:Cinzel,Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: glass pills (Paradox Academy / Forbidden Creature / Kingdom Beyond the Door). Frosted capsule score, clock and buttons. Good for: modern, magic, sci-fi-lite, anything bright or clean. */
+:root{--r-btn:999px;--r-pill:999px;--r-timer:999px;--btn-bg:rgba(255,255,255,.09);--btn-bd:1px solid rgba(255,255,255,.34);--btn-sh:0 2px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);--bar-bg:linear-gradient(rgba(0,0,0,.5),transparent);--bar-bd:0}
+.pill,#timer,.ibtn{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#timer{font-weight:600}
+
+/* TAPS: light orbs (Kingdom Beyond the Door). A small soft orb of light with a bright core; a little diamond for use, a halo ring for puzzles. Good for: magic, dreams, spirits, fairy worlds. */
+.hs.learn>i,.hs.inspect>i{width:22px;height:22px;left:-11px;top:-11px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--gold2) 34%,color-mix(in srgb,var(--gold) 45%,transparent) 62%,transparent 74%);box-shadow:0 0 14px var(--gold);opacity:.95;animation:glow 2.8s ease-in-out infinite;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico,.hs.panel>i .ico{display:none}
+.hs.use>i{width:20px;height:20px;left:-10px;top:-10px;border:2px solid var(--turq);background:color-mix(in srgb,var(--turq) 28%,transparent);border-radius:3px;transform:rotate(45deg) scale(var(--s,1));box-shadow:0 0 10px var(--turq)}
+.hs.panel>i{width:32px;height:32px;left:-16px;top:-16px;background:none;border:2px solid var(--gold2);border-radius:50%;transform:scale(var(--s,1));box-shadow:0 0 14px var(--gold),inset 0 0 10px var(--gold)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: GLASS BOX, CENTRED NAME (Kingdom Beyond the Door / Eternal Timeline). Frosted glass box; the name is a small pill centred on the top edge; Skip is a quiet text button in the bottom-right corner. Good for: magic, dreams, modern, bright or photoreal panoramas. */
+#dlg{background:color-mix(in srgb,var(--bg) 62%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-bottom:30px!important}
+#dName{left:50%;transform:translateX(-50%);top:-14px;white-space:nowrap}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:24px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--sand);font:600 12px var(--head)}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left}
+
+/* BOOK: SIDE DRAWER + TILE GRID (Last Labyrinth). The book slides in from the RIGHT edge as a full-height drawer; Items are big-art TILES in a grid (art first, name under it); tabs are solid blocks. Good for: labs, machines, ruins, inventory-heavy games. */
+.back:has(.book){padding:calc(var(--hudh) + 8px) 0 0 0;justify-content:flex-end;align-items:stretch}
+.book{width:min(460px,94vw)!important;max-height:none!important;height:100%;border-radius:18px 0 0 0;border-right:0;background:linear-gradient(180deg,var(--bg3),var(--bg2));animation:slideR .28s ease-out}
+@keyframes slideR{from{transform:translateX(70px);opacity:0}}
+.tabs{padding-left:12px;gap:0}.tab{flex:1;border-radius:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--sand);font-size:15px}.tab.on{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold2);border-bottom-color:var(--gold);box-shadow:none}
+.bk{max-height:none!important;height:calc(100% - 56px)}
+.bk:has(.irow){display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;align-content:start}
+.bk:has(.irow) h5,.bk:has(.irow) .empty{grid-column:1/-1}
+.irow{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px}.irow .itemico{width:76px;height:76px}.irow h4{font-size:14px}.irow small{font-size:13px}.irow p{display:none}
+
+/* ==/PRESETS== */

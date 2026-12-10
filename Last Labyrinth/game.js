@@ -224,13 +224,13 @@
   function frame() {
     requestAnimationFrame(frame); if (!viewer || !S.roomReady || !HS.size) return;
     const p = pano(), W = p.clientWidth, H = p.clientHeight, hfov = viewer.getHfov(), hf = hfov * Math.PI / 180, f = (W / 2) / Math.tan(hf / 2);
-    const yaw0 = viewer.getYaw(), p0 = viewer.getPitch() * Math.PI / 180, cp = Math.cos(p0), sp = Math.sin(p0), zoom = Math.max(.75, Math.min(1.6, 100 / hfov));
+    const yaw0 = viewer.getYaw(), p0 = viewer.getPitch() * Math.PI / 180, cp = Math.cos(p0), sp = Math.sin(p0), zoom = Math.max(.4, Math.min(.9, .72 * (W < H ? CFG.pano.hfovPortrait : CFG.pano.hfov) / hfov));
     HS.forEach((o) => {
       const h = o.h, dy = (h.yaw - yaw0) * Math.PI / 180, pp = h.pitch * Math.PI / 180;
       const x = Math.cos(pp) * Math.sin(dy), y = Math.sin(pp), z = Math.cos(pp) * Math.cos(dy), y2 = y * cp - z * sp, z2 = y * sp + z * cp;
       if (z2 <= .05) { o.node.style.display = 'none'; o.vis = false; return; }
       o.x = W / 2 + f * x / z2; o.y = H / 2 - f * y2 / z2; o.vis = o.x > -40 && o.x < W + 40 && o.y > -40 && o.y < H + 40; o.node.style.display = o.vis ? '' : 'none';
-      const size = Math.round((h.kind === 'FIND' ? 66 : 50) * zoom); o.node.style.setProperty('--s', Math.max(h.kind === 'FIND' ? 48 : 46, size) + 'px'); o.r = Math.max(28, size / 2 + 8);
+      const size = Math.round((h.kind === 'FIND' ? 66 : 50) * zoom); o.node.style.setProperty('--s', size + 'px'); o.r = Math.max(28, size / 2 + 8);
       o.node.style.transform = `translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`;
     });
   }

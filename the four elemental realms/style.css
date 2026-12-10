@@ -208,3 +208,6 @@ body.padopen #objective,body.padopen #strip{display:none}
 @keyframes colup{to{height:100vh}}
 .pillar.ok{animation:lit 1s;box-shadow:0 0 18px 4px #ffd24d}
 .pillar.now{animation:pulse 1.4s infinite}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs>div.hsbox{transform:none;translate:-50% -50%;scale:.72}

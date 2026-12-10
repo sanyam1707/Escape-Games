@@ -438,3 +438,6 @@ body.tut #hud .btn{pointer-events:none}
 .fx-crack path{stroke-width:2.5;vector-effect:non-scaling-stroke}
 #cine{justify-content:flex-start;padding-top:16vh}
 #pausemenu .pbox{gap:8px;padding:14px}#pausemenu .btn.big{min-height:46px}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.spot{width:33px;height:33px}

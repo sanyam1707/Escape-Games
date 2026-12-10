@@ -1,0 +1,1613 @@
+{
+ "id": "thewallsofeldia",
+ "title": "The Walls of Eldia",
+ "tagline": "Ring the Ward Bell before the Wall falls.",
+ "modules": [
+  "choice",
+  "maze",
+  "scales",
+  "diff",
+  "trace",
+  "strike",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "light",
+  "toast": "pill",
+  "banner": "caption",
+  "boss": {
+   "name": "The Gate Hollow"
+  },
+  "musicVol": 0.07,
+  "markScale": {
+   "min": 0.55,
+   "max": 0.72
+  }
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Valor",
+  "hint": "Hint",
+  "casebook": "Scout Log",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Wall Rose, Eldia, Year 112 of the Walls",
+  "heading": "The Gate Has Fallen",
+  "paras": [
+   "You are Kael Arden and Mira Vance, young scouts of Wall Rose. Today the great Gate opened from the inside, and the Hollows, giants as tall as houses, are walking the streets.",
+   "Chancellor Draal says the Wall was broken from outside. You think he opened it. Only the Ward Bell on the gate top can freeze the Hollows.",
+   "Climb to the bell before the five minutes run out."
+  ],
+  "layout": "bottom",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small runes and stones can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Pick up gear and read clues. Open the Scout Log to see them.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Valor.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Valor. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "kael": {
+   "name": "Kael Arden",
+   "pitch": 0.9,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#8FB58A",
+   "initial": "K"
+  },
+  "mira": {
+   "name": "Mira Vance",
+   "pitch": 1.12,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#E0956A",
+   "initial": "M"
+  },
+  "draal": {
+   "name": "Chancellor Draal",
+   "pitch": 0.7,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#C45A62",
+   "initial": "D"
+  },
+  "rhoda": {
+   "name": "Commander Rhoda",
+   "pitch": 0.95,
+   "rate": 0.98,
+   "gender": "f",
+   "color": "#6FA8D0",
+   "initial": "R"
+  },
+  "brin": {
+   "name": "Brin Holt",
+   "pitch": 1.2,
+   "rate": 1.12,
+   "gender": "m",
+   "color": "#E3BC55",
+   "initial": "B"
+  },
+  "pell": {
+   "name": "Archivist Pell",
+   "pitch": 0.8,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#C3A9DA",
+   "initial": "P"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D9A441",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "mira",
+   "text": "The Gate opened from inside, Kael. Look, the bolts are cut clean, not smashed.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "kael",
+   "text": "Then someone wanted the Hollows in. We reach the Ward Bell, whatever it costs.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open.2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "rhoda",
+   "text": "Scouts, eyes up. Something near you can still be tapped. Don't stand still.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "kael",
+   "text": "The roofs are ours. Hollows hunt noise on the streets. Stay low, Mira.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "draal",
+   "text": "Scouts, return to the barracks. The Wall is lost, and it was never yours.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "rhoda",
+   "text": "Rhoda here on the signal horn. Reach the gate stair. The Ward Bell is at the top.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.spool",
+   "speaker": "mira",
+   "text": "Grapple wire, still tight. This chimney will carry us across the gap.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.f.spool.mp3"
+  },
+  {
+   "id": "r1.f.case",
+   "speaker": "kael",
+   "text": "A blade case with fresh steel. Somebody left this roof in a hurry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.f.case.mp3"
+  },
+  {
+   "id": "r1.f.flare",
+   "speaker": "rhoda",
+   "text": "A signal flare. Keep it dark. A light up here turns every Hollow's head.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.f.flare.mp3"
+  },
+  {
+   "id": "r1.l.chalk",
+   "speaker": "kael",
+   "text": "Chalk arrows, a scout's route. Somebody marked the safe roofs for us.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.l.chalk.mp3"
+  },
+  {
+   "id": "r1.l.prints",
+   "speaker": "brin",
+   "text": "Fresh prints, wider than a cart. They stay in the street. Never up here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.l.prints.mp3"
+  },
+  {
+   "id": "r1.i.name",
+   "speaker": "mira",
+   "text": "A cadet's name scratched in stone. Someone survived the last breach here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.i.name.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "kael",
+   "text": "Across! The gate stairs are right below. Mira, to the depot.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "brin",
+   "text": "Wait for me, scouts! I swear I wasn't hiding. I was thinking!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "mira",
+   "text": "Chalk marks and tracks agree. Hollows keep to the streets, we keep to the roofs.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "rhoda",
+   "text": "Follow the chalk, then the tracks. The marked tiles are what the Hollows can reach.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "draal",
+   "text": "A Hollow's reach, little scout. You can still turn back.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "mira",
+   "text": "Back to the chimney. Check the chalk route before the next jump.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1.wrong.2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "mira",
+   "text": "Every grapple gear in Rose runs on this gas. If it's bad, the scouts fall.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "draal",
+   "text": "Nine canisters, one lie. Choose wrong and your gear fails in mid-air.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "brin",
+   "text": "I told you Draal cheats. I counted these canisters twice, they feel wrong.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.weights",
+   "speaker": "kael",
+   "text": "Brass weights stamped with the Rose depot mark. Everything the scales need.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.f.weights.mp3"
+  },
+  {
+   "id": "r2.f.ledger",
+   "speaker": "mira",
+   "text": "A ledger page in a hand I know. Draal himself signed the shorting order.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.f.ledger.mp3"
+  },
+  {
+   "id": "r2.f.blade",
+   "speaker": "rhoda",
+   "text": "A spare blade, razor sharp. Keep it close, Kael, the nape needs a clean cut.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.f.blade.mp3"
+  },
+  {
+   "id": "r2.l.board",
+   "speaker": "mira",
+   "text": "Depot stamps on every notice. One canister is sealed but weighs wrong.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.l.board.mp3"
+  },
+  {
+   "id": "r2.l.rack",
+   "speaker": "brin",
+   "text": "These canister marks show lead sand packed inside one. It sits heavy, not light.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.l.rack.mp3"
+  },
+  {
+   "id": "r2.i.crate",
+   "speaker": "kael",
+   "text": "Draal's wax seal on a crate. He was storing his own dead canisters here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.i.crate.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "kael",
+   "text": "Found it. The corps gets clean gas, and Draal's lie falls flat.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "rhoda",
+   "text": "Good work. I'm sending scouts to refill from your clean canisters right now.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "mira",
+   "text": "Draal didn't just open the gate. He weakened the very gear that guards it.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "rhoda",
+   "text": "Nine canisters, two weighings. Put three against three first.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "draal",
+   "text": "That canister is clean. Clever hands, but not clever enough.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "kael",
+   "text": "That's sound. The scale resets. Think in threes, one against another.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2.wrong.2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "kael",
+   "text": "Wall Sina's cellar. Every record in Eldia sleeps here, and Draal has been in them.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "draal",
+   "text": "Burn the maps, scouts. History is whatever the Chancellor says it is.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "pell",
+   "text": "Who's there? Young ones... the survey maps. Check them. Someone moved the marks.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.lens",
+   "speaker": "mira",
+   "text": "A magnifier. Now I can see what a forger tried to hide.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.f.lens.mp3"
+  },
+  {
+   "id": "r3.f.ring",
+   "speaker": "kael",
+   "text": "A wax seal ring, Pell's initials on the face. It still smells of candle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.f.ring.mp3"
+  },
+  {
+   "id": "r3.f.key",
+   "speaker": "pell",
+   "text": "The brass key to the Bell Stair. I kept it safe all these years.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.f.key.mp3"
+  },
+  {
+   "id": "r3.l.note",
+   "speaker": "pell",
+   "text": "I redrew these maps once. Gate, sluice and tower, look at those three.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.l.note.mp3"
+  },
+  {
+   "id": "r3.l.bell",
+   "speaker": "mira",
+   "text": "A bell diagram: three slow tolls bind the Hollows. A fast ring only calls them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.l.bell.mp3"
+  },
+  {
+   "id": "r3.i.atlas",
+   "speaker": "kael",
+   "text": "A pressed flower inside the oldest atlas. Pell loved someone once.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.i.atlas.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "pell",
+   "text": "Yes, the secret door under the bell stair. I marked it myself, long ago.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "kael",
+   "text": "Draal altered the very maps that guard the Wall. Time to climb.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "mira",
+   "text": "The tampered gate, sluice and tower all point to one door. Draal wanted it hidden.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "pell",
+   "text": "Compare the two maps, ring against ring. Three marks have been changed.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "draal",
+   "text": "Nothing odd there, scouts. Everything in this room is as I made it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "mira",
+   "text": "Not that. Look at the gate, the sluice and the small tower.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3.wrong.2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "kael",
+   "text": "The Ward Bell. And the Gate Hollow, its hand on the wall, right at the stair.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "draal",
+   "text": "Ring it, then. Ring it fast and call every Hollow in Eldia to the gate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "rhoda",
+   "text": "Hold the line, scouts. Cut that Hollow down by the nape, then ring the bell.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.f.hammer",
+   "speaker": "kael",
+   "text": "The bell hammer, still heavy. One of us has to swing it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.f.hammer.mp3"
+  },
+  {
+   "id": "r4.f.anchor",
+   "speaker": "mira",
+   "text": "A grapple anchor, bolted to the wall. We can swing around the Hollow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.f.anchor.mp3"
+  },
+  {
+   "id": "r4.f.letter",
+   "speaker": "mira",
+   "text": "Draal's signed letter ordering the gate opened. This is proof, Kael.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.f.letter.mp3"
+  },
+  {
+   "id": "r4.l.note",
+   "speaker": "kael",
+   "text": "A tuning note: three slow tolls, one breath apart. That is how it freezes them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.l.note.mp3"
+  },
+  {
+   "id": "r4.l.scroll",
+   "speaker": "rhoda",
+   "text": "My old order scroll. Three tolls, never the fast ring. Don't forget it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.l.scroll.mp3"
+  },
+  {
+   "id": "r4.i.badge",
+   "speaker": "kael",
+   "text": "Rhoda's old scout badge, wedged between stones. She held this wall once too.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.i.badge.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "mira",
+   "text": "The Hollow falls! Now the bell, Kael. Which ring do we trust?",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "draal",
+   "text": "Fools. You think you've stopped me? The Hollows were my true wall.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.right.2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "kael",
+   "text": "He built his plan on fear. The bell is the only answer he can't break.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "rhoda",
+   "text": "The Hollow's nape is the weak point. Then ring it as the diagram shows.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "draal",
+   "text": "Another failure, scouts. How many more of your friends will fall?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "mira",
+   "text": "Again. Breathe, watch the Hollow's weight, then strike.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4.wrong.2.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "mira",
+   "text": "The bell rolls over the plains. Every Hollow on the horizon stands still as stone.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end.1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "kael",
+   "text": "It worked. And Draal's letter is in your hand, Mira.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end.2.mp3"
+  },
+  {
+   "id": "end.d1",
+   "speaker": "draal",
+   "text": "Clever children. Without my Hollows, Eldia will rot behind its walls.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end.d1.mp3"
+  },
+  {
+   "id": "end.d2",
+   "speaker": "rhoda",
+   "text": "Your guard has laid down their blades, Draal. It's over.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end.d2.mp3"
+  },
+  {
+   "id": "ep.a.kael",
+   "speaker": "kael",
+   "text": "Every district heard the truth. The Chancellor's name is mud.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_ep.a.kael.mp3"
+  },
+  {
+   "id": "ep.a.rhoda",
+   "speaker": "rhoda",
+   "text": "The Council has stripped him of his seal. Well done, both of you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_ep.a.rhoda.mp3"
+  },
+  {
+   "id": "ep.b.mira",
+   "speaker": "mira",
+   "text": "We sealed the gate ourselves. The Hollows stay out, and we pay for it.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_ep.b.mira.mp3"
+  },
+  {
+   "id": "ep.b.draal",
+   "speaker": "draal",
+   "text": "Scouts who take the blame... a pity you'll never be believed.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_ep.b.draal.mp3"
+  },
+  {
+   "id": "ep.c.kael",
+   "speaker": "kael",
+   "text": "The Hollows sleep. For the first time, they aren't our enemy.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_ep.c.kael.mp3"
+  },
+  {
+   "id": "ep.c.pell",
+   "speaker": "pell",
+   "text": "Three slow tolls. I wrote that tune a lifetime ago. Thank you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_ep.c.pell.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "narrator",
+   "text": "Beyond the Wall, a sleeping Hollow lifts its head and whispers Kael's name.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_end.hook.mp3"
+  }
+ ],
+ "items": {
+  "grapple_spool": {
+   "name": "Grapple Spool",
+   "material": "Steel wire",
+   "text": "A coil of grapple wire from a scout's harness. Still taut.",
+   "icon": "box"
+  },
+  "blade_case": {
+   "name": "Blade Case",
+   "material": "Leather",
+   "text": "A battered case of spare steel blades for a scout's gear.",
+   "icon": "box"
+  },
+  "signal_flare": {
+   "name": "Signal Flare",
+   "material": "Paper, powder",
+   "text": "A red flare tube. Light it and every Hollow nearby turns.",
+   "icon": "box"
+  },
+  "brass_weights": {
+   "name": "Brass Weights",
+   "material": "Brass",
+   "text": "A set of stamped weights from the Rose depot.",
+   "icon": "box"
+  },
+  "ledger_page": {
+   "name": "Ledger Page",
+   "material": "Paper",
+   "text": "A depot page with an order, signed in Draal's own hand.",
+   "icon": "box"
+  },
+  "spare_blade": {
+   "name": "Spare Blade",
+   "material": "Steel",
+   "text": "A curved scout blade, honed and ready.",
+   "icon": "box"
+  },
+  "magnifier": {
+   "name": "Magnifier",
+   "material": "Glass, brass",
+   "text": "A brass magnifier for spotting forged ink.",
+   "icon": "box"
+  },
+  "seal_ring": {
+   "name": "Wax Seal Ring",
+   "material": "Brass",
+   "text": "Archivist Pell's signet ring, with traces of red wax.",
+   "icon": "box"
+  },
+  "brass_key": {
+   "name": "Bell Stair Key",
+   "material": "Brass",
+   "text": "An old brass key to the stair below the Ward Bell.",
+   "icon": "box"
+  },
+  "bell_hammer": {
+   "name": "Bell Hammer",
+   "material": "Oak, iron",
+   "text": "The heavy hammer that rings the Ward Bell.",
+   "icon": "box"
+  },
+  "grapple_anchor": {
+   "name": "Grapple Anchor",
+   "material": "Iron",
+   "text": "A bolted anchor that holds a scout's line on the wall top.",
+   "icon": "box"
+  },
+  "draal_letter": {
+   "name": "Draal's Letter",
+   "material": "Paper",
+   "text": "A signed order from Chancellor Draal to open the Gate.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Gate of Wall Rose was opened from inside, not broken from outside.",
+  "Chancellor Draal ordered the depot gas shorted and sealed weighted canisters.",
+  "The Wall maps were forged to hide a secret door under the bell stair.",
+  "Three slow tolls bind the Hollows. Draal's fast ring only calls them."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Guide Kael across the roofs with the arrows. Hollow-reach tiles (!) send you back. You only see nearby tiles.",
+   "rows": [
+    "#########",
+    "#S..x...#",
+    "#.##.##.#",
+    "#...x#..#",
+    "#.#.##.##",
+    "#.#....E#",
+    "#########"
+   ],
+   "fog": 1,
+   "trapMark": "!",
+   "trapText": "A Hollow's reach! Back to the chimney.",
+   "labels": {
+    "exit": "Stair"
+   }
+  },
+  "r2": {
+   "help": "Nine canisters, one weighted with lead sand. Tap a canister to cycle Left, Right, Off. Weigh twice, then name the heavy one.",
+   "count": 9,
+   "odd": 5,
+   "heavy": true,
+   "weighings": 2,
+   "label": "Canister",
+   "weigh": "Weigh",
+   "name": "Name the heavy one",
+   "wrongText": "That canister is clean. The scales reset."
+  },
+  "r3": {
+   "help": "The first map is the original. The second was forged. Tap the three altered marks on either map.",
+   "titles": [
+    "Original survey",
+    "Forged survey"
+   ],
+   "radius": 12,
+   "foundLabel": "Marks found",
+   "missText": "Nothing altered there.",
+   "shapes": [
+    {
+     "t": "c",
+     "x": 50,
+     "y": 50,
+     "r": 44,
+     "c": "#6d5a43"
+    },
+    {
+     "t": "c",
+     "x": 50,
+     "y": 50,
+     "r": 32,
+     "c": "#7d6a4f"
+    },
+    {
+     "t": "c",
+     "x": 50,
+     "y": 50,
+     "r": 20,
+     "c": "#8f7a5a"
+    },
+    {
+     "t": "c",
+     "x": 50,
+     "y": 50,
+     "r": 8,
+     "c": "#b98f4a"
+    },
+    {
+     "t": "r",
+     "x": 50,
+     "y": 9,
+     "w": 12,
+     "h": 7,
+     "c": "#3b2f26"
+    },
+    {
+     "t": "r",
+     "x": 88,
+     "y": 50,
+     "w": 8,
+     "h": 8,
+     "c": "#3a5a7a"
+    },
+    {
+     "t": "p",
+     "x": 22,
+     "y": 78,
+     "pts": "14,86 30,86 22,68",
+     "c": "#8a6a44"
+    },
+    {
+     "t": "c",
+     "x": 30,
+     "y": 30,
+     "r": 3,
+     "c": "#5a7a4a"
+    },
+    {
+     "t": "c",
+     "x": 70,
+     "y": 28,
+     "r": 3,
+     "c": "#5a7a4a"
+    }
+   ],
+   "diffs": [
+    {
+     "i": 4,
+     "c": "#c7a24a"
+    },
+    {
+     "i": 5,
+     "hide": true
+    },
+    {
+     "i": 6,
+     "c": "#c44a3a"
+    }
+   ]
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "trace",
+     "title": "Flight Line",
+     "phase": "The Flight",
+     "help": "Swing around the Hollow. Drag through the five anchors in order, then back to the first.",
+     "points": [
+      [
+       50,
+       10
+      ],
+      [
+       88,
+       38
+      ],
+      [
+       74,
+       84
+      ],
+      [
+       26,
+       84
+      ],
+      [
+       12,
+       38
+      ]
+     ],
+     "closed": true,
+     "numbers": true,
+     "wrongText": "Wrong anchor. Start again from 1.",
+     "lostText": "Your line snapped. Start again from 1."
+    },
+    {
+     "panel": "strike",
+     "title": "Nape Strike",
+     "phase": "The Nape",
+     "help": "Press Slash while the marker is inside the bright zone to cut the Hollow's nape. Each hit shrinks the zone.",
+     "foe": "Gate Hollow",
+     "hits": 3,
+     "hearts": 4,
+     "width": 40,
+     "shrink": 3,
+     "speed": 0.7,
+     "zones": [
+      50,
+      38,
+      62
+     ],
+     "strike": "Slash",
+     "hitLabel": "Cuts",
+     "hitText": "A clean cut!",
+     "missText": "The Hollow's hand swats at you!",
+     "wrongText": "The Hollow throws you back. Start again."
+    },
+    {
+     "panel": "choice",
+     "title": "The Bell",
+     "phase": "The Bell",
+     "help": "The Hollow is down. How do you ring the Ward Bell to freeze every Hollow?",
+     "options": [
+      {
+       "label": "One loud toll, then run"
+      },
+      {
+       "label": "Three slow tolls, one breath apart"
+      },
+      {
+       "label": "Ring it hard without stopping"
+      }
+     ],
+     "answer": 1,
+     "wrong": {
+      "0": "One toll only wakes them. Check the bell diagram.",
+      "2": "That is Draal's call. It draws every Hollow home."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Rooftops of the Broken Gate",
+   "accent": "#D9803A",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Cross the ruined roofs to the gate stair.",
+   "objectiveReady": "The route is clear. Cross the roofs.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The gate stair is open."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.spool",
+     "kind": "FIND",
+     "label": "Grapple spool",
+     "yaw": -137.2,
+     "pitch": -29.2,
+     "item": "grapple_spool",
+     "line": "r1.f.spool"
+    },
+    {
+     "id": "r1.f.case",
+     "kind": "FIND",
+     "label": "Blade case",
+     "yaw": -164.2,
+     "pitch": -18.0,
+     "item": "blade_case",
+     "line": "r1.f.case"
+    },
+    {
+     "id": "r1.f.flare",
+     "kind": "FIND",
+     "label": "Signal flare",
+     "yaw": -108.0,
+     "pitch": -59.6,
+     "item": "signal_flare",
+     "line": "r1.f.flare"
+    },
+    {
+     "id": "r1.l.chalk",
+     "kind": "LEARN",
+     "label": "Chalk arrow",
+     "yaw": -151.9,
+     "pitch": 30.4,
+     "title": "Chalk route",
+     "text": "A scout's chalk arrow on the chimney. The first leg: two roofs down, then two across.",
+     "line": "r1.l.chalk"
+    },
+    {
+     "id": "r1.l.prints",
+     "kind": "LEARN",
+     "label": "Giant footprints",
+     "yaw": 54.0,
+     "pitch": -42.8,
+     "title": "Hollow footprints",
+     "text": "The tracks end at the gate stair. The second leg: two roofs down, then four across to the stair.",
+     "line": "r1.l.prints"
+    },
+    {
+     "id": "r1.i.name",
+     "kind": "INSPECT",
+     "label": "Scratched name",
+     "yaw": 157.5,
+     "pitch": 15.8,
+     "title": "The chimney stone",
+     "views": [
+      "<div class=\"insp\">A cadet's name is scratched deep into the stone, with a date from the last breach.</div>",
+      "<div class=\"insp\">Below it: 'I held the roofs.' Someone survived here.</div>"
+     ],
+     "secret": "A secret: the cadet who survived the last breach was Rhoda, now Commander of the Corps.",
+     "line": "r1.i.name"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Rope bridge",
+     "panel": "maze",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.spool",
+      "r1.f.case",
+      "r1.f.flare",
+      "r1.l.chalk",
+      "r1.l.prints",
+      "r1.i.name"
+     ],
+     "yaw": 119.2,
+     "pitch": -9.0
+    }
+   ],
+   "exit": {
+    "yaw": 61.9,
+    "pitch": 15.8,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Gas Depot",
+   "accent": "#7C9BB0",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Find the poisoned canister among the nine.",
+   "objectiveReady": "The weights are ready. Find the heavy canister.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The depot door is open."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.weights",
+     "kind": "FIND",
+     "label": "Brass weights",
+     "yaw": -54.0,
+     "pitch": -9.0,
+     "item": "brass_weights",
+     "line": "r2.f.weights"
+    },
+    {
+     "id": "r2.f.ledger",
+     "kind": "FIND",
+     "label": "Open ledger",
+     "yaw": -81.0,
+     "pitch": -13.5,
+     "item": "ledger_page",
+     "line": "r2.f.ledger"
+    },
+    {
+     "id": "r2.f.blade",
+     "kind": "FIND",
+     "label": "Spare blade",
+     "yaw": 90.0,
+     "pitch": 22.5,
+     "item": "spare_blade",
+     "line": "r2.f.blade"
+    },
+    {
+     "id": "r2.l.board",
+     "kind": "LEARN",
+     "label": "Notice board",
+     "yaw": -57.4,
+     "pitch": 18.0,
+     "title": "Depot stamps",
+     "text": "Every canister is sealed with the depot stamp. Draal's order: 'One in nine to be packed with lead sand, sealed as clean.'",
+     "line": "r2.l.board"
+    },
+    {
+     "id": "r2.l.rack",
+     "kind": "LEARN",
+     "label": "Canister rack",
+     "yaw": 45.0,
+     "pitch": 11.2,
+     "title": "Canister marks",
+     "text": "The marks on the racks agree: a poisoned canister weighs MORE than a clean one.",
+     "line": "r2.l.rack"
+    },
+    {
+     "id": "r2.i.crate",
+     "kind": "INSPECT",
+     "label": "Sealed crate",
+     "yaw": 74.3,
+     "pitch": -27.0,
+     "title": "The sealed crate",
+     "views": [
+      "<div class=\"insp\">A heavy crate locked with a padlock and a red wax seal.</div>",
+      "<div class=\"insp\">The seal bears Draal's crest, pressed deep.</div>"
+     ],
+     "secret": "A secret: the crate holds a dozen weighted canisters, ready to be swapped in with the clean ones.",
+     "line": "r2.i.crate"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Brass scales",
+     "panel": "scales",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.weights",
+      "r2.f.ledger",
+      "r2.f.blade",
+      "r2.l.board",
+      "r2.l.rack",
+      "r2.i.crate"
+     ],
+     "yaw": -69.7,
+     "pitch": -4.5
+    }
+   ],
+   "exit": {
+    "yaw": -1.1,
+    "pitch": 9.0,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Sina Archive",
+   "accent": "#C79A5A",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Find what Draal changed on the survey maps.",
+   "objectiveReady": "The lens is ready. Compare the maps.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The archive door is open."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.lens",
+     "kind": "FIND",
+     "label": "Magnifier",
+     "yaw": 31.5,
+     "pitch": -52.2,
+     "item": "magnifier",
+     "line": "r3.f.lens"
+    },
+    {
+     "id": "r3.f.ring",
+     "kind": "FIND",
+     "label": "Seal ring",
+     "yaw": 5.6,
+     "pitch": -55.1,
+     "item": "seal_ring",
+     "line": "r3.f.ring"
+    },
+    {
+     "id": "r3.f.key",
+     "kind": "FIND",
+     "label": "Key ring",
+     "yaw": -95.6,
+     "pitch": 14.6,
+     "item": "brass_key",
+     "line": "r3.f.key"
+    },
+    {
+     "id": "r3.l.note",
+     "kind": "LEARN",
+     "label": "Pell's note",
+     "yaw": -105.8,
+     "pitch": -22.5,
+     "title": "Pell's note",
+     "text": "'I redrew these maps once. The secret door is marked by three things: the gate, the sluice and the tower. Draal has touched all three.'",
+     "line": "r3.l.note"
+    },
+    {
+     "id": "r3.l.bell",
+     "kind": "LEARN",
+     "label": "Bell diagram",
+     "yaw": -39.4,
+     "pitch": 31.5,
+     "title": "Bell diagram",
+     "text": "A diagram of the Ward Bell: three slow tolls, one breath apart, bind the Hollows. A fast ring only calls them.",
+     "line": "r3.l.bell"
+    },
+    {
+     "id": "r3.i.atlas",
+     "kind": "INSPECT",
+     "label": "Old atlas",
+     "yaw": 24.8,
+     "pitch": -15.8,
+     "title": "The oldest atlas",
+     "views": [
+      "<div class=\"insp\">A cracked leather atlas, its first page crowded with ink.</div>",
+      "<div class=\"insp\">A pressed flower sits between the pages, with initials: P. and A.</div>"
+     ],
+     "secret": "A secret: Pell once loved a mapmaker who vanished after Draal took office.",
+     "line": "r3.i.atlas"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Survey maps",
+     "panel": "diff",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.lens",
+      "r3.f.ring",
+      "r3.f.key",
+      "r3.l.note",
+      "r3.l.bell",
+      "r3.i.atlas"
+     ],
+     "yaw": 15.7,
+     "pitch": -42.8
+    }
+   ],
+   "exit": {
+    "yaw": 0.0,
+    "pitch": 15.8,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Ward Bell",
+   "accent": "#6C8AA5",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Defeat the Gate Hollow and ring the bell.",
+   "objectiveReady": "Everything is gathered. Face the Hollow.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.hammer",
+     "kind": "FIND",
+     "label": "Bell hammer",
+     "yaw": -109.1,
+     "pitch": 9.0,
+     "item": "bell_hammer",
+     "line": "r4.f.hammer"
+    },
+    {
+     "id": "r4.f.anchor",
+     "kind": "FIND",
+     "label": "Grapple anchor",
+     "yaw": -2.2,
+     "pitch": -42.8,
+     "item": "grapple_anchor",
+     "line": "r4.f.anchor"
+    },
+    {
+     "id": "r4.f.letter",
+     "kind": "FIND",
+     "label": "Signed letter",
+     "yaw": 128.2,
+     "pitch": -46.1,
+     "item": "draal_letter",
+     "line": "r4.f.letter"
+    },
+    {
+     "id": "r4.l.note",
+     "kind": "LEARN",
+     "label": "The bell",
+     "yaw": -139.5,
+     "pitch": 18.0,
+     "title": "Tuning note",
+     "text": "A brass plate on the bell frame: three slow tolls, one breath apart, silence the Hollows. Any faster, and they are called.",
+     "line": "r4.l.note"
+    },
+    {
+     "id": "r4.l.scroll",
+     "kind": "LEARN",
+     "label": "Scroll case",
+     "yaw": 157.5,
+     "pitch": -41.6,
+     "title": "Order scroll",
+     "text": "Wall-top orders from Commander Rhoda: 'Cut the nape, then ring the three. Never the fast ring.'",
+     "line": "r4.l.scroll"
+    },
+    {
+     "id": "r4.i.badge",
+     "kind": "INSPECT",
+     "label": "Old badge",
+     "yaw": -159.8,
+     "pitch": -15.8,
+     "title": "A scout's badge",
+     "views": [
+      "<div class=\"insp\">A tarnished scout badge wedged between the bell's base stones.</div>",
+      "<div class=\"insp\">On the back is scratched: R. Keel, Wall Rose.</div>"
+     ],
+     "secret": "A secret: Commander Rhoda Keel once guarded this exact bell and has hidden her badge here.",
+     "line": "r4.i.badge"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Giant's hand",
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.hammer",
+      "r4.f.anchor",
+      "r4.f.letter",
+      "r4.l.note",
+      "r4.l.scroll",
+      "r4.i.badge"
+     ],
+     "yaw": -45.0,
+     "pitch": -4.5
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The Gate Hollow collapses against the wall. Kael hauls the hammer and the Ward Bell rolls three slow tolls across Eldia.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  "Chancellor Draal climbs the stair, his guard behind him, the signed letter in Mira's hand.",
+  {
+   "say": [
+    "end.d1",
+    "end.d2"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "The Hollows stand frozen and Draal is cornered. What do Kael and Mira do?",
+    "options": [
+     {
+      "label": "Read Draal's letter to every district",
+      "fx": "open",
+      "cinematic": [
+       "Kael climbs the bell frame and reads the letter aloud. The signal horns carry it from Rose to Sina.",
+       {
+        "say": [
+         "ep.a.kael",
+         "ep.a.rhoda"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The Truth Rings Out",
+       "text": "Draal falls from power as every district hears his own words, and the Walls belong to the people again.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Seal the gate and take the blame",
+      "fx": "seal",
+      "cinematic": [
+       "Kael and Mira shut the Gate themselves and let the Corps name them rebels. The Hollows stay locked out.",
+       {
+        "say": [
+         "ep.b.mira",
+         "ep.b.draal"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The Gate Holds",
+       "text": "The Gate is sealed and Eldia is safe for now. Kael and Mira carry the blame so the Wall stands.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Ring on and spare the Hollows",
+      "fx": "bloom",
+      "cinematic": [
+       "Mira lays the letter down. Kael rings the bell on, and the Hollows lie down in the grass, one by one.",
+       {
+        "say": [
+         "ep.c.kael",
+         "ep.c.pell"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       },
+       {
+        "fx": "sting"
+       }
+      ],
+      "win": {
+       "title": "The Hollows Sleep",
+       "text": "The bell sings on and the giants sleep. Eldia has a chance to learn what the Hollows once were.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Wall Holds",
+   "text": "Eldia lives another day.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Wall Breaks",
+   "text": "The clock runs out. The gate shudders and the Hollows pour into Rose.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "kael_calm",
+   "kael_cheerful",
+   "kael_determined",
+   "kael_worried",
+   "mira_calm",
+   "mira_cheerful",
+   "mira_determined",
+   "mira_worried",
+   "draal_calm",
+   "draal_worried",
+   "draal_determined",
+   "rhoda_calm",
+   "rhoda_worried",
+   "brin_calm",
+   "brin_cheerful",
+   "pell_calm",
+   "pell_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "grapple_spool",
+   "blade_case",
+   "signal_flare",
+   "brass_weights",
+   "ledger_page",
+   "spare_blade",
+   "magnifier",
+   "seal_ring",
+   "brass_key",
+   "bell_hammer",
+   "grapple_anchor",
+   "draal_letter"
+  ],
+  "sheets": {
+   "kael_busts.png": "kael_calm kael_cheerful kael_determined kael_worried",
+   "mira_busts.png": "mira_calm mira_cheerful mira_determined mira_worried",
+   "draal_busts.png": "draal_calm draal_worried draal_determined",
+   "cast_busts.png": "rhoda_calm rhoda_worried brin_calm brin_cheerful pell_calm pell_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "grapple_spool blade_case signal_flare brass_weights",
+   "items2.png": "ledger_page spare_blade magnifier seal_ring",
+   "items3.png": "brass_key bell_hammer grapple_anchor draal_letter"
+  },
+  "sizes": {}
+ }
+}

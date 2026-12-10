@@ -13,6 +13,7 @@
   "story"
  ],
  "config": {
+  "onePuzzle": false,
   "timerSeconds": 300,
   "hintsTotal": 3,
   "lockoutMs": 3000,

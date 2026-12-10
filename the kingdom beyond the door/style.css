@@ -468,3 +468,6 @@ body.cinema #debug{display:none}
 .fx-cracks path{fill:none;stroke:#f4fbff;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:crkdraw .18s ease-out forwards;opacity:.92}
 .fx-cracks.static path{animation:none;stroke-dashoffset:0}
 @keyframes crkdraw{to{stroke-dashoffset:0}}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs{zoom:.72}.hs.shard{zoom:.55}

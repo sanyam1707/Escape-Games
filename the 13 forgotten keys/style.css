@@ -338,3 +338,7 @@ p.small { font-size: 14px; color: #cdbf9c; margin: 4px 0; }
 .card .art .sc { background: none; border: 0; } .card .art .sc svg { width: 48px; height: 48px; } .card .art .sc .sym { stroke: #3a2a10; }
 .dial .face .sym { stroke: var(--parch); }
 body.ending #hud-bottom, body.ending #objective, body.ending #find-strip { display: none; }
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs .hsb{scale:.72}
+.k-find .hsb{scale:.53}

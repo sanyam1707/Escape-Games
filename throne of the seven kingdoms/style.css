@@ -348,3 +348,6 @@ table.score{margin:0 auto;font-size:20px;border-collapse:collapse}table.score td
 .rv-card b{font-size:clamp(20px,4.4vw,34px);margin-top:10px}
 .rv-card span{font-size:19px}
 .rays.gold{background:radial-gradient(ellipse at 50% 100%,#ffd36a44,#0000 60%),repeating-conic-gradient(from 0deg at 50% 100%,#ffe9a81c 0 3deg,#0000 3deg 12deg);-webkit-mask:linear-gradient(#0000,#000 70%);mask:linear-gradient(#0000,#000 70%)}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs-el{scale:.72}.hs-el.find{scale:.62}

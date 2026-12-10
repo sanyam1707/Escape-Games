@@ -1,0 +1,1749 @@
+{
+ "id": "thebreathofthedemonrealm",
+ "title": "The Breath of the Demon Realm",
+ "tagline": "Hunt the Hollow Moon before the Gate opens.",
+ "modules": [
+  "choice",
+  "ward",
+  "temper",
+  "alibi",
+  "breath",
+  "stages",
+  "slash"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "pop",
+  "toast": "plate",
+  "banner": "caption",
+  "musicVol": 0.035,
+  "markScale": {
+   "min": 0.55,
+   "max": 0.72
+  },
+  "fuse": {
+   "seconds": 120,
+   "label": "The Gate is sealing"
+  }
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Resolve",
+  "hint": "Hint",
+  "casebook": "Slayer Notes",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Lore",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No lore yet. Clear a room to learn some.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New lore in your notes",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Mount Kiriyama, Taisho Era",
+  "heading": "The Breath Thief",
+  "paras": [
+   "You are Ayato and Mio, young slayers of the Moonlit Corps. Tonight the villagers of Mount Kiriyama sleep and will not wake. Their breath has been stolen.",
+   "The thief is Kuroba, the Hollow Moon. He is opening the Ninth Gate to the Demon Realm before dawn, and every stolen breath is a key.",
+   "Follow the trail through the wisteria forest, the forge and the sleeping train. Reach the Gate before the seven minutes run out."
+  ],
+  "layout": "split",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small marks on the scene can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues go into your notes. Open them any time.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Wrong answers cost Resolve. Close any panel with the X.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game and each costs Resolve. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "ayato": {
+   "name": "Ayato",
+   "pitch": 0.92,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#7FBF9A",
+   "initial": "A"
+  },
+  "mio": {
+   "name": "Mio",
+   "pitch": 1.15,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#F0A0B8",
+   "initial": "M"
+  },
+  "kuroba": {
+   "name": "Kuroba",
+   "pitch": 0.65,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#B070E0",
+   "initial": "K"
+  },
+  "tsukimura": {
+   "name": "Master Tsukimura",
+   "pitch": 0.98,
+   "rate": 0.95,
+   "gender": "f",
+   "color": "#E8E4D8",
+   "initial": "T"
+  },
+  "kasuga": {
+   "name": "Kasuga the Crow",
+   "pitch": 1.5,
+   "rate": 1.2,
+   "gender": "f",
+   "color": "#E3BC55",
+   "initial": "C"
+  },
+  "chika": {
+   "name": "Chika",
+   "pitch": 1.3,
+   "rate": 1.12,
+   "gender": "f",
+   "color": "#E08A4A",
+   "initial": "C"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D9A441",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "mio",
+   "text": "The whole village sleeps, Ayato. Nobody is hurt, but nobody will wake.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_0_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "ayato",
+   "text": "Their breath was taken. We follow the trail to whoever took it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_1_open_2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "tsukimura",
+   "text": "Slayers, the Ninth Gate opens at dawn. Kuroba needs those breaths. Hurry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_2_open_3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "kasuga",
+   "text": "Caw! Something near you can still be tapped. Look closer, slayers.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_3_idle_1.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "mio",
+   "text": "The Gate is cracking, Ayato. One last cut and the Moon falls.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_4_end_1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "ayato",
+   "text": "Then we cut it together. Dawn is coming.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_5_end_2.mp3"
+  },
+  {
+   "id": "end.k",
+   "speaker": "kuroba",
+   "text": "Dawn? Child, I have waited a thousand nights. I will wait for one more.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_6_end_k.mp3"
+  },
+  {
+   "id": "end.t",
+   "speaker": "tsukimura",
+   "text": "Well done. The sun rises over Kiriyama, and the sleepers breathe again.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_7_end_t.mp3"
+  },
+  {
+   "id": "ep.g.ayato",
+   "speaker": "ayato",
+   "text": "Every villager woke up laughing. I think that was my favourite sound.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_8_ep_g_ayato.mp3"
+  },
+  {
+   "id": "ep.g.mio",
+   "speaker": "mio",
+   "text": "We did it cleanly, too. Master will not stop smiling for a week.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_9_ep_g_mio.mp3"
+  },
+  {
+   "id": "ep.n.ayato",
+   "speaker": "ayato",
+   "text": "We lost time and strength, but the village is breathing. That is enough.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_10_ep_n_ayato.mp3"
+  },
+  {
+   "id": "ep.n.mio",
+   "speaker": "mio",
+   "text": "Next time we will be faster. The Moon will not be this kind twice.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_11_ep_n_mio.mp3"
+  },
+  {
+   "id": "ep.r.ayato",
+   "speaker": "ayato",
+   "text": "The Gate held, barely. We are alive, and that has to count for something.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_12_ep_r_ayato.mp3"
+  },
+  {
+   "id": "ep.r.mio",
+   "speaker": "mio",
+   "text": "Rest first. Then we train harder. Kuroba is not finished with us.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_13_ep_r_mio.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "kuroba",
+   "text": "You cut one Moon. There is a second, and she has seen your faces.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_14_end_hook.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "ayato",
+   "text": "The wisteria smells sweet, but the air feels empty. No crickets, no wind.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_15_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "kuroba",
+   "text": "Slayers. How kind of you to follow my breath. It leads only deeper.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_16_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "mio",
+   "text": "The ward stone opened. Its light points straight toward the forge.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_17_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "kasuga",
+   "text": "Caw! Smiths know how to wake sleeping steel. Find Chika!",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_18_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "ayato",
+   "text": "The stolen breath goes into the Gate. We need a blade that can cut it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_19_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "kasuga",
+   "text": "The stone plaque tells how the numbers count. Start from the tiles already open.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_20_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "mio",
+   "text": "A snare. Read the numbers again before you clear a tile.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_21_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "kuroba",
+   "text": "Careful, little slayer. My traps are patient.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_22_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "mio",
+   "text": "The forge is still warm. Someone fled in a hurry.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_23_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "chika",
+   "text": "Slayers? Oh thank the stars! I hid behind the anvil all night.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_24_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "ayato",
+   "text": "It glows like the dawn itself. Sun-steel, forged right.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_25_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "kuroba",
+   "text": "A shining toy. It will break against my Gate.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_26_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "mio",
+   "text": "Now we can reach the night train. The sleepers are all aboard.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_27_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "tsukimura",
+   "text": "Steel speaks in colours. Strike only when the glow matches the smith notes.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_28_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "chika",
+   "text": "Too early! Watch the colour, not the bar.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_29_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "mio",
+   "text": "Easy. Wait for the glow to come around again.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_30_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "ayato",
+   "text": "Every passenger asleep, and the engine still running. Who drives this train?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_31_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "kuroba",
+   "text": "Someone among them is mine. Can you tell which?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_32_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "mio",
+   "text": "The Student never breathed at all. The Moon wore his shape.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_33_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "tsukimura",
+   "text": "Good work. The Gate is open for you now. Do not let it close.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_34_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "ayato",
+   "text": "One more room. The Gate itself. Let us finish this.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_35_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "kasuga",
+   "text": "Read the logbook and the poster. Then match each passenger to a seat.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_36_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "ayato",
+   "text": "That seating cannot be right. Check the clues again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_37_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "kuroba",
+   "text": "Slow, slayers. My patience is thin, but yours is thinner.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_38_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "mio",
+   "text": "The Gate. The cracked Moon above it. It is all real.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_39_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "kuroba",
+   "text": "Come. Breathe my air. It is the last you will take.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_40_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "tsukimura",
+   "text": "Steady your breath, both of you. Hold, then release. I am with you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_41_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "ayato",
+   "text": "The Moon is breaking. Quickly, before the Gate seals!",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_42_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "mio",
+   "text": "The cut is done. Now we see what the sunrise brings.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_43_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "tsukimura",
+   "text": "Hold only until the ring touches the glow, then release. The right form is in the scroll.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_44_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "ayato",
+   "text": "Not that breath. Calm down and try again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_45_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "kuroba",
+   "text": "Ragged, ragged. Is that how you hunt?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_46_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r1.f.sandal",
+   "speaker": "mio",
+   "text": "A little sandal, cold as ice. Its owner never even woke.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_47_r1_f_sandal.mp3"
+  },
+  {
+   "id": "r1.f.seeds",
+   "speaker": "ayato",
+   "text": "Wisteria seeds. Demons hate the scent. Good to carry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_48_r1_f_seeds.mp3"
+  },
+  {
+   "id": "r1.f.lantern",
+   "speaker": "mio",
+   "text": "This lantern burns without oil. Something here is watching over us.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_49_r1_f_lantern.mp3"
+  },
+  {
+   "id": "r1.l.plaque",
+   "speaker": "ayato",
+   "text": "Each number counts the snares around a tile. Clear the rest.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_50_r1_l_plaque.mp3"
+  },
+  {
+   "id": "r1.l.cold",
+   "speaker": "kasuga",
+   "text": "Caw! Frost on the lantern. A demon fed here, and not long ago.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_51_r1_l_cold.mp3"
+  },
+  {
+   "id": "r1.i.moon",
+   "speaker": "ayato",
+   "text": "A cracked crescent scratched in the door. That is Kuroba.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_52_r1_i_moon.mp3"
+  },
+  {
+   "id": "r2.f.ore",
+   "speaker": "ayato",
+   "text": "Sun-iron ore. Feels a little warm, like a held hand.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_53_r2_f_ore.mp3"
+  },
+  {
+   "id": "r2.f.wrap",
+   "speaker": "chika",
+   "text": "That is my wrap! I stitched my name on it. Please keep it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_54_r2_f_wrap.mp3"
+  },
+  {
+   "id": "r2.f.ladle",
+   "speaker": "ayato",
+   "text": "The quench water is still cold. Smiths never leave it by accident.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_55_r2_f_ladle.mp3"
+  },
+  {
+   "id": "r2.l.colors",
+   "speaker": "kasuga",
+   "text": "Caw! The smith wrote the colours down. Cherry, orange, straw.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_56_r2_l_colors.mp3"
+  },
+  {
+   "id": "r2.l.chika",
+   "speaker": "chika",
+   "text": "My master said to fold the steel only when the glow is right.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_57_r2_l_chika.mp3"
+  },
+  {
+   "id": "r3.f.punch",
+   "speaker": "ayato",
+   "text": "Every ticket has the same star. Someone marked these on purpose.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_58_r3_f_punch.mp3"
+  },
+  {
+   "id": "r3.f.stub",
+   "speaker": "kasuga",
+   "text": "Caw! A stub, pencil pressed hard. Whoever wrote it was terrified.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_59_r3_f_stub.mp3"
+  },
+  {
+   "id": "r3.f.key",
+   "speaker": "ayato",
+   "text": "A brass lantern key. It must fit the engine door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_60_r3_f_key.mp3"
+  },
+  {
+   "id": "r3.f.charm",
+   "speaker": "mio",
+   "text": "A sleeper's charm. The cord is frozen stiff.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_61_r3_f_charm.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "tsukimura",
+   "text": "The driver counted his passengers every hour. Read his notes carefully.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_62_r3_l_log.mp3"
+  },
+  {
+   "id": "r3.l.poster",
+   "speaker": "mio",
+   "text": "The route poster has seat lines drawn on it. Useful.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_63_r3_l_poster.mp3"
+  },
+  {
+   "id": "r3.use",
+   "speaker": "ayato",
+   "text": "The lock turns. The engine door is open.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_64_r3_use.mp3"
+  },
+  {
+   "id": "r4.f.shard",
+   "speaker": "mio",
+   "text": "A sun-steel shard. It hums when the Moon looks at it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_65_r4_f_shard.mp3"
+  },
+  {
+   "id": "r4.f.scroll",
+   "speaker": "ayato",
+   "text": "Master Tsukimura's last scroll. She wrote the Final Form in it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_66_r4_f_scroll.mp3"
+  },
+  {
+   "id": "r4.f.feather",
+   "speaker": "kasuga",
+   "text": "My feather! I dropped it chasing the Moon. Keep it safe.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_67_r4_f_feather.mp3"
+  },
+  {
+   "id": "r4.f.talisman",
+   "speaker": "tsukimura",
+   "text": "A Corps talisman. It keeps the Gate shadows away, for a moment.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_68_r4_f_talisman.mp3"
+  },
+  {
+   "id": "r4.l.vow",
+   "speaker": "kuroba",
+   "text": "Read my vow, slayers. Darkness fears only the dawn, so no dawn will rise.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_69_r4_l_vow.mp3"
+  },
+  {
+   "id": "r4.l.hinge",
+   "speaker": "mio",
+   "text": "The Gate answers to a Breath. Only one is the right one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_70_r4_l_hinge.mp3"
+  }
+ ],
+ "items": {
+  "sandal_charm": {
+   "name": "Sandal Charm",
+   "material": "Straw, cord",
+   "text": "A child's sandal with a protective charm cord, left on the shrine path. The cord is frozen.",
+   "icon": "box"
+  },
+  "seed_pouch": {
+   "name": "Wisteria Seed Pouch",
+   "material": "Cloth",
+   "text": "Seeds from the old wisteria. Demons hate the scent, so slayers plant them around villages.",
+   "icon": "box"
+  },
+  "paper_lantern": {
+   "name": "Paper Lantern",
+   "material": "Paper, bamboo",
+   "text": "A shrine lantern painted with wisteria. It burns without oil whenever a demon is near.",
+   "icon": "box"
+  },
+  "steel_ore": {
+   "name": "Sun-Iron Ore",
+   "material": "Ore",
+   "text": "Dark ore from Mount Kiriyama. Smiths say it keeps a little of the sun inside.",
+   "icon": "box"
+  },
+  "hammer_wrap": {
+   "name": "Hammer Wrap",
+   "material": "Cloth",
+   "text": "Strips smiths wrap around hammer handles. Chika's name is stitched on it.",
+   "icon": "box"
+  },
+  "quench_ladle": {
+   "name": "Quench Ladle",
+   "material": "Wood, iron",
+   "text": "A ladle for the quench water. Cooling too fast spoils the blade.",
+   "icon": "box"
+  },
+  "conductor_punch": {
+   "name": "Conductor's Punch",
+   "material": "Brass",
+   "text": "It punches a small star into every ticket. Tonight the tickets all share the same star.",
+   "icon": "box"
+  },
+  "ticket_stub": {
+   "name": "Ticket Stub",
+   "material": "Paper",
+   "text": "A night-train stub with a seat number in pencil, pressed by a shaking hand.",
+   "icon": "box"
+  },
+  "lantern_key": {
+   "name": "Lantern Key",
+   "material": "Brass",
+   "text": "A small brass key stamped with a lantern. It belongs to the engine door.",
+   "icon": "box",
+   "usable": true
+  },
+  "sleeper_charm": {
+   "name": "Sleeper's Charm",
+   "material": "Cloth",
+   "text": "A good-luck charm from a sleeping passenger. The cord is stiff with frost.",
+   "icon": "box"
+  },
+  "sun_shard": {
+   "name": "Sun-Steel Shard",
+   "material": "Sun-steel",
+   "text": "A shard of the broken blade. It warms in the hand whenever Kuroba is near.",
+   "icon": "box"
+  },
+  "last_scroll": {
+   "name": "Tsukimura's Last Scroll",
+   "material": "Paper",
+   "text": "Her last words to her slayers. The Final Form is written here, in her own hand.",
+   "icon": "box"
+  },
+  "crow_feather": {
+   "name": "Kasuga's Feather",
+   "material": "Feather",
+   "text": "A black feather. Kasuga dropped it while chasing the Hollow Moon.",
+   "icon": "box"
+  },
+  "moon_talisman": {
+   "name": "Moon Talisman",
+   "material": "Paper",
+   "text": "A paper talisman marked with a crescent. It keeps the shadows of the Gate away for a short while.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Stolen breath never disappears. Kuroba stores it in the Ninth Gate.",
+  "Sun-steel wakes only at the right glow. It carries a little of the dawn inside.",
+  "Kuroba hides among the sleepers, in the seat the lamp cannot reach.",
+  "Only the Breath of Dawn can cut the neck of the Hollow Moon."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Tap a tile to clear it. Each number counts the snares touching that tile, sides and corners. Use Ward seal to mark a snare you are sure about.",
+   "size": 5,
+   "snares": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "open": [
+    [
+     0,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "okText": "The ward stone glows. The path is open.",
+   "wrongText": "A snare! The tile locks. Read the numbers again."
+  },
+  "r2": {
+   "help": "Heat the blade. Tap Hammer when the glow is the colour for this fold. Your notes name the colours.",
+   "colors": [
+    {
+     "name": "Dull red",
+     "css": "#7a1f1a"
+    },
+    {
+     "name": "Cherry red",
+     "css": "#c8321f"
+    },
+    {
+     "name": "Orange",
+     "css": "#ee7d1a"
+    },
+    {
+     "name": "Straw yellow",
+     "css": "#f3d24a"
+    },
+    {
+     "name": "White",
+     "css": "#fff6e0"
+    }
+   ],
+   "folds": [
+    1,
+    2,
+    3
+   ],
+   "speed": 0.25,
+   "tol": 0.1,
+   "okText": "Three clean folds. The blade glows like dawn.",
+   "wrongText": "Wrong glow. The strike is spoiled."
+  },
+  "r3": {
+   "help": "Match each passenger to a seat. Tap a box to cross it out, tap again to tick it, then seal the seating.",
+   "rows": [
+    "Drover",
+    "Nurse",
+    "Student",
+    "Monk"
+   ],
+   "icons": [
+    "D",
+    "N",
+    "S",
+    "M"
+   ],
+   "cols": [
+    "Seat 1",
+    "Seat 2",
+    "Seat 3",
+    "Seat 4"
+   ],
+   "answer": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "rules": [
+    [
+     "adj",
+     0,
+     1
+    ],
+    [
+     "not",
+     2,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "lt",
+     1,
+     3
+    ],
+    [
+     "not",
+     3,
+     [
+      3
+     ]
+    ],
+    [
+     "not",
+     0,
+     [
+      0
+     ]
+    ]
+   ],
+   "confirm": "Seal the seating",
+   "wrongText": "That seating breaks one of the clues.",
+   "okText": "The Student sits under the dead lamp. He is the demon's puppet!"
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "breath",
+     "title": "Breathe",
+     "help": "Hold to draw breath. Let go when the ring is inside the glowing arc.",
+     "zones": [
+      [
+       0.45,
+       0.62
+      ],
+      [
+       0.6,
+       0.77
+      ],
+      [
+       0.35,
+       0.5
+      ]
+     ],
+     "fill": 1900,
+     "okText": "Your breath is steady."
+    },
+    {
+     "panel": "choice",
+     "title": "The Form",
+     "help": "Which Breath cuts the neck of the Hollow Moon? Your notes know.",
+     "options": [
+      {
+       "label": "Breath of Night"
+      },
+      {
+       "label": "Breath of Flame"
+      },
+      {
+       "label": "Breath of Dawn"
+      },
+      {
+       "label": "Breath of Stone"
+      }
+     ],
+     "answer": 2,
+     "wrong": {
+      "0": "Kuroba is the night. Night cannot cut itself.",
+      "1": "Fire only lights the Moon. It will not cut it.",
+      "3": "Stone is slow. The Gate is closing."
+     }
+    },
+    {
+     "panel": "slash",
+     "title": "The Cut",
+     "help": "The Moon's heart is a red knot. Swipe one clean line through it before the ring closes. Never touch the pale shadows.",
+     "okText": "The cut lands. The Moon splits.",
+     "roundLabel": "Cut",
+     "rounds": [
+      {
+       "node": [
+        32,
+        56
+       ],
+       "decoys": [
+        [
+         72,
+         34
+        ]
+       ],
+       "ms": 4000
+      },
+      {
+       "node": [
+        68,
+        60
+       ],
+       "decoys": [
+        [
+         30,
+         36
+        ],
+        [
+         44,
+         76
+        ]
+       ],
+       "ms": 3700
+      },
+      {
+       "node": [
+        50,
+        30
+       ],
+       "decoys": [
+        [
+         24,
+         58
+        ],
+        [
+         76,
+         52
+        ]
+       ],
+       "ms": 3400
+      },
+      {
+       "node": [
+        24,
+        34
+       ],
+       "decoys": [
+        [
+         60,
+         30
+        ],
+        [
+         40,
+         70
+        ],
+        [
+         78,
+         66
+        ]
+       ],
+       "ms": 3200
+      },
+      {
+       "node": [
+        74,
+        28
+       ],
+       "decoys": [
+        [
+         40,
+         24
+        ],
+        [
+         28,
+         60
+        ],
+        [
+         62,
+         72
+        ]
+       ],
+       "ms": 3000
+      },
+      {
+       "node": [
+        44,
+        72
+       ],
+       "decoys": [
+        [
+         22,
+         40
+        ],
+        [
+         70,
+         50
+        ],
+        [
+         56,
+         24
+        ]
+       ],
+       "ms": 2800
+      },
+      {
+       "node": [
+        58,
+        46
+       ],
+       "decoys": [
+        [
+         28,
+         28
+        ],
+        [
+         26,
+         68
+        ],
+        [
+         80,
+         30
+        ],
+        [
+         78,
+         74
+        ]
+       ],
+       "ms": 2600
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Wisteria Shrine",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Find the way through the shrine ward.",
+   "objectiveReady": "The ward stone is waiting. Use what you learned.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The ward stone opens the path."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.sandal",
+     "kind": "FIND",
+     "label": "Sandal",
+     "yaw": 2,
+     "pitch": -45,
+     "item": "sandal_charm",
+     "line": "r1.f.sandal"
+    },
+    {
+     "id": "r1.f.seeds",
+     "kind": "FIND",
+     "label": "Seed pouch",
+     "yaw": 110,
+     "pitch": -36,
+     "item": "seed_pouch",
+     "line": "r1.f.seeds"
+    },
+    {
+     "id": "r1.f.lantern",
+     "kind": "FIND",
+     "label": "Paper lantern",
+     "yaw": 39,
+     "pitch": -38,
+     "item": "paper_lantern",
+     "line": "r1.f.lantern"
+    },
+    {
+     "id": "r1.l.plaque",
+     "kind": "LEARN",
+     "label": "Stone plaque",
+     "yaw": -22,
+     "pitch": 23,
+     "title": "The Ward Plaque",
+     "text": "Each number on the ward stone counts the snares touching that tile, sides and corners. Five snares are hidden. A tile with 0 has none around it.",
+     "line": "r1.l.plaque"
+    },
+    {
+     "id": "r1.l.cold",
+     "kind": "LEARN",
+     "label": "Frosted lantern",
+     "yaw": -81,
+     "pitch": -1,
+     "title": "A Frosted Lantern",
+     "text": "A stone lantern is covered in frost. A demon fed on the villagers here and left a trail of cold toward the forge.",
+     "line": "r1.l.cold"
+    },
+    {
+     "id": "r1.i.moon",
+     "kind": "INSPECT",
+     "label": "Shrine door",
+     "yaw": -117,
+     "pitch": 13,
+     "title": "The Shrine Door",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">A paper-sealed door. The paper is torn, and a cold breath seeps out.</div>",
+      "<div style=\"padding:26px;text-align:center\">A crescent moon is scratched across the door, cracked down the middle.</div>"
+     ],
+     "secret": "Kuroba's mark: the cracked Moon.",
+     "line": "r1.i.moon"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Ward stone",
+     "yaw": -2,
+     "pitch": 6,
+     "panel": "ward",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.sandal",
+      "r1.f.seeds",
+      "r1.f.lantern",
+      "r1.l.plaque",
+      "r1.l.cold",
+      "r1.i.moon"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 155,
+    "pitch": -15,
+    "label": "Go to the forge"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Swordsmith Forge",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Temper the sun-steel blade.",
+   "objectiveReady": "The blade is ready. Strike at the right glow.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The sun-steel blade is ready."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.ore",
+     "kind": "FIND",
+     "label": "Sun-iron ore",
+     "yaw": 83,
+     "pitch": -12,
+     "item": "steel_ore",
+     "line": "r2.f.ore"
+    },
+    {
+     "id": "r2.f.wrap",
+     "kind": "FIND",
+     "label": "Hammer wrap",
+     "yaw": -22,
+     "pitch": -38,
+     "item": "hammer_wrap",
+     "line": "r2.f.wrap"
+    },
+    {
+     "id": "r2.f.ladle",
+     "kind": "FIND",
+     "label": "Quench ladle",
+     "yaw": -128,
+     "pitch": -12,
+     "item": "quench_ladle",
+     "line": "r2.f.ladle"
+    },
+    {
+     "id": "r2.l.colors",
+     "kind": "LEARN",
+     "label": "Smith's notes",
+     "yaw": -79,
+     "pitch": 17,
+     "title": "The Smith's Colour Notes",
+     "text": "Fold one at CHERRY RED. Fold two at ORANGE. Fold three at STRAW YELLOW. Never strike at white, it burns the steel.",
+     "line": "r2.l.colors"
+    },
+    {
+     "id": "r2.l.chika",
+     "kind": "LEARN",
+     "label": "Pinned note",
+     "yaw": 158,
+     "pitch": 5,
+     "title": "Chika's Note",
+     "text": "My master said: watch the colour, never the bar. The glow rises and falls, so wait for it to come around again.",
+     "line": "r2.l.chika"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Anvil",
+     "yaw": -41,
+     "pitch": -20,
+     "panel": "temper",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.ore",
+      "r2.f.wrap",
+      "r2.f.ladle",
+      "r2.l.colors",
+      "r2.l.chika"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -112,
+    "pitch": 11,
+    "label": "Go to the night train"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Night Lantern Train",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Find who the demon is hiding as.",
+   "objectiveReady": "The seating is ready to seal.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The engine door opens."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.punch",
+     "kind": "FIND",
+     "label": "Conductor's punch",
+     "yaw": 105,
+     "pitch": 45,
+     "item": "conductor_punch",
+     "line": "r3.f.punch"
+    },
+    {
+     "id": "r3.f.stub",
+     "kind": "FIND",
+     "label": "Ticket stub",
+     "yaw": -74,
+     "pitch": -35,
+     "item": "ticket_stub",
+     "line": "r3.f.stub"
+    },
+    {
+     "id": "r3.f.key",
+     "kind": "FIND",
+     "label": "Lantern key",
+     "yaw": 146,
+     "pitch": -12,
+     "item": "lantern_key",
+     "line": "r3.f.key"
+    },
+    {
+     "id": "r3.f.charm",
+     "kind": "FIND",
+     "label": "Sleeper's charm",
+     "yaw": 65,
+     "pitch": -34,
+     "item": "sleeper_charm",
+     "line": "r3.f.charm"
+    },
+    {
+     "id": "r3.l.log",
+     "kind": "LEARN",
+     "label": "Driver's logbook",
+     "yaw": 150,
+     "pitch": -29,
+     "title": "The Driver's Logbook",
+     "text": "The driver wrote: \"The Drover sits right beside the Nurse. The Drover is not in Seat 1. The Nurse sits in front of the Monk, in a lower seat.\"",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.l.poster",
+     "kind": "LEARN",
+     "label": "Route poster",
+     "yaw": 160,
+     "pitch": 18,
+     "title": "The Seat Poster",
+     "text": "A pencil note on the poster: \"The Student is not in the first two seats. The Monk is not in Seat 4, under the dead lamp.\" The dead lamp seat is Seat 4.",
+     "line": "r3.l.poster"
+    },
+    {
+     "id": "r3.use",
+     "kind": "USE",
+     "label": "Engine door",
+     "yaw": -165,
+     "pitch": -3,
+     "needs": "lantern_key",
+     "line": "r3.use"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Seats",
+     "yaw": -90,
+     "pitch": -25,
+     "panel": "alibi",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.punch",
+      "r3.f.stub",
+      "r3.f.key",
+      "r3.f.charm",
+      "r3.l.log",
+      "r3.l.poster",
+      "r3.use"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 1,
+    "pitch": 2,
+    "label": "Go to the Gate"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Ninth Gate",
+   "accent": "#d45549",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Cut the Hollow Moon before the Gate seals.",
+   "objectiveReady": "The Gate is waiting. Breathe and strike.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.shard",
+     "kind": "FIND",
+     "label": "Sun-steel shard",
+     "yaw": 47,
+     "pitch": -48,
+     "item": "sun_shard",
+     "line": "r4.f.shard"
+    },
+    {
+     "id": "r4.f.scroll",
+     "kind": "FIND",
+     "label": "Last scroll",
+     "yaw": -166,
+     "pitch": -39,
+     "item": "last_scroll",
+     "line": "r4.f.scroll"
+    },
+    {
+     "id": "r4.f.feather",
+     "kind": "FIND",
+     "label": "Black feather",
+     "yaw": 130,
+     "pitch": -22,
+     "item": "crow_feather",
+     "line": "r4.f.feather"
+    },
+    {
+     "id": "r4.f.talisman",
+     "kind": "FIND",
+     "label": "Moon talisman",
+     "yaw": 60,
+     "pitch": 42,
+     "item": "moon_talisman",
+     "line": "r4.f.talisman"
+    },
+    {
+     "id": "r4.l.vow",
+     "kind": "LEARN",
+     "label": "Carved vow",
+     "yaw": -115,
+     "pitch": 8,
+     "title": "Kuroba's Carved Vow",
+     "text": "The vow on the throne reads: \"Darkness fears only the dawn. I will drink the night until no dawn remains.\"",
+     "line": "r4.l.vow"
+    },
+    {
+     "id": "r4.l.hinge",
+     "kind": "LEARN",
+     "label": "Hinge scroll",
+     "yaw": -53,
+     "pitch": -22,
+     "title": "The Hinge Ritual",
+     "text": "The Gate hinge answers to one Breath only, the Breath that breaks the night: the Breath of Dawn. Hold your breath and release it at the right moment.",
+     "line": "r4.l.hinge"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The Gate",
+     "yaw": 0,
+     "pitch": 10,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.shard",
+      "r4.f.scroll",
+      "r4.f.feather",
+      "r4.f.talisman",
+      "r4.l.vow",
+      "r4.l.hinge"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The Moon's neck splits. The Gate trembles, and a thin red line of dawn crawls through the crack.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "say": [
+    "end.k"
+   ]
+  },
+  "Master Tsukimura's crow lands on the broken throne, and a pale sun climbs over Mount Kiriyama.",
+  {
+   "say": [
+    "end.t"
+   ]
+  },
+  {
+   "if": {
+    "scoreMin": 170,
+    "hintsMin": 2
+   },
+   "then": [
+    {
+     "say": [
+      "ep.g.ayato",
+      "ep.g.mio"
+     ]
+    },
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "sting"
+    },
+    {
+     "fx": "gold"
+    },
+    {
+     "win": {
+      "title": "A Golden Dawn",
+      "text": "You breathed as one and cut the Moon cleanly. Mount Kiriyama wakes in sunlight.",
+      "button": "Play Again"
+     }
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "scoreMin": 100
+     },
+     "then": [
+      {
+       "say": [
+        "ep.n.ayato",
+        "ep.n.mio"
+       ]
+      },
+      {
+       "say": [
+        "end.hook"
+       ]
+      },
+      {
+       "fx": "sting"
+      },
+      {
+       "fx": "bloom"
+      },
+      {
+       "win": {
+        "title": "The Dawn Breaks",
+        "text": "The Gate is sealed and the village breathes again. Not every strike was clean, but you won.",
+        "button": "Play Again"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": [
+        "ep.r.ayato",
+        "ep.r.mio"
+       ]
+      },
+      {
+       "say": [
+        "end.hook"
+       ]
+      },
+      {
+       "fx": "sting"
+      },
+      {
+       "fx": "sepia"
+      },
+      {
+       "win": {
+        "title": "A Narrow Dawn",
+        "text": "The Gate holds by a thread. You are alive, and the village sleeps no more.",
+        "button": "Play Again"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Dawn Rises",
+   "text": "The Gate is sealed and the village is free.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Night Wins",
+   "text": "The clock runs out. The Ninth Gate swings open and the Demon Realm pours into Kiriyama.",
+   "button": "Try Again"
+  },
+  "fuse": {
+   "title": "The Gate Seals",
+   "text": "The Gate closes with you on the wrong side. The dawn never rises over Kiriyama.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "ayato_calm",
+   "ayato_cheerful",
+   "ayato_determined",
+   "ayato_worried",
+   "mio_calm",
+   "mio_cheerful",
+   "mio_determined",
+   "mio_worried",
+   "kuroba_calm",
+   "kuroba_worried",
+   "kuroba_determined",
+   "tsukimura_calm",
+   "tsukimura_worried",
+   "chika_calm",
+   "chika_worried",
+   "kasuga_calm",
+   "kasuga_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "sandal_charm",
+   "seed_pouch",
+   "paper_lantern",
+   "steel_ore",
+   "hammer_wrap",
+   "quench_ladle",
+   "conductor_punch",
+   "ticket_stub",
+   "lantern_key",
+   "sleeper_charm",
+   "sun_shard",
+   "last_scroll",
+   "crow_feather",
+   "moon_talisman"
+  ],
+  "sheets": {
+   "ayato_busts.png": "ayato_calm ayato_cheerful ayato_determined ayato_worried",
+   "mio_busts.png": "mio_calm mio_cheerful mio_determined mio_worried",
+   "kuroba_busts.png": "kuroba_calm kuroba_worried kuroba_determined",
+   "cast_busts.png": "tsukimura_calm tsukimura_worried chika_calm chika_worried",
+   "kasuga_busts.png": "kasuga_calm kasuga_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "sandal_charm seed_pouch paper_lantern steel_ore",
+   "items2.png": "hammer_wrap quench_ladle conductor_punch ticket_stub",
+   "items3.png": "lantern_key sleeper_charm sun_shard last_scroll",
+   "items4.png": "crow_feather moon_talisman"
+  },
+  "sizes": {}
+ }
+}

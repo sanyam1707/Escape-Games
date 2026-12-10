@@ -1,0 +1,72 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#0a1815; --bg2:#102522; --bg3:#1a3a34;      /* darkest -> lighter panel tones */
+  --gold:#3fdc7c; --gold2:#bdf7d2;                  /* main accent + light accent */
+  --edge:#1f6a45; --edge2:#2f9a63; --edge3:#18503a; /* borders */
+  --mute:#4f7d68; --sand:#9fc2b0; --papyrus:#e4f3ea;/* muted / secondary text / main text */
+  --turq:#7bf5c8; --accent:#3fdc7c;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8c7; --fx1:#bdf7d2; --fx2:#9fc2b0;
+  --head:"Share Tech Mono",Georgia,serif; --body:"Rajdhani",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: tech clip (Enigma Protocol / Last Labyrinth). Cut-corner plates with a thin neon edge, condensed capitals. Good for: spy, cyber, space, labs, industrial. */
+:root{--r-btn:0;--r-pill:0;--r-timer:0;--clip:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);--btn-bg:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent),var(--bg));--btn-bd:1px solid var(--gold);--btn-sh:none;--bar-bg:linear-gradient(rgba(0,0,0,.7),transparent);--bar-bd:0}
+.pill,#timer,.ibtn{text-transform:uppercase;letter-spacing:.12em;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 45%,transparent))}
+.pill{font-size:16px}#timer{font-size:22px;letter-spacing:.18em}
+
+/* TAPS: glyph discs (Paradox Academy / Forbidden Game). A small dark disc with a thin coloured edge and a tiny icon inside: gold = read, teal = look closer, green = use, diamond = puzzle. Good for: academy, adventure, anything that likes clear icons. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:color-mix(in srgb,var(--bg) 78%,transparent);border:2px solid var(--gold);color:var(--gold);opacity:.95;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hs .ico{width:15px;height:15px}
+.hs.inspect>i{border-color:var(--turq);color:var(--turq);border-style:solid}.hs.use>i{border-color:#7dff9a;color:#7dff9a;border-style:dashed}
+.hs.panel>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:6px;border:2px solid var(--gold2)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: UNDERLINED NAME + FOOTER ROW (Throne of the Seven Kingdoms). The name is an underlined plate; the bottom row of the box holds the blinking "tap" hint on the left and Skip as a plain text link on the right. Good for: courts, heraldry, letters, historical. */
+#dlg{padding-bottom:30px!important}
+#dName{position:static;display:inline-block;margin:0 0 4px;padding:0 0 2px;border:0;border-bottom:1px solid var(--gold);border-radius:0;background:none;box-shadow:none;color:var(--gold2);font:700 12px var(--head);letter-spacing:.2em}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:22px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--sand);font:600 12px var(--head);text-decoration:underline;letter-spacing:.08em}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left;animation:flick 1.8s infinite}
+
+/* BOOK: SIDE DRAWER + TILE GRID (Last Labyrinth). The book slides in from the RIGHT edge as a full-height drawer; Items are big-art TILES in a grid (art first, name under it); tabs are solid blocks. Good for: labs, machines, ruins, inventory-heavy games. */
+.back:has(.book){padding:calc(var(--hudh) + 8px) 0 0 0;justify-content:flex-end;align-items:stretch}
+.book{width:min(460px,94vw)!important;max-height:none!important;height:100%;border-radius:18px 0 0 0;border-right:0;background:linear-gradient(180deg,var(--bg3),var(--bg2));animation:slideR .28s ease-out}
+@keyframes slideR{from{transform:translateX(70px);opacity:0}}
+.tabs{padding-left:12px;gap:0}.tab{flex:1;border-radius:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--sand);font-size:15px}.tab.on{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold2);border-bottom-color:var(--gold);box-shadow:none}
+.bk{max-height:none!important;height:calc(100% - 56px)}
+.bk:has(.irow){display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;align-content:start}
+.bk:has(.irow) h5,.bk:has(.irow) .empty{grid-column:1/-1}
+.irow{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px}.irow .itemico{width:76px;height:76px}.irow h4{font-size:14px}.irow small{font-size:13px}.irow p{display:none}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Share Tech Mono";font-weight:400;font-style:normal;src:url(assets/fonts/share-tech-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:400;font-style:normal;src:url(assets/fonts/rajdhani-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:700;font-style:normal;src:url(assets/fonts/rajdhani-latin-700-normal.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+/* ENDING EFFECTS (Matrix theme, soft, no flashing): pills = red/blue wash; unplug = green rain falling into cold blue light; rewrite = rain rising, scan sweep; mgold = green-gold rim */
+@keyframes mxFall{from{background-position:0 -200px}to{background-position:0 600px}}
+@keyframes mxRise{from{background-position:0 600px}to{background-position:0 -200px}}
+.endfx.pills{background:linear-gradient(90deg,rgba(170,14,28,.38) 0 49.5%,rgba(0,0,0,.7) 49.5% 50.5%,rgba(14,60,190,.38) 50.5%);animation:fxOpen 2.6s ease-out both}
+.endfx.unplug,.endfx.rewrite,.endfx.mgold{overflow:hidden}
+.endfx.unplug{background:radial-gradient(ellipse at 50% 115%,rgba(90,190,255,.5),transparent 62%),linear-gradient(rgba(2,12,10,.82),rgba(4,26,22,.5));animation:fxOpen 3.4s ease-out both}
+.endfx.unplug::before,.endfx.unplug::after,.endfx.rewrite::before,.endfx.rewrite::after{content:"";position:absolute;inset:0;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 29px);mask-image:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 29px)}
+.endfx.unplug::before{background:linear-gradient(180deg,transparent 0 45%,rgba(63,220,124,.7) 80%,#d6ffe4 94%,transparent 95%);background-size:100% 210px;animation:mxFall 5s linear infinite}
+.endfx.unplug::after{background:linear-gradient(180deg,transparent 0 55%,rgba(63,220,124,.5) 85%,#b8f5cf 95%,transparent 96%);background-size:100% 330px;-webkit-mask-position:11px 0;mask-position:11px 0;animation:mxFall 8s linear infinite;opacity:.7}
+.endfx.rewrite{background:radial-gradient(ellipse at 50% 50%,rgba(63,220,124,.2),rgba(3,18,14,.7) 85%);animation:fxOpen 3.4s ease-out both}
+.endfx.rewrite::before{background:linear-gradient(0deg,transparent 0 45%,rgba(120,255,190,.7) 80%,#eafff1 94%,transparent 95%);background-size:100% 230px;animation:mxRise 6s linear infinite}
+.endfx.rewrite::after{background:linear-gradient(0deg,transparent 0 55%,rgba(63,220,124,.45) 85%,#b8f5cf 95%,transparent 96%);background-size:100% 350px;-webkit-mask-position:13px 0;mask-position:13px 0;animation:mxRise 9s linear infinite;opacity:.7}
+.endfx.mgold{background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(160,255,150,.35) 100%);box-shadow:inset 0 0 90px rgba(120,255,160,.45);animation:fxOpen 3.6s ease-out both}
+@media (prefers-reduced-motion:reduce){.endfx.unplug::before,.endfx.unplug::after,.endfx.rewrite::before,.endfx.rewrite::after{animation:none}}
+/* ending effects stay UNDER the dialogue box (the engine layer #screens is z 80) */
+#dlg{z-index:90}

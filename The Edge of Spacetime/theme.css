@@ -1,0 +1,73 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#080d16; --bg2:#101826; --bg3:#1a2638;      /* darkest -> lighter panel tones */
+  --gold:#e3a54a; --gold2:#fbe2b4;                  /* main accent + light accent */
+  --edge:#4f6b88; --edge2:#7fa3c4; --edge3:#33485f; /* borders */
+  --mute:#7388a0; --sand:#aebccd; --papyrus:#eef3f8;/* muted / secondary text / main text */
+  --turq:#5fc3e8; --accent:#e3a54a;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1d6b1; --fx2:#aebccd;
+  --head:"Orbitron",Georgia,serif; --body:"Rajdhani",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: TECH LABELS (Otherworld Files / Enigma-style signals). Two square boxes top-left with tiny caps labels over the numbers, an orange-edged goal bar, and text-labelled square buttons in a row at the bottom-left. Good for: sci-fi, 80s mystery, labs, radio/signal, spy. */
+:root{--dock:84px;--r-btn:0;--r-pill:0;--r-timer:0;--btn:56px;--icon-pad:6px;--btn-bg:rgba(8,10,16,.85);--btn-bd:2px solid var(--gold);--btn-sh:none;--bar-bg:none;--bar-bd:0}
+#bar{display:flex;justify-content:flex-start;align-items:stretch;gap:8px;height:auto;padding:8px 10px 0;box-shadow:none}
+#timer,#score{height:46px;min-width:0;padding:0 12px;border-radius:0;flex-direction:column;justify-content:center;align-items:flex-start;gap:0}
+#timer{order:0;display:flex;font:700 20px var(--head);text-align:left;letter-spacing:.06em}
+#timer::before{content:"TIME";font:600 8px var(--head);letter-spacing:.2em;color:var(--sand)}
+#score{order:1;font-size:20px}
+#score .ico,#score .hudico{display:none}
+#score::before{content:attr(title);font:600 8px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+#objective{margin:8px 10px 0;width:auto;max-width:none;text-align:left;border:0;border-left:4px solid var(--gold);border-radius:0;background:rgba(6,8,14,.82);padding:6px 10px;font-size:14px;font-weight:600}
+#strip{margin:6px 10px 0 10px;background:none;border:0;padding:0;justify-content:flex-start}
+#btns{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:8px;z-index:46}
+.ibtn{width:70px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ibtn .ico,.ibtn .hudico{position:static;width:24px;height:24px;max-width:none}
+.ibtn::after{content:attr(aria-label);font:700 8px var(--head);letter-spacing:.04em;max-width:66px;text-align:center;line-height:1.1;text-transform:uppercase;color:var(--papyrus)}
+@media(max-height:480px){:root{--dock:0px}#btns{left:auto;right:8px;bottom:8px}}
+
+/* TAPS: stone badges (Throne of the Seven Kingdoms). A small round medallion with a double rim and a pictogram. Good for: courts, heraldry, kingdoms, board-game feel. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bg3) 85%,#fff 14%),var(--bg));border:3px double var(--gold);color:var(--gold2);box-shadow:0 2px 6px rgba(0,0,0,.7);opacity:.95}
+.hs .ico{width:14px;height:14px}
+.hs.inspect>i{border-style:solid}.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs.panel>i{width:36px;height:36px;left:-18px;top:-18px;border-radius:50%;transform:scale(var(--s,1));background:radial-gradient(circle at 35% 30%,var(--gold2),var(--edge2));border:3px solid var(--gold);color:var(--bg)}.hs.panel>i .ico{transform:none}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: NAME TAB + SKIP CHIP (Legacy of Olympus / Twisted Wonderland). The name sits on a dark square tab on the top edge of the box; Skip is a small square chip floating above the top-right corner; the "tap" hint pulses bottom-left. Good for: myth, storybook, parchment looks. */
+#dName{left:calc(var(--bw) + 10px);top:-27px;padding:4px 16px 3px;border-radius:4px 4px 0 0;background:var(--bg);color:var(--gold2);border:2px solid var(--gold);border-bottom:0;font:700 13px var(--head);letter-spacing:.14em;box-shadow:none}
+#dSkip{top:-38px;right:6px;min-height:30px;padding:2px 14px;border-radius:4px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--gold);color:var(--gold2);font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase}
+#dTap{text-align:left;animation:pulse 1.6s infinite}
+/* phones: the name tab must never run under the Skip chip */
+@media (max-width:520px){#dName{max-width:calc(100% - var(--bw) - 96px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;letter-spacing:.05em;padding:4px 10px 3px;box-sizing:border-box}}
+
+/* BOOK: TAPED NOTEPAD (Otherworld Files / Garden of Hidden Secrets). A ruled paper pad stuck up with two tape strips, slightly tilted; tabs are rounded sticky labels; every entry is a scrap with a dashed edge. Good for: kids, cosy, outdoors, field journals, investigators. */
+.book{transform:rotate(-.5deg);background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--mute) 40%,transparent) 27px 28px),color-mix(in srgb,var(--papyrus) 82%,var(--sand));color:var(--bg);border:3px solid var(--bg);border-radius:6px;overflow:visible}
+.book::before,.book::after{content:"";display:block!important;position:absolute;width:72px;height:22px;top:-12px;background:color-mix(in srgb,var(--gold2) 60%,transparent);z-index:3;border:0;border-radius:0;opacity:1}.book::before{left:22px;transform:rotate(-6deg)}.book::after{right:22px;left:auto;bottom:auto;transform:rotate(5deg)}
+.tabs{border-bottom:2px dashed var(--bg);padding-top:16px}.tab{border-radius:16px 2px 16px 2px;background:color-mix(in srgb,var(--gold) 55%,var(--papyrus));color:var(--bg);border:2px solid var(--bg)}.tab.on{background:var(--papyrus);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.4);border:1.5px dashed color-mix(in srgb,var(--bg) 55%,transparent);color:var(--bg);border-radius:4px;box-shadow:none}
+.book .irow h4,.book .irow p,.book .truth span,.book .note,.book .prow,.book .prow b,.book .empty{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 75%,var(--bg))}.book .truth span{font-style:italic}.book .prow{border-bottom:1px dashed var(--bg)}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Orbitron";font-weight:400;font-style:normal;src:url(assets/fonts/orbitron-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Orbitron";font-weight:700;font-style:normal;src:url(assets/fonts/orbitron-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:400;font-style:normal;src:url(assets/fonts/rajdhani-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rajdhani";font-weight:700;font-style:normal;src:url(assets/fonts/rajdhani-latin-700-normal.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+.ibtn .ico,.ibtn .hudico{width:36px;height:36px}
+
+/* title art: both heroes sit left of centre, so phones in portrait crop toward them */
+@media (max-aspect-ratio:1/1){.scr.title{background-position:27% center!important}}
+
+.note{white-space:pre-line}

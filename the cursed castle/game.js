@@ -215,7 +215,7 @@ function frame() {
   if (!viewer || S.room < 0) return;
   W = app.clientWidth; H = app.clientHeight;
   const r = room(), hf = viewer.getHfov();
-  const place = (el, yaw, pitch, size, min = 44) => {
+  const place = (el, yaw, pitch, size, min = 30) => {
     const p = project(yaw, pitch); if (!p) { el.style.display = 'none'; return null; }
     const px = Math.max(min, p.f * size * D2R / p.z2);
     el.style.display = ''; el.style.width = el.style.height = px + 'px'; el.style.transform = `translate(${p.x - px / 2}px,${p.y - px / 2}px)`; return p;

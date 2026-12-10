@@ -277,3 +277,6 @@ body:has(.modal.panel) .hud-mid, body:has(.modal.panel) #strip { display: none; 
 .u-pin.nb circle { stroke: #fff; stroke-width: 4; stroke-dasharray: 6 4; } .u-rope { pointer-events: none; }
 .chances { display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--muted); } .chances i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #c04a3e; background: transparent; } .chances i.on { background: #e0605a; box-shadow: 0 0 8px #e0605a; }
 .spr.bird { width: min(44vw, 230px); } @keyframes burst { 0% { transform: translate(-50%, 40%) scale(.2); opacity: 0 } 25% { opacity: 1 } 100% { transform: translate(-50%, -60%) scale(1); opacity: .9 } }
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs .hsi{scale:.72}

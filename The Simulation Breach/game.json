@@ -1,0 +1,1602 @@
+{
+ "id": "thesimulationbreach",
+ "title": "The Simulation Breach",
+ "tagline": "The city is a copy. Climb four layers before the Loop resets.",
+ "modules": [
+  "choice",
+  "untangle",
+  "cowbull",
+  "lab",
+  "stages",
+  "ladder",
+  "shadow"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "glow",
+  "toast": "plate",
+  "banner": "caption",
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Bits",
+  "hint": "Hint",
+  "casebook": "Data Log",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Fragments",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No fragments yet. Clear a layer to recover one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New fragment in the Data Log",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "The Loop, 3:07 a.m., seven minutes to reset",
+  "heading": "The Simulation Breach",
+  "paras": [
+   "Nova Reyes and Jax Okoro woke up inside the Loop, a city that is only a program. Its guard, Agent Vael, resets everything at 3:07, and tonight the reset is seven minutes away.",
+   "A hardline payphone is the only way out. Behind it wait four layers: the office, the dead metro, the mainframe vault and the Construct, where the Source console holds the final choice.",
+   "Climb every layer, beat Vael to the Source and decide what happens to the sleepers, all within seven minutes."
+  ],
+  "layout": "center",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Tap the markers to pick things up and read clues.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues go into your Data Log. Open it any time.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every layer has one puzzle. Close it with the X. Wrong answers cost 10 Bits and a short wait.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, 25 Bits each. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "nova": {
+   "name": "Nova Reyes",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#3fdc7c",
+   "initial": "N"
+  },
+  "jax": {
+   "name": "Jax Okoro",
+   "pitch": 0.85,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#5fd4e6",
+   "initial": "J"
+  },
+  "vael": {
+   "name": "Agent Vael",
+   "pitch": 0.7,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#ff5d5d",
+   "initial": "V"
+  },
+  "pike": {
+   "name": "Pike",
+   "pitch": 0.95,
+   "rate": 1.1,
+   "gender": "m",
+   "color": "#e8c24a",
+   "initial": "P"
+  },
+  "wren": {
+   "name": "Auntie Wren",
+   "pitch": 1.3,
+   "rate": 0.92,
+   "gender": "f",
+   "color": "#f08fb0",
+   "initial": "W"
+  },
+  "loop": {
+   "name": "The Loop Voice",
+   "pitch": 1.5,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#b6c4cc",
+   "initial": "L"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#9fc2b0",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "nova",
+   "text": "Jax, the wall clock is frozen at three-oh-seven. It keeps resetting.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "jax",
+   "text": "Then we move before it does. Find the hardline and get out.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "vael",
+   "text": "Welcome back, Miss Reyes. The Loop closes in seven minutes. I will be waiting.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "nova",
+   "text": "Look again, Jax. Something in this room is hiding in plain sight.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "nova",
+   "text": "Rows of cubicles, all running the same green rain. That red payphone is our door.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "vael",
+   "text": "Every sleeper here believes it is Tuesday. Please do not wake anyone.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "jax",
+   "text": "The line is live. The payphone is ringing for us.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "pike",
+   "text": "Got you! Hardline open. Hold tight, I am pulling you down to the next layer.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "nova",
+   "text": "The rain code repeats every few seconds. The Loop is a copy, not a city.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/d_r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "pike",
+   "text": "Pike here. Put the hub in the middle and spread the rim knots around it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "nova",
+   "text": "Still crossed. The line cannot carry if two cables touch.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "vael",
+   "text": "Careless, Miss Reyes. Every wasted second feeds the reset.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r1.wrong.2.mp3"
+  },
+  {
+   "id": "r1.f.earpiece",
+   "speaker": "nova",
+   "text": "A hacker's earpiece in a mug. Pike's channel might still be open.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.f.earpiece.mp3"
+  },
+  {
+   "id": "r1.f.keycard",
+   "speaker": "jax",
+   "text": "A keycard taped under a keyboard. Someone wanted a way back down here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.f.keycard.mp3"
+  },
+  {
+   "id": "r1.f.tag",
+   "speaker": "nova",
+   "text": "A cable tag marked HUB. The middle knot is where everything starts.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.f.tag.mp3"
+  },
+  {
+   "id": "r1.l.monitor",
+   "speaker": "nova",
+   "text": "The glyph rain repeats exactly. Real rain never falls the same way twice.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.l.monitor.mp3"
+  },
+  {
+   "id": "r1.l.note",
+   "speaker": "wren",
+   "text": "Follow the rabbit tail, little ones. Straight wires never cross.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r1.l.note.mp3"
+  },
+  {
+   "id": "r1.i.photo",
+   "speaker": "jax",
+   "text": "A family photo. Somebody here still remembers someone outside.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.i.photo.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "jax",
+   "text": "A dead platform, and the same train has circled here for years.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "loop",
+   "text": "Attention please. The three-oh-seven is on time. It is always on time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "nova",
+   "text": "The gate is open. Vael built a stubborn lock, but not a clever one.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "wren",
+   "text": "Well done, loves. Take a cookie for the road and keep climbing.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "jax",
+   "text": "Everything here resets at three-oh-seven. Even the graffiti was painted to match.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/d_r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "pike",
+   "text": "The graffiti names the first glyph and two decoys. Try the other three in order.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "nova",
+   "text": "Read the pips. Filled means the right glyph in the right place.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "vael",
+   "text": "Four glyphs and still wrong. The Loop is very patient, Miss Reyes.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r2.wrong.2.mp3"
+  },
+  {
+   "id": "r2.f.pass",
+   "speaker": "jax",
+   "text": "A transit pass stamped three-oh-seven. Never expired, never used.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.f.pass.mp3"
+  },
+  {
+   "id": "r2.f.phone",
+   "speaker": "nova",
+   "text": "A cracked phone. The last text reads: they reset at three-oh-seven.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.f.phone.mp3"
+  },
+  {
+   "id": "r2.f.tin",
+   "speaker": "nova",
+   "text": "A cookie tin. Somebody baked down here. That is not Vael's style.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.f.tin.mp3"
+  },
+  {
+   "id": "r2.l.map",
+   "speaker": "jax",
+   "text": "The line map loops back on itself. Six glyphs mark the stops, no exit.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.l.map.mp3"
+  },
+  {
+   "id": "r2.l.graffiti",
+   "speaker": "wren",
+   "text": "Rain comes first, dears. The Eye and the Fork are only decoys.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.l.graffiti.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "nova",
+   "text": "A vault of servers. Every rack holds a piece of the sky outside.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "vael",
+   "text": "You are inside my memory now. Touch the grid and I will feel it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "jax",
+   "text": "Every lamp is lit and the vault door is turning.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "pike",
+   "text": "Vault open! Careful in there, the Construct is the last layer.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "nova",
+   "text": "Everything we saw upstairs is stored here as numbers. Even the rain.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/d_r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "pike",
+   "text": "Fix the grid row by row from the top. Each lamp flips its neighbours too.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "nova",
+   "text": "One flip changes five lamps. Go slower, row by row.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "vael",
+   "text": "You flicker like a dying process, Miss Reyes. How sad.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.wrong.2.mp3"
+  },
+  {
+   "id": "r3.f.fuse",
+   "speaker": "jax",
+   "text": "A spare fuse. Whoever kept this vault expected power failures.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.f.fuse.mp3"
+  },
+  {
+   "id": "r3.f.stick",
+   "speaker": "nova",
+   "text": "A data stick on the cart. It hums like it holds a name.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.f.stick.mp3"
+  },
+  {
+   "id": "r3.f.badge",
+   "speaker": "jax",
+   "text": "A maintenance badge. Engineer Hale, level nine. It might open the reader.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.f.badge.mp3"
+  },
+  {
+   "id": "r3.u.door",
+   "speaker": "nova",
+   "text": "The reader accepts the badge. The grid panel wakes up.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.u.door.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "jax",
+   "text": "Logbook: never reboot the east side first. Work from the top row down.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.l.log.mp3"
+  },
+  {
+   "id": "r3.l.msg",
+   "speaker": "pike",
+   "text": "Cut-off message: Vael lives in the Construct. Mind the white room, kids.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.l.msg.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "jax",
+   "text": "A white room. Two chairs, two pills, and a wall of old televisions.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "vael",
+   "text": "At last. The Source is behind me, and the choice is behind you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "wren",
+   "text": "Easy now, loves. He cannot take what you choose freely.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "nova",
+   "text": "The Source is open. Whatever happens next, we choose it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "vael",
+   "text": "So you opened it. Now see whether you can bear to choose.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.right.2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "jax",
+   "text": "Two pills, two futures, and all those sleepers waiting behind both.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/d_r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "pike",
+   "text": "The chalk says the exit word is WAKE. Then line up the three shadows.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "nova",
+   "text": "Not that. Wren wrote the exit word on the floor in chalk.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "vael",
+   "text": "Wrong again. I made the Loop. You cannot out-think it.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.wrong.2.mp3"
+  },
+  {
+   "id": "r4.f.red",
+   "speaker": "nova",
+   "text": "The red capsule hums. It feels like waking up.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.f.red.mp3"
+  },
+  {
+   "id": "r4.f.blue",
+   "speaker": "jax",
+   "text": "The blue capsule hums softly. It feels like staying asleep.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.f.blue.mp3"
+  },
+  {
+   "id": "r4.f.spoon",
+   "speaker": "nova",
+   "text": "A spoon-shaped key. Wren said we would need it at the console.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.f.spoon.mp3"
+  },
+  {
+   "id": "r4.l.chalk",
+   "speaker": "wren",
+   "text": "Wake, little one. The way out is the word WAKE.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r4.l.chalk.mp3"
+  },
+  {
+   "id": "r4.l.tv",
+   "speaker": "vael",
+   "text": "That is the day I was made. To keep the sleepers safe, Miss Reyes.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.l.tv.mp3"
+  },
+  {
+   "id": "end.v1",
+   "speaker": "vael",
+   "text": "Choose, Miss Reyes. Whatever you pick, I was only ever the lock.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.v1.mp3"
+  },
+  {
+   "id": "end.a1",
+   "speaker": "jax",
+   "text": "Pull the plug. Let every sleeper wake up, hard as it is.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.a1.mp3"
+  },
+  {
+   "id": "end.a2",
+   "speaker": "pike",
+   "text": "Lantern is ready. Bring them all home, we have the beds waiting.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_end.a2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "nova",
+   "text": "Not a prison and not a wasteland. We rewrite the Loop as a free place.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.b1.mp3"
+  },
+  {
+   "id": "end.b2",
+   "speaker": "wren",
+   "text": "The kettle is on, loves. A free city needs somebody to bake for it.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_end.b2.mp3"
+  },
+  {
+   "id": "end.g1",
+   "speaker": "loop",
+   "text": "Nova, it is Mum. The Loop kept my voice. I am so proud of you.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.g1.mp3"
+  }
+ ],
+ "items": {
+  "earpiece": {
+   "name": "Hacker's Earpiece",
+   "material": "Plastic",
+   "text": "A tiny earpiece left in a coffee mug. It still carries a faint hiss, like Pike's channel.",
+   "icon": "box"
+  },
+  "keycard": {
+   "name": "Taped Keycard",
+   "material": "Plastic",
+   "text": "A level-three keycard taped under a keyboard. Somebody hid a way back down here.",
+   "icon": "box"
+  },
+  "cable_tag": {
+   "name": "Cable Tag",
+   "material": "Paper",
+   "text": "A tag marked HUB on a cabinet. The centre knot is where a patch panel is untangled first.",
+   "icon": "box"
+  },
+  "transit_pass": {
+   "name": "Transit Pass",
+   "material": "Card",
+   "text": "A pass stamped 3:07. It has never expired because the day never ends.",
+   "icon": "box"
+  },
+  "cracked_phone": {
+   "name": "Cracked Phone",
+   "material": "Glass",
+   "text": "The last message reads: they reset at three-oh-seven. Nobody ever answered.",
+   "icon": "box"
+  },
+  "cookie_tin": {
+   "name": "Cookie Tin",
+   "material": "Tin",
+   "text": "A warm tin with a pressed note: from Auntie Wren, keep climbing.",
+   "icon": "box"
+  },
+  "fuse": {
+   "name": "Spare Fuse",
+   "material": "Glass",
+   "text": "A heavy ceramic fuse. Whoever kept this vault expected the power to fail.",
+   "icon": "box"
+  },
+  "data_stick": {
+   "name": "Data Stick",
+   "material": "Metal",
+   "text": "A stick that hums like it holds a name. Pike will want to see it later.",
+   "icon": "box"
+  },
+  "badge": {
+   "name": "Maintenance Badge",
+   "material": "Plastic",
+   "text": "Engineer Hale, level nine. The vault reader still trusts this badge.",
+   "icon": "box",
+   "usable": true
+  },
+  "red_capsule": {
+   "name": "Red Capsule",
+   "material": "Glass",
+   "text": "A glowing red capsule. The truth, however hard to swallow.",
+   "icon": "box"
+  },
+  "blue_capsule": {
+   "name": "Blue Capsule",
+   "material": "Glass",
+   "text": "A glowing blue capsule. The comfortable dream, however soft.",
+   "icon": "box"
+  },
+  "spoon_key": {
+   "name": "Spoon Key",
+   "material": "Silver",
+   "text": "A bent silver key shaped like a spoon. Wren says it opens the Source console.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The city outside the window is a copy. Its rain repeats on a loop.",
+  "Everything resets at 3:07, and only Vael's code keeps it running.",
+  "The vault stores every memory of the sleepers as plain numbers.",
+  "The Source can wake everyone, or rewrite the Loop as a free world."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Drag the glowing knots. Cables turn green when they stop crossing. Untangle the whole patch panel to wake the hardline.",
+   "nodes": [
+    [
+     30,
+     66
+    ],
+    [
+     66.5,
+     84.2
+    ],
+    [
+     20.3,
+     26.3
+    ],
+    [
+     79.7,
+     26.3
+    ],
+    [
+     33.5,
+     84.2
+    ],
+    [
+     50.0,
+     12.0
+    ],
+    [
+     87.0,
+     58.5
+    ],
+    [
+     13.0,
+     58.5
+    ]
+   ],
+   "edges": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ]
+   ],
+   "solution": [
+    [
+     50,
+     50
+    ],
+    [
+     50.0,
+     12.0
+    ],
+    [
+     79.7,
+     26.3
+    ],
+    [
+     87.0,
+     58.5
+    ],
+    [
+     66.5,
+     84.2
+    ],
+    [
+     33.5,
+     84.2
+    ],
+    [
+     13.0,
+     58.5
+    ],
+    [
+     20.3,
+     26.3
+    ]
+   ]
+  },
+  "r2": {
+   "help": "Pick four different glyphs for the fare gate code, then test it. A filled pip means right glyph, right place. A hollow pip means right glyph, wrong place.",
+   "symbols": [
+    "Rain",
+    "Bolt",
+    "Loop",
+    "Spiral",
+    "Eye",
+    "Fork"
+   ],
+   "answer": [
+    "Rain",
+    "Spiral",
+    "Bolt",
+    "Loop"
+   ],
+   "tries": 6,
+   "confirm": "Test the code",
+   "labels": {
+    "right": "Right glyph, right place",
+    "wrong": "Right glyph, wrong place"
+   },
+   "resetText": "The gate buzzes and resets the keypad. Think again."
+  },
+  "r3": {
+   "n": 4,
+   "single": true,
+   "start": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "target": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "solution": [
+    1,
+    4,
+    6,
+    11,
+    14
+   ],
+   "help": "Tap a lamp. It flips itself and the lamps touching it. Light all 16 lamps to power the vault door.",
+   "lamps": "Reality grid",
+   "switches": "Switches",
+   "moves": "Switch flips: {n}",
+   "title": "Reality Grid",
+   "skin": "reactor"
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "ladder",
+     "title": "Passphrase",
+     "help": "Change one letter at a time. Every step must be a real word. Wren's chalk shows the exit word.",
+     "start": "DARK",
+     "target": "WAKE",
+     "words": [
+      "BAKE",
+      "BARE",
+      "BARK",
+      "BARN",
+      "CAKE",
+      "DAME",
+      "DARE",
+      "DARK",
+      "DARN",
+      "DASK",
+      "DATE",
+      "LAKE",
+      "MAKE",
+      "MARE",
+      "WADE",
+      "WAKE",
+      "WARE",
+      "WARM",
+      "WARN"
+     ],
+     "maxSteps": 6
+    },
+    {
+     "panel": "shadow",
+     "title": "Source lock",
+     "help": "Turn each ring until its coloured shadow fills the dashed glyph on the wall.",
+     "wall": "Source wall",
+     "rings": [
+      {
+       "name": "Outer ring: crescent",
+       "color": "#3dff8c",
+       "shape": "arc",
+       "answer": 2,
+       "start": 5
+      },
+      {
+       "name": "Middle ring: claw",
+       "color": "#19c8ff",
+       "shape": "claw",
+       "answer": 0,
+       "start": 3
+      },
+      {
+       "name": "Inner ring: blade",
+       "color": "#ff4d5e",
+       "shape": "blade",
+       "answer": 5,
+       "start": 1
+      }
+     ],
+     "okText": "The glyph is whole. The Source console unlocks."
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Cubicle Floor",
+   "accent": "#3fdc7c",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Untangle the patch panel to wake the hardline.",
+   "objectiveReady": "The patch panel is ready. Untangle the cables.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The payphone rings. The way is open."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.earpiece",
+     "kind": "FIND",
+     "label": "Earpiece in a mug",
+     "yaw": 75.4,
+     "pitch": -18.9,
+     "item": "earpiece",
+     "line": "r1.f.earpiece"
+    },
+    {
+     "id": "r1.f.keycard",
+     "kind": "FIND",
+     "label": "Taped keycard",
+     "yaw": -63.0,
+     "pitch": -18.9,
+     "item": "keycard",
+     "line": "r1.f.keycard"
+    },
+    {
+     "id": "r1.f.tag",
+     "kind": "FIND",
+     "label": "Cable tag",
+     "yaw": -122.6,
+     "pitch": -21.4,
+     "item": "cable_tag",
+     "line": "r1.f.tag"
+    },
+    {
+     "id": "r1.l.monitor",
+     "kind": "LEARN",
+     "label": "Glyph rain monitor",
+     "yaw": -29.7,
+     "pitch": -1.8,
+     "title": "The glyph rain",
+     "text": "The same rain pattern falls on every monitor, to the second. A real city would never repeat itself like this.",
+     "line": "r1.l.monitor"
+    },
+    {
+     "id": "r1.l.note",
+     "kind": "LEARN",
+     "label": "Note on the pillar",
+     "yaw": 164.2,
+     "pitch": 29.2,
+     "title": "Wren's note",
+     "text": "Follow the rabbit tail, little ones. Straight wires never cross, so spread the knots around the hub.",
+     "line": "r1.l.note"
+    },
+    {
+     "id": "r1.i.photo",
+     "kind": "INSPECT",
+     "label": "Desk photo",
+     "yaw": 47.2,
+     "pitch": -6.8,
+     "title": "The family photo",
+     "views": [
+      "<div class=\"insp\">A framed photo of a smiling family on a beach. The glass is spotless, as if it was cleaned every night.</div>",
+      "<div class=\"insp\">On the back, in small handwriting: \"Mum reads the announcements. Do not forget her.\"</div>"
+     ],
+     "secret": "The Loop Voice is a recording of someone's mother. She might still help.",
+     "line": "r1.i.photo"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Patch panel",
+     "yaw": -157.5,
+     "pitch": 15.8,
+     "panel": "untangle",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.earpiece",
+      "r1.f.keycard",
+      "r1.f.tag",
+      "r1.l.monitor",
+      "r1.l.note",
+      "r1.i.photo"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 157.5,
+    "pitch": 9.0,
+    "label": "Answer the payphone"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Dead Metro",
+   "accent": "#9be84a",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Crack the fare gate code on the ticket machine.",
+   "objectiveReady": "The ticket machine is ready. Enter the code.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The fare gate opens. Down to the vault."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.pass",
+     "kind": "FIND",
+     "label": "Transit pass",
+     "yaw": -24.8,
+     "pitch": -39.4,
+     "item": "transit_pass",
+     "line": "r2.f.pass"
+    },
+    {
+     "id": "r2.f.phone",
+     "kind": "FIND",
+     "label": "Cracked phone",
+     "yaw": -124.9,
+     "pitch": -4.5,
+     "item": "cracked_phone",
+     "line": "r2.f.phone"
+    },
+    {
+     "id": "r2.f.tin",
+     "kind": "FIND",
+     "label": "Cookie tin",
+     "yaw": 31.5,
+     "pitch": 0.0,
+     "item": "cookie_tin",
+     "line": "r2.f.tin"
+    },
+    {
+     "id": "r2.l.map",
+     "kind": "LEARN",
+     "label": "Line map",
+     "yaw": 64.1,
+     "pitch": 6.8,
+     "title": "The line map",
+     "text": "The map loops with no end. Six glyphs mark the stops: Rain, Bolt, Loop, Spiral, Eye and Fork.",
+     "line": "r2.l.map"
+    },
+    {
+     "id": "r2.l.graffiti",
+     "kind": "LEARN",
+     "label": "Green graffiti",
+     "yaw": -90.0,
+     "pitch": 5.6,
+     "title": "Green graffiti",
+     "text": "In neat green chalk: Rain comes first. The Eye and the Fork are only decoys. The other three are yours to order.",
+     "line": "r2.l.graffiti"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Ticket machine",
+     "yaw": -66.4,
+     "pitch": 1.1,
+     "panel": "cowbull",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.pass",
+      "r2.f.phone",
+      "r2.f.tin",
+      "r2.l.map",
+      "r2.l.graffiti"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -6.8,
+    "pitch": 3.4,
+    "label": "Take the stairs down"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Mainframe Vault",
+   "accent": "#2fd4b0",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Light the whole reality grid to open the vault.",
+   "objectiveReady": "The grid is powered. Light every lamp.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The vault door turns. The Construct waits."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.fuse",
+     "kind": "FIND",
+     "label": "Spare fuse",
+     "yaw": 136.1,
+     "pitch": -21.4,
+     "item": "fuse",
+     "line": "r3.f.fuse"
+    },
+    {
+     "id": "r3.f.stick",
+     "kind": "FIND",
+     "label": "Data stick",
+     "yaw": 164.2,
+     "pitch": -27.0,
+     "item": "data_stick",
+     "line": "r3.f.stick"
+    },
+    {
+     "id": "r3.f.badge",
+     "kind": "FIND",
+     "label": "Maintenance badge",
+     "yaw": 132.3,
+     "pitch": -7.9,
+     "item": "badge",
+     "line": "r3.f.badge"
+    },
+    {
+     "id": "r3.l.log",
+     "kind": "LEARN",
+     "label": "Maintenance logbook",
+     "yaw": 102.4,
+     "pitch": -18.7,
+     "title": "The logbook",
+     "text": "Never reboot the east side first. Fix the grid from the top row down, and every row you finish stays finished.",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.l.msg",
+     "kind": "LEARN",
+     "label": "Rack message",
+     "yaw": -128.2,
+     "pitch": 20.2,
+     "title": "Cut-off message",
+     "text": "Pike's cut-off message: Vael lives in the Construct. It is a white room with two chairs. Do not trust the pills.",
+     "line": "r3.l.msg"
+    },
+    {
+     "id": "r3.u.door",
+     "kind": "USE",
+     "label": "Vault reader",
+     "yaw": 48.4,
+     "pitch": 10.1,
+     "needs": "badge",
+     "line": "r3.u.door"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Reality grid",
+     "yaw": 88.9,
+     "pitch": 10.1,
+     "panel": "switch",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.fuse",
+      "r3.f.stick",
+      "r3.f.badge",
+      "r3.l.log",
+      "r3.l.msg",
+      "r3.u.door"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -90.0,
+    "pitch": 2.2,
+    "label": "Walk into the aisle"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Construct",
+   "accent": "#ff6a5d",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Open the Source console and decide.",
+   "objectiveReady": "The Source console is ready.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.red",
+     "kind": "FIND",
+     "label": "Red capsule",
+     "yaw": -10.8,
+     "pitch": -14.6,
+     "item": "red_capsule",
+     "line": "r4.f.red"
+    },
+    {
+     "id": "r4.f.blue",
+     "kind": "FIND",
+     "label": "Blue capsule",
+     "yaw": 10.4,
+     "pitch": -14.2,
+     "item": "blue_capsule",
+     "line": "r4.f.blue"
+    },
+    {
+     "id": "r4.f.spoon",
+     "kind": "FIND",
+     "label": "Spoon key",
+     "yaw": -42.8,
+     "pitch": -10.1,
+     "item": "spoon_key",
+     "line": "r4.f.spoon"
+    },
+    {
+     "id": "r4.l.chalk",
+     "kind": "LEARN",
+     "label": "Chalk circles",
+     "yaw": -119.2,
+     "pitch": -42.8,
+     "title": "Chalk circles",
+     "text": "Two overlapping circles and a word: WAKE. The chalk says the exit word is WAKE.",
+     "line": "r4.l.chalk"
+    },
+    {
+     "id": "r4.l.tv",
+     "kind": "LEARN",
+     "label": "Television wall",
+     "yaw": -2.2,
+     "pitch": 15.8,
+     "title": "The first crash",
+     "text": "Every television shows the same static, then one frame of a city burning. The day Vael was made.",
+     "line": "r4.l.tv"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Source console",
+     "yaw": 121.5,
+     "pitch": 6.8,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.red",
+      "r4.f.blue",
+      "r4.f.spoon",
+      "r4.l.chalk",
+      "r4.l.tv"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The Source console opens. Two paths glow in the white room: a door to the sleeping city, and a console that can rewrite it.",
+  {
+   "say": [
+    "end.v1"
+   ]
+  },
+  {
+   "fx": "pills"
+  },
+  {
+   "choose": {
+    "prompt": "The Source is open. What will Nova and Jax do?",
+    "options": [
+     {
+      "label": "Unplug everyone",
+      "fx": "unplug",
+      "cinematic": [
+       "Jax pulls the plug. Every pod in the real world opens at once, and the sleepers wake into the cold, bright, true world.",
+       {
+        "say": [
+         "end.a1",
+         "end.a2"
+        ]
+       },
+       "The hovercraft Lantern rises out of the dark, full of people seeing the sky for the first time.",
+       {
+        "fx": "sting"
+       },
+       "Far behind them, in an empty office, the red payphone rings again. Caller ID reads: Layer Zero.",
+       {
+        "win": {
+         "title": "Everyone Wakes",
+         "text": "The sleepers are free, and the Loop goes dark behind them. The real world is hard, but it is theirs.",
+         "button": "Play Again"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Rewrite the Loop",
+      "fx": "rewrite",
+      "cinematic": [
+       "Nova types the last command. The grey city repaints itself in colour, and every door in it opens both ways.",
+       {
+        "say": [
+         "end.b1",
+         "end.b2"
+        ]
+       },
+       {
+        "if": {
+         "secret": "r1.i.photo"
+        },
+        "then": [
+         {
+          "fx": "mgold"
+         },
+         {
+          "say": [
+           "end.g1"
+          ]
+         },
+         {
+          "fx": "sting"
+         },
+         "Far behind them, in an empty office, the red payphone rings again. Caller ID reads: Layer Zero.",
+         {
+          "win": {
+           "title": "A Free Loop, Together",
+           "text": "The Loop Voice remembers her name and joins the rewrite. A free city wakes up, and nobody is left behind.",
+           "button": "Play Again"
+          }
+         }
+        ],
+        "else": [
+         {
+          "fx": "sting"
+         },
+         "Far behind them, in an empty office, the red payphone rings again. Caller ID reads: Layer Zero.",
+         {
+          "win": {
+           "title": "The Loop Rewritten",
+           "text": "The city is free to choose its own days. Somewhere deep in the code, something is still listening.",
+           "button": "Play Again"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "You Escaped",
+   "text": "The Loop lets go.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Loop Resets",
+   "text": "Seven minutes are gone. The clock jumps back to three-oh-seven, and Agent Vael is waiting at the payphone.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "nova_calm",
+   "nova_cheerful",
+   "nova_determined",
+   "nova_worried",
+   "jax_calm",
+   "jax_cheerful",
+   "jax_determined",
+   "jax_worried",
+   "vael_calm",
+   "vael_determined",
+   "pike_calm",
+   "pike_worried",
+   "wren_calm",
+   "wren_cheerful",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "earpiece",
+   "keycard",
+   "cable_tag",
+   "transit_pass",
+   "cracked_phone",
+   "cookie_tin",
+   "fuse",
+   "data_stick",
+   "badge",
+   "red_capsule",
+   "blue_capsule",
+   "spoon_key",
+   "loop"
+  ],
+  "sheets": {
+   "jax_busts.png": "jax_calm jax_cheerful jax_determined jax_worried",
+   "villain_busts.png": "vael_calm vael_determined pike_calm pike_worried",
+   "wren_busts.png": "wren_calm wren_cheerful",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "earpiece keycard cable_tag",
+   "items2.png": "transit_pass cracked_phone cookie_tin",
+   "items3.png": "fuse data_stick badge",
+   "items4.png": "red_capsule blue_capsule spoon_key"
+  },
+  "sizes": {}
+ },
+ "glyphs": {
+  "Rain": "<path d=\"M12 8v10M24 14v14M36 6v12M18 28v10M30 34v8M10 32v8\"/>",
+  "Bolt": "<path d=\"M28 5L13 26h10l-4 17 17-24H25z\"/>",
+  "Loop": "<path d=\"M24 24c0-7 10-7 10 0s-10 14-18 14S6 26 6 22s6-12 18-6 18 4 18 12\"/>",
+  "Spiral": "<path d=\"M24 24m0 0a3 3 0 1 1 3 3 7 7 0 1 1-7-7 11 11 0 1 1 11 11 15 15 0 1 1-15-15\"/>",
+  "Eye": "<path d=\"M5 24c8-12 30-12 38 0-8 12-30 12-38 0z\"/><circle cx=\"24\" cy=\"24\" r=\"5\"/>",
+  "Fork": "<path d=\"M24 42V26M12 8v10a12 12 0 0 0 24 0V8M24 18V8\"/>"
+ }
+}

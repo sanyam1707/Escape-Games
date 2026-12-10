@@ -1,0 +1,54 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#180c0a; --bg2:#251410; --bg3:#3a211a;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e6058; --sand:#a2b5c3; --papyrus:#e8eef3;/* muted / secondary text / main text */
+  --turq:#4d82cb; --accent:#4d82cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#a2b5c3;
+  --head:Cinzel,Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: bronze round buttons in a bottom dock (Olympus / Hallowmere). Score and clock stay on top, Hint/Book/Pause sit at the bottom centre. Good for: myth, temples, haunted halls. */
+:root{--dock:74px;--r-btn:50%;--r-pill:999px;--r-timer:999px;--btn:56px;--icon-pad:11px;--btn-bg:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--edge2) 85%,#fff 20%),var(--edge3) 70%,var(--bg2));--btn-bd:3px solid var(--gold);--btn-sh:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.6);--bar-bg:linear-gradient(180deg,rgba(0,0,0,.6),transparent);--bar-bd:0}
+#bar{grid-template-columns:1fr auto 1fr}
+#btns{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);gap:14px;padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.8));border:2px solid var(--edge2);z-index:46}
+#score,.pill{background:linear-gradient(180deg,var(--edge3),var(--bg2))}
+@media(max-height:480px){:root{--dock:0px}#btns{position:static;transform:none;border:0;background:none;padding:0;gap:8px}}
+
+/* TAPS: stone badges (Throne of the Seven Kingdoms). A small round medallion with a double rim and a pictogram. Good for: courts, heraldry, kingdoms, board-game feel. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bg3) 85%,#fff 14%),var(--bg));border:3px double var(--gold);color:var(--gold2);box-shadow:0 2px 6px rgba(0,0,0,.7);opacity:.95}
+.hs .ico{width:14px;height:14px}
+.hs.inspect>i{border-style:solid}.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs.panel>i{width:36px;height:36px;left:-18px;top:-18px;border-radius:50%;transform:scale(var(--s,1));background:radial-gradient(circle at 35% 30%,var(--gold2),var(--edge2));border:3px solid var(--gold);color:var(--bg)}.hs.panel>i .ico{transform:none}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: UNDERLINED NAME + FOOTER ROW (Throne of the Seven Kingdoms). The name is an underlined plate; the bottom row of the box holds the blinking "tap" hint on the left and Skip as a plain text link on the right. Good for: courts, heraldry, letters, historical. */
+#dlg{padding-bottom:30px!important}
+#dName{position:static;display:inline-block;margin:0 0 4px;padding:0 0 2px;border:0;border-bottom:1px solid var(--gold);border-radius:0;background:none;box-shadow:none;color:var(--gold2);font:700 12px var(--head);letter-spacing:.2em}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:22px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--sand);font:600 12px var(--head);text-decoration:underline;letter-spacing:.08em}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left;animation:flick 1.8s infinite}
+
+/* BOOK: SPREAD (Secrets of the Pharaoh / engine default). A dark open book with a centre gutter. On wide screens the page runs in TWO columns with a ruled gutter; tabs are leather tabs on the head. Items are rows. Good for: ruins, tombs, old libraries. */
+.book{width:min(860px,100%)!important;background:linear-gradient(90deg,var(--bg2) 0 49.7%,var(--bg) 49.7% 50.3%,var(--bg2) 50.3%);border:3px solid var(--edge2);border-radius:8px}
+.tabs{border-bottom:3px solid var(--edge2);padding-top:12px}
+.tab{background:var(--bg);border-color:var(--edge2);color:var(--sand)}.tab.on{background:var(--bg3);color:var(--gold);box-shadow:0 3px 0 var(--bg3)}
+@media(min-width:700px){.bk{column-count:2;column-gap:36px;column-rule:2px solid var(--bg)}.bk .irow,.bk .truth,.bk .note,.bk .prow{break-inside:avoid}.bk h5,.bk .empty{column-span:all}}
+
+/* ==/PRESETS== */
+
+/* Dance of Dragons: molten fire in the forge channels, egg-shaped scale pieces */
+body .pf .t.wet .pipe, body .pf .t.locked.wet .pipe{stroke:#e8561a}body .pf .t.wet .core, body .pf .t.locked.wet .core{stroke:#ffd27a}
+body .pf .t.wet{box-shadow:inset 0 0 14px rgba(255,120,30,.6)}
+body .pgrid .opt:has(> b){border-radius:50% 50% 46% 46% / 62% 62% 38% 38%;min-height:74px;background:radial-gradient(circle at 40% 30%,#6a3a2a,#2a1410 70%)}
+body .pgrid .opt:has(> b) b{display:block;margin-top:4px;color:var(--gold2)}

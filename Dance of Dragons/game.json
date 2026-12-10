@@ -1,0 +1,1699 @@
+{
+ "id": "danceofdragons",
+ "title": "Dance of Dragons",
+ "tagline": "Two young riders have one night to wake the dragons of Aurelmark.",
+ "modules": [
+  "lab",
+  "scales",
+  "dragonfight",
+  "stages",
+  "choice"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "slot",
+  "toast": "ribbon",
+  "banner": "stamp",
+  "musicVol": 0.12,
+  "fuse": {
+   "seconds": 240,
+   "label": "Strand's fire gathers"
+  }
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Embers",
+  "hint": "Hint",
+  "casebook": "Dragon Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Skarn, the night of the old king's mourning",
+  "heading": "Dance of Dragons",
+  "paras": [
+   "You are Rhaelis and Corlan, young dragonriders of House Vaelor. King Aldemar is dead, and the dragons sleep in a keep that is no longer yours.",
+   "Lord Vaelmar Strand, the regent, has sealed the keep and named himself guardian of the Ember Throne. By dawn he means to silence every dragon of Aurelmark.",
+   "Read the war table, save the true egg, light the old beacon and meet Strand in the sky before the seven minutes run out."
+  ],
+  "layout": "split",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small badges can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues you find go into your Dragon Book. Open it any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Embers.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game and each hint costs Embers. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "rhaelis": {
+   "name": "Rhaelis Vaelor",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#D4C6E8",
+   "initial": "R"
+  },
+  "corlan": {
+   "name": "Corlan Tarth",
+   "pitch": 0.85,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#E8924A",
+   "initial": "C"
+  },
+  "strand": {
+   "name": "Lord Strand",
+   "pitch": 0.7,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#7FC48A",
+   "initial": "S"
+  },
+  "orrin": {
+   "name": "Maester Orrin",
+   "pitch": 0.8,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#9DB4D6",
+   "initial": "O"
+  },
+  "ysa": {
+   "name": "Ysa",
+   "pitch": 1.3,
+   "rate": 1.15,
+   "gender": "f",
+   "color": "#D98E7A",
+   "initial": "Y"
+  },
+  "cindermaw": {
+   "name": "Cindermaw",
+   "pitch": 0.45,
+   "rate": 0.8,
+   "gender": "m",
+   "color": "#FF9A4A",
+   "initial": "D"
+  },
+  "king": {
+   "name": "King Aldemar",
+   "pitch": 0.65,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#E2C879",
+   "initial": "K"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D8CFC0",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "rhaelis",
+   "text": "Uncle Aldemar is dead, and Strand has sealed the dragon keep tonight.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "corlan",
+   "text": "Then we read the war table, find the true egg, and light the beacon.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "strand",
+   "text": "Little princess. The Ember Throne is mine by morning. Do enjoy the keep.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "ysa",
+   "text": "Psst! Look again. Something small is hiding near the edge of the view.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "rhaelis",
+   "text": "The war chamber. Every sea road of Aurelmark is carved into this table.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "orrin",
+   "text": "Princess! The beacon towers mark the flight lines. Read the dragon's bearings carefully.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "strand",
+   "text": "Study my table all you like. The nesting cove will burn before you reach it.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.ruler",
+   "speaker": "corlan",
+   "text": "A bearing ruler. Good for reading a dragon's heading off the chart.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.ruler.mp3"
+  },
+  {
+   "id": "r1.f.ring",
+   "speaker": "rhaelis",
+   "text": "My uncle's seal ring. It will open whatever Strand has locked.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.ring.mp3"
+  },
+  {
+   "id": "r1.f.flint",
+   "speaker": "orrin",
+   "text": "Beacon flint. Someone meant to light these towers before the war began.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.f.flint.mp3"
+  },
+  {
+   "id": "r1.l.log",
+   "speaker": "orrin",
+   "text": "My flight log. It says which way the dragon left the Ember Tower.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.l.log.mp3"
+  },
+  {
+   "id": "r1.l.chart",
+   "speaker": "orrin",
+   "text": "A torn sea chart. The Storm Tower watchers saw the same dragon.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.l.chart.mp3"
+  },
+  {
+   "id": "r1.use",
+   "speaker": "rhaelis",
+   "text": "The ring turns. The old chart drawer slides open at last.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r1.use.mp3"
+  },
+  {
+   "id": "r1.i.scale",
+   "speaker": "rhaelis",
+   "text": "A real dragon scale, pressed into the carved sea. Someone hid it here.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.i.scale.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "rhaelis",
+   "text": "Found it! The nest lies in the cove where both flight lines cross.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "orrin",
+   "text": "Well read, Princess. Eggs from that cove answer only to Vaelor blood.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "corlan",
+   "text": "Strand hid the true egg among forgeries. We search the hatchery next.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "orrin",
+   "text": "Draw a line southeast from the Ember Tower, one south from the Storm Tower, then pin the crossing.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "rhaelis",
+   "text": "Those lines do not meet at a cove. Check the bearings again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "corlan",
+   "text": "Southeast from one tower, due south from the other. Count the squares.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.wrong.2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "corlan",
+   "text": "Warm stone and dragon eggs. The hatchery, and not one guard in sight.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "ysa",
+   "text": "Shh! I hid in here. Strand swapped one egg for a hollow fake.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "strand",
+   "text": "A hollow egg for a hollow heir. Take your time, Vaelor. Truly.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.tongs",
+   "speaker": "rhaelis",
+   "text": "Egg tongs. Ysa uses these to turn eggs without burning her hands.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.tongs.mp3"
+  },
+  {
+   "id": "r2.f.cloth",
+   "speaker": "ysa",
+   "text": "My warm cloth! Real eggs love warmth, and fakes never feel it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.f.cloth.mp3"
+  },
+  {
+   "id": "r2.f.key",
+   "speaker": "rhaelis",
+   "text": "A cradle key, still warm. It must open the gate by the old scales.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.key.mp3"
+  },
+  {
+   "id": "r2.l.note",
+   "speaker": "ysa",
+   "text": "My note about the weights. A fake egg always feels lighter.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.l.note.mp3"
+  },
+  {
+   "id": "r2.l.order",
+   "speaker": "corlan",
+   "text": "Strand's own order. He had a fake made and hid the real one.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r2.l.order.mp3"
+  },
+  {
+   "id": "r2.use",
+   "speaker": "rhaelis",
+   "text": "The gate swings open. The old brass scales stand ready.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r2.use.mp3"
+  },
+  {
+   "id": "r2.i.mark",
+   "speaker": "corlan",
+   "text": "A tiny scratch under the cradle. A hatchling marked its own egg.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.i.mark.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "ysa",
+   "text": "That's the one! Light as a feather and hollow as Strand's promises.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "rhaelis",
+   "text": "And the true egg is warm. It hums when I touch it.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r2.right.2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "corlan",
+   "text": "With the egg safe, only the cold beacon above the forge can call the dragons home.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "ysa",
+   "text": "Weigh three eggs against three. If they balance, the fake is in the others.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "rhaelis",
+   "text": "That egg is genuine, and the scales reset. Think about which side rose.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "corlan",
+   "text": "The lighter side rises. Weigh smaller groups and follow where the fake hides.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.wrong.2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "rhaelis",
+   "text": "The dragonglass forge. The beacon above has been cold since my uncle died.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "cindermaw",
+   "text": "Fire sleeps below. Wake the high brazier, little flame, and my kin will come.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "strand",
+   "text": "No fire reaches that beacon. I had the channels cracked years ago.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.tongs",
+   "speaker": "ysa",
+   "text": "Smith's tongs. Strong enough to lift a glowing channel stone.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.f.tongs.mp3"
+  },
+  {
+   "id": "r3.f.handle",
+   "speaker": "rhaelis",
+   "text": "A bellows handle, snapped off. Someone wanted this forge to stay quiet.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.handle.mp3"
+  },
+  {
+   "id": "r3.f.lens",
+   "speaker": "corlan",
+   "text": "An ash-glass lens. You can stare at molten fire through it and not burn.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.lens.mp3"
+  },
+  {
+   "id": "r3.l.sketch",
+   "speaker": "corlan",
+   "text": "The forgemaster's sketch. Fire must run from furnace to beacon without a gap.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.l.sketch.mp3"
+  },
+  {
+   "id": "r3.l.verse",
+   "speaker": "orrin",
+   "text": "The beacon verse from the old oath. The fire climbs, and dragons answer.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.l.verse.mp3"
+  },
+  {
+   "id": "r3.use",
+   "speaker": "rhaelis",
+   "text": "The handle locks in. The bellows breathe and the forge roars awake.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r3.use.mp3"
+  },
+  {
+   "id": "r3.i.ash",
+   "speaker": "corlan",
+   "text": "Something is buried in the furnace ash. A sealed paper, still whole.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.i.ash.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "corlan",
+   "text": "Fire's flowing! Look, the high brazier is catching!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "cindermaw",
+   "text": "The beacon burns. My kin can hear it across the sea now.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.right.2.mp3"
+  },
+  {
+   "id": "r3.right.3",
+   "speaker": "strand",
+   "text": "Light your little fire. It only tells me exactly where you stand.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.right.3.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "rhaelis",
+   "text": "Strand knows where we are now. We climb to the sky ledge and face him.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "ysa",
+   "text": "Start at the furnace on the left. Turn the pieces so no end is left open.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "rhaelis",
+   "text": "The fire spills out. Some channel end is still open.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "corlan",
+   "text": "A cracked piece cannot turn. Build the fire's route around it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.wrong.2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "rhaelis",
+   "text": "The old throne ring. And Strand's dragon circles over the sea.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "strand",
+   "text": "At last! Come, Princess. Let me show you how a real dragon dances.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "cindermaw",
+   "text": "Ashwing is faster than he looks. Stay clear of his fire, rider.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.enter.4",
+   "speaker": "corlan",
+   "text": "Then we dance. Together, and fast, because his fire is already gathering.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.enter.4.mp3"
+  },
+  {
+   "id": "r4.f.harness",
+   "speaker": "rhaelis",
+   "text": "A riding harness. Cindermaw trusts a rider who buckles it right.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.f.harness.mp3"
+  },
+  {
+   "id": "r4.f.horn",
+   "speaker": "cindermaw",
+   "text": "A dragonbone horn. One long blast and I will fly through any storm.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.f.horn.mp3"
+  },
+  {
+   "id": "r4.f.letter",
+   "speaker": "king",
+   "text": "My dear girl, the throne is only stone. A dragon bows to shared fire.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.f.letter.mp3"
+  },
+  {
+   "id": "r4.l.oath",
+   "speaker": "rhaelis",
+   "text": "The oath is stitched on this banner. Two flames, one promise.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.l.oath.mp3"
+  },
+  {
+   "id": "r4.l.confess",
+   "speaker": "corlan",
+   "text": "A scrap in Strand's hand. His own dragon will not bow to him.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.l.confess.mp3"
+  },
+  {
+   "id": "r4.i.flag",
+   "speaker": "rhaelis",
+   "text": "A second seal sewn inside the old banner. Uncle thought of everything.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.i.flag.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "strand",
+   "text": "Impossible. A dragon bowed to her, and not to me.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "cindermaw",
+   "text": "We fly together now. Strand's fire is ash on the wind.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.right.2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "rhaelis",
+   "text": "Strand's fire is out. Now we decide the price of this peace.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "orrin",
+   "text": "Dodge his fire, strike when he opens, then read the oath in your book.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "rhaelis",
+   "text": "That is not the oath. Read the banner and the king's letter again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "corlan",
+   "text": "Think who a dragon truly follows. It is not the crown.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.wrong.2.mp3"
+  },
+  {
+   "id": "end.strand",
+   "speaker": "strand",
+   "text": "No... Ashwing, rise! The throne was supposed to be mine.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_end.strand.mp3"
+  },
+  {
+   "id": "end.a.1",
+   "speaker": "rhaelis",
+   "text": "Take the flame back, Cindermaw. No one will fight over it again.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.a.1.mp3"
+  },
+  {
+   "id": "end.a.2",
+   "speaker": "corlan",
+   "text": "The dragons sleep, but the war sleeps with them. It is enough.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.a.2.mp3"
+  },
+  {
+   "id": "end.b.1",
+   "speaker": "rhaelis",
+   "text": "Let the crown go cold. A throne is only stone, as Uncle said.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.b.1.mp3"
+  },
+  {
+   "id": "end.b.2",
+   "speaker": "corlan",
+   "text": "Then the dragons stay free, and you stay my friend. Good trade.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_end.b.2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "orrin",
+   "text": "Far across the sea, a second dragon answers the horn. Who rides it?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_end.hook.mp3"
+  }
+ ],
+ "items": {
+  "ruler": {
+   "name": "Bearing Ruler",
+   "material": "Brass",
+   "text": "A brass ruler engraved with compass bearings. It lets you read a dragon's heading off the chart.",
+   "icon": "box"
+  },
+  "seal_ring": {
+   "name": "Royal Seal Ring",
+   "material": "Silver",
+   "text": "King Aldemar's seal ring with the Vaelor dragon. It fits the lock of the chart drawer.",
+   "icon": "box",
+   "usable": true
+  },
+  "beacon_flint": {
+   "name": "Beacon Flint",
+   "material": "Flint",
+   "text": "Flint and steel kept for lighting the beacon towers in time of war.",
+   "icon": "box"
+  },
+  "egg_tongs": {
+   "name": "Egg Tongs",
+   "material": "Iron",
+   "text": "Long tongs the hatchery keepers use to turn eggs in the cradles.",
+   "icon": "box"
+  },
+  "ysa_cloth": {
+   "name": "Warm Cloth",
+   "material": "Wool",
+   "text": "Ysa's woollen cloth. True eggs are warm to the touch; hollow ones are not.",
+   "icon": "box"
+  },
+  "cradle_key": {
+   "name": "Cradle Key",
+   "material": "Iron",
+   "text": "A heavy key, warm from the braziers. It opens the gate beside the old scales.",
+   "icon": "box",
+   "usable": true
+  },
+  "smith_tongs": {
+   "name": "Smith's Tongs",
+   "material": "Iron",
+   "text": "Tongs strong enough to lift a glowing stone from a fire channel.",
+   "icon": "box"
+  },
+  "bellows_handle": {
+   "name": "Bellows Handle",
+   "material": "Oak",
+   "text": "The handle of the great bellows, snapped off and hidden in the forge.",
+   "icon": "box",
+   "usable": true
+  },
+  "ash_lens": {
+   "name": "Ash-Glass Lens",
+   "material": "Glass",
+   "text": "A smoked lens for looking at molten fire without being blinded.",
+   "icon": "box"
+  },
+  "harness": {
+   "name": "Riding Harness",
+   "material": "Leather",
+   "text": "A dragon harness with silver buckles, still supple and cared for.",
+   "icon": "box"
+  },
+  "dragon_horn": {
+   "name": "Dragonbone Horn",
+   "material": "Bone",
+   "text": "A war horn of curved dragonbone. Its call carries across a whole storm.",
+   "icon": "box"
+  },
+  "king_letter": {
+   "name": "The King's Letter",
+   "material": "Parchment",
+   "text": "King Aldemar wrote: My dear Rhaelis, the throne is only stone. A dragon does not bow to a crown, or a keep, or a throne. It bows to the rider who shares its fire.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The dragon of House Vaelor nested in a hidden cove, and the war table's flight lines gave it away.",
+  "Strand swapped the true egg for a hollow forgery, but the true egg still lives.",
+  "The oath beacon burns again, and every dragon of Aurelmark has heard its call.",
+  "A dragon bows to the rider who shares its fire, never to a crown."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "Flight Bearings",
+   "cols": 9,
+   "rows": 9,
+   "landmarks": [
+    {
+     "id": "spire",
+     "name": "Ember Tower",
+     "cell": "B7",
+     "glyph": "E"
+    },
+    {
+     "id": "tree",
+     "name": "Storm Tower",
+     "cell": "F8",
+     "glyph": "S"
+    }
+   ],
+   "marks": [
+    "F3",
+    "E4",
+    "F6",
+    "C6"
+   ],
+   "answer": "F3",
+   "bearings": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "compassNames": {
+    "0": "N",
+    "45": "NE",
+    "90": "E",
+    "135": "SE",
+    "180": "S",
+    "225": "SW",
+    "270": "W",
+    "315": "NW"
+   },
+   "help": "Columns A-I run left to right, rows 1-9 from the bottom. Tap a tower, pick a bearing to draw a flight line, then pin the cove where both lines cross.",
+   "pickBearing": "Pick a bearing from the {name}",
+   "erase": "Rub out lines",
+   "placePin": "Mark the cove",
+   "pinHelp": "Tap the painted cove where both lines cross.",
+   "needTwo": "Draw two flight lines first.",
+   "needPin": "Find the bearing ruler first.",
+   "notMark": "Only a painted cove can be marked.",
+   "noLine": "No line yet",
+   "lineFrom": "{name}: {deg} degrees",
+   "rules": "The cove can only be marked after both lines are drawn, and only on a painted cove.",
+   "needItem": "ruler",
+   "markGlyph": "X",
+   "pinGlyph": "O"
+  },
+  "r2": {
+   "help": "Tap an egg to cycle Left, Right, Off. Weigh, then name the hollow egg. You only have two weighings.",
+   "count": 9,
+   "odd": 6,
+   "heavy": false,
+   "weighings": 2,
+   "label": "Egg",
+   "weigh": "Weigh",
+   "name": "Name the hollow egg",
+   "cancel": "Back",
+   "weighLabel": "Weighings left",
+   "needText": "Put eggs on both sides.",
+   "evenText": "Use the same number of eggs on each side.",
+   "balanced": "balanced",
+   "leftDown": "left side down",
+   "rightDown": "right side down",
+   "wrongText": "That egg is genuine. The scales reset."
+  },
+  "r3": {
+   "title": "Fire Channels",
+   "n": 4,
+   "source": [
+    0,
+    0
+   ],
+   "sink": [
+    3,
+    3
+   ],
+   "tiles": [
+    "TSEX",
+    "SEEX",
+    "SSEE",
+    "ETEE"
+   ],
+   "solution": [
+    [
+     2,
+     1,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     3,
+     0
+    ]
+   ],
+   "help": "Tap a channel piece to turn it. Red glow = an open end. Orange = flowing fire.",
+   "openValve": "Release the fire",
+   "noValve": "The bellows have no handle yet. The fire will not move.",
+   "sourceLabel": "Furnace",
+   "sinkLabel": "Beacon",
+   "rules": "No channel may have an open end (red glow). Do not release the fire until every piece is joined.",
+   "valveWhen": "r3.use"
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "dragonfight",
+     "title": "Sky Duel",
+     "phase": "text",
+     "help": "",
+     "me": "Cindermaw",
+     "foe": "Ashwing",
+     "meImg": "assets/cut/hero_cindermaw.png",
+     "foeImg": "assets/cut/foe_ashwing.png",
+     "bg": "assets/rooms/room4.webp",
+     "meHp": 5,
+     "labels": {
+      "sky": "SKYFIRE",
+      "open": "OPEN! HIT HIM!",
+      "close": "CLOSE CALL!",
+      "heal": "+1 HEART",
+      "lost": "Ashwing's fire swallows you.",
+      "won": "Ashwing falls into the sea.",
+      "hint": "Drag to fly. Your dragon breathes fire by itself. Dodge the fire, hit him when he is OPEN, and fly through glowing embers."
+     },
+     "phases": [
+      {
+       "name": "Smoke and Sparks",
+       "hp": 80,
+       "spd": 1,
+       "gap": 900,
+       "expo": 2600,
+       "pats": [
+        "aimed",
+        "fan",
+        "rain"
+       ],
+       "line": "Watch his mouth. Fire is coming!"
+      },
+      {
+       "name": "Storm of Fire",
+       "hp": 110,
+       "spd": 1.15,
+       "gap": 700,
+       "expo": 2300,
+       "pats": [
+        "aimed",
+        "ring",
+        "sweep",
+        "beam",
+        "fan"
+       ],
+       "line": "He is faster now. Find the gaps!"
+      },
+      {
+       "name": "Dragon's Wrath",
+       "hp": 140,
+       "spd": 1.3,
+       "gap": 500,
+       "expo": 2100,
+       "pats": [
+        "ring",
+        "sweep",
+        "beam",
+        "rain",
+        "aimed",
+        "fan"
+       ],
+       "line": "Everything at once. Use Skyfire!"
+      }
+     ]
+    },
+    {
+     "panel": "choice",
+     "title": "The Oath",
+     "help": "The Oath of Two Flames: whom does a dragon bow to?",
+     "options": [
+      {
+       "label": "Whoever sits on the Ember Throne"
+      },
+      {
+       "label": "The rider who shares its fire"
+      },
+      {
+       "label": "The lord who holds the keep"
+      },
+      {
+       "label": "Whoever wears the crown"
+      }
+     ],
+     "answer": 1,
+     "wrong": {
+      "0": "The banner says a dragon bows not to the throne.",
+      "2": "The banner says a dragon bows not to the keep.",
+      "3": "The banner says a dragon bows not to the crown."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Painted Table",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Find the dragon's hidden nesting cove on the war table.",
+   "objectiveReady": "The flight logs are read. Plot the bearings on the table.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The table slides aside. A stair leads down to the hatchery."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.ruler",
+     "kind": "FIND",
+     "label": "Bearing ruler",
+     "yaw": -158.0,
+     "pitch": 3.6,
+     "item": "ruler",
+     "line": "r1.f.ruler"
+    },
+    {
+     "id": "r1.f.ring",
+     "kind": "FIND",
+     "label": "Seal ring",
+     "yaw": 174.0,
+     "pitch": -4.0,
+     "item": "seal_ring",
+     "line": "r1.f.ring"
+    },
+    {
+     "id": "r1.f.flint",
+     "kind": "FIND",
+     "label": "Beacon flint",
+     "yaw": 92.0,
+     "pitch": -8.0,
+     "item": "beacon_flint",
+     "line": "r1.f.flint"
+    },
+    {
+     "id": "r1.l.log",
+     "kind": "LEARN",
+     "label": "Flight log",
+     "yaw": -164.0,
+     "pitch": 30.0,
+     "title": "Maester Orrin's flight log",
+     "text": "Orrin wrote: The dragon of House Vaelor left the EMBER TOWER flying SOUTHEAST (135 degrees). One step southeast moves one column right and one row down.",
+     "line": "r1.l.log"
+    },
+    {
+     "id": "r1.l.chart",
+     "kind": "LEARN",
+     "label": "Torn sea chart",
+     "yaw": -10.0,
+     "pitch": -52.4,
+     "title": "A torn sea chart",
+     "text": "The Storm Tower watchers saw the same dragon fly due SOUTH (180 degrees). The nest lies where both flight lines cross, on a painted cove mark.",
+     "line": "r1.l.chart"
+    },
+    {
+     "id": "r1.use",
+     "kind": "USE",
+     "label": "Sealed drawer",
+     "yaw": 0.0,
+     "pitch": -67.0,
+     "needs": "seal_ring",
+     "line": "r1.use"
+    },
+    {
+     "id": "r1.i.scale",
+     "kind": "INSPECT",
+     "label": "Carved sea",
+     "yaw": 41.0,
+     "pitch": -4.0,
+     "title": "A dragon scale",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A single red-gold dragon scale, pressed into the carved sea.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Under it, a tiny scratch: the table was marked by a rider, not a mapmaker.</div>"
+     ],
+     "secret": "A dragon scale was hidden in the carved sea of the war table.",
+     "line": "r1.i.scale"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "War table",
+     "yaw": 0.0,
+     "pitch": -18.0,
+     "panel": "triangulation",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.ruler",
+      "r1.f.ring",
+      "r1.f.flint",
+      "r1.l.log",
+      "r1.l.chart",
+      "r1.use",
+      "r1.i.scale"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 32.0,
+    "pitch": 38.0,
+    "label": "To the hatchery"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Hatchery Vaults",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Find the hollow forgery among the nine eggs.",
+   "objectiveReady": "The gate is open and the scales are ready. Weigh the eggs.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The hatchery door swings open toward the forge."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.tongs",
+     "kind": "FIND",
+     "label": "Egg tongs",
+     "yaw": -146.0,
+     "pitch": -36.0,
+     "item": "egg_tongs",
+     "line": "r2.f.tongs"
+    },
+    {
+     "id": "r2.f.cloth",
+     "kind": "FIND",
+     "label": "Warm cloth",
+     "yaw": 160.0,
+     "pitch": -19.0,
+     "item": "ysa_cloth",
+     "line": "r2.f.cloth"
+    },
+    {
+     "id": "r2.f.key",
+     "kind": "FIND",
+     "label": "Cradle key",
+     "yaw": -68.0,
+     "pitch": -21.0,
+     "item": "cradle_key",
+     "line": "r2.f.key"
+    },
+    {
+     "id": "r2.l.note",
+     "kind": "LEARN",
+     "label": "Ysa's note",
+     "yaw": 160.0,
+     "pitch": 4.0,
+     "title": "Ysa's note on egg weights",
+     "text": "Ysa wrote: Nine eggs. Eight true ones weigh exactly the same. The forgery is hollow, so it is LIGHTER. Two weighings are enough: three eggs against three, then compare.",
+     "line": "r2.l.note"
+    },
+    {
+     "id": "r2.l.order",
+     "kind": "LEARN",
+     "label": "Strand's order",
+     "yaw": 132.0,
+     "pitch": -21.0,
+     "title": "Order of Lord Strand",
+     "text": "Replace the Vaelor egg with the hollow copy before dawn. A false heir will crack no shell. Hide the true egg among the others.",
+     "line": "r2.l.order"
+    },
+    {
+     "id": "r2.use",
+     "kind": "USE",
+     "label": "Cradle gate",
+     "yaw": 0.0,
+     "pitch": 24.0,
+     "needs": "cradle_key",
+     "line": "r2.use"
+    },
+    {
+     "id": "r2.i.mark",
+     "kind": "INSPECT",
+     "label": "Cradle scratch",
+     "yaw": 66.0,
+     "pitch": -18.0,
+     "title": "A scratch under the cradle",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A tiny hatchling scratch, deep in the stone under one cradle.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">It points to the centre of the room, where the old scales stand.</div>"
+     ],
+     "secret": "A hatchling's scratch showed where the true egg once lay.",
+     "line": "r2.i.mark"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Old scales",
+     "yaw": 0.0,
+     "pitch": -28.0,
+     "panel": "scales",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.tongs",
+      "r2.f.cloth",
+      "r2.f.key",
+      "r2.l.note",
+      "r2.l.order",
+      "r2.use",
+      "r2.i.mark"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 60.0,
+    "pitch": 39.0,
+    "label": "To the forge"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Dragonglass Forge",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Route the fire from the furnace to the beacon.",
+   "objectiveReady": "The bellows work. Set the fire channels.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2",
+    "r3.right.3"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The chimney stair opens to the sky ledge."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.tongs",
+     "kind": "FIND",
+     "label": "Smith's tongs",
+     "yaw": 70.0,
+     "pitch": -32.0,
+     "item": "smith_tongs",
+     "line": "r3.f.tongs"
+    },
+    {
+     "id": "r3.f.handle",
+     "kind": "FIND",
+     "label": "Bellows handle",
+     "yaw": 106.0,
+     "pitch": -22.0,
+     "item": "bellows_handle",
+     "line": "r3.f.handle"
+    },
+    {
+     "id": "r3.f.lens",
+     "kind": "FIND",
+     "label": "Ash-glass lens",
+     "yaw": -52.0,
+     "pitch": -40.0,
+     "item": "ash_lens",
+     "line": "r3.f.lens"
+    },
+    {
+     "id": "r3.l.sketch",
+     "kind": "LEARN",
+     "label": "Forgemaster's sketch",
+     "yaw": 38.0,
+     "pitch": -26.0,
+     "title": "The forgemaster's sketch",
+     "text": "The furnace feeds the channel grid on its LEFT edge. Every piece must join end to end with no open end. A cracked piece cannot turn, so build the route around it. The fire leaves on the RIGHT, toward the beacon.",
+     "line": "r3.l.sketch"
+    },
+    {
+     "id": "r3.l.verse",
+     "kind": "LEARN",
+     "label": "Beacon verse",
+     "yaw": -2.0,
+     "pitch": 62.0,
+     "title": "The beacon verse",
+     "text": "Two flames swore the oath: the dragon's flame and the rider's flame. When the throne is stolen, let the fire climb to the sky, and every dragon will answer the rider who shares it.",
+     "line": "r3.l.verse"
+    },
+    {
+     "id": "r3.use",
+     "kind": "USE",
+     "label": "Bellows",
+     "yaw": -60.0,
+     "pitch": -4.0,
+     "needs": "bellows_handle",
+     "line": "r3.use"
+    },
+    {
+     "id": "r3.i.ash",
+     "kind": "INSPECT",
+     "label": "Furnace ash",
+     "yaw": 1.0,
+     "pitch": -4.0,
+     "title": "The furnace ash",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A heap of cold ash at the furnace door.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Buried in it, a sealed paper in Strand's hand: a list of dragons to be chained.</div>"
+     ],
+     "secret": "Strand's sealed order was buried in the furnace ash.",
+     "line": "r3.i.ash"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Fire channels",
+     "yaw": 0.0,
+     "pitch": -44.0,
+     "panel": "pipes",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.tongs",
+      "r3.f.handle",
+      "r3.f.lens",
+      "r3.l.sketch",
+      "r3.l.verse",
+      "r3.use",
+      "r3.i.ash"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -140.0,
+    "pitch": 4.0,
+    "label": "Up the chimney stair"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Sky Over Skarn",
+   "accent": "#d46c49",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Meet Strand in the sky and win the oath.",
+   "objectiveReady": "The notes are read. Mount up and face Strand.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3",
+    "r4.enter.4"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.harness",
+     "kind": "FIND",
+     "label": "Riding harness",
+     "yaw": -154.0,
+     "pitch": 10.0,
+     "item": "harness",
+     "line": "r4.f.harness"
+    },
+    {
+     "id": "r4.f.horn",
+     "kind": "FIND",
+     "label": "Dragonbone horn",
+     "yaw": -100.0,
+     "pitch": -10.0,
+     "item": "dragon_horn",
+     "line": "r4.f.horn"
+    },
+    {
+     "id": "r4.f.letter",
+     "kind": "FIND",
+     "label": "King's letter",
+     "yaw": 150.0,
+     "pitch": -18.0,
+     "item": "king_letter",
+     "line": "r4.f.letter"
+    },
+    {
+     "id": "r4.l.oath",
+     "kind": "LEARN",
+     "label": "Oath banner",
+     "yaw": 164.0,
+     "pitch": 30.0,
+     "title": "The Oath of Two Flames",
+     "text": "Stitched on the banner: 'The dragon bows not to the crown, nor to the throne, nor to the keep, but to the rider who shares its fire.'",
+     "line": "r4.l.oath"
+    },
+    {
+     "id": "r4.l.confess",
+     "kind": "LEARN",
+     "label": "Strand's scrap",
+     "yaw": 12.0,
+     "pitch": 4.0,
+     "title": "A scrap in Strand's hand",
+     "text": "Ashwing obeys fear, not love. If the Vaelor heir shares fire with a dragon, I lose the throne. Burn her from the sky before she learns the oath.",
+     "line": "r4.l.confess"
+    },
+    {
+     "id": "r4.i.flag",
+     "kind": "INSPECT",
+     "label": "Old banner",
+     "yaw": -103.0,
+     "pitch": 22.0,
+     "title": "The old banner",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A torn Vaelor banner flapping on its pole.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Sewn inside the hem, a second royal seal and a few words: Trust the fire.</div>"
+     ],
+     "secret": "The king's second seal was sewn inside the old banner.",
+     "line": "r4.i.flag"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Face Strand",
+     "yaw": 100.0,
+     "pitch": 16.0,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.harness",
+      "r4.f.horn",
+      "r4.f.letter",
+      "r4.l.oath",
+      "r4.l.confess",
+      "r4.i.flag"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "Ashwing spirals down into the black sea, and Strand's fire dies with him.",
+  {
+   "say": [
+    "end.strand"
+   ]
+  },
+  "The beacon still burns, and every dragon of Aurelmark circles the keep. But the oath of two flames asks a price, and Rhaelis must choose it.",
+  {
+   "choose": {
+    "prompt": "Cindermaw's fire is bound to the crown. What does Rhaelis give up to end the war?",
+    "options": [
+     {
+      "label": "Give up the dragon's flame",
+      "fx": "embers",
+      "cinematic": [
+       "Rhaelis lays her hand on Cindermaw's brow and lets the old fire go.",
+       {
+        "say": [
+         "end.a.1",
+         "end.a.2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       }
+      ],
+      "win": {
+       "title": "A Quiet Sky",
+       "text": "The war is over and the dragons sleep. But far across the sea, a second dragon has answered the horn.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Give up the crown",
+      "fx": "dawn",
+      "cinematic": [
+       "Rhaelis sets the circlet on the cold throne and walks away from it, with Cindermaw behind her.",
+       {
+        "say": [
+         "end.b.1",
+         "end.b.2"
+        ]
+       },
+       {
+        "say": [
+         "end.hook"
+        ]
+       }
+      ],
+      "win": {
+       "title": "The Free Dragons",
+       "text": "The throne stands empty and the dragons fly free. But far across the sea, a second dragon has answered the horn.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Dragons Wake",
+   "text": "The dragons of Aurelmark are free.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Dragons Fall Silent",
+   "text": "The seven minutes are gone. Strand chains every dragon in Aurelmark and takes the Ember Throne.",
+   "button": "Try Again"
+  },
+  "fuse": {
+   "title": "Strand's Fire Falls",
+   "text": "Ashwing's fire burns the sky ledge before the oath is spoken. The throne is his.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "Shot From the Sky",
+   "text": "Ashwing's flame catches Cindermaw over Skarn and the riders fall into the sea.",
+   "button": "Try Again",
+   "fx": "sepia"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "rhaelis_calm",
+   "rhaelis_cheerful",
+   "rhaelis_determined",
+   "rhaelis_worried",
+   "corlan_calm",
+   "corlan_cheerful",
+   "corlan_determined",
+   "corlan_worried",
+   "strand_calm",
+   "strand_worried",
+   "strand_determined",
+   "orrin_calm",
+   "ysa_calm",
+   "cindermaw_calm",
+   "king_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "ruler",
+   "seal_ring",
+   "beacon_flint",
+   "egg_tongs",
+   "ysa_cloth",
+   "cradle_key",
+   "smith_tongs",
+   "bellows_handle",
+   "ash_lens",
+   "harness",
+   "dragon_horn",
+   "king_letter",
+   "foe_ashwing",
+   "hero_cindermaw"
+  ],
+  "sheets": {
+   "rhaelis_busts.png": "rhaelis_calm rhaelis_cheerful rhaelis_determined rhaelis_worried",
+   "corlan_busts.png": "corlan_calm corlan_cheerful corlan_determined corlan_worried",
+   "strand_busts.png": "strand_calm strand_worried strand_determined",
+   "cast_busts.png": "orrin_calm ysa_calm",
+   "cast2_busts.png": "cindermaw_calm king_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "ruler seal_ring beacon_flint egg_tongs",
+   "items2.png": "ysa_cloth cradle_key smith_tongs bellows_handle",
+   "items3.png": "ash_lens harness dragon_horn king_letter",
+   "fight_dragons.png": "foe_ashwing hero_cindermaw"
+  },
+  "keepLight": [
+   "rhaelis",
+   "king"
+  ],
+  "tightKey": [
+   "rhaelis_busts.png"
+  ],
+  "keyTol": {
+   "rhaelis_busts.png": 16
+  }
+ }
+}

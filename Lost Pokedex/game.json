@@ -1,0 +1,1727 @@
+{
+ "id": "lostpokedex",
+ "title": "Lost Pokedex",
+ "tagline": "Win back the Pokedex before the last cage closes.",
+ "modules": [
+  "wild",
+  "choice",
+  "match",
+  "catch",
+  "battle",
+  "stages"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "glow",
+  "toast": "ribbon",
+  "banner": "box",
+  "musicVol": 0.04,
+  "markScale": {
+   "min": 0.55,
+   "max": 0.72
+  }
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Bond",
+  "hint": "Hint",
+  "casebook": "Dex Book",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Dex Pages",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No pages yet. Finish a room to restore one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "A Pokedex page is restored",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Verdant Isles, Whisperfield Meadow",
+  "heading": "The Missing Pokedex",
+  "layout": "ornate",
+  "paras": [
+   "You are Kai and Mira, young trainers on the Verdant Isles. Professor Quill's Pokedex, the field guide that records every Wildling, has been stolen.",
+   "The thief is Vexa Marrow of the Gloam Syndicate. She is turning its pages into cages, and the last page belongs to Aurelith, the legendary golden bird of the isles.",
+   "Learn the ring of trust in the cave, win the gym battle at Stormcrest, then beat Vexa's ace and earn Aurelith's trust in her vault. Seven minutes before the last cage closes."
+  ],
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small rings on the scene can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues go into your Dex Book. Open it any time.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Wrong answers cost Bond. Close any panel with the X.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game and each costs Bond. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "kai": {
+   "name": "Kai",
+   "pitch": 0.95,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#FF9A3C",
+   "initial": "K"
+  },
+  "mira": {
+   "name": "Mira",
+   "pitch": 1.12,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#4FC38A",
+   "initial": "M"
+  },
+  "vexa": {
+   "name": "Vexa Marrow",
+   "pitch": 0.8,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#B58CFF",
+   "initial": "V"
+  },
+  "quill": {
+   "name": "Professor Quill",
+   "pitch": 0.9,
+   "rate": 0.98,
+   "gender": "m",
+   "color": "#F2D16B",
+   "initial": "Q"
+  },
+  "rook": {
+   "name": "Rook",
+   "pitch": 1.05,
+   "rate": 1.12,
+   "gender": "m",
+   "color": "#59C2FF",
+   "initial": "R"
+  },
+  "dexa": {
+   "name": "Dexa",
+   "pitch": 1.4,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#7CF0D6",
+   "initial": "D"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#FFB04A",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "mira",
+   "text": "Professor Quill's Pokedex is gone, and every Wildling page with it.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_0_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "kai",
+   "text": "Then we catch the thief before she catches them. Ready, Cinderkit?",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_1_open_2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "quill",
+   "text": "Start at my meadow station. Vexa left a trail, and Aurelith's page is her last target.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_2_open_3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "mira",
+   "text": "Look around again. Something here is tied to the trail.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_3_idle_1.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "kai",
+   "text": "The cage doors are open. Aurelith is free of the Syndicate.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_4_end_1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "mira",
+   "text": "And the Pokedex is whole again. Every page, every friend.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_5_end_2.mp3"
+  },
+  {
+   "id": "end.v",
+   "speaker": "vexa",
+   "text": "My collection... my cages... This is not over, trainers.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_6_end_v.mp3"
+  },
+  {
+   "id": "end.d",
+   "speaker": "dexa",
+   "text": "Restoration complete. One page is still blank. It needs your promise.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_7_end_d.mp3"
+  },
+  {
+   "id": "ep.kai",
+   "speaker": "kai",
+   "text": "Whatever we wrote, it was our promise to keep.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_8_ep_kai.mp3"
+  },
+  {
+   "id": "ep.mira",
+   "speaker": "mira",
+   "text": "The Pokedex has a long road ahead, and so do we.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_9_ep_mira.mp3"
+  },
+  {
+   "id": "end.reg.1",
+   "speaker": "quill",
+   "text": "A page of friendship! Aurelith will teach a whole generation.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_10_end_reg_1.mp3"
+  },
+  {
+   "id": "end.reg.2",
+   "speaker": "kai",
+   "text": "It chose us, Mira. Let us earn it every day.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_11_end_reg_2.mp3"
+  },
+  {
+   "id": "end.free.1",
+   "speaker": "mira",
+   "text": "Go on, Aurelith. Some friends are best kept free.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_12_end_free_1.mp3"
+  },
+  {
+   "id": "end.free.2",
+   "speaker": "quill",
+   "text": "A blank page, and the bravest entry I have ever seen.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_13_end_free_2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "dexa",
+   "text": "Warning. A new page has appeared, in a language I cannot read.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_14_end_hook.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "kai",
+   "text": "Whisperfield at dusk. Tracks everywhere, and the Professor's table is wrecked.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_15_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "vexa",
+   "text": "Welcome, little trainers. Every page of this book becomes a cage. Enjoy the meadow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_16_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "mira",
+   "text": "The torn pages fit! Each print belongs to exactly one Wildling.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_17_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "quill",
+   "text": "Splendid! Those pages light the balloon beacon. Learn the ring of trust in the Glimmer Cavern.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_18_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "kai",
+   "text": "Vexa wants Aurelith most of all. First, the cave.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_19_r1_discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "quill",
+   "text": "Flip two slabs at a time. A print and its Wildling share one shape.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_20_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "kai",
+   "text": "Not a match. Look at the toes and the tail again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_21_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "dexa",
+   "text": "Page mismatch. Please try again, trainers.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_22_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.f.lens",
+   "speaker": "mira",
+   "text": "Quill's field lens. Tracks are easier to read when you see every toe.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_23_r1_f_lens.mp3"
+  },
+  {
+   "id": "r1.f.page",
+   "speaker": "kai",
+   "text": "A torn Pokedex page! Vexa is shredding it into bait.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_24_r1_f_page.mp3"
+  },
+  {
+   "id": "r1.f.buckle",
+   "speaker": "mira",
+   "text": "An orb belt buckle with a cracked orb. Syndicate gear, dropped in a hurry.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_25_r1_f_buckle.mp3"
+  },
+  {
+   "id": "r1.l.board",
+   "speaker": "quill",
+   "text": "My notice board! Every Wildling has one print and one name.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_26_r1_l_board.mp3"
+  },
+  {
+   "id": "r1.l.crate",
+   "speaker": "kai",
+   "text": "A cage crate marked Gloam. They packed Wildling pages in here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_27_r1_l_crate.mp3"
+  },
+  {
+   "id": "r1.i.door",
+   "speaker": "kai",
+   "text": "That cracked orb is the Gloam mark. Vexa was here.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_28_r1_i_door.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "mira",
+   "text": "Glimmer Cavern. Hear that? Something is darting around the pool.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_29_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "rook",
+   "text": "Stand back, newbies. That Lumifin is my catch, and Vexa pays well.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_30_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "kai",
+   "text": "Lumifin trusts us! It hums in the orb like it is smiling.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_31_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "vexa",
+   "text": "A cute trick. Lumifin was bait. Aurelith is the real prize.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_32_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "mira",
+   "text": "Vexa wants Aurelith. Rook mentioned the Stormcrest gym, so we train there.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_33_r2_discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "quill",
+   "text": "It lets you near only when it glows cool blue. Throw while the ring is in the green.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_34_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "rook",
+   "text": "Ha! You wasted an orb. Watch the glow before you throw.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_35_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "kai",
+   "text": "Okay. Slow breath, wait for the blue glow.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_36_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.f.berry",
+   "speaker": "kai",
+   "text": "Sweet cavern berries. A shy Wildling might slow down for one.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_37_r2_f_berry.mp3"
+  },
+  {
+   "id": "r2.f.shard",
+   "speaker": "mira",
+   "text": "A crystal shard, warm to the touch. The whole cave hums with it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_38_r2_f_shard.mp3"
+  },
+  {
+   "id": "r2.f.orb",
+   "speaker": "kai",
+   "text": "An empty catch-orb. Time to make a friend.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_39_r2_f_orb.mp3"
+  },
+  {
+   "id": "r2.l.glow",
+   "speaker": "mira",
+   "text": "Blue for calm, amber for wary. Only a calm Lumifin can be caught.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_40_r2_l_glow.mp3"
+  },
+  {
+   "id": "r2.l.carve",
+   "speaker": "quill",
+   "text": "That ring calms any Wildling, even a legend. Remember it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_41_r2_l_carve.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "kai",
+   "text": "A gym inside a lighthouse, in a storm? Brilliant.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_42_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "vexa",
+   "text": "The leader ran when I came. Stormling will fry you, children.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_43_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "rook",
+   "text": "Take my Mossback too. Pick the type that beats Volt.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_44_r3_enter_3.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "mira",
+   "text": "Stormling stands down. That was a real battle!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_45_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "rook",
+   "text": "Not bad, rookies. I am in. Vexa keeps Aurelith in the vault beyond the stairs.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_46_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "kai",
+   "text": "Rook is with us now. Vexa and Aurelith are in her vault.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_47_r3_discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "dexa",
+   "text": "Volt is weak to Leaf and hits Tide twice as hard. Check the type wheel.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_48_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "rook",
+   "text": "Both down! Lead with the type that beats Volt, rookies.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_49_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "mira",
+   "text": "Watch your PP. Save the big moves for when they count.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_50_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.f.tonic",
+   "speaker": "mira",
+   "text": "Spark tonic. It heals a Wildling once during a battle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_51_r3_f_tonic.mp3"
+  },
+  {
+   "id": "r3.f.badge",
+   "speaker": "kai",
+   "text": "A blank gym badge. Beat the gym, then it means something.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_52_r3_f_badge.mp3"
+  },
+  {
+   "id": "r3.f.scrap",
+   "speaker": "mira",
+   "text": "A scrap of the leader's notes. The wheel only turns one way.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_53_r3_f_scrap.mp3"
+  },
+  {
+   "id": "r3.l.wheel",
+   "speaker": "kai",
+   "text": "Four types in a ring. Leaf beats Volt, so Mossback should lead.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_54_r3_l_wheel.mp3"
+  },
+  {
+   "id": "r3.l.habit",
+   "speaker": "dexa",
+   "text": "Chart entry found. Stormling hits Tide twice as hard.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_55_r3_l_habit.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "mira",
+   "text": "The Gloam vault. Empty cages, glowing pages... and Aurelith above us.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_56_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "vexa",
+   "text": "You came all this way. Then watch me finish my collection.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_57_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "quill",
+   "text": "Her ace is Thornking, a Leaf type. Beat it, then earn Aurelith's trust.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_58_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "kai",
+   "text": "Aurelith trusts us! The cage is open.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_59_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "mira",
+   "text": "The Pokedex waits and Aurelith watches. What goes on its page?",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_60_r4_discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "dexa",
+   "text": "Flame beats Leaf, so Cinderkit leads. Then offer the feather when Aurelith glows calm.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_61_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "vexa",
+   "text": "Predictable. Try again, I have all night.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_62_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "rook",
+   "text": "Focus! Calm it with the ring of trust, like in the cave.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_63_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.f.chip",
+   "speaker": "dexa",
+   "text": "That chip is my memory. Please keep it safe.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_64_r4_f_chip.mp3"
+  },
+  {
+   "id": "r4.f.card",
+   "speaker": "rook",
+   "text": "Vexa key card. She never could keep her pockets closed.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_65_r4_f_card.mp3"
+  },
+  {
+   "id": "r4.f.feather",
+   "speaker": "mira",
+   "text": "A golden feather. Aurelith might trust us if we offer it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_66_r4_f_feather.mp3"
+  },
+  {
+   "id": "r4.f.orb",
+   "speaker": "kai",
+   "text": "A stolen Wildling egg, glowing. We are bringing it home.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_67_r4_f_orb.mp3"
+  },
+  {
+   "id": "r4.l.page",
+   "speaker": "quill",
+   "text": "My old notes on Aurelith. A page records a friendship, never a cage.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_68_r4_l_page.mp3"
+  },
+  {
+   "id": "r4.l.ledger",
+   "speaker": "mira",
+   "text": "Her cage ledger. Thornking rages at half health, so be ready.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_69_r4_l_ledger.mp3"
+  }
+ ],
+ "items": {
+  "field_lens": {
+   "name": "Field Lens",
+   "material": "Glass, brass",
+   "text": "Professor Quill's tracking lens. It shows every toe and claw of a print.",
+   "icon": "box"
+  },
+  "dex_page": {
+   "name": "Torn Pokedex Page",
+   "material": "Paper",
+   "text": "A page ripped from the stolen Pokedex. A Wildling sketch is still glowing faintly.",
+   "icon": "box"
+  },
+  "orb_buckle": {
+   "name": "Cracked Orb Buckle",
+   "material": "Black metal",
+   "text": "A Gloam Syndicate belt buckle stamped with a cracked orb.",
+   "icon": "box"
+  },
+  "sweet_berry": {
+   "name": "Sweet Cave Berry",
+   "material": "Fruit",
+   "text": "A sticky blue berry. Shy Wildlings slow down to sniff it.",
+   "icon": "box"
+  },
+  "crystal_shard": {
+   "name": "Glimmer Shard",
+   "material": "Crystal",
+   "text": "A warm teal shard. It hums when a calm Wildling is near.",
+   "icon": "box"
+  },
+  "empty_orb": {
+   "name": "Empty Catch-Orb",
+   "material": "Glass, steel",
+   "text": "A clean catch-orb, ready for a new friend.",
+   "icon": "box"
+  },
+  "gym_badge": {
+   "name": "Blank Gym Badge",
+   "material": "Silver",
+   "text": "A badge with no emblem yet. It takes the mark of whoever wins the gym.",
+   "icon": "box"
+  },
+  "spark_tonic": {
+   "name": "Spark Tonic",
+   "material": "Liquid",
+   "text": "A blue tonic. In a battle it heals your Wildling by 40 HP, once.",
+   "icon": "box"
+  },
+  "type_scrap": {
+   "name": "Type Chart Scrap",
+   "material": "Paper",
+   "text": "A corner of the gym leader's chart: four types in a ring.",
+   "icon": "box"
+  },
+  "dex_chip": {
+   "name": "Pokedex Memory Chip",
+   "material": "Silicon",
+   "text": "The Pokedex's memory. Dexa lives on this chip.",
+   "icon": "box"
+  },
+  "key_card": {
+   "name": "Vexa Key Card",
+   "material": "Plastic",
+   "text": "A black card with a cracked-orb stripe. It opens Gloam cages.",
+   "icon": "box"
+  },
+  "aurelith_feather": {
+   "name": "Aurelith's Feather",
+   "material": "Feather",
+   "text": "A golden feather that glows softly, as warm as sunrise.",
+   "icon": "box"
+  },
+  "gloam_orb": {
+   "name": "Stolen Wildling Egg",
+   "material": "Shell, crystal",
+   "text": "A Wildling egg the Syndicate stole. A tiny creature sleeps curled inside, and the shell glows.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Every Wildling leaves a print and a name. Matched together, they restore a Pokedex page.",
+  "A Wildling's calm glow is trust, and trust is how a friendship starts.",
+  "The type wheel turns one way: Tide beats Flame, Flame beats Leaf, Leaf beats Volt, Volt beats Tide.",
+  "Aurelith cannot be caught, only trusted. A Pokedex page records a friendship, never a cage."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Flip two slabs. Pair each track print with the Wildling that made it.",
+   "cols": 2,
+   "seed": 11,
+   "movesLabel": "Flips",
+   "back": "?",
+   "pairs": [
+    {
+     "a": "Round paw, four toes",
+     "b": "Cinderkit"
+    },
+    {
+     "a": "Fin with webbed toes",
+     "b": "Lumifin"
+    },
+    {
+     "a": "Fan-leaf print",
+     "b": "Mossback"
+    },
+    {
+     "a": "Three long claws",
+     "b": "Skyfeather"
+    }
+   ]
+  },
+  "r2": {
+   "help": "Lumifin darts around the pool. Throw the orb while the ring is in the green band and it glows cool blue.",
+   "creature": {
+    "name": "Lumifin",
+    "type": "tide",
+    "form": "fish",
+    "img": "lumifin_f"
+   },
+   "need": 3,
+   "orbs": 5,
+   "band": [
+    36,
+    52
+   ],
+   "period": 1700,
+   "speedup": 0.9,
+   "calm": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "berries": 2,
+   "berryItem": "sweet_berry",
+   "wrongText": "Out of orbs. Lumifin darts off, then drifts back. Try again.",
+   "berryText": "Lumifin sniffs the berry. The ring drifts slower."
+  },
+  "r3": {
+   "panel": "battle",
+   "help": "Gym battle! Stormling is a Volt type. Choose which Wildling to send out. Each attack has limited PP.",
+   "scene": [
+    "#27324f",
+    "#3b4b78"
+   ],
+   "chart": {
+    "tide": "flame",
+    "flame": "leaf",
+    "leaf": "volt",
+    "volt": "tide"
+   },
+   "foe": {
+    "name": "Stormling",
+    "type": "volt",
+    "hp": 260,
+    "img": "stormling_f",
+    "form": "bolt",
+    "pattern": [
+     0,
+     1,
+     0,
+     2,
+     1,
+     0,
+     3
+    ],
+    "moves": [
+     {
+      "name": "Spark Jolt",
+      "power": 24,
+      "pp": 0
+     },
+     {
+      "name": "Thunder Fang",
+      "power": 32,
+      "pp": 0
+     },
+     {
+      "name": "Static Cage",
+      "power": 40,
+      "pp": 0
+     },
+     {
+      "name": "Storm Surge",
+      "power": 56,
+      "pp": 0
+     }
+    ]
+   },
+   "team": [
+    {
+     "id": "moss",
+     "name": "Mossback",
+     "type": "leaf",
+     "hp": 100,
+     "img": "mossback_b",
+     "form": "bud",
+     "moves": [
+      {
+       "name": "Leaf Jab",
+       "power": 12,
+       "pp": 10
+      },
+      {
+       "name": "Vine Whip",
+       "power": 18,
+       "pp": 8
+      },
+      {
+       "name": "Razor Leaf",
+       "power": 24,
+       "pp": 5
+      },
+      {
+       "name": "Solar Slam",
+       "power": 36,
+       "pp": 3
+      }
+     ]
+    },
+    {
+     "id": "lumi",
+     "name": "Lumifin",
+     "type": "tide",
+     "hp": 80,
+     "img": "lumifin_b",
+     "form": "fish",
+     "moves": [
+      {
+       "name": "Bubble",
+       "power": 12,
+       "pp": 10
+      },
+      {
+       "name": "Water Pulse",
+       "power": 18,
+       "pp": 8
+      },
+      {
+       "name": "Aqua Jet",
+       "power": 24,
+       "pp": 5
+      },
+      {
+       "name": "Tidal Crash",
+       "power": 36,
+       "pp": 3
+      }
+     ]
+    }
+   ],
+   "heal": {
+    "item": "spark_tonic",
+    "amount": 40
+   }
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "battle",
+     "title": "Face Thornking",
+     "help": "Vexa's ace Thornking is a Leaf type. Choose who to send out. It rages at half health.",
+     "scene": [
+      "#2a2140",
+      "#4a2f5e"
+     ],
+     "chart": {
+      "tide": "flame",
+      "flame": "leaf",
+      "leaf": "volt",
+      "volt": "tide"
+     },
+     "foe": {
+      "name": "Thornking",
+      "type": "leaf",
+      "hp": 400,
+      "img": "thornking_f",
+      "form": "bud",
+      "pattern": [
+       0,
+       1,
+       0,
+       2,
+       1,
+       3
+      ],
+      "moves": [
+       {
+        "name": "Vine Crush",
+        "power": 30,
+        "pp": 0
+       },
+       {
+        "name": "Thorn Barrage",
+        "power": 40,
+        "pp": 0
+       },
+       {
+        "name": "Overgrow",
+        "power": 52,
+        "pp": 0
+       },
+       {
+        "name": "Briar Storm",
+        "power": 70,
+        "pp": 0
+       }
+      ],
+      "enrage": {
+       "at": 0.5,
+       "mult": 1.4,
+       "text": "Thornking is enraged!"
+      }
+     },
+     "team": [
+      {
+       "id": "cinder",
+       "name": "Cinderkit",
+       "type": "flame",
+       "hp": 160,
+       "img": "cinderkit_b",
+       "form": "fox",
+       "moves": [
+        {
+         "name": "Ember",
+         "power": 14,
+         "pp": 10
+        },
+        {
+         "name": "Flame Wheel",
+         "power": 20,
+         "pp": 8
+        },
+        {
+         "name": "Fire Fang",
+         "power": 28,
+         "pp": 5
+        },
+        {
+         "name": "Inferno",
+         "power": 44,
+         "pp": 3
+        }
+       ]
+      },
+      {
+       "id": "spark",
+       "name": "Sparkit",
+       "type": "volt",
+       "hp": 100,
+       "img": "sparkit_b",
+       "form": "pup",
+       "moves": [
+        {
+         "name": "Spark",
+         "power": 14,
+         "pp": 10
+        },
+        {
+         "name": "Thunder Paw",
+         "power": 20,
+         "pp": 8
+        },
+        {
+         "name": "Volt Tackle",
+         "power": 28,
+         "pp": 5
+        },
+        {
+         "name": "Thunderbolt",
+         "power": 44,
+         "pp": 3
+        }
+       ]
+      }
+     ],
+     "heal": {
+      "item": "spark_tonic",
+      "amount": 40
+     },
+     "loseEndsGame": true
+    },
+    {
+     "panel": "catch",
+     "title": "Calm Aurelith",
+     "help": "Aurelith will not be caged. Earn its trust: offer the golden feather while the ring is in the green and it glows calm gold.",
+     "creature": {
+      "name": "Aurelith",
+      "type": "volt",
+      "form": "owl",
+      "img": "aurelith_calm",
+      "imgWary": "aurelith_wary",
+      "size": 124
+     },
+     "need": 3,
+     "orbs": 5,
+     "band": [
+      36,
+      52
+     ],
+     "period": 1500,
+     "speedup": 0.92,
+     "calm": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "berries": 2,
+     "berryItem": "dex_chip",
+     "throwItem": "aurelith_feather",
+     "throw": "feather",
+     "finale": "bond",
+     "glow": "#ffd86b",
+     "labels": {
+      "throw": "Offer feather",
+      "berry": "Ask Dexa",
+      "noBerry": "You need Dexa's memory chip.",
+      "noThrow": "You need Aurelith's feather.",
+      "hit": "Aurelith leans closer.",
+      "caught": "Aurelith trusts you!",
+      "miss": "Aurelith flares and backs away.",
+      "wait": "Too early. Aurelith is wary.",
+      "catches": "Trust",
+      "orbs": "Feathers",
+      "calm": "Calm",
+      "wary": "Wary"
+     },
+     "berryText": "Dexa slows the ring for you.",
+     "wrongText": "Aurelith drifts up and away. It needs a moment, then returns. Try again."
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Whisperfield Meadow",
+   "accent": "#d46c49",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Pair the track prints on the slabs with their Wildlings.",
+   "objectiveReady": "The slabs are waiting. Pair each print with its Wildling.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The pages glow. The balloon is ready."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.lens",
+     "kind": "FIND",
+     "label": "Field lens",
+     "yaw": -112,
+     "pitch": -6,
+     "item": "field_lens",
+     "line": "r1.f.lens"
+    },
+    {
+     "id": "r1.f.page",
+     "kind": "FIND",
+     "label": "Torn page",
+     "yaw": -69,
+     "pitch": -22,
+     "item": "dex_page",
+     "line": "r1.f.page"
+    },
+    {
+     "id": "r1.f.buckle",
+     "kind": "FIND",
+     "label": "Orb buckle",
+     "yaw": -17,
+     "pitch": 8,
+     "item": "orb_buckle",
+     "line": "r1.f.buckle"
+    },
+    {
+     "id": "r1.l.board",
+     "kind": "LEARN",
+     "label": "Notice board",
+     "yaw": 19,
+     "pitch": 27,
+     "title": "Quill's Notice Board",
+     "text": "Every Wildling leaves one print and one name in the Pokedex. When a print meets its Wildling the page glows. Pair them all and the lost pages come back.",
+     "line": "r1.l.board"
+    },
+    {
+     "id": "r1.l.crate",
+     "kind": "LEARN",
+     "label": "Cage crate",
+     "yaw": -60,
+     "pitch": -2,
+     "title": "Gloam Cage Crate",
+     "text": "A crate stamped with a cracked orb: PROPERTY OF THE GLOAM SYNDICATE. Contents: Wildling pages, to be used as bait.",
+     "line": "r1.l.crate"
+    },
+    {
+     "id": "r1.i.door",
+     "kind": "INSPECT",
+     "label": "Hut door",
+     "yaw": -9,
+     "pitch": 30,
+     "title": "The Hut Door",
+     "views": [
+      "<div style=\"padding:18px;text-align:center\"><svg viewBox=\"0 0 200 150\" width=\"260\"><rect x=\"55\" y=\"8\" width=\"90\" height=\"134\" rx=\"8\" fill=\"#6b4a2c\" stroke=\"#3a2614\" stroke-width=\"4\"/><g stroke=\"#3a2614\" stroke-width=\"2\"><path d=\"M85 8v134M115 8v134\"/></g><circle cx=\"132\" cy=\"80\" r=\"5\" fill=\"#d8b66a\"/></svg><p>The hut door is shut tight. Something dark is burned into the middle plank.</p></div>",
+      "<div style=\"padding:18px;text-align:center\"><svg viewBox=\"0 0 120 120\" width=\"190\"><circle cx=\"60\" cy=\"60\" r=\"44\" fill=\"#1c1420\" stroke=\"#b58cff\" stroke-width=\"5\"/><path d=\"M60 16 L50 48 L68 62 L52 78 L62 104\" fill=\"none\" stroke=\"#b58cff\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg><p>A cracked orb, burned deep. The Gloam Syndicate marks everything it steals.</p></div>"
+     ],
+     "secret": "Vexa's mark: a cracked orb burned into the door.",
+     "line": "r1.i.door"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Track and Name",
+     "yaw": 110,
+     "pitch": -22,
+     "panel": "match",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.lens",
+      "r1.f.page",
+      "r1.f.buckle",
+      "r1.l.board",
+      "r1.l.crate",
+      "r1.i.door"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 41,
+    "pitch": 20,
+    "label": "Take the balloon"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Glimmer Cavern",
+   "accent": "#49c9d4",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Win the trust of the wild Lumifin and catch it.",
+   "objectiveReady": "Lumifin is waiting in the pool. Throw when the ring is in the green.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "Lumifin hums. The cave lights the way on."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.berry",
+     "kind": "FIND",
+     "label": "Sweet berries",
+     "yaw": 155,
+     "pitch": -10,
+     "item": "sweet_berry",
+     "line": "r2.f.berry"
+    },
+    {
+     "id": "r2.f.shard",
+     "kind": "FIND",
+     "label": "Crystal shard",
+     "yaw": -76,
+     "pitch": -40,
+     "item": "crystal_shard",
+     "line": "r2.f.shard"
+    },
+    {
+     "id": "r2.f.orb",
+     "kind": "FIND",
+     "label": "Empty orb",
+     "yaw": 126,
+     "pitch": -12,
+     "item": "empty_orb",
+     "line": "r2.f.orb"
+    },
+    {
+     "id": "r2.l.glow",
+     "kind": "LEARN",
+     "label": "Glow marks",
+     "yaw": -30,
+     "pitch": -22,
+     "title": "Lumifin Glow Marks",
+     "text": "A calm Lumifin glows cool blue. A wary Lumifin glows amber and bolts at the first sound. Only a calm Lumifin can be caught.",
+     "line": "r2.l.glow"
+    },
+    {
+     "id": "r2.l.carve",
+     "kind": "LEARN",
+     "label": "Wall carving",
+     "yaw": 148,
+     "pitch": 22,
+     "title": "The Ring of Trust",
+     "text": "Old trainers carved a closing ring. Throw when it sits in the green band. Each calm catch quickens the ring. A sweet berry slows it for two rounds. The same ring of trust calms even the legendary Aurelith.",
+     "line": "r2.l.carve"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "The Pool",
+     "yaw": 39,
+     "pitch": -22,
+     "panel": "catch",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.berry",
+      "r2.f.shard",
+      "r2.f.orb",
+      "r2.l.glow",
+      "r2.l.carve"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 25,
+    "pitch": 9,
+    "label": "Follow the tunnel"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Stormcrest Gym",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Win the gym battle against Stormling, the Volt gym Wildling.",
+   "objectiveReady": "Stormling waits on the battle floor. Choose your Wildling.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The gym badge glows. Stormling bows."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.tonic",
+     "kind": "FIND",
+     "label": "Spark tonic",
+     "yaw": -126,
+     "pitch": -4,
+     "item": "spark_tonic",
+     "line": "r3.f.tonic"
+    },
+    {
+     "id": "r3.f.badge",
+     "kind": "FIND",
+     "label": "Gym trunk",
+     "yaw": -80,
+     "pitch": -2,
+     "item": "gym_badge",
+     "line": "r3.f.badge"
+    },
+    {
+     "id": "r3.f.scrap",
+     "kind": "FIND",
+     "label": "Chart scrap",
+     "yaw": 130,
+     "pitch": -11,
+     "item": "type_scrap",
+     "line": "r3.f.scrap"
+    },
+    {
+     "id": "r3.l.wheel",
+     "kind": "LEARN",
+     "label": "Type banners",
+     "yaw": 50,
+     "pitch": 22,
+     "title": "The Type Wheel",
+     "text": "Tide beats Flame. Flame beats Leaf. Leaf beats Volt. Volt beats Tide. Hit a type you beat and the attack does double damage. Hit a type that beats you and it does half. The same goes for the damage you take.",
+     "line": "r3.l.wheel"
+    },
+    {
+     "id": "r3.l.habit",
+     "kind": "LEARN",
+     "label": "Chart board",
+     "yaw": 158,
+     "pitch": 6,
+     "title": "The Gym Is Volt",
+     "text": "This gym trains Volt Wildlings. Stormling is Volt: Leaf attacks hit it twice as hard, while Tide barely scratches it and takes double in return. Every attack has limited PP, so save the big moves.",
+     "line": "r3.l.habit"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Battle floor",
+     "yaw": 0,
+     "pitch": -36,
+     "panel": "battle",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.tonic",
+      "r3.f.badge",
+      "r3.f.scrap",
+      "r3.l.wheel",
+      "r3.l.habit"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -28,
+    "pitch": 5,
+    "label": "Climb the stairs"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Gloam Archive Vault",
+   "accent": "#4983d4",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Beat Thornking, then earn Aurelith's trust.",
+   "objectiveReady": "The vault is waiting. Choose your Wildling.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.chip",
+     "kind": "FIND",
+     "label": "Memory chip",
+     "yaw": -162,
+     "pitch": -16,
+     "item": "dex_chip",
+     "line": "r4.f.chip"
+    },
+    {
+     "id": "r4.f.card",
+     "kind": "FIND",
+     "label": "Key card",
+     "yaw": 136,
+     "pitch": -20,
+     "item": "key_card",
+     "line": "r4.f.card"
+    },
+    {
+     "id": "r4.f.feather",
+     "kind": "FIND",
+     "label": "Golden feather",
+     "yaw": 23,
+     "pitch": 7,
+     "item": "aurelith_feather",
+     "line": "r4.f.feather"
+    },
+    {
+     "id": "r4.f.orb",
+     "kind": "FIND",
+     "label": "Wildling egg",
+     "yaw": 67,
+     "pitch": -5,
+     "item": "gloam_orb",
+     "line": "r4.f.orb"
+    },
+    {
+     "id": "r4.l.page",
+     "kind": "LEARN",
+     "label": "Glass page",
+     "yaw": -160,
+     "pitch": 30,
+     "title": "Quill's Notes on Aurelith",
+     "text": "Vexa keeps one ace: Thornking, a Leaf type. Flame burns Leaf, and Volt withers against it. And the first rule of every Pokedex page: it records a friendship, never a cage. Aurelith cannot be caught, only calmed: offer its own feather when it glows calm gold and the ring of trust is in the green.",
+     "line": "r4.l.page"
+    },
+    {
+     "id": "r4.l.ledger",
+     "kind": "LEARN",
+     "label": "Cage ledger",
+     "yaw": 108,
+     "pitch": -7,
+     "title": "Gloam Cage Ledger",
+     "text": "Ace: Thornking, Leaf type, rages at half health and hits harder. Sparkit is Volt and Leaf beats Volt, so keep it out of the front line.",
+     "line": "r4.l.ledger"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "The Plinth",
+     "yaw": 0,
+     "pitch": -8,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.chip",
+      "r4.f.card",
+      "r4.f.feather",
+      "r4.f.orb",
+      "r4.l.page",
+      "r4.l.ledger"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "Aurelith leans closer and trusts you. Vexa Marrow drops her last orb and the cage doors swing wide.",
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "say": [
+    "end.v"
+   ]
+  },
+  "The Pokedex flickers in Kai's hands. Every lost page glows back into place, except one.",
+  {
+   "say": [
+    "end.d"
+   ]
+  },
+  {
+   "choose": {
+    "prompt": "Aurelith waits above you. What goes on the last page?",
+    "options": [
+     {
+      "label": "Register Aurelith in the Pokedex",
+      "fx": "bloom",
+      "cinematic": [
+       "Kai writes a promise on the page. Aurelith lowers its wings and the Pokedex fills with golden light.",
+       {
+        "say": [
+         "end.reg.1",
+         "end.reg.2"
+        ]
+       },
+       {
+        "say": [
+         "ep.kai",
+         "ep.mira"
+        ]
+       },
+       "Far across the sea, an orb-light blinks on a distant island.",
+       {
+        "say": [
+         "end.hook"
+        ]
+       }
+      ],
+      "win": {
+       "title": "A Friend for Everyone",
+       "text": "Aurelith joins the Pokedex as a friend of every trainer. The pages are whole, the cages are empty, and one new page is waiting.",
+       "button": "Play Again"
+      }
+     },
+     {
+      "label": "Set Aurelith free, leave its page blank",
+      "fx": "gold",
+      "cinematic": [
+       "Mira leaves the page blank. Aurelith spreads golden wings and vanishes into the storm.",
+       {
+        "say": [
+         "end.free.1",
+         "end.free.2"
+        ]
+       },
+       {
+        "say": [
+         "ep.kai",
+         "ep.mira"
+        ]
+       },
+       "Far across the sea, an orb-light blinks on a distant island.",
+       {
+        "say": [
+         "end.hook"
+        ]
+       }
+      ],
+      "win": {
+       "title": "A Page Left Blank",
+       "text": "Aurelith is free, and its page stays empty by choice. The Pokedex is whole, and one new page is waiting.",
+       "button": "Play Again"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Pokedex Is Home",
+   "text": "The Pokedex is back with its trainers.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Cages Close",
+   "text": "The clock runs out. Vexa seals the last page, and the Wildlings of the Verdant Isles go quiet.",
+   "button": "Try Again"
+  },
+  "death": {
+   "title": "The Cages Close",
+   "text": "Thornking overwhelms your Wildlings and the vault doors slam shut. Aurelith's cage stays sealed.",
+   "button": "Try Again",
+   "fx": "blood"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "kai_calm",
+   "kai_cheerful",
+   "kai_determined",
+   "kai_worried",
+   "mira_calm",
+   "mira_cheerful",
+   "mira_determined",
+   "mira_worried",
+   "vexa_calm",
+   "vexa_worried",
+   "vexa_determined",
+   "quill_calm",
+   "quill_worried",
+   "rook_calm",
+   "rook_determined",
+   "dexa_calm",
+   "dexa_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "stormling_f",
+   "thornking_f",
+   "mossback_b",
+   "lumifin_b",
+   "cinderkit_b",
+   "sparkit_b",
+   "lumifin_f",
+   "cinderkit_f",
+   "aurelith_calm",
+   "aurelith_wary",
+   "field_lens",
+   "dex_page",
+   "orb_buckle",
+   "sweet_berry",
+   "crystal_shard",
+   "empty_orb",
+   "gym_badge",
+   "spark_tonic",
+   "type_scrap",
+   "dex_chip",
+   "key_card",
+   "aurelith_feather",
+   "gloam_orb"
+  ],
+  "sheets": {
+   "kai_busts.png": "kai_calm kai_cheerful kai_determined kai_worried",
+   "mira_busts.png": "mira_calm mira_cheerful mira_determined mira_worried",
+   "vexa_busts.png": "vexa_calm vexa_worried vexa_determined",
+   "cast_busts.png": "quill_calm quill_worried rook_calm rook_determined",
+   "dexa_busts.png": "dexa_calm dexa_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "field_lens dex_page orb_buckle sweet_berry",
+   "items2.png": "crystal_shard empty_orb gym_badge spark_tonic",
+   "items3.png": "type_scrap dex_chip key_card aurelith_feather",
+   "items4.png": "gloam_orb",
+   "mons1.png": "stormling_f thornking_f mossback_b lumifin_b",
+   "mons2.png": "cinderkit_b sparkit_b lumifin_f cinderkit_f",
+   "aurelith.png": "aurelith_calm aurelith_wary"
+  },
+  "sizes": {},
+  "keepLight": [
+   "vexa"
+  ],
+  "keyTol": {
+   "vexa_busts.png": 20
+  }
+ }
+}

@@ -195,3 +195,7 @@ body.paused #modal,body.paused #book{visibility:hidden}
 
 .scroll{margin:8px 0;padding:8px 12px;border-left:4px solid var(--bronze-d);background:#e9dfc4;font-size:20px}.sline{margin:2px 0}
 .scroll .cap{font:700 1.45em var(--h);color:var(--red);margin-right:1px}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hot{scale:.72}
+.hot.k-find{scale:.6}

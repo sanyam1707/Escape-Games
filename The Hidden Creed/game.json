@@ -1,0 +1,1655 @@
+{
+ "id": "thehiddencreed",
+ "title": "The Hidden Creed",
+ "tagline": "Climb the city. Slip under the cathedral. Stop the Seal.",
+ "modules": [
+  "choice",
+  "diff",
+  "maze",
+  "mixer",
+  "bladerush"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "light",
+  "toast": "plate",
+  "banner": "caption",
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Sync",
+  "hint": "Hint",
+  "casebook": "Notes",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Search the rooms.",
+  "noTruths": "No truths yet. Clear a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Velmora, 1492",
+  "heading": "The Hidden Creed",
+  "paras": [
+   "You are Nerys and Taddeo, young recruits of the Hidden Creed, a secret Brotherhood that protects Velmora from the shadows.",
+   "The Gilded Seal has stolen the Codex of Quiet Hands, the book of every Brotherhood name. Magister Corvane means to read its last page tonight, and your mentor Ilario lies poisoned below the cathedral.",
+   "Climb the city, cross the catacombs and stop him before the seven minutes run out."
+  ],
+  "layout": "dossier",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small markers can be tapped.",
+   "audioFile": "assets/audio/voice/tutorial_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues you find go into your notes. Open them any time.",
+   "audioFile": "assets/audio/voice/tutorial_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Sync.",
+   "audioFile": "assets/audio/voice/tutorial_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game and each hint costs Sync. Watch the clock.",
+   "audioFile": "assets/audio/voice/tutorial_3.mp3"
+  }
+ ],
+ "speakers": {
+  "nerys": {
+   "name": "Nerys Calvi",
+   "pitch": 1.1,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#8FB8A0",
+   "initial": "N"
+  },
+  "taddeo": {
+   "name": "Taddeo Rinaldi",
+   "pitch": 0.85,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#C9A66B",
+   "initial": "T"
+  },
+  "corvane": {
+   "name": "Magister Corvane",
+   "pitch": 0.7,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#E2C879",
+   "initial": "C"
+  },
+  "ilario": {
+   "name": "Mentor Ilario",
+   "pitch": 0.8,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#9DB4D6",
+   "initial": "I"
+  },
+  "pia": {
+   "name": "Pia",
+   "pitch": 1.3,
+   "rate": 1.15,
+   "gender": "f",
+   "color": "#D98E7A",
+   "initial": "P"
+  },
+  "sentry": {
+   "name": "Seal Sentry",
+   "pitch": 0.7,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#B0B0B8",
+   "initial": "S"
+  },
+  "founder": {
+   "name": "Codex Founder",
+   "pitch": 0.6,
+   "rate": 0.85,
+   "gender": "m",
+   "color": "#C9B8E0",
+   "initial": "F"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D8CFC0",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "nerys",
+   "text": "Velmora at dusk. The Seal has stolen the Codex, and Ilario is missing.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "taddeo",
+   "text": "Then we climb. The Hidden Creed never waits for the city to sleep.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "corvane",
+   "text": "Run, little hoods. By midnight, every name in your Codex is mine.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "pia",
+   "text": "Psst! Look again. Something small is hiding near the edge of the view.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "nerys",
+   "text": "The rooftops. Seal banners hang on every wall tonight.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "pia",
+   "text": "Up here! The Seal changed the plaza. Use your Eagle Vision, quick!",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "corvane",
+   "text": "Climb all you like. The Codex is already in my hands.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.hook",
+   "speaker": "nerys",
+   "text": "A crane hook on good rope. Useful for the next long leap.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.hook.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "taddeo",
+   "text": "A rooftop key. Someone locked a door below, so something hides there.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.key.mp3"
+  },
+  {
+   "id": "r1.f.whistle",
+   "speaker": "nerys",
+   "text": "Pia's whistle, lost in the hay. She signals when guards come.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.whistle.mp3"
+  },
+  {
+   "id": "r1.l.bell",
+   "speaker": "taddeo",
+   "text": "The bell tolls on a schedule. The Seal patrols follow its beat.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.l.bell.mp3"
+  },
+  {
+   "id": "r1.l.banner",
+   "speaker": "nerys",
+   "text": "A new Seal mark on that banner. Four things changed in this plaza.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r1.l.banner.mp3"
+  },
+  {
+   "id": "r1.i.tile",
+   "speaker": "taddeo",
+   "text": "A Brotherhood eagle scratched in the tile. Ilario passed this way.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.i.tile.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "taddeo",
+   "text": "Four changes found. The way down to the catacombs is open.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "pia",
+   "text": "That is the way! Mind the guards below, they never sleep.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.right.2.mp3"
+  },
+  {
+   "id": "r1.right.3",
+   "speaker": "corvane",
+   "text": "Find your way down, then. My sentries will be waiting.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r1.right.3.mp3"
+  },
+  {
+   "id": "r1.enter.4",
+   "speaker": "pia",
+   "text": "Corvane has eyes on every roof. Be quick, be quiet!",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.4.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "nerys",
+   "text": "The Seal hides its patrols under the cathedral. We follow them.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "pia",
+   "text": "Compare the two pictures. Tap what differs: banner, bell, cart, lantern.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "pia",
+   "text": "No, that is the same in both pictures. Look closer!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "taddeo",
+   "text": "Look again. Only four things were changed.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.wrong.2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "taddeo",
+   "text": "The catacombs. Cold, quiet and full of Seal lanterns.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "ilario",
+   "text": "Nerys, Taddeo... if you hear me, the sentries change on the third bell.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "sentry",
+   "text": "Halt! Who goes there? Check the lower gate again!",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.pellet",
+   "speaker": "nerys",
+   "text": "A smoke pellet in the skulls. One puff and we vanish.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.pellet.mp3"
+  },
+  {
+   "id": "r2.f.oil",
+   "speaker": "taddeo",
+   "text": "Lamp oil. Dull a torch and the shadows grow deeper for us.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.oil.mp3"
+  },
+  {
+   "id": "r2.f.key",
+   "speaker": "nerys",
+   "text": "A rusted gate key. Ilario's trail leads straight through that gate.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r2.f.key.mp3"
+  },
+  {
+   "id": "r2.use",
+   "speaker": "taddeo",
+   "text": "The key turns. Now we need a path the guards miss.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r2.use.mp3"
+  },
+  {
+   "id": "r2.l.rota",
+   "speaker": "nerys",
+   "text": "The sentry rota, carved by someone brave. It shows where to step.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.l.rota.mp3"
+  },
+  {
+   "id": "r2.l.note",
+   "speaker": "taddeo",
+   "text": "A prisoner's note on the altar. They watched the guards for weeks.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.l.note.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "nerys",
+   "text": "Not one guard saw us. That is how the Hidden Creed works.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "corvane",
+   "text": "Impossible! Sentries! The vermin are loose in my crypt!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.right.2.mp3"
+  },
+  {
+   "id": "r2.right.3",
+   "speaker": "ilario",
+   "text": "Good. I can hear you. The apothecary is just ahead.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.right.3.mp3"
+  },
+  {
+   "id": "r2.enter.4",
+   "speaker": "corvane",
+   "text": "The catacombs are mine. Lose yourselves among the dead.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.4.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "taddeo",
+   "text": "Corvane keeps talking about a vault. Ilario must be close.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "ilario",
+   "text": "Count the paces on the rota. Right, down, right, down. Trust the carving.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "sentry",
+   "text": "I see you! Back to the stair, thief!",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "taddeo",
+   "text": "A guard cell. Back to the start. Remember the rota.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.wrong.2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "nerys",
+   "text": "Ilario! He is burning with fever. The Seal poisoned him.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "ilario",
+   "text": "Nerys... the cure... mix it as the Codex taught: warmth, calm, purity.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "corvane",
+   "text": "Brew all you like. By dawn the Hidden Creed will be only a memory.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.nightshade",
+   "speaker": "nerys",
+   "text": "Nightshade. That is the poison, so the cure must work against it.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.f.nightshade.mp3"
+  },
+  {
+   "id": "r3.f.salt",
+   "speaker": "taddeo",
+   "text": "Silver salt. It cleans the blood, one of the three gauges.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.salt.mp3"
+  },
+  {
+   "id": "r3.f.flask",
+   "speaker": "nerys",
+   "text": "A clean clay bottle. Whatever we brew, it goes in here.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.flask.mp3"
+  },
+  {
+   "id": "r3.l.recipe",
+   "speaker": "taddeo",
+   "text": "The poison recipe page. Knowing the poison tells us the cure.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.l.recipe.mp3"
+  },
+  {
+   "id": "r3.l.ratio",
+   "speaker": "nerys",
+   "text": "Ilario's own ratio note. Honey and willow help two gauges at once.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.l.ratio.mp3"
+  },
+  {
+   "id": "r3.i.cot",
+   "speaker": "taddeo",
+   "text": "A sealed letter under the pillow, stamped with Corvane's gold wax.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.i.cot.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "taddeo",
+   "text": "The fever breaks. Ilario is breathing easy again.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "ilario",
+   "text": "Thank you both. Corvane waits in the Gilded Hall. Stop him before the last page.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.right.2.mp3"
+  },
+  {
+   "id": "r3.right.3",
+   "speaker": "corvane",
+   "text": "Cure him if you can. The Hall is sealed, and my blade is not.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.right.3.mp3"
+  },
+  {
+   "id": "r3.enter.4",
+   "speaker": "pia",
+   "text": "I heard Ilario groan down here. Hurry, the fever is climbing!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.enter.4.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "nerys",
+   "text": "The Codex lists every hidden name. We cannot let him finish.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "ilario",
+   "text": "Scoop until each gauge touches its mark. Honey and willow help two gauges.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "ilario",
+   "text": "Too bitter... the gauges are not right yet. Careful.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "taddeo",
+   "text": "Check each gauge against the recipe, one at a time.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.wrong.2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "taddeo",
+   "text": "The Gilded Hall. And there is the Codex on its lectern.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "corvane",
+   "text": "Welcome, Hidden Creed. Watch me read the last page, then die.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "nerys",
+   "text": "Not tonight, Corvane. Draw your blade.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.f.ring",
+   "speaker": "taddeo",
+   "text": "Corvane's signet ring. It opens every vault the Seal owns.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.f.ring.mp3"
+  },
+  {
+   "id": "r4.f.dagger",
+   "speaker": "nerys",
+   "text": "A gilded dagger. Pretty, but sharp enough to matter.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.f.dagger.mp3"
+  },
+  {
+   "id": "r4.f.page",
+   "speaker": "nerys",
+   "text": "A torn Codex page, still warm from his hands.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.f.page.mp3"
+  },
+  {
+   "id": "r4.l.margin",
+   "speaker": "founder",
+   "text": "Stay unseen. Harm none who are innocent. Serve the city, never the crown.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.l.margin.mp3"
+  },
+  {
+   "id": "r4.l.mosaic",
+   "speaker": "taddeo",
+   "text": "The mosaic shows his attacks: daggers, discs, then heavy fire-pots. Cut them all.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.l.mosaic.mp3"
+  },
+  {
+   "id": "r4.i.lectern",
+   "speaker": "nerys",
+   "text": "A hidden drawer in the lectern, and a page folded inside.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.i.lectern.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "taddeo",
+   "text": "He is down. The Codex is ours.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "corvane",
+   "text": "Fools... the Codex has a last page you have not read.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.right.2.mp3"
+  },
+  {
+   "id": "r4.right.3",
+   "speaker": "ilario",
+   "text": "It is done. Choose the fate of the Codex wisely, my friends.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.right.3.mp3"
+  },
+  {
+   "id": "r4.enter.4",
+   "speaker": "sentry",
+   "text": "The Magister is not to be disturbed! Intruders in the Hall!",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.enter.4.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "nerys",
+   "text": "The Codex lies open. What do we do with all those names?",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "ilario",
+   "text": "Swipe fast across the blades. Fire-pots need two cuts. Keep your guard up.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "corvane",
+   "text": "Too slow, little hood! The Seal never forgets a mistake.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "nerys",
+   "text": "He overwhelmed us. Swipe earlier and cut the heavy ones twice.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.wrong.2.mp3"
+  },
+  {
+   "id": "end.b1",
+   "speaker": "nerys",
+   "text": "The Codex goes back under the stone. The Creed stays hidden.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.b1.mp3"
+  },
+  {
+   "id": "ep.b.n",
+   "speaker": "nerys",
+   "text": "The shadows keep us. They always did.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_ep.b.n.mp3"
+  },
+  {
+   "id": "ep.b.t",
+   "speaker": "taddeo",
+   "text": "Ilario will teach the next hoods to climb.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_ep.b.t.mp3"
+  },
+  {
+   "id": "end.v1",
+   "speaker": "corvane",
+   "text": "This is not over. A second seal still burns in the east.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.v1.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "narrator",
+   "text": "On the last page, an eagle flies over a desert port, and a second seal waits.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.hook.mp3"
+  }
+ ],
+ "items": {
+  "grapple_hook": {
+   "name": "Crane Hook",
+   "material": "Iron",
+   "text": "A heavy hook on good rope, taken from the roof crane.",
+   "icon": "box"
+  },
+  "rooftop_key": {
+   "name": "Rooftop Key",
+   "material": "Brass",
+   "text": "A small key from a doorstep on the roofs.",
+   "icon": "key"
+  },
+  "pia_whistle": {
+   "name": "Pia's Whistle",
+   "material": "Bone",
+   "text": "Her signal whistle. One blow means guards.",
+   "icon": "box"
+  },
+  "smoke_pellet": {
+   "name": "Smoke Pellet",
+   "material": "Clay",
+   "text": "A clay ball that bursts into thick grey smoke.",
+   "icon": "box"
+  },
+  "oil_flask": {
+   "name": "Oil Flask",
+   "material": "Glass",
+   "text": "Lamp oil from the crypt, good for dulling torches.",
+   "icon": "box"
+  },
+  "gate_key": {
+   "name": "Gate Key",
+   "material": "Iron",
+   "text": "A rusted key for the crypt gate.",
+   "icon": "key",
+   "usable": true
+  },
+  "nightshade_jar": {
+   "name": "Nightshade Jar",
+   "material": "Glass",
+   "text": "The poison used on Ilario.",
+   "icon": "box"
+  },
+  "silver_salt": {
+   "name": "Silver Salt",
+   "material": "Silver",
+   "text": "Fine salt that cleans the blood.",
+   "icon": "box"
+  },
+  "clean_flask": {
+   "name": "Clean Bottle",
+   "material": "Glass",
+   "text": "A clean clay bottle for the cure.",
+   "icon": "box"
+  },
+  "codex_page": {
+   "name": "Torn Codex Page",
+   "material": "Vellum",
+   "text": "A page torn from the Codex.",
+   "icon": "box"
+  },
+  "signet_ring": {
+   "name": "Signet Ring",
+   "material": "Gold",
+   "text": "Corvane's ring, stamped with the Gilded Seal.",
+   "icon": "box"
+  },
+  "gilded_dagger": {
+   "name": "Gilded Dagger",
+   "material": "Steel",
+   "text": "A show dagger from the Magister's rack.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Gilded Seal rules Velmora from the shadows.",
+  "The Seal keeps Brotherhood prisoners under the cathedral.",
+  "Corvane needs the Codex's last page to name every hooded member.",
+  "The Creed: stay unseen, harm none who are innocent, serve the city."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Eagle Vision: the plaza as you remember it, and as it is now. Tap each thing the Seal changed.",
+   "shapes": [
+    {
+     "t": "r",
+     "x": 50,
+     "y": 50,
+     "w": 96,
+     "h": 96,
+     "c": "#6b5a48"
+    },
+    {
+     "t": "c",
+     "x": 20,
+     "y": 22,
+     "r": 7,
+     "c": "#c9a24a"
+    },
+    {
+     "t": "r",
+     "x": 78,
+     "y": 25,
+     "w": 10,
+     "h": 16,
+     "c": "#8c2f2f"
+    },
+    {
+     "t": "r",
+     "x": 28,
+     "y": 72,
+     "w": 16,
+     "h": 11,
+     "c": "#a07a3c"
+    },
+    {
+     "t": "c",
+     "x": 75,
+     "y": 75,
+     "r": 4,
+     "c": "#f0c060"
+    },
+    {
+     "t": "r",
+     "x": 50,
+     "y": 30,
+     "w": 8,
+     "h": 10,
+     "c": "#8a6a50"
+    },
+    {
+     "t": "r",
+     "x": 52,
+     "y": 52,
+     "w": 8,
+     "h": 8,
+     "c": "#7a5a38"
+    },
+    {
+     "t": "c",
+     "x": 48,
+     "y": 86,
+     "r": 6,
+     "c": "#506a7a"
+    }
+   ],
+   "diffs": [
+    {
+     "i": 1,
+     "hide": true
+    },
+    {
+     "i": 2,
+     "c": "#e8d9a0"
+    },
+    {
+     "i": 3,
+     "dx": 22
+    },
+    {
+     "i": 4,
+     "hide": true
+    }
+   ],
+   "titles": [
+    "Memory",
+    "Now"
+   ],
+   "foundLabel": "Changes found",
+   "missText": "Nothing odd there."
+  },
+  "r2": {
+   "help": "Walk the crypt with the arrows. Guards stand on hidden cells and send you back to the stair. Follow the rota.",
+   "rows": [
+    "#########",
+    "#S..x...#",
+    "#.#.###.#",
+    "#.x.....#",
+    "#.#####.#",
+    "#...x..E#",
+    "#########"
+   ],
+   "fog": 1,
+   "trapText": "A guard spots you! Back to the stair.",
+   "trapMark": "!",
+   "labels": {
+    "exit": "Door"
+   }
+  },
+  "r3": {
+   "help": "Add scoops until Warmth, Calm and Purity each touch their mark, then pour the antidote.",
+   "confirm": "Pour the antidote",
+   "wrongText": "The mixture is not right yet. Check each gauge.",
+   "maxTotal": 7,
+   "gauges": {
+    "warmth": {
+     "label": "Warmth",
+     "target": 4
+    },
+    "calm": {
+     "label": "Calm",
+     "target": 3
+    },
+    "purity": {
+     "label": "Purity",
+     "target": 5
+    }
+   },
+   "ingredients": [
+    {
+     "id": "fever",
+     "label": "Feverfew",
+     "effects": {
+      "warmth": 2
+     }
+    },
+    {
+     "id": "val",
+     "label": "Valerian",
+     "effects": {
+      "calm": 2
+     }
+    },
+    {
+     "id": "honey",
+     "label": "Honey",
+     "effects": {
+      "warmth": 1,
+      "calm": 1
+     }
+    },
+    {
+     "id": "salt",
+     "label": "Silver salt",
+     "effects": {
+      "purity": 2
+     }
+    },
+    {
+     "id": "willow",
+     "label": "Willow bark",
+     "effects": {
+      "calm": 1,
+      "purity": 1
+     }
+    }
+   ]
+  },
+  "r4": {
+   "foe": "Corvane",
+   "foeImg": "assets/cut/corvane_determined.png",
+   "meImg": "assets/cut/nerys_determined.png",
+   "meHp": 4,
+   "help": "Swipe across the thrown blades to cut them down before they reach you. Every cut weakens Corvane. Heavy fire-pots need two cuts.",
+   "sprites": {
+    "kunai": "assets/cut/seal_dagger.png",
+    "tag": "assets/cut/seal_disc.png",
+    "bomb": "assets/cut/gold_firepot.png"
+   },
+   "phases": [
+    {
+     "name": "Opening",
+     "hp": 6,
+     "every": 1100,
+     "travel": 2900,
+     "mix": {
+      "kunai": 1
+     }
+    },
+    {
+     "name": "Storm",
+     "hp": 8,
+     "every": 820,
+     "travel": 2500,
+     "mix": {
+      "kunai": 3,
+      "tag": 2,
+      "bomb": 1
+     }
+    },
+    {
+     "name": "Last stand",
+     "hp": 10,
+     "every": 660,
+     "travel": 2200,
+     "mix": {
+      "kunai": 3,
+      "tag": 3,
+      "bomb": 2
+     }
+    }
+   ],
+   "labels": {
+    "begin": "Begin the duel",
+    "hits": "Cuts",
+    "phase": "Phase",
+    "won": "Corvane staggers back!",
+    "lost": "His blades overwhelm you. Start again.",
+    "again": "Try again"
+   }
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Rooftops of Velmora",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Use Eagle Vision on the plaza.",
+   "objectiveReady": "Eagle Vision is ready. Use the eagle perch.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3",
+    "r1.enter.4"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2",
+    "r1.right.3"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "A trapdoor opens. A stair leads down to the catacombs."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.hook",
+     "kind": "FIND",
+     "label": "Crane hook",
+     "yaw": 117.0,
+     "pitch": 22.5,
+     "item": "grapple_hook",
+     "line": "r1.f.hook"
+    },
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Rooftop key",
+     "yaw": 28.1,
+     "pitch": -47.2,
+     "item": "rooftop_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.whistle",
+     "kind": "FIND",
+     "label": "Whistle in the hay",
+     "yaw": -28.8,
+     "pitch": -45.0,
+     "item": "pia_whistle",
+     "line": "r1.f.whistle"
+    },
+    {
+     "id": "r1.l.bell",
+     "kind": "LEARN",
+     "label": "Bell tower",
+     "yaw": -128.2,
+     "pitch": 30.4,
+     "title": "The bell's schedule",
+     "text": "The bell rings the patrol change. The Seal has moved a lantern, a banner, a cart and the bell's fixings. Four changes in all.",
+     "line": "r1.l.bell"
+    },
+    {
+     "id": "r1.l.banner",
+     "kind": "LEARN",
+     "label": "Seal banner",
+     "yaw": 87.8,
+     "pitch": -34.9,
+     "title": "A new banner mark",
+     "text": "The banner used to be Brotherhood red. The Seal repainted it pale gold and left the others unchanged.",
+     "line": "r1.l.banner"
+    },
+    {
+     "id": "r1.i.tile",
+     "kind": "INSPECT",
+     "label": "Loose tile",
+     "yaw": 119.2,
+     "pitch": -56.2,
+     "title": "Loose roof tile",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A roof tile that does not match the others. Something is scratched underneath.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A tiny Brotherhood eagle. <i>Ilario was here.</i></div>"
+     ],
+     "secret": "Ilario's eagle mark: he passed this way and is still alive.",
+     "line": "r1.i.tile"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Eagle perch",
+     "yaw": 168.8,
+     "pitch": 60.8,
+     "panel": "diff",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.hook",
+      "r1.f.key",
+      "r1.f.whistle",
+      "r1.l.bell",
+      "r1.l.banner",
+      "r1.i.tile"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -48.4,
+    "pitch": -39.4,
+    "label": "Down to the catacombs"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Cathedral Catacombs",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Slip past the Seal guards.",
+   "objectiveReady": "The gate is open and the rota is known. Take the dark corridor.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3",
+    "r2.enter.4"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2",
+    "r2.right.3"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The door to the apothecary swings open."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.pellet",
+     "kind": "FIND",
+     "label": "Smoke pellet",
+     "yaw": -123.8,
+     "pitch": 15.8,
+     "item": "smoke_pellet",
+     "line": "r2.f.pellet"
+    },
+    {
+     "id": "r2.f.oil",
+     "kind": "FIND",
+     "label": "Oil flask",
+     "yaw": 136.8,
+     "pitch": -23.6,
+     "item": "oil_flask",
+     "line": "r2.f.oil"
+    },
+    {
+     "id": "r2.f.key",
+     "kind": "FIND",
+     "label": "Rusted key",
+     "yaw": 76.5,
+     "pitch": -15.8,
+     "item": "gate_key",
+     "line": "r2.f.key"
+    },
+    {
+     "id": "r2.l.rota",
+     "kind": "LEARN",
+     "label": "Carved rota",
+     "yaw": 28.1,
+     "pitch": 20.2,
+     "title": "The sentry rota",
+     "text": "Carved by a prisoner: GO RIGHT 2, DOWN 2, RIGHT 4, DOWN 2. Every other cell is a guard post. The guards watch what they can see, so stay in the shadow.",
+     "line": "r2.l.rota"
+    },
+    {
+     "id": "r2.l.note",
+     "kind": "LEARN",
+     "label": "Altar note",
+     "yaw": -25.9,
+     "pitch": -4.5,
+     "title": "A prisoner's scratched note",
+     "text": "Count the corridor: the first branch east and the first cell down the left are both watched. The shortcut at the second left cell is watched too.",
+     "line": "r2.l.note"
+    },
+    {
+     "id": "r2.use",
+     "kind": "USE",
+     "label": "Iron gate",
+     "yaw": -27.0,
+     "pitch": 15.8,
+     "needs": "gate_key",
+     "line": "r2.use"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Dark corridor",
+     "yaw": -171.0,
+     "pitch": 4.5,
+     "panel": "maze",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.pellet",
+      "r2.f.oil",
+      "r2.f.key",
+      "r2.l.rota",
+      "r2.l.note",
+      "r2.use"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 76.5,
+    "pitch": 36.0,
+    "label": "Up the stairs"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Apothecary Workshop",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Brew the antidote for Ilario.",
+   "objectiveReady": "The recipe is known. Use the brewing still.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3",
+    "r3.enter.4"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2",
+    "r3.right.3"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "Ilario wakes and points to a hidden door."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.nightshade",
+     "kind": "FIND",
+     "label": "Nightshade jar",
+     "yaw": -81.0,
+     "pitch": 11.2,
+     "item": "nightshade_jar",
+     "line": "r3.f.nightshade"
+    },
+    {
+     "id": "r3.f.salt",
+     "kind": "FIND",
+     "label": "Silver salt",
+     "yaw": 42.8,
+     "pitch": -9.0,
+     "item": "silver_salt",
+     "line": "r3.f.salt"
+    },
+    {
+     "id": "r3.f.flask",
+     "kind": "FIND",
+     "label": "Clean bottle",
+     "yaw": -38.2,
+     "pitch": -9.0,
+     "item": "clean_flask",
+     "line": "r3.f.flask"
+    },
+    {
+     "id": "r3.l.recipe",
+     "kind": "LEARN",
+     "label": "Pinned recipe",
+     "yaw": 139.5,
+     "pitch": 11.2,
+     "title": "The poison recipe",
+     "text": "The poison burns hot, steals calm and clouds the blood. The cure must restore Warmth 4, Calm 3 and Purity 5.",
+     "line": "r3.l.recipe"
+    },
+    {
+     "id": "r3.l.ratio",
+     "kind": "LEARN",
+     "label": "Herb shelf",
+     "yaw": 13.5,
+     "pitch": 56.2,
+     "title": "Ilario's ratio note",
+     "text": "Feverfew gives Warmth. Valerian gives Calm. Silver salt gives Purity. Honey gives Warmth and Calm. Willow bark gives Calm and Purity. At most seven scoops.",
+     "line": "r3.l.ratio"
+    },
+    {
+     "id": "r3.i.cot",
+     "kind": "INSPECT",
+     "label": "Mentor's cot",
+     "yaw": -146.2,
+     "pitch": -18.0,
+     "title": "Ilario's cot",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Ilario sweats under a green blanket, murmuring the Codex's name.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Under the pillow, a letter sealed with Corvane's gold wax: <i>The vault is in the Gilded Hall.</i></div>"
+     ],
+     "secret": "Corvane's sealed letter names the Gilded Hall as the vault.",
+     "line": "r3.i.cot"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Brewing still",
+     "yaw": 14.6,
+     "pitch": -6.8,
+     "panel": "mixer",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.nightshade",
+      "r3.f.salt",
+      "r3.f.flask",
+      "r3.l.recipe",
+      "r3.l.ratio",
+      "r3.i.cot"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -55.1,
+    "pitch": 4.5,
+    "label": "Hidden door"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Gilded Hall",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Defeat Corvane in the blade duel.",
+   "objectiveReady": "The notes are read. Face Corvane.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3",
+    "r4.enter.4"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2",
+    "r4.right.3"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.ring",
+     "kind": "FIND",
+     "label": "Signet ring",
+     "yaw": 146.2,
+     "pitch": -46.1,
+     "item": "signet_ring",
+     "line": "r4.f.ring"
+    },
+    {
+     "id": "r4.f.dagger",
+     "kind": "FIND",
+     "label": "Gilded dagger",
+     "yaw": 133.9,
+     "pitch": 0.0,
+     "item": "gilded_dagger",
+     "line": "r4.f.dagger"
+    },
+    {
+     "id": "r4.f.page",
+     "kind": "FIND",
+     "label": "Torn page",
+     "yaw": 119.2,
+     "pitch": -56.2,
+     "item": "codex_page",
+     "line": "r4.f.page"
+    },
+    {
+     "id": "r4.l.margin",
+     "kind": "LEARN",
+     "label": "Open Codex",
+     "yaw": -141.8,
+     "pitch": 3.4,
+     "title": "The founder's margin note",
+     "text": "Founder: Stay unseen. Harm none who are innocent. Serve the city, never the crown. And when the Seal throws steel, keep your eyes on the blades, not the hand: cut the daggers and discs fast, and cut the heavy fire-pots twice.",
+     "line": "r4.l.margin"
+    },
+    {
+     "id": "r4.l.mosaic",
+     "kind": "LEARN",
+     "label": "Eagle mosaic",
+     "yaw": 0.0,
+     "pitch": -47.2,
+     "title": "The eagle's fury",
+     "text": "Corvane fights like the eagle: first a few daggers, then a storm of daggers and Seal discs, then fire-pots. The heavy pots take two cuts, so start on them early.",
+     "line": "r4.l.mosaic"
+    },
+    {
+     "id": "r4.i.lectern",
+     "kind": "INSPECT",
+     "label": "Lectern carving",
+     "yaw": -130.5,
+     "pitch": -38.2,
+     "title": "Lectern carving",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A carved eagle on the lectern. One feather is loose.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Behind the feather, a folded page: the Codex's hidden last page.</div>"
+     ],
+     "secret": "The Codex's last page was hidden in the lectern.",
+     "line": "r4.i.lectern"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Face Corvane",
+     "yaw": 2.2,
+     "pitch": 18.0,
+     "panel": "bladerush",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.ring",
+      "r4.f.dagger",
+      "r4.f.page",
+      "r4.l.margin",
+      "r4.l.mosaic",
+      "r4.i.lectern"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "Corvane's blade rings across the marble. His half-mask cracks and falls.",
+  {
+   "say": [
+    "end.v1"
+   ]
+  },
+  "The Codex lies open on its lectern, every hidden name in plain ink. Nerys and Taddeo carry it back under the cathedral, where only the Hidden Creed can find it.",
+  {
+   "say": [
+    "end.b1",
+    "ep.b.n",
+    "ep.b.t"
+   ]
+  },
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  },
+  {
+   "win": {
+    "title": "The Codex Is Safe",
+    "text": "Corvane is beaten and the Codex is hidden once more. The Hidden Creed watches over Velmora from the dark.",
+    "button": "Play Again"
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Codex Is Safe",
+   "text": "The Hidden Creed survives the night.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Midnight Strikes",
+   "text": "The cathedral bells ring twelve. Corvane reads the last page, and the Hidden Creed is hunted across Velmora.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "nerys_calm",
+   "nerys_cheerful",
+   "nerys_determined",
+   "nerys_worried",
+   "taddeo_calm",
+   "taddeo_cheerful",
+   "taddeo_determined",
+   "taddeo_worried",
+   "corvane_calm",
+   "corvane_worried",
+   "corvane_determined",
+   "ilario_calm",
+   "ilario_worried",
+   "pia_calm",
+   "pia_worried",
+   "sentry_calm",
+   "founder_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "grapple_hook",
+   "rooftop_key",
+   "pia_whistle",
+   "smoke_pellet",
+   "oil_flask",
+   "gate_key",
+   "nightshade_jar",
+   "silver_salt",
+   "clean_flask",
+   "codex_page",
+   "signet_ring",
+   "gilded_dagger",
+   "seal_dagger",
+   "seal_disc",
+   "gold_firepot"
+  ],
+  "sizes": {},
+  "sheets": {
+   "nerys_busts.png": "nerys_calm nerys_cheerful nerys_determined nerys_worried",
+   "taddeo_busts.png": "taddeo_calm taddeo_cheerful taddeo_determined taddeo_worried",
+   "corvane_busts.png": "corvane_calm corvane_worried corvane_determined",
+   "cast_busts.png": "ilario_calm ilario_worried pia_calm pia_worried",
+   "cast2_busts.png": "sentry_calm founder_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "grapple_hook rooftop_key pia_whistle smoke_pellet",
+   "items2.png": "oil_flask gate_key nightshade_jar silver_salt",
+   "items3.png": "clean_flask codex_page signet_ring gilded_dagger",
+   "items4.png": "seal_dagger seal_disc gold_firepot"
+  }
+ }
+}

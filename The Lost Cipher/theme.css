@@ -1,0 +1,56 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#180f0a; --bg2:#251810; --bg3:#3a261a;      /* darkest -> lighter panel tones */
+  --gold:#d49a49; --gold2:#f1d6b1;                  /* main accent + light accent */
+  --edge:#74572f; --edge2:#b07f3b; --edge3:#5b4629; /* borders */
+  --mute:#7e6658; --sand:#b59a73; --papyrus:#efe2c4;/* muted / secondary text / main text */
+  --turq:#4daccb; --accent:#4daccb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0dae8; --fx1:#f1d6b1; --fx2:#b59a73;
+  --head:"Im Fell English Sc",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+@font-face{font-family:"Cinzel";font-weight:700;font-style:normal;src:url(assets/fonts/cinzel-latin-700-normal.woff2) format("woff2");font-display:swap}
+#timer,.pill,.hs b{font-family:Cinzel,Georgia,serif}
+/* ==PRESETS== */
+/* HUD: chart parchment (Seas). No boxes: the clock is big plain lettering on the top edge, score is a small scroll, buttons are brass coins. Good for: pirates, maps, old libraries, letters, journals. */
+:root{--r-btn:50%;--r-pill:10px;--r-timer:0;--btn:46px;--btn-bg:radial-gradient(circle at 35% 30%,#d9b268,#8a6a2c 75%);--btn-bd:2px solid #3a2a10;--btn-sh:0 3px 6px rgba(0,0,0,.6);--bar-bg:linear-gradient(rgba(0,0,0,.55),transparent);--bar-bd:0}
+#timer{background:none;border:0;box-shadow:none;font-size:34px;font-weight:700;color:var(--papyrus);text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.9);padding:0 10px 4px}
+.pill{background:linear-gradient(#e7d3a0,#c4a463);color:#3a2a10;border:2px solid #6b4a1e;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.pill .hudico{filter:none}
+
+/* TAPS: dot + caption (Eternal Timeline / 13 Forgotten Keys). A tiny glowing dot with its name on a small chip beside it; puzzles are a small diamond. Good for: detective, modern, photoreal scenes where icons would look cartoonish. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:12px;height:12px;left:-6px;top:-6px;border:2px solid var(--gold2);background:var(--gold);border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 26%,transparent),0 0 10px var(--gold);opacity:1;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico,.hs.panel>i .ico{display:none}
+.hs.inspect>i{background:transparent}.hs.use>i{background:var(--turq);border-color:var(--turq);box-shadow:0 0 0 4px color-mix(in srgb,var(--turq) 26%,transparent)}
+.hs.panel>i{width:16px;height:16px;left:-8px;top:-8px;border-radius:2px;transform:rotate(45deg) scale(var(--s,1))}
+.hs b{top:12px;padding:1px 7px;border-radius:8px;background:rgba(0,0,0,.6);font-size:11px}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: UNDERLINED NAME + FOOTER ROW (Throne of the Seven Kingdoms). The name is an underlined plate; the bottom row of the box holds the blinking "tap" hint on the left and Skip as a plain text link on the right. Good for: courts, heraldry, letters, historical. */
+#dlg{padding-bottom:30px!important}
+#dName{position:static;display:inline-block;margin:0 0 4px;padding:0 0 2px;border:0;border-bottom:1px solid var(--gold);border-radius:0;background:none;box-shadow:none;color:var(--gold2);font:700 12px var(--head);letter-spacing:.2em}
+#dSkip{top:auto;bottom:6px;right:12px;min-height:22px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--sand);font:600 12px var(--head);text-decoration:underline;letter-spacing:.08em}
+#dTap{position:absolute;left:calc(var(--bw) + 14px);bottom:8px;margin:0;text-align:left;animation:flick 1.8s infinite}
+
+/* BOOK: PAPER LEDGER (Cursed Hunter / Legacy of Olympus / Hollowmere). A light paper page with dark ink inside a double frame; tabs are dark leather tabs whose active one turns into the paper; notes have a coloured left edge. Good for: detective, gothic, myth, history. */
+.book{background:linear-gradient(180deg,color-mix(in srgb,var(--papyrus) 88%,var(--sand)),color-mix(in srgb,var(--papyrus) 70%,var(--sand)));color:var(--bg);border:3px solid var(--bg);outline:1px solid var(--gold);outline-offset:-8px;border-radius:6px}
+.tabs{background:var(--bg);border-bottom:0;padding-bottom:0}.tab{background:var(--bg3);color:var(--sand);border-color:var(--edge)}.tab.on{background:color-mix(in srgb,var(--papyrus) 88%,var(--sand));color:var(--bg);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.35);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);box-shadow:none}.book .irow{border-left:5px solid var(--turq)}.book .note,.book .truth{border-left:5px solid var(--gold)}
+.book .irow h4,.book .irow p,.book .truth span,.book .note{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 80%,var(--bg))}.book .prow{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}.book .prow b{color:var(--bg)}.book .empty{color:var(--bg)}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Im Fell English Sc";font-weight:400;font-style:normal;src:url(assets/fonts/im-fell-english-sc-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:normal;src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-style:normal;src:url(assets/fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;src:url(assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */

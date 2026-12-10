@@ -1,0 +1,1586 @@
+{
+ "id": "thedreamwithinprotocol",
+ "title": "The Dream Within Protocol",
+ "tagline": "Four dream layers. One sleeper to wake. One rival who owns the walls.",
+ "modules": [
+  "lab",
+  "shadow",
+  "letters",
+  "trace"
+ ],
+ "config": {
+  "timerSeconds": 420,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "ring",
+  "toast": "pill",
+  "banner": "titlecard",
+  "onePuzzle": false,
+  "musicVol": 0.09
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Lucidity",
+  "hint": "Hint",
+  "casebook": "Dream Log",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Layers",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No layers cleared yet. Finish a room to wake the next layer.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New layer entry in the Dream Log",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "Level One: inside the mind of Aiden Rowe",
+  "heading": "The Dream Within Protocol",
+  "paras": [
+   "You are Mara Quill, dream architect, and Jun Okafor, point man. Inventor Aiden Rowe lies asleep and cannot wake: someone has locked his mind from the inside.",
+   "Warden Vael, a rival extractor, hides a stolen protocol in Aiden's deepest level. Each layer is a dream inside the last, and time runs slower the deeper you go.",
+   "Pass four layers and wake Aiden before seven minutes run out, or you all stay in Limbo."
+  ],
+  "layout": "ornate",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small glowing orbs can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Pick up items and read clues. Open the Dream Log to see them.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has a puzzle. Close it any time with the X. Wrong answers cost Lucidity.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Lucidity. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "mara": {
+   "name": "Mara",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#5fd0c0",
+   "initial": "M"
+  },
+  "jun": {
+   "name": "Jun",
+   "pitch": 0.88,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#e8b45c",
+   "initial": "J"
+  },
+  "vael": {
+   "name": "Warden Vael",
+   "pitch": 0.7,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#c9d4e8",
+   "initial": "V"
+  },
+  "ines": {
+   "name": "Ines",
+   "pitch": 1.2,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#e07b9a",
+   "initial": "I"
+  },
+  "aiden": {
+   "name": "Aiden",
+   "pitch": 1.0,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#9cc0e8",
+   "initial": "A"
+  },
+  "teo": {
+   "name": "Teo",
+   "pitch": 0.95,
+   "rate": 0.95,
+   "gender": "m",
+   "color": "#a6e08a",
+   "initial": "T"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#d4a017",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "mara",
+   "text": "Aiden Rowe's dream is locked from the inside. Someone is holding him down here.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "jun",
+   "text": "Then we go down four layers and wake him. Stay close and watch the clock.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "ines",
+   "text": "Mara, Jun, the van is shaking. Look around again. Something in that room is out of place.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "vael",
+   "text": "Welcome to my hotel, builders. The floors turn. So will your luck.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "ines",
+   "text": "The kick is seven minutes away upstairs. Find the lift and keep moving.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "mara",
+   "text": "A brass room key, number 333. The stopped clock says 3:33 too.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_f_key.mp3"
+  },
+  {
+   "id": "r1.f.pawn",
+   "speaker": "jun",
+   "text": "A black pawn from the chessboard. Someone moves pieces in this dream.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_pawn.mp3"
+  },
+  {
+   "id": "r1.f.schedule",
+   "speaker": "mara",
+   "text": "A lift schedule. Every floor is crossed out except the one that turns.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_schedule.mp3"
+  },
+  {
+   "id": "r1.l.register",
+   "speaker": "ines",
+   "text": "Signed A. Hale. Aiden is hiding under a false name. Clever boy.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_register.mp3"
+  },
+  {
+   "id": "r1.l.clock",
+   "speaker": "mara",
+   "text": "Stuck at 3:33. Time will not move in a dream someone is guarding.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_l_clock.mp3"
+  },
+  {
+   "id": "r1.u.door",
+   "speaker": "jun",
+   "text": "The key turns. The service door opens onto the whole floor plan of the hotel.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_u_door.mp3"
+  },
+  {
+   "id": "r1.i.photo",
+   "speaker": "jun",
+   "text": "A torn photo of Aiden and a little girl on a beach. He still holds on to her.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_i_photo.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "ines",
+   "text": "Tilt the whole hotel. The ball always rolls until a wall stops it. Plan each tilt.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "jun",
+   "text": "The ball dropped into a pit. Back to the start.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "mara",
+   "text": "Think about where each tilt will stop it, not where you want it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "jun",
+   "text": "The lift doors are open. Going down, Mara.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "vael",
+   "text": "Clever. But the next floor belongs to my library.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "mara",
+   "text": "A false name and a stopped clock. Vael hid the real Aiden somewhere deeper.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "vael",
+   "text": "Every memory here is filed, and forged by me. Choose carefully.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "aiden",
+   "text": "Please find the one that is true. It is the last memory I still own.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.chalk",
+   "speaker": "jun",
+   "text": "A chalk stub. Vael tags his forgeries with it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_chalk.mp3"
+  },
+  {
+   "id": "r2.f.fork",
+   "speaker": "mara",
+   "text": "A tuning fork. A real memory stays silent when it rings.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_fork.mp3"
+  },
+  {
+   "id": "r2.f.handle",
+   "speaker": "aiden",
+   "text": "A handle from my mother's drawer. I pulled it off once, as a boy.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_f_handle.mp3"
+  },
+  {
+   "id": "r2.l.rhyme",
+   "speaker": "mara",
+   "text": "The rhyme says not first, not last, and never marked in chalk.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_rhyme.mp3"
+  },
+  {
+   "id": "r2.l.ledger",
+   "speaker": "jun",
+   "text": "A ledger of forged dates. Vael chalked drawers two, three and six.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_ledger.mp3"
+  },
+  {
+   "id": "r2.i.hum",
+   "speaker": "mara",
+   "text": "Drawer five hums. A true memory would stay silent.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_i_hum.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "ines",
+   "text": "Cross out the ends, then the chalked drawers, then the one that hums.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "jun",
+   "text": "A forgery! The whole shelf just shook.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "vael",
+   "text": "Thousands of drawers, builder, and you open the wrong one.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "aiden",
+   "text": "My mother's kitchen. I remember the smell of toast. Thank you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "jun",
+   "text": "The floor drops away. Hold on, next layer!",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "mara",
+   "text": "The true memory was silent and unmarked. Vael forged everything else.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "ines",
+   "text": "Level three. The kick is two minutes out. The cold slows your hands.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "vael",
+   "text": "A mountain of ice for a mind that will not wake. Fitting.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.f.flask",
+   "speaker": "ines",
+   "text": "A thermal flask, still warm. Someone passed through there moments ago.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_f_flask.mp3"
+  },
+  {
+   "id": "r3.f.lens",
+   "speaker": "mara",
+   "text": "A frost lens, ground thin as glass. It bends the lamp light.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_lens.mp3"
+  },
+  {
+   "id": "r3.f.crank",
+   "speaker": "jun",
+   "text": "A generator crank. It must fit the machine by the door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_crank.mp3"
+  },
+  {
+   "id": "r3.l.teo",
+   "speaker": "teo",
+   "text": "Mara, if you hear this, I am deep below. Follow the spinning top.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_l_teo.mp3"
+  },
+  {
+   "id": "r3.l.sketch",
+   "speaker": "mara",
+   "text": "My own sketch of the sigil: three shapes, one shadow on the wall.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_sketch.mp3"
+  },
+  {
+   "id": "r3.u.gen",
+   "speaker": "jun",
+   "text": "The crank bites. The three lamps warm up and glow.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_u_gen.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "ines",
+   "text": "Turn each ring until its shape fills the dashed glyph on the wall.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "mara",
+   "text": "Not yet. The shadow does not fit the glyph.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "jun",
+   "text": "Try one ring at a time and watch the wall.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "mara",
+   "text": "The gate is open. And that was Teo. He is alive down there.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "ines",
+   "text": "One minute! Go down now, before the layer collapses.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_right_2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "jun",
+   "text": "Teo's message and your sketch. The top is the key to everything.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "vael",
+   "text": "Welcome to Limbo, Mara. Here nothing you build will last.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "aiden",
+   "text": "My sister is somewhere in this sand. I cannot remember her name.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "ines",
+   "text": "Limbo has no clock, but we do. Keep Aiden calm and wake him.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_3.mp3"
+  },
+  {
+   "id": "r4.f.rocket",
+   "speaker": "jun",
+   "text": "A toy rocket, sand in its fins. It belongs to a child.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_rocket.mp3"
+  },
+  {
+   "id": "r4.f.totem",
+   "speaker": "mara",
+   "text": "A spinning top on the table. It never falls. This is Teo's totem.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_f_totem.mp3"
+  },
+  {
+   "id": "r4.f.shard",
+   "speaker": "jun",
+   "text": "A memory shard, warm to the touch. It hums with a voice.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_shard.mp3"
+  },
+  {
+   "id": "r4.l.ledger",
+   "speaker": "mara",
+   "text": "Vael's ledger lists forty stolen minds. Aiden is the last one.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_l_ledger.mp3"
+  },
+  {
+   "id": "r4.l.drawing",
+   "speaker": "aiden",
+   "text": "My drawing. Two kids, a rocket, and one word I wrote in chalk for her.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_l_drawing.mp3"
+  },
+  {
+   "id": "r4.l.mem1",
+   "speaker": "aiden",
+   "text": "My sister shaking me awake every Saturday. She was always the first to laugh.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_l_mem1.mp3"
+  },
+  {
+   "id": "r4.l.mem2",
+   "speaker": "teo",
+   "text": "Mara, when the top stops falling, you will know it is real. Stop Vael.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_l_mem2.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "ines",
+   "text": "Say the word that ends every dream. Then draw the stair one dot at a time, never lifting your finger.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "jun",
+   "text": "The sand shifts. That is not the word.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "mara",
+   "text": "The lock wants the one thing every dreamer does at the end.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "mara",
+   "text": "The box is open. Vael, we are coming.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "vael",
+   "text": "You cannot build out of Limbo, Mara. Every stair you draw, I will fold.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "jun",
+   "text": "Memories, a word, and a rocket. He is still in there somewhere.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "end.vael",
+   "speaker": "vael",
+   "text": "Impossible. The sleeper chose to wake. I built this prison for nothing.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_vael.mp3"
+  },
+  {
+   "id": "end.gold.1",
+   "speaker": "mara",
+   "text": "The photo, Aiden. Your sister never stopped calling you. Wake up now.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_gold_1.mp3"
+  },
+  {
+   "id": "end.gold.2",
+   "speaker": "teo",
+   "text": "Mara, the top is slowing. Take me home. Take all of us home.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_gold_2.mp3"
+  },
+  {
+   "id": "end.norm",
+   "speaker": "jun",
+   "text": "Aiden is waking. But Teo's voice is still down there, Mara. We will come back.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_norm.mp3"
+  },
+  {
+   "id": "end.e1",
+   "speaker": "mara",
+   "text": "We are out. Aiden is breathing, and that is enough for tonight.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_e1.mp3"
+  },
+  {
+   "id": "end.e2",
+   "speaker": "jun",
+   "text": "Next time, I pick the dream. No more hotels.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_e2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "ines",
+   "text": "Mara, that top in your pocket should have stopped spinning by now.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "brass_key": {
+   "name": "Brass Room Key",
+   "material": "Brass",
+   "text": "A key for room 333, the number on the stopped lobby clock.",
+   "icon": "box",
+   "usable": true
+  },
+  "black_pawn": {
+   "name": "Black Pawn",
+   "material": "Ebony",
+   "text": "A chess pawn from the hotel table. Someone moves pieces in this dream.",
+   "icon": "box"
+  },
+  "lift_schedule": {
+   "name": "Lift Schedule",
+   "material": "Paper",
+   "text": "Every floor is crossed out except the one that keeps turning.",
+   "icon": "box"
+  },
+  "chalk_stub": {
+   "name": "Chalk Stub",
+   "material": "Chalk",
+   "text": "Vael marks his forged memories with chalk like this.",
+   "icon": "box"
+  },
+  "tuning_fork": {
+   "name": "Tuning Fork",
+   "material": "Steel",
+   "text": "Rings softly. True memories stay silent when it sounds.",
+   "icon": "box"
+  },
+  "drawer_handle": {
+   "name": "Rusted Handle",
+   "material": "Iron",
+   "text": "Torn from a drawer by someone in a hurry.",
+   "icon": "box"
+  },
+  "thermal_flask": {
+   "name": "Thermal Flask",
+   "material": "Steel",
+   "text": "Still warm. Another dreamer passed this way not long ago.",
+   "icon": "box"
+  },
+  "frost_lens": {
+   "name": "Frost Lens",
+   "material": "Ice glass",
+   "text": "A thin lens of ground ice that bends lamp light.",
+   "icon": "box"
+  },
+  "generator_crank": {
+   "name": "Generator Crank",
+   "material": "Iron",
+   "text": "A heavy crank for the bunker generator.",
+   "icon": "box",
+   "usable": true
+  },
+  "toy_rocket": {
+   "name": "Toy Rocket",
+   "material": "Tin",
+   "text": "A child's toy rocket with sand in its fins.",
+   "icon": "box"
+  },
+  "teo_totem": {
+   "name": "Teo's Totem",
+   "material": "Steel",
+   "text": "A small spinning top that never seems to fall.",
+   "icon": "box"
+  },
+  "memory_shard": {
+   "name": "Memory Shard",
+   "material": "Glass",
+   "text": "A warm shard of glass that hums with Aiden's voice.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The hotel hid Aiden behind a false name and a clock that never moves.",
+  "Vael forged the memories. The only true one is silent, unmarked and never at the ends.",
+  "Teo is alive in the deep, and the spinning top is the key to finding him.",
+  "In Limbo, a sister's memory can wake a sleeper. Vael's prison only holds what is forgotten."
+ ],
+ "puzzles": {
+  "r1": {
+   "title": "Tilt the Corridor",
+   "n": 6,
+   "start": [
+    0,
+    5
+   ],
+   "exit": [
+    5,
+    4
+   ],
+   "pits": [
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "vEdges": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "hEdges": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "solution": [
+    "up",
+    "right",
+    "down",
+    "left",
+    "down",
+    "right",
+    "up"
+   ],
+   "help": "Tilt the whole hotel. Jun's totem ball rolls until a wall stops it. Roll it into the lift shaft.",
+   "tilts": "Tilts: {n}",
+   "reset": "Reset ball",
+   "pit": "A pit! The ball falls back to the start.",
+   "win": "The ball drops into the lift shaft!",
+   "dirs": {
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right"
+   },
+   "rules": "You cannot stop the ball half way. It always rolls until a wall. Pits send it back to the start."
+  },
+  "r2": {
+   "title": "The True Memory",
+   "drawers": 6,
+   "answer": 4,
+   "help": "Which drawer holds Aiden's true memory? Use the rhyme, the ledger and the humming drawer in your Dream Log.",
+   "pick": "Drawer {n}",
+   "rules": "Opening a wrong drawer costs Lucidity and 10 seconds off the clock.",
+   "penaltySec": 10
+  },
+  "r3": {
+   "help": "Turn each lamp ring until the shadows on the wall fill the dashed sigil.",
+   "wall": "The sigil wall",
+   "rings": [
+    {
+     "name": "Arc lamp",
+     "color": "#6fd8e8",
+     "shape": "arc",
+     "answer": 3,
+     "start": 0
+    },
+    {
+     "name": "Claw lamp",
+     "color": "#e8b45c",
+     "shape": "claw",
+     "answer": 5,
+     "start": 2
+    },
+    {
+     "name": "Blade lamp",
+     "color": "#e07b9a",
+     "shape": "blade",
+     "answer": 1,
+     "start": 6
+    }
+   ],
+   "okText": "The sigil is whole. The gate lock clicks.",
+   "alignText": "{n} of {t} rings fit"
+  },
+  "r4a": {
+   "help": "The lock-box riddle: \"I end every dream, though no one wants me to stay. Say my name and the sleeper rises.\" Spell the word from the tiles.",
+   "answers": [
+    "WAKE"
+   ],
+   "decoys": "STROM",
+   "confirm": "Say the word",
+   "wrongText": "The lock does not move. That is not the word."
+  },
+  "r4b": {
+   "help": "Vael folds the skyline over you. Mara builds the way out: the dots carry letters, not numbers. Read the route in your Dream Log (see Teo last words) and drag through the dots in that exact order without lifting your finger. A wrong dot or letting go erases the line.",
+   "points": [
+    [
+     46,
+     29
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     71,
+     22
+    ],
+    [
+     54,
+     82
+    ],
+    [
+     47,
+     55
+    ],
+    [
+     27,
+     86
+    ],
+    [
+     17,
+     60
+    ],
+    [
+     71,
+     59
+    ]
+   ],
+   "labels": [
+    "E",
+    "F",
+    "C",
+    "H",
+    "B",
+    "D",
+    "A",
+    "G"
+   ],
+   "numbers": true,
+   "guide": false,
+   "wrongText": "The stair crumbles into sand. Start again."
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Turning Hotel",
+   "accent": "#2fb3a3",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Search the turning hotel and find a way to the lift.",
+   "objectiveReady": "Everything is found. Tilt the corridor to reach the lift.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The lift doors slide open. A deeper level waits below."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Brass room key",
+     "yaw": 167.6,
+     "pitch": -46.1,
+     "item": "brass_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.pawn",
+     "kind": "FIND",
+     "label": "Black pawn",
+     "yaw": -155.2,
+     "pitch": -21.4,
+     "item": "black_pawn",
+     "line": "r1.f.pawn"
+    },
+    {
+     "id": "r1.f.schedule",
+     "kind": "FIND",
+     "label": "Lift schedule",
+     "yaw": 78.3,
+     "pitch": -20.3,
+     "item": "lift_schedule",
+     "line": "r1.f.schedule"
+    },
+    {
+     "id": "r1.l.register",
+     "kind": "LEARN",
+     "label": "Guest register",
+     "yaw": 139.5,
+     "pitch": -45.0,
+     "title": "The guest register",
+     "text": "The latest line is signed \"A. Hale\", room 333. The handwriting is a child's copy of Aiden Rowe's. He is hiding under a false name.",
+     "line": "r1.l.register"
+    },
+    {
+     "id": "r1.l.clock",
+     "kind": "LEARN",
+     "label": "Stopped clock",
+     "yaw": 127.1,
+     "pitch": 30.4,
+     "title": "The lobby clock",
+     "text": "The lobby clock is stuck at 3:33. In a guarded dream, time does not move. Room 333 is the only door that matters.",
+     "line": "r1.l.clock"
+    },
+    {
+     "id": "r1.u.door",
+     "kind": "USE",
+     "label": "Service door",
+     "yaw": 162.0,
+     "pitch": 3.4,
+     "needs": "brass_key",
+     "line": "r1.u.door"
+    },
+    {
+     "id": "r1.i.photo",
+     "kind": "INSPECT",
+     "label": "Old mirror",
+     "yaw": -163.1,
+     "pitch": 24.8,
+     "title": "The old mirror",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">A gilt mirror. Something is wedged behind the frame.</div>",
+      "<div style=\"padding:26px;text-align:center\">A torn photo: Aiden and a little girl on a beach, both laughing.</div>"
+     ],
+     "secret": "Behind the mirror: a torn photo of Aiden and his little sister on a beach. A name is written on the back, half rubbed out.",
+     "line": "r1.i.photo"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "The lift",
+     "yaw": 0.0,
+     "pitch": -6.8,
+     "panel": "tilt",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.key",
+      "r1.f.pawn",
+      "r1.f.schedule",
+      "r1.l.register",
+      "r1.l.clock",
+      "r1.u.door",
+      "r1.i.photo"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -81.0,
+    "pitch": -4.5,
+    "label": "Down the lift"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Memory Archive",
+   "accent": "#e0a64a",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Search the archive and find Aiden's one true memory.",
+   "objectiveReady": "The rhyme, the ledger and the hum are known. Open the true drawer.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The true memory opens a door in the rain. Deeper still."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.chalk",
+     "kind": "FIND",
+     "label": "Chalk stub",
+     "yaw": -114.8,
+     "pitch": -33.8,
+     "item": "chalk_stub",
+     "line": "r2.f.chalk"
+    },
+    {
+     "id": "r2.f.fork",
+     "kind": "FIND",
+     "label": "Tuning fork",
+     "yaw": -48.4,
+     "pitch": -25.9,
+     "item": "tuning_fork",
+     "line": "r2.f.fork"
+    },
+    {
+     "id": "r2.f.handle",
+     "kind": "FIND",
+     "label": "Rusted handle",
+     "yaw": 87.8,
+     "pitch": -36.0,
+     "item": "drawer_handle",
+     "line": "r2.f.handle"
+    },
+    {
+     "id": "r2.l.rhyme",
+     "kind": "LEARN",
+     "label": "Open book",
+     "yaw": -129.4,
+     "pitch": -30.4,
+     "title": "The nursery rhyme",
+     "text": "The rhyme: \"Not at the start and not at the end. A true memory takes no chalk. Count the drawers, and trust the one that never hums.\"",
+     "line": "r2.l.rhyme"
+    },
+    {
+     "id": "r2.l.ledger",
+     "kind": "LEARN",
+     "label": "Ledger of dates",
+     "yaw": 37.1,
+     "pitch": -14.0,
+     "title": "The forged ledger",
+     "text": "Vael's ledger: \"Forged and filed: drawers 2, 3 and 6, each marked with my chalk tick.\" Six drawers hold Aiden's memories.",
+     "line": "r2.l.ledger"
+    },
+    {
+     "id": "r2.i.hum",
+     "kind": "INSPECT",
+     "label": "Humming drawer",
+     "yaw": 150.8,
+     "pitch": 4.5,
+     "title": "The humming drawer",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">A drawer glows blue and hums a low note.</div>",
+      "<div style=\"padding:26px;text-align:center\">The label reads 5. A forged memory hums when it is held. A true one is silent.</div>"
+     ],
+     "secret": "The humming drawer is number 5. A true memory stays silent.",
+     "line": "r2.i.hum"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "The memory drawers",
+     "yaw": -91.1,
+     "pitch": 24.8,
+     "panel": "drawer",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.chalk",
+      "r2.f.fork",
+      "r2.f.handle",
+      "r2.l.rhyme",
+      "r2.l.ledger",
+      "r2.i.hum"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 0.0,
+    "pitch": 9.0,
+    "label": "Through the arch"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Ice Fortress",
+   "accent": "#8fc4e8",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Power the lamps and cast the sigil on the wall.",
+   "objectiveReady": "The lamps are powered. Turn the rings to cast the sigil.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The ice gate grinds open. Limbo is next."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.flask",
+     "kind": "FIND",
+     "label": "Thermal flask",
+     "yaw": -102.8,
+     "pitch": -14.0,
+     "item": "thermal_flask",
+     "line": "r3.f.flask"
+    },
+    {
+     "id": "r3.f.lens",
+     "kind": "FIND",
+     "label": "Frost lens",
+     "yaw": -74.2,
+     "pitch": -12.8,
+     "item": "frost_lens",
+     "line": "r3.f.lens"
+    },
+    {
+     "id": "r3.f.crank",
+     "kind": "FIND",
+     "label": "Generator crank",
+     "yaw": 152.6,
+     "pitch": -18.7,
+     "item": "generator_crank",
+     "line": "r3.f.crank"
+    },
+    {
+     "id": "r3.l.teo",
+     "kind": "LEARN",
+     "label": "Lantern radio",
+     "yaw": -176.8,
+     "pitch": 26.3,
+     "title": "Teo's message",
+     "text": "A crackling recording: \"Mara, if you hear this, I am deep below. Follow the spinning top. Do not trust the quiet.\" It is Teo's voice, your missing brother.",
+     "line": "r3.l.teo"
+    },
+    {
+     "id": "r3.l.sketch",
+     "kind": "LEARN",
+     "label": "Steel crate",
+     "yaw": -91.1,
+     "pitch": -36.0,
+     "title": "Mara's sigil sketch",
+     "text": "Your own sketch from the briefing: three lamp shapes, an arc, a claw and a blade, throwing one shadow on the wall.",
+     "line": "r3.l.sketch"
+    },
+    {
+     "id": "r3.u.gen",
+     "kind": "USE",
+     "label": "Generator",
+     "yaw": -138.4,
+     "pitch": -19.1,
+     "needs": "generator_crank",
+     "line": "r3.u.gen"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "The lamp rings",
+     "yaw": 69.8,
+     "pitch": 1.1,
+     "panel": "shadow",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.flask",
+      "r3.f.lens",
+      "r3.f.crank",
+      "r3.l.teo",
+      "r3.l.sketch",
+      "r3.u.gen"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 171.0,
+    "pitch": 0.0,
+    "label": "Through the gate"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Limbo",
+   "accent": "#e88a4a",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Open the lock-box, gather the shards and draw the stair out of Limbo.",
+   "objectiveReady": "Everything is known. Draw the endless stair before Vael folds the sky.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.rocket",
+     "kind": "FIND",
+     "label": "Toy rocket",
+     "yaw": -138.4,
+     "pitch": -54.0,
+     "item": "toy_rocket",
+     "line": "r4.f.rocket"
+    },
+    {
+     "id": "r4.f.totem",
+     "kind": "FIND",
+     "label": "Spinning top",
+     "yaw": -8.6,
+     "pitch": -12.4,
+     "item": "teo_totem",
+     "line": "r4.f.totem"
+    },
+    {
+     "id": "r4.l.ledger",
+     "kind": "LEARN",
+     "label": "Vael's ledger",
+     "yaw": 166.5,
+     "pitch": -33.8,
+     "title": "Vael's ledger of minds",
+     "text": "Forty names, forty sleeping minds. The last page reads: \"A. Rowe. The deepest lock. Do not let the sister near.\" Vael fears a memory.",
+     "line": "r4.l.ledger"
+    },
+    {
+     "id": "r4.l.drawing",
+     "kind": "LEARN",
+     "label": "Chalk drawing",
+     "yaw": -31.5,
+     "pitch": -67.5,
+     "title": "Aiden's drawing",
+     "text": "Two children and a toy rocket. Under them, in crooked chalk letters: \"WAKE UP, AIDEN!\" The lock-box wants a word, and this is it.",
+     "line": "r4.l.drawing"
+    },
+    {
+     "id": "r4.panelA",
+     "kind": "PANEL",
+     "label": "Brass lock-box",
+     "yaw": -106.9,
+     "pitch": -59.6,
+     "panel": "letters",
+     "puzzle": "r4a",
+     "after": [
+      "r4.f.rocket",
+      "r4.f.totem",
+      "r4.l.ledger",
+      "r4.l.drawing"
+     ]
+    },
+    {
+     "id": "r4.f.shard",
+     "kind": "FIND",
+     "label": "Memory shard",
+     "yaw": 144.0,
+     "pitch": -32.6,
+     "item": "memory_shard",
+     "line": "r4.f.shard",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.l.mem1",
+     "kind": "LEARN",
+     "label": "Floating tower",
+     "yaw": 126.0,
+     "pitch": 15.8,
+     "title": "Aiden's memory",
+     "text": "A memory from the shard: Aiden's sister shakes him awake every Saturday, laughing. Her name is a word he has lost.",
+     "line": "r4.l.mem1",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.l.mem2",
+     "kind": "LEARN",
+     "label": "Sunset arch",
+     "yaw": 164.2,
+     "pitch": 9.0,
+     "title": "Teo's last words",
+     "text": "Teo's voice in the arch: \"Mara, climb the endless stair in this exact order: E, F, C, H, B, D, A, G. Touch no other dot, or Vael folds it away. Then his projection breaks and I am free.\"",
+     "line": "r4.l.mem2",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.panelB",
+     "kind": "PANEL",
+     "label": "Sand stair",
+     "yaw": 45.0,
+     "pitch": -27.0,
+     "panel": "trace",
+     "puzzle": "r4b",
+     "after": [
+      "r4.f.rocket",
+      "r4.f.totem",
+      "r4.l.ledger",
+      "r4.l.drawing",
+      "r4.panelA",
+      "r4.f.shard",
+      "r4.l.mem1",
+      "r4.l.mem2"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The last step locks into the sand. The endless stair rises, Vael's projection cracks like glass, and the towers fall silent into the sea.",
+  {
+   "say": [
+    "end.vael"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r1.i.photo"
+   },
+   "then": [
+    {
+     "fx": "gold"
+    },
+    "Mara holds up the torn photo. The sister's name on its back rings through Limbo, and Aiden opens his eyes.",
+    {
+     "say": [
+      "end.gold.1",
+      "end.gold.2"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "fx": "bloom"
+    },
+    "Aiden stirs and the dream begins to lift. Somewhere below, a voice keeps calling Mara's name.",
+    {
+     "say": [
+      "end.norm"
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "end.e1",
+    "end.e2"
+   ]
+  },
+  "Back in the van, the kick lands and the dreamers wake. A small top sits on Mara's knee. It is still spinning.",
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  },
+  {
+   "win": {
+    "title": "The Sleeper Wakes",
+    "text": "Aiden is free and Vael's protocol is shattered. But a top that never falls means someone is still dreaming.",
+    "button": "Play Again"
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Sleeper Wakes",
+   "text": "Aiden is free and Vael's protocol is shattered.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Lost in Limbo",
+   "text": "Seven minutes are gone. The kick fails and the dream folds shut around you.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.ogg",
+  "cut": [
+   "mara_calm",
+   "mara_cheerful",
+   "mara_determined",
+   "mara_worried",
+   "jun_calm",
+   "jun_cheerful",
+   "jun_determined",
+   "jun_worried",
+   "vael_calm",
+   "vael_determined",
+   "vael_worried",
+   "ines_calm",
+   "ines_worried",
+   "aiden_calm",
+   "teo_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "brass_key",
+   "black_pawn",
+   "lift_schedule",
+   "chalk_stub",
+   "tuning_fork",
+   "drawer_handle",
+   "thermal_flask",
+   "frost_lens",
+   "generator_crank",
+   "toy_rocket",
+   "teo_totem",
+   "memory_shard"
+  ],
+  "sizes": {},
+  "sheets": {
+   "mara_busts.png": "mara_calm mara_cheerful mara_determined mara_worried",
+   "jun_busts.png": "jun_calm jun_cheerful jun_determined jun_worried",
+   "vael_busts.png": "vael_calm vael_determined vael_worried",
+   "cast_busts.png": "ines_calm ines_worried aiden_calm teo_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "brass_key black_pawn lift_schedule",
+   "items2.png": "chalk_stub tuning_fork drawer_handle",
+   "items3.png": "thermal_flask frost_lens generator_crank",
+   "items4.png": "toy_rocket teo_totem memory_shard"
+  },
+  "keepLight": [
+   "vael"
+  ]
+ }
+}

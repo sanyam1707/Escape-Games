@@ -1,0 +1,1530 @@
+{
+ "id": "thetimevortexparadox",
+ "title": "The Time Vortex Paradox",
+ "tagline": "A rogue Hourkeeper is cutting a hole in history. Fly the Wayfarer through three eras to the Vortex Heart.",
+ "modules": [
+  "choice",
+  "lab",
+  "mixer",
+  "freeze",
+  "trace",
+  "clash"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "ring",
+  "toast": "plate",
+  "banner": "stamp",
+  "musicVol": 0.09,
+  "markScale": {
+   "min": 0.62,
+   "max": 0.7
+  },
+  "onePuzzle": false
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Moments",
+  "hint": "Hint",
+  "casebook": "Notebook",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "The Wayfarer, adrift in the Time Vortex",
+  "heading": "The Time Vortex Paradox",
+  "paras": [
+   "You are Juno, ship engineer, and Kit, history student, the only crew of the Wayfarer, an old brass time ship with a mind of its own.",
+   "Magister Orin Skell, a rogue Hourkeeper, has hooked the ship and is cutting a hole in history to steal a day that never ends. Pell, a kindly archivist hologram, guides you.",
+   "Fuel the rotor, cross a clock tower in 1888, find a wreck at the end of the sun, and close the rift before five minutes run out."
+  ],
+  "layout": "dossier",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small dots can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Pick up items and read clues. Open the notebook to see them.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has a puzzle. Close it any time with the X. Wrong answers cost Moments.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Moments. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "juno": {
+   "name": "Juno",
+   "pitch": 1.1,
+   "rate": 1.05,
+   "gender": "f",
+   "color": "#3fd0c0",
+   "initial": "J"
+  },
+  "kit": {
+   "name": "Kit",
+   "pitch": 0.9,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#f0b44c",
+   "initial": "K"
+  },
+  "skell": {
+   "name": "Magister Skell",
+   "pitch": 0.6,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#c3cde0",
+   "initial": "S"
+  },
+  "pell": {
+   "name": "Pell",
+   "pitch": 0.75,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#6fb7ff",
+   "initial": "P"
+  },
+  "wick": {
+   "name": "Wick",
+   "pitch": 1.35,
+   "rate": 1.1,
+   "gender": "m",
+   "color": "#ffa94d",
+   "initial": "W"
+  },
+  "dray": {
+   "name": "Mrs. Dray",
+   "pitch": 1.0,
+   "rate": 0.92,
+   "gender": "f",
+   "color": "#e0a184",
+   "initial": "D"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#d4a017",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "juno",
+   "text": "Kit, the Wayfarer is spinning! Something has hooked the whole ship.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "kit",
+   "text": "Then we unhook it. Fuel the rotor first, then chase it through time.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "juno",
+   "text": "Look around again. The small bright dots are things that matter.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "skell",
+   "text": "Little travellers. Your ship is mine now. Enjoy the last minutes of every year.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "pell",
+   "text": "Don't panic, dears. The rotor is starving. Mix its fuel by my log.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.crystal",
+   "speaker": "juno",
+   "text": "A fuse crystal, still warm. The rotor will want this.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_crystal.mp3"
+  },
+  {
+   "id": "r1.f.key",
+   "speaker": "kit",
+   "text": "A brass key with a gear on top. Someone loved this ship.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_key.mp3"
+  },
+  {
+   "id": "r1.f.watch",
+   "speaker": "juno",
+   "text": "A compass-watch. The needle points at trouble, not north.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_watch.mp3"
+  },
+  {
+   "id": "r1.l.log",
+   "speaker": "wick",
+   "text": "Pell's recipe lists what each crystal does. Match the gauges exactly.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_l_log.mp3"
+  },
+  {
+   "id": "r1.l.warn",
+   "speaker": "pell",
+   "text": "Trust your own hands, dears. Time bends around those who rush.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_l_warn.mp3"
+  },
+  {
+   "id": "r1.i.drawing",
+   "speaker": "kit",
+   "text": "A child's drawing of the Wayfarer, signed O.S. Who drew this?",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_i_drawing.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "juno",
+   "text": "The rotor coughed. Check each gauge against the log.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "wick",
+   "text": "Charge, stability and flux must all match. Read the log again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "wick",
+   "text": "Three crystals, three gauges. Aether and Quartz both feed the Flux gauge.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "kit",
+   "text": "The rotor is humming! Next stop, London, 1888.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "skell",
+   "text": "Clever. Do enjoy the fog. It is the last thing you will see.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "juno",
+   "text": "Skell dragged us off course. His trail leads into the old clock tower.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "skell",
+   "text": "Hear the bells? Every toll is a second I take from you.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "kit",
+   "text": "Gears, fog and brass statues. This is the real 1888, not a book.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.oil",
+   "speaker": "juno",
+   "text": "Clock oil. Every gear in here is begging for it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_oil.mp3"
+  },
+  {
+   "id": "r2.f.mallet",
+   "speaker": "kit",
+   "text": "A mallet for the great bell. The chime may be a signal.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_mallet.mp3"
+  },
+  {
+   "id": "r2.f.key",
+   "speaker": "juno",
+   "text": "A winding key as big as my hand. It fits the great gear.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_key.mp3"
+  },
+  {
+   "id": "r2.l.note",
+   "speaker": "dray",
+   "text": "Mind the statues, dearie. They only move when the bell stops tolling.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_note.mp3"
+  },
+  {
+   "id": "r2.l.table",
+   "speaker": "kit",
+   "text": "A timetable with a torn hour. That missing hour is what Skell stole.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_table.mp3"
+  },
+  {
+   "id": "r2.use",
+   "speaker": "juno",
+   "text": "The mechanism turns! The statues stir. Watch them, and the bell.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_use.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "kit",
+   "text": "Don't move when they watch! Wait for the bell to ring again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "wick",
+   "text": "Statues are watching you. Hold still until the chime resumes.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "kit",
+   "text": "Run while the bell tolls. Stop the instant it falls silent.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "juno",
+   "text": "We're through! The Stillwalkers are frozen behind us.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "skell",
+   "text": "You are fast. But the next sun is already dying.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_right_2.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "kit",
+   "text": "Skell's voice came out of the bells. He hides inside the sound.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "wick",
+   "text": "Sensors show a dying sun. The wreck of a ship fell somewhere in this sky.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "skell",
+   "text": "Recording: find the lost ship if you can. It carries what I need.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.f.lens",
+   "speaker": "juno",
+   "text": "A beacon lens. Without it the beacons are blind.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_lens.mp3"
+  },
+  {
+   "id": "r3.f.chart",
+   "speaker": "kit",
+   "text": "A chart scrap with the sun's old orbit drawn in ink.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_chart.mp3"
+  },
+  {
+   "id": "r3.f.globe",
+   "speaker": "juno",
+   "text": "A snow globe with a tiny frozen clock tower inside it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_globe.mp3"
+  },
+  {
+   "id": "r3.l.log",
+   "speaker": "pell",
+   "text": "Captain Aldis flew that ship. I knew her once, long ago.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_l_log.mp3"
+  },
+  {
+   "id": "r3.l.sched",
+   "speaker": "kit",
+   "text": "The beacon schedule. Two lights, two readings, one wreck.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_l_sched.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "juno",
+   "text": "That bearing misses the wreck. Check the beacon angles again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "wick",
+   "text": "The lines do not cross there. Recalculate.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "pell",
+   "text": "Two beacons, two bearings. Where the lines cross, the ship fell.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "kit",
+   "text": "Found it! The wreck sits right where the lines cross.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "juno",
+   "text": "Aldis wrote that Skell's staff cuts time itself. Next, the Vortex Heart.",
+   "pausesTimer": true,
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "skell",
+   "text": "At last. Two travellers and one ruined afternoon. Welcome to the end.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "pell",
+   "text": "Draw the seal, dears. It is the only way to close the rift.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.f.hourglass",
+   "speaker": "juno",
+   "text": "A cracked hourglass. The sand still falls both ways.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_hourglass.mp3"
+  },
+  {
+   "id": "r4.f.watch",
+   "speaker": "kit",
+   "text": "A melted pocket watch, stuck at the second the day broke.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_watch.mp3"
+  },
+  {
+   "id": "r4.f.chip",
+   "speaker": "juno",
+   "text": "Pell's memory chip. It is warm, and it is whispering.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_f_chip.mp3"
+  },
+  {
+   "id": "r4.l.journal",
+   "speaker": "kit",
+   "text": "Skell's journal. The seal is drawn here, and his tells.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_l_journal.mp3"
+  },
+  {
+   "id": "r4.l.photo",
+   "speaker": "pell",
+   "text": "Those signatures match. I hoped you would never see that.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_l_photo.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "kit",
+   "text": "He read my stance! Watch his tell, then counter.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "wick",
+   "text": "His echo is faster than the ship. Study the journal key.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "wick",
+   "text": "His tells are in the journal. Rewind beats Fast-Forward beats Freeze beats Rewind.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "juno",
+   "text": "The echo is dust and the rift is closing. It worked!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "kit",
+   "text": "But Pell, how did you know the seal so well?",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "juno",
+   "text": "Pell knew too much. Something in that photo isn't right.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "end.skell",
+   "speaker": "skell",
+   "text": "You do not understand. I only wanted back the day I lost.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_skell.mp3"
+  },
+  {
+   "id": "end.pell",
+   "speaker": "pell",
+   "text": "I am what he becomes, children. I cut that hole to save him and made the loop.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_pell.mp3"
+  },
+  {
+   "id": "end.gold",
+   "speaker": "pell",
+   "text": "You kept my drawing. Then maybe I can finally let go.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_gold.mp3"
+  },
+  {
+   "id": "end.juno",
+   "speaker": "juno",
+   "text": "Then let go. We will close it for you.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_juno.mp3"
+  },
+  {
+   "id": "end.kit",
+   "speaker": "kit",
+   "text": "Every loop ends. This one ends now.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_kit.mp3"
+  },
+  {
+   "id": "end.e1",
+   "speaker": "juno",
+   "text": "Rotor humming, ship fixed. I might even like this old brass bucket.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_e1.mp3"
+  },
+  {
+   "id": "end.e2",
+   "speaker": "kit",
+   "text": "And I saw 1888 and a dying sun in one afternoon.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_e2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "wick",
+   "text": "Captain, a signal is coming in. Dated tomorrow. From us.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "fuse_crystal": {
+   "name": "Fuse Crystal",
+   "material": "Crystal",
+   "text": "A warm amber crystal. The rotor hums when it is near.",
+   "icon": "box"
+  },
+  "brass_key": {
+   "name": "Brass Key",
+   "material": "Brass",
+   "text": "A brass key topped with a little gear. It is worn smooth from love.",
+   "icon": "box"
+  },
+  "compass_watch": {
+   "name": "Compass-Watch",
+   "material": "Brass",
+   "text": "A pocket watch whose needle points at trouble, not north.",
+   "icon": "box"
+  },
+  "oil_can": {
+   "name": "Oil Can",
+   "material": "Brass",
+   "text": "Clock oil. The great gears squeal without it.",
+   "icon": "box"
+  },
+  "bell_mallet": {
+   "name": "Bell Mallet",
+   "material": "Wood",
+   "text": "A heavy mallet for the great bronze bell.",
+   "icon": "box"
+  },
+  "winding_key": {
+   "name": "Winding Key",
+   "material": "Brass",
+   "text": "A butterfly winding key as wide as a hand. It fits the great mechanism.",
+   "icon": "box",
+   "usable": true
+  },
+  "beacon_lens": {
+   "name": "Beacon Lens",
+   "material": "Glass",
+   "text": "A round glass lens. Without it the beacon cannot see.",
+   "icon": "box"
+  },
+  "chart_scrap": {
+   "name": "Chart Scrap",
+   "material": "Paper",
+   "text": "A rolled scrap of the sun's old orbit, drawn in ink.",
+   "icon": "box"
+  },
+  "snow_globe": {
+   "name": "Snow Globe",
+   "material": "Glass",
+   "text": "A tiny frozen clock tower inside, like a moment kept.",
+   "icon": "box"
+  },
+  "cracked_hourglass": {
+   "name": "Cracked Hourglass",
+   "material": "Glass",
+   "text": "The sand falls both ways here.",
+   "icon": "box"
+  },
+  "melted_watch": {
+   "name": "Melted Watch",
+   "material": "Brass",
+   "text": "Stopped at the second the day broke.",
+   "icon": "box"
+  },
+  "memory_chip": {
+   "name": "Memory Chip",
+   "material": "Crystal",
+   "text": "Pell's memory chip. It is warm, and it whispers.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Wayfarer runs on fuel and trust. Pell's log was right.",
+  "Skell steals time through sound. The bells carry his voice.",
+  "Skell's staff cuts the day itself. Captain Aldis's log says so.",
+  "Pell and Skell share one signature. They are one man at two ends of a loop."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Add scoops of each crystal until all three gauges hit their marks, then confirm.",
+   "confirm": "Fire the rotor",
+   "gauges": {
+    "charge": {
+     "label": "Charge",
+     "target": 7,
+     "max": 12
+    },
+    "stability": {
+     "label": "Stability",
+     "target": 4,
+     "max": 8
+    },
+    "flux": {
+     "label": "Flux",
+     "target": 7,
+     "max": 12
+    }
+   },
+   "ingredients": [
+    {
+     "id": "aether",
+     "label": "Aether crystal",
+     "max": 5,
+     "effects": {
+      "charge": 2,
+      "flux": 1
+     }
+    },
+    {
+     "id": "chronium",
+     "label": "Chronium crystal",
+     "max": 5,
+     "effects": {
+      "charge": 1,
+      "stability": 2
+     }
+    },
+    {
+     "id": "quartz",
+     "label": "Quartz crystal",
+     "max": 5,
+     "effects": {
+      "stability": 1,
+      "flux": 2
+     }
+    }
+   ],
+   "wrongText": "The rotor coughs. One of the gauges is off."
+  },
+  "r2": {
+   "help": "Hold the button to run past the Stillwalkers. Let go the moment the bell goes silent.",
+   "skin": "stillwalker",
+   "length": 100,
+   "speed": 22,
+   "warn": 700,
+   "grace": 250,
+   "pattern": [
+    {
+     "go": 3600,
+     "stop": 2200
+    },
+    {
+     "go": 3200,
+     "stop": 1800
+    },
+    {
+     "go": 3000,
+     "stop": 2400
+    }
+   ],
+   "labels": {
+    "go": "The bell tolls. Run!",
+    "warn": "The bell is fading...",
+    "stop": "Silence! FREEZE.",
+    "caught": "A Stillwalker turned. Back to the start.",
+    "hold": "Hold to run",
+    "ok": "You crossed the corridor!"
+   },
+   "runner": "J"
+  },
+  "r3": {
+   "title": "Where did the ship fall?",
+   "cols": 9,
+   "rows": 9,
+   "landmarks": [
+    {
+     "id": "lyra",
+     "name": "Beacon Lyra",
+     "cell": "A3",
+     "glyph": "L"
+    },
+    {
+     "id": "orrin",
+     "name": "Beacon Orrin",
+     "cell": "I1",
+     "glyph": "O"
+    }
+   ],
+   "marks": [
+    "D6",
+    "E5",
+    "C5",
+    "F4",
+    "G3",
+    "E7",
+    "H6"
+   ],
+   "answer": "D6",
+   "truthBearings": {
+    "lyra": 45,
+    "orrin": 315
+   },
+   "bearings": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "compassNames": {
+    "0": "N",
+    "45": "NE",
+    "90": "E",
+    "135": "SE",
+    "180": "S",
+    "225": "SW",
+    "270": "W",
+    "315": "NW"
+   },
+   "markGlyph": "+",
+   "pinGlyph": "X",
+   "needItem": "beacon_lens",
+   "help": "Tap a beacon, then pick a bearing from your notes to draw its line. Then lock the wreck on a marked spot.",
+   "pickBearing": "Pick a bearing from {name}",
+   "erase": "Clear lines",
+   "placePin": "Lock the wreck",
+   "pinHelp": "Tap a marked spot on the star map.",
+   "needTwo": "Draw both beacon lines first.",
+   "needPin": "Find the beacon lens first.",
+   "notMark": "Lock only on a marked spot.",
+   "noLine": "no line yet",
+   "lineFrom": "{name}: {deg} degrees"
+  },
+  "r4a": {
+   "help": "Drag through the numbered points in order to draw the closing seal. Close the shape by returning to point 1.",
+   "points": [
+    [
+     50,
+     10
+    ],
+    [
+     74,
+     84
+    ],
+    [
+     12,
+     38
+    ],
+    [
+     88,
+     38
+    ],
+    [
+     26,
+     84
+    ]
+   ],
+   "closed": true,
+   "numbers": true,
+   "wrongText": "Wrong point. Start again from 1.",
+   "lostText": "The line broke. Start again from 1."
+  },
+  "r4b": {
+   "help": "Skell's echo telegraphs each move. Pick the stance that beats it.",
+   "foe": "Skell",
+   "hits": 4,
+   "hp": 3,
+   "moves": [
+    {
+     "id": "rewind",
+     "label": "Rewind",
+     "tell": "His hourglass pendant turns over."
+    },
+    {
+     "id": "ff",
+     "label": "Fast-Forward",
+     "tell": "His staff flares gold."
+    },
+    {
+     "id": "freeze",
+     "label": "Freeze",
+     "tell": "His coat falls dead still."
+    }
+   ],
+   "beats": {
+    "rewind": "ff",
+    "ff": "freeze",
+    "freeze": "rewind"
+   },
+   "script": [
+    "ff",
+    "freeze",
+    "rewind",
+    "rewind",
+    "ff",
+    "freeze",
+    "ff",
+    "rewind"
+   ],
+   "labels": {
+    "you": "You",
+    "foe": "Skell",
+    "hit": "A clean counter!",
+    "hurt": "The echo strikes you.",
+    "tie": "The stances clash. Nothing gained.",
+    "lose": "The echo drives you back. The duel starts again."
+   }
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Wayfarer Console Room",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Fuel the time rotor before the Wayfarer breaks apart.",
+   "objectiveReady": "Use what you found: mix the rotor fuel at the console.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The rotor hums and the door unlocks."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.crystal",
+     "kind": "FIND",
+     "label": "Fuse crystal",
+     "yaw": -146.5,
+     "pitch": 11.7,
+     "item": "fuse_crystal",
+     "line": "r1.f.crystal"
+    },
+    {
+     "id": "r1.f.key",
+     "kind": "FIND",
+     "label": "Brass key",
+     "yaw": 99.5,
+     "pitch": -19.0,
+     "item": "brass_key",
+     "line": "r1.f.key"
+    },
+    {
+     "id": "r1.f.watch",
+     "kind": "FIND",
+     "label": "Compass-watch",
+     "yaw": -17.2,
+     "pitch": -3.9,
+     "item": "compass_watch",
+     "line": "r1.f.watch"
+    },
+    {
+     "id": "r1.l.log",
+     "kind": "LEARN",
+     "label": "Pell's fuel log",
+     "yaw": 15.7,
+     "pitch": -6.1,
+     "title": "Pell's fuel log",
+     "text": "Pell's recorded log. \"The rotor wants Charge 7, Stability 4 and Flux 7. Aether crystal: Charge 2, Flux 1. Chronium crystal: Charge 1, Stability 2. Quartz crystal: Stability 1, Flux 2. Add whole crystals only, never more than five of a kind.\"",
+     "line": "r1.l.log"
+    },
+    {
+     "id": "r1.l.warn",
+     "kind": "LEARN",
+     "label": "Hologram warning",
+     "yaw": 151.2,
+     "pitch": -6.4,
+     "title": "Pell's warning",
+     "text": "Pell's recording: \"If a voice ever offers you a shortcut through time, ask whose time it saves.\"",
+     "line": "r1.l.warn"
+    },
+    {
+     "id": "r1.i.drawing",
+     "kind": "INSPECT",
+     "label": "Armchair",
+     "yaw": -139.5,
+     "pitch": -19.0,
+     "title": "Old armchair",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">A worn leather armchair with a grey blanket. Someone read here for years.</div>",
+      "<div style=\"padding:26px;text-align:center\">Under the cushion lies a folded paper: a child's drawing of the Wayfarer.</div>"
+     ],
+     "secret": "A child's drawing of the Wayfarer, signed in small careful letters: O.S.",
+     "line": "r1.i.drawing"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Rotor fuel mixer",
+     "yaw": 0.3,
+     "pitch": -21.8,
+     "panel": "mixer",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.crystal",
+      "r1.f.key",
+      "r1.f.watch",
+      "r1.l.log",
+      "r1.l.warn",
+      "r1.i.drawing"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -54.2,
+    "pitch": 0.6,
+    "label": "Door out"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Clock Tower, London 1888",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Wake the great mechanism and cross the Stillwalker corridor.",
+   "objectiveReady": "Everything is wound. Cross the corridor past the Stillwalkers.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The corridor opens to the next tower stair."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.oil",
+     "kind": "FIND",
+     "label": "Oil can",
+     "yaw": -150.7,
+     "pitch": -35.8,
+     "item": "oil_can",
+     "line": "r2.f.oil"
+    },
+    {
+     "id": "r2.f.mallet",
+     "kind": "FIND",
+     "label": "Bell mallet",
+     "yaw": -133.9,
+     "pitch": -49.8,
+     "item": "bell_mallet",
+     "line": "r2.f.mallet"
+    },
+    {
+     "id": "r2.f.key",
+     "kind": "FIND",
+     "label": "Winding key",
+     "yaw": -109.4,
+     "pitch": -54.6,
+     "item": "winding_key",
+     "line": "r2.f.key"
+    },
+    {
+     "id": "r2.l.note",
+     "kind": "LEARN",
+     "label": "Mrs. Dray's note",
+     "yaw": 158.2,
+     "pitch": -41.4,
+     "title": "Mrs. Dray's note",
+     "text": "Mrs. Dray's scrawl, read aloud: \"The Stillwalkers watch only when the tower bell is silent. Run while it tolls. Stand like stone the moment it stops.\"",
+     "line": "r2.l.note"
+    },
+    {
+     "id": "r2.l.table",
+     "kind": "LEARN",
+     "label": "Torn timetable",
+     "yaw": -174.4,
+     "pitch": -41.4,
+     "title": "Torn timetable",
+     "text": "A railway timetable with one hour torn out. The hour that should follow midnight is gone.",
+     "line": "r2.l.table"
+    },
+    {
+     "id": "r2.use",
+     "kind": "USE",
+     "label": "Great gear",
+     "yaw": -48.6,
+     "pitch": -6.4,
+     "needs": "winding_key",
+     "line": "r2.use"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Stillwalker corridor",
+     "yaw": 151.2,
+     "pitch": 20.1,
+     "panel": "freeze",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.oil",
+      "r2.f.mallet",
+      "r2.f.key",
+      "r2.l.note",
+      "r2.l.table",
+      "r2.use"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 119.1,
+    "pitch": 0.6,
+    "label": "Corridor end"
+   }
+  },
+  {
+   "id": 3,
+   "name": "The Last Observatory",
+   "accent": "#d45549",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Find where the lost ship fell, using the two beacons.",
+   "objectiveReady": "Draw both beacon lines and lock the wreck.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The dome unlocks and the wreck lights a path."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.lens",
+     "kind": "FIND",
+     "label": "Beacon lens",
+     "yaw": -159.0,
+     "pitch": -45.6,
+     "item": "beacon_lens",
+     "line": "r3.f.lens"
+    },
+    {
+     "id": "r3.f.chart",
+     "kind": "FIND",
+     "label": "Chart scrap",
+     "yaw": 161.0,
+     "pitch": -49.8,
+     "item": "chart_scrap",
+     "line": "r3.f.chart"
+    },
+    {
+     "id": "r3.f.globe",
+     "kind": "FIND",
+     "label": "Snow globe",
+     "yaw": -133.9,
+     "pitch": -33.0,
+     "item": "snow_globe",
+     "line": "r3.f.globe"
+    },
+    {
+     "id": "r3.l.log",
+     "kind": "LEARN",
+     "label": "Captain's log",
+     "yaw": 165.2,
+     "pitch": -6.4,
+     "title": "Captain Aldis's last log",
+     "text": "Recording: \"From Beacon Lyra, the wreck lies North-East. A strange man with a staff was cutting the sky.\"",
+     "line": "r3.l.log"
+    },
+    {
+     "id": "r3.l.sched",
+     "kind": "LEARN",
+     "label": "Beacon schedule",
+     "yaw": -167.4,
+     "pitch": 3.4,
+     "title": "Beacon schedule",
+     "text": "Beacon Lyra stands at A3 and Beacon Orrin at I1. Orrin's log reads: \"The wreck lies North-West of me.\" Bearings are measured on the star map.",
+     "line": "r3.l.sched"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Star map table",
+     "yaw": 0.3,
+     "pitch": -26.0,
+     "panel": "triangulation",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.lens",
+      "r3.f.chart",
+      "r3.f.globe",
+      "r3.l.log",
+      "r3.l.sched"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 113.5,
+    "pitch": 43.9,
+    "label": "Fallen hull"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Vortex Heart",
+   "accent": "#499ad4",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Draw the closing seal, learn the truth, and beat Skell's echo.",
+   "objectiveReady": "Everything is known. Face the echo at the arch.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.l.journal",
+     "kind": "LEARN",
+     "label": "Skell's journal",
+     "yaw": -133.9,
+     "pitch": -10.6,
+     "title": "Skell's journal",
+     "text": "Skell's own notes. <b>The seal:</b> one stroke, five points, closing where it began.<svg viewBox=\"0 0 100 100\" width=\"150\" height=\"150\" style=\"display:block;margin:6px auto\"><polygon points=\"50,10 74,84 12,38 88,38 26,84\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"10\" r=\"5\" fill=\"currentColor\"/><text x=\"50\" y=\"12\" text-anchor=\"middle\" font-size=\"6\" fill=\"#fff\">1</text><circle cx=\"74\" cy=\"84\" r=\"5\" fill=\"currentColor\"/><text x=\"74\" y=\"86\" text-anchor=\"middle\" font-size=\"6\" fill=\"#fff\">2</text><circle cx=\"12\" cy=\"38\" r=\"5\" fill=\"currentColor\"/><text x=\"12\" y=\"40\" text-anchor=\"middle\" font-size=\"6\" fill=\"#fff\">3</text><circle cx=\"88\" cy=\"38\" r=\"5\" fill=\"currentColor\"/><text x=\"88\" y=\"40\" text-anchor=\"middle\" font-size=\"6\" fill=\"#fff\">4</text><circle cx=\"26\" cy=\"84\" r=\"5\" fill=\"currentColor\"/><text x=\"26\" y=\"86\" text-anchor=\"middle\" font-size=\"6\" fill=\"#fff\">5</text></svg><b>My echo's tells:</b> pendant turning = REWIND. Staff flaring gold = FAST-FORWARD. Coat falling still = FREEZE. <b>The rule:</b> Rewind undoes Fast-Forward. Fast-Forward outruns Freeze. Freeze locks Rewind.",
+     "line": "r4.l.journal"
+    },
+    {
+     "id": "r4.f.hourglass",
+     "kind": "FIND",
+     "label": "Cracked hourglass",
+     "yaw": 3.1,
+     "pitch": 36.9,
+     "item": "cracked_hourglass",
+     "line": "r4.f.hourglass"
+    },
+    {
+     "id": "r4.f.watch",
+     "kind": "FIND",
+     "label": "Melted watch",
+     "yaw": 126.1,
+     "pitch": 36.2,
+     "item": "melted_watch",
+     "line": "r4.f.watch"
+    },
+    {
+     "id": "r4.panelA",
+     "kind": "PANEL",
+     "label": "Closing seal",
+     "yaw": 0.3,
+     "pitch": -33.0,
+     "panel": "trace",
+     "puzzle": "r4a",
+     "after": [
+      "r4.l.journal",
+      "r4.f.hourglass",
+      "r4.f.watch"
+     ]
+    },
+    {
+     "id": "r4.l.photo",
+     "kind": "LEARN",
+     "label": "Two signatures",
+     "yaw": -159.0,
+     "pitch": -38.6,
+     "title": "Two signatures",
+     "text": "A photograph of two documents. One signed \"Pell, Archivist\". One signed \"O. Skell, Hourkeeper\". The loops of the signatures are identical.",
+     "line": "r4.l.photo",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.f.chip",
+     "kind": "FIND",
+     "label": "Pell's memory chip",
+     "yaw": 41.2,
+     "pitch": -0.8,
+     "item": "memory_chip",
+     "line": "r4.f.chip",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.panelB",
+     "kind": "PANEL",
+     "label": "Echo duel",
+     "yaw": 96.7,
+     "pitch": 34.1,
+     "panel": "clash",
+     "puzzle": "r4b",
+     "after": [
+      "r4.l.photo",
+      "r4.f.chip",
+      "r4.panelA"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The seal flares white. Skell's echo shatters into drifting sand and the vortex holds its breath.",
+  {
+   "say": [
+    "end.skell"
+   ]
+  },
+  "Pell steps out of his hologram, flickering. The gentle archivist is wearing Skell's face, forty years on.",
+  {
+   "fx": "glitch"
+  },
+  {
+   "say": [
+    "end.pell"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r1.i.drawing"
+   },
+   "then": [
+    {
+     "fx": "gold"
+    },
+    "Kit holds up the child's drawing signed O.S. The old man's eyes clear for one breath.",
+    {
+     "say": [
+      "end.gold"
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "end.juno",
+    "end.kit"
+   ]
+  },
+  "The rift folds shut. The Wayfarer slides out of the vortex into a quiet, ordinary night.",
+  {
+   "say": [
+    "end.e1",
+    "end.e2"
+   ]
+  },
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  },
+  {
+   "win": {
+    "title": "The Loop Closes",
+    "text": "The rift is sealed, and the Wayfarer is free. But a signal from tomorrow is already calling.",
+    "button": "Play Again"
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Loop Closes",
+   "text": "The rift is sealed and the Wayfarer is free.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "Time Runs Out",
+   "text": "Five minutes are gone. The vortex swallows the day and the Wayfarer with it.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "juno_calm",
+   "juno_cheerful",
+   "juno_determined",
+   "juno_worried",
+   "kit_calm",
+   "kit_cheerful",
+   "kit_determined",
+   "kit_worried",
+   "skell_calm",
+   "skell_determined",
+   "skell_worried",
+   "pell_calm",
+   "pell_worried",
+   "wick_calm",
+   "wick_worried",
+   "dray_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "fuse_crystal",
+   "brass_key",
+   "compass_watch",
+   "oil_can",
+   "bell_mallet",
+   "winding_key",
+   "beacon_lens",
+   "chart_scrap",
+   "snow_globe",
+   "cracked_hourglass",
+   "melted_watch",
+   "memory_chip"
+  ],
+  "sizes": {},
+  "sheets": {
+   "juno_busts.png": "juno_calm juno_cheerful juno_determined juno_worried",
+   "kit_busts.png": "kit_calm kit_cheerful kit_determined kit_worried",
+   "skell_busts.png": "skell_calm skell_determined skell_worried",
+   "pell_busts.png": "pell_calm pell_worried",
+   "wick_busts.png": "wick_calm wick_worried",
+   "dray_busts.png": "dray_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "fuse_crystal brass_key compass_watch",
+   "items2.png": "oil_can bell_mallet winding_key",
+   "items3.png": "beacon_lens chart_scrap snow_globe",
+   "items4.png": "cracked_hourglass melted_watch memory_chip"
+  }
+ }
+}

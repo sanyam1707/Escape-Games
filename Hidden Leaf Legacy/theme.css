@@ -1,0 +1,58 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#160f0b; --bg2:#231813; --bg3:#36261e;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e6458; --sand:#c3b0a2; --papyrus:#f3ece8;/* muted / secondary text / main text */
+  --turq:#4d82cb; --accent:#4d82cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#c3b0a2;
+  --head:"Shippori Mincho",Georgia,serif; --body:"Lato",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==FONTS== */
+@font-face{font-family:"Shippori Mincho";font-weight:400;font-style:normal;src:url(assets/fonts/shippori-mincho-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Shippori Mincho";font-weight:700;font-style:normal;src:url(assets/fonts/shippori-mincho-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lato";font-weight:400;font-style:normal;src:url(assets/fonts/lato-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lato";font-weight:700;font-style:normal;src:url(assets/fonts/lato-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lato";font-weight:400;font-style:italic;src:url(assets/fonts/lato-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+/* ==PRESETS== */
+/* HUD: wood chips (Forbidden Game). Soft chunky rounded chips, warm and toy-like. Good for: fairy tales, villages, forests, cosy or kid-friendly worlds. */
+:root{--r-btn:22px;--r-pill:22px;--r-timer:22px;--btn-bg:linear-gradient(180deg,color-mix(in srgb,var(--edge2) 70%,#fff 8%),var(--edge3));--btn-bd:3px solid color-mix(in srgb,var(--edge3) 60%,#000);--btn-sh:inset 0 2px 0 rgba(255,255,255,.28),0 4px 0 rgba(0,0,0,.5);--bar-bg:linear-gradient(rgba(0,0,0,.45),transparent);--bar-bd:0}
+.pill,#timer{color:var(--papyrus);text-shadow:0 2px 0 rgba(0,0,0,.5)}
+#timer{font-size:26px}
+
+/* TAPS: thin rings (Enigma Protocol). Small thin ring, no fill, soft glow; a double ring for puzzles. Quiet and unobtrusive. Good for: mystery, realistic or dark rooms. */
+.hs>i{transform:scale(var(--s,1))}
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:26px;height:26px;left:-13px;top:-13px;border:1.5px solid var(--gold2);background:none;border-radius:50%;box-shadow:0 0 8px color-mix(in srgb,var(--gold) 55%,transparent);opacity:.9;color:transparent}
+.hs.learn>i .ico,.hs.inspect>i .ico,.hs.use>i .ico{display:none}
+.hs.inspect>i{border-style:dashed}.hs.use>i{border-color:var(--turq)}
+.hs.panel>i{background:none;border:2px double var(--gold2);border-radius:50%;transform:scale(var(--s,1));width:34px;height:34px;left:-17px;top:-17px;color:transparent}.hs.panel>i .ico{display:none}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:44px;height:44px;left:-22px;top:-22px}
+
+/* DLG: NAME TAB + SKIP CHIP (Legacy of Olympus / Twisted Wonderland). The name sits on a dark square tab on the top edge of the box; Skip is a small square chip floating above the top-right corner; the "tap" hint pulses bottom-left. Good for: myth, storybook, parchment looks. */
+#dName{left:calc(var(--bw) + 10px);top:-27px;padding:4px 16px 3px;border-radius:4px 4px 0 0;background:var(--bg);color:var(--gold2);border:2px solid var(--gold);border-bottom:0;font:700 13px var(--head);letter-spacing:.14em;box-shadow:none}
+#dSkip{top:-38px;right:6px;min-height:30px;padding:2px 14px;border-radius:4px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--gold);color:var(--gold2);font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase}
+#dTap{text-align:left;animation:pulse 1.6s infinite}
+/* phones: the name tab must never run under the Skip chip */
+@media (max-width:520px){#dName{max-width:calc(100% - var(--bw) - 96px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;letter-spacing:.05em;padding:4px 10px 3px;box-sizing:border-box}}
+
+/* BOOK: BOTTOM SHEET (Kingdom Beyond the Door). The book rises from the bottom like a sheet; flat underline tabs with no boxes; notes are soft cards. Good for: magic, fairy tale, modern, mobile-first looks. */
+.back:has(.book){align-items:flex-end;padding:calc(var(--hudh) + 20px) 0 0 0}
+.book{width:min(600px,100%)!important;height:min(82vh,720px);max-height:none!important;border-radius:20px 20px 0 0;border-bottom:0;background:linear-gradient(180deg,var(--bg3),var(--bg2));animation:slideU .3s ease-out}
+@keyframes slideU{from{transform:translateY(50px);opacity:0}}
+.book::before{content:"";display:block!important;width:44px;height:5px;margin:8px auto 0;border-radius:3px;background:var(--mute)}
+.tabs{border-bottom:1px solid var(--edge3);padding:6px 56px 0 10px;gap:0}.tab{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:44px;padding:6px 4px}.tab.on{background:none;color:var(--gold2);border-bottom-color:var(--gold);box-shadow:none}
+.bk{max-height:calc(100% - 70px)!important}.irow,.truth,.note{border-radius:14px}
+
+/* ==/PRESETS== */

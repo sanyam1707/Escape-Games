@@ -1,0 +1,63 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#17110a; --bg2:#251c11; --bg3:#392b1b;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e6d58; --sand:#c3b5a2; --papyrus:#f3eee8;/* muted / secondary text / main text */
+  --turq:#4d6dcb; --accent:#4d6dcb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#c3b5a2;
+  --head:"Fredoka",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==FONTS== */
+@font-face{font-family:"Fredoka";font-weight:400;font-style:normal;src:url(assets/fonts/fredoka-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fredoka";font-weight:700;font-style:normal;src:url(assets/fonts/fredoka-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:400;font-style:normal;src:url(assets/fonts/nunito-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:700;font-style:normal;src:url(assets/fonts/nunito-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:400;font-style:italic;src:url(assets/fonts/nunito-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */
+
+/* title art is landscape: on portrait phones show it whole-ish (centre third fits the width) over the dark base */
+@media (max-aspect-ratio:3/4){.scr.title{background-color:var(--bg);background-size:auto 72%!important;background-position:50% 0!important;background-repeat:no-repeat}}
+@media (max-aspect-ratio:3/4){.scr.title::before{height:56%}}
+
+/* ==PRESETS== */
+/* HUD: PLATES ROW (Lost Kingdom of Eldoria / Throne of the Seven Kingdoms). A single row of small square plates: Book on the left; Pause, Hint, Score and Clock on the right, each with a tiny caption. The goal is a ribbon with diamond ends. Good for: kingdoms, courts, heraldry, strategy-flavoured stories. */
+:root{--dock:0px;--r-btn:4px;--r-pill:4px;--r-timer:4px;--btn:52px;--icon-pad:7px;--btn-bg:linear-gradient(color-mix(in srgb,var(--bg3) 85%,#fff 5%),var(--bg2));--btn-bd:2px solid var(--edge2);--btn-sh:inset 0 0 0 2px var(--bg),0 3px 8px rgba(0,0,0,.6);--bar-bg:none;--bar-bd:0}
+#bar{display:flex;align-items:stretch;gap:5px;height:auto;padding:8px 8px 0;box-shadow:none}
+#btns{display:contents}
+#bBook{order:1;margin-right:auto}#bPause{order:2}#bHint{order:3}#score{order:4}#timer{order:5}
+#score,#timer{height:52px;width:58px;min-width:0;padding:0;flex-direction:column;justify-content:center;gap:0;border-radius:4px;text-align:center}
+#score .ico,#score .hudico{display:none}
+#score::before{content:attr(title);font:600 8px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--sand);max-width:56px;overflow:hidden;text-overflow:clip}
+#score{font-size:18px}#timer{font-size:17px;display:flex;align-items:center;letter-spacing:.02em;padding-bottom:0}
+#objective{margin:9px auto 0;border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);border:0;background:linear-gradient(var(--edge2),var(--edge3));color:var(--papyrus);padding:6px 26px;font-size:14px}
+
+/* TAPS: stone badges (Throne of the Seven Kingdoms). A small round medallion with a double rim and a pictogram. Good for: courts, heraldry, kingdoms, board-game feel. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bg3) 85%,#fff 14%),var(--bg));border:3px double var(--gold);color:var(--gold2);box-shadow:0 2px 6px rgba(0,0,0,.7);opacity:.95}
+.hs .ico{width:14px;height:14px}
+.hs.inspect>i{border-style:solid}.hs.use>i{border-color:var(--turq);color:var(--turq)}
+.hs.panel>i{width:36px;height:36px;left:-18px;top:-18px;border-radius:50%;transform:scale(var(--s,1));background:radial-gradient(circle at 35% 30%,var(--gold2),var(--edge2));border:3px solid var(--gold);color:var(--bg)}.hs.panel>i .ico{transform:none}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: CORNER SKIP (Cursed Castle / Enigma Protocol). Name is a small uppercase line; Skip is a pill INSIDE the top-right corner of the box (nothing floats outside); the text keeps clear of it. Good for: castles, spy, tech, anything with a tight screen. */
+#dlg #dBody{padding-right:62px}
+#dName{position:static;display:block;max-width:calc(100% - 78px);margin:0 0 2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--gold);font:700 12px var(--head);letter-spacing:.16em}
+#dSkip{top:8px;right:8px;min-height:28px;padding:1px 12px;border-radius:999px;background:var(--bg);border:1.5px solid var(--edge2);color:var(--gold2);font:700 11px var(--head)}
+
+/* BOOK: SPREAD (Secrets of the Pharaoh / engine default). A dark open book with a centre gutter. On wide screens the page runs in TWO columns with a ruled gutter; tabs are leather tabs on the head. Items are rows. Good for: ruins, tombs, old libraries. */
+.book{width:min(860px,100%)!important;background:linear-gradient(90deg,var(--bg2) 0 49.7%,var(--bg) 49.7% 50.3%,var(--bg2) 50.3%);border:3px solid var(--edge2);border-radius:8px}
+.tabs{border-bottom:3px solid var(--edge2);padding-top:12px}
+.tab{background:var(--bg);border-color:var(--edge2);color:var(--sand)}.tab.on{background:var(--bg3);color:var(--gold);box-shadow:0 3px 0 var(--bg3)}
+@media(min-width:700px){.bk{column-count:2;column-gap:36px;column-rule:2px solid var(--bg)}.bk .irow,.bk .truth,.bk .note,.bk .prow{break-inside:avoid}.bk h5,.bk .empty{column-span:all}}
+
+/* ==/PRESETS== */

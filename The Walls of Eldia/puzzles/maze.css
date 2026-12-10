@@ -1,0 +1,8 @@
+/* maze tiles: roofs (floor), stone blocks (wall), hazard (trap), goal. Dressed with theme tokens. */
+.mz{border-radius:3px}
+.mz.fog{background:#0b0705;box-shadow:inset 0 0 6px #000}
+.mz.wall{background:linear-gradient(145deg,color-mix(in srgb,var(--edge) 55%,#000),color-mix(in srgb,var(--bg) 80%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 3px rgba(0,0,0,.6)}
+.mz.floor{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--edge2) 55%,var(--bg)) 0 3px,color-mix(in srgb,var(--edge) 70%,var(--bg)) 3px 6px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.mz.trap{background:radial-gradient(circle,color-mix(in srgb,var(--bad2) 40%,#300),#2a0d08);color:var(--bad2);font-weight:700;box-shadow:inset 0 0 0 1px var(--bad2)}
+.mz.goal{background:radial-gradient(circle,var(--gold2),var(--gold));color:var(--bg);font-weight:700;font-size:10px}
+.mz.dim{opacity:.6}

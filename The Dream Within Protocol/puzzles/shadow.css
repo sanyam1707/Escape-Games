@@ -1,0 +1,12 @@
+/* shadow: bright projector wall, coloured shadow pieces, dashed glyph outline, brass dials */
+.shdsvg{display:block;width:100%;max-height:34vh;margin:4px auto 6px;border:3px solid var(--edge2);border-radius:12px;box-shadow:inset 0 0 26px rgba(0,0,0,.5)}
+.shdghost path{fill:rgba(20,28,40,.18);stroke:#1b2433;stroke-width:1;stroke-dasharray:2.2 1.6}
+.shdp{opacity:.82;stroke:rgba(0,0,0,.55);stroke-width:.7;transition:transform .25s}
+.shdcap{fill:#2b3a4a;font:700 3.4px var(--head);letter-spacing:.22em;text-transform:uppercase}
+.shdcount{min-height:26px;text-align:center;font:700 15px var(--head);color:var(--gold2)}.shdcount.ok{color:var(--good2)}
+.shdrows{display:grid;gap:6px}
+.shdrow{display:grid;grid-template-columns:52px 1fr 56px 56px;gap:8px;align-items:center;padding:4px 8px;border:2px solid var(--edge2);border-radius:10px;background:rgba(0,0,0,.35)}
+.shddial{width:52px;height:52px;cursor:pointer}.shdring{fill:rgba(0,0,0,.4);stroke-width:2.5}.shddial line{stroke:var(--sand);stroke-width:1.4}.shdshape{transition:transform .25s}
+.shdname{font:700 14px var(--head);color:var(--papyrus)}
+.shdbtn{min-height:44px;font-size:24px;padding:0}
+@media (max-height:520px){.help:has(~ .shdsvg){display:none}.shdsvg{max-height:36vh;width:auto;max-width:48%;float:left;margin:0 8px 0 0}.shdrows{gap:4px}.shdrow{grid-template-columns:40px 1fr 48px 48px;padding:2px 6px}.shddial{width:40px;height:40px}.shdbtn{min-height:38px}.shdcount{min-height:18px;font-size:13px}}

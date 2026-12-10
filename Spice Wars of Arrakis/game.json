@@ -1,0 +1,1744 @@
+{
+ "id": "spicewarsofarrakis",
+ "title": "Spice Wars of Arrakis",
+ "tagline": "Two young water-runners have one night to free the desert from the spice tyrant.",
+ "modules": [
+  "pour",
+  "gears",
+  "alibi",
+  "stages",
+  "trace",
+  "choice"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "pop",
+  "toast": "plate",
+  "banner": "plaque",
+  "musicVol": 0.06
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Water Rings",
+  "hint": "Hint",
+  "casebook": "Field Notes",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Truths",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No truths yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New truth in the notebook",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "The sietch of Ashar Deep, the dry season",
+  "heading": "Spice Wars of Arrakis",
+  "paras": [
+   "You are Kaiya and Teo, young water-runners of Ashar Deep. Lord Harkon Vrel has locked the spice trade and the last water of your people.",
+   "His harvesters strip the dunes, his ships wait at the docks, and someone in the sietch sold him the secret route.",
+   "Open the cistern, take back a harvester, name the traitor and ride a worm to the crest before the five minutes run out."
+  ],
+  "layout": "ornate",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small tags can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Items and clues you find go into your Field Notes. Open them any time.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has one puzzle. Close it any time with the X. Wrong answers cost Water Rings.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game and each hint costs Water Rings. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "kaiya": {
+   "name": "Kaiya Vael",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#6FC3B2",
+   "initial": "K"
+  },
+  "teo": {
+   "name": "Teo Marek",
+   "pitch": 0.85,
+   "rate": 1.0,
+   "gender": "m",
+   "color": "#E9A15B",
+   "initial": "T"
+  },
+  "vrel": {
+   "name": "Lord Vrel",
+   "pitch": 0.7,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#C9C2E0",
+   "initial": "V"
+  },
+  "sabra": {
+   "name": "Elder Sabra",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "f",
+   "color": "#A9C98B",
+   "initial": "S"
+  },
+  "jask": {
+   "name": "Jask Orlen",
+   "pitch": 1.0,
+   "rate": 1.1,
+   "gender": "m",
+   "color": "#E0707A",
+   "initial": "J"
+  },
+  "tally": {
+   "name": "Tally",
+   "pitch": 1.4,
+   "rate": 1.15,
+   "gender": "f",
+   "color": "#8FB8E8",
+   "initial": "D"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#D8CFC0",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2",
+  "open.3"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "kaiya",
+   "text": "Vrel's men sealed our water vault. Ashar Deep has three days of water left.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_open.1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "teo",
+   "text": "Then we open the cistern, take back a harvester, and stop his fleet.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_open.2.mp3"
+  },
+  {
+   "id": "open.3",
+   "speaker": "vrel",
+   "text": "Runners in my dust. How sweet. Thirst will teach you manners.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_open.3.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "tally",
+   "text": "Bzzt. Idle runners dry out. Try the small tags, friends. Something is waiting.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_idle.1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "sabra",
+   "text": "Welcome to the Deep Cistern. Our water sleeps behind that great round door.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "kaiya",
+   "text": "Three days left, and Vrel holds the key. Let's read the vats.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.2.mp3"
+  },
+  {
+   "id": "r1.enter.3",
+   "speaker": "vrel",
+   "text": "Count your drops carefully. I counted every one before I took them.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.enter.3.mp3"
+  },
+  {
+   "id": "r1.f.token",
+   "speaker": "kaiya",
+   "text": "A water ring token. Every sietch child carries one for luck.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.token.mp3"
+  },
+  {
+   "id": "r1.f.comb",
+   "speaker": "teo",
+   "text": "A dew-comb. Our cloths use these to catch morning water from the air.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.comb.mp3"
+  },
+  {
+   "id": "r1.f.flask",
+   "speaker": "kaiya",
+   "text": "A sealed flask, still full. Someone hid it for a desperate day.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.f.flask.mp3"
+  },
+  {
+   "id": "r1.l.ledger",
+   "speaker": "sabra",
+   "text": "Read my ledger, Kaiya. The vault wants six measures, no more, no less.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.l.ledger.mp3"
+  },
+  {
+   "id": "r1.l.tally",
+   "speaker": "teo",
+   "text": "Tally marks. Ten days of rationing, and the last three are marked red.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r1.l.tally.mp3"
+  },
+  {
+   "id": "r1.i.print",
+   "speaker": "kaiya",
+   "text": "A tiny handprint in the soot. Someone small once hid something here.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.i.print.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "teo",
+   "text": "Six measures exactly. The great door is turning!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r1.right.1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "sabra",
+   "text": "The water is saved. Now take a harvester back before Vrel's men notice.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.right.2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "kaiya",
+   "text": "Vrel's spice runs on harvesters. If we take one, we hurt him where it hurts.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r1.discuss.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "tally",
+   "text": "Bzzt. Fill the big vat, then keep pouring into the small one. Watch the big vat.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r1.hint.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "kaiya",
+   "text": "Not six. The door is listening for a different amount.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r1.wrong.1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "vrel",
+   "text": "Wasteful. Every spilled drop was mine anyway.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r1.wrong.2.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "jask",
+   "text": "Well, well. Water-runners in my favourite hangar. I only borrowed this crawler.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "teo",
+   "text": "Jask Orlen. Always first to a prize and last to pay for it.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.enter.2.mp3"
+  },
+  {
+   "id": "r2.enter.3",
+   "speaker": "tally",
+   "text": "Engine bay open. The crank gear is fixed. Spare gears wait on the bench.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.enter.3.mp3"
+  },
+  {
+   "id": "r2.f.cog",
+   "speaker": "kaiya",
+   "text": "A spare cog from the bench. Good teeth, barely worn.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.cog.mp3"
+  },
+  {
+   "id": "r2.f.vial",
+   "speaker": "teo",
+   "text": "A spice sample vial, glowing orange. Vrel's men would kill for this.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.f.vial.mp3"
+  },
+  {
+   "id": "r2.f.wrench",
+   "speaker": "kaiya",
+   "text": "A heavy wrench with Jask's initials scratched in. Of course.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.f.wrench.mp3"
+  },
+  {
+   "id": "r2.l.order",
+   "speaker": "vrel",
+   "text": "Harvester Nine must run at half the crank's speed. Fit a spindle gear, nothing more.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.l.order.mp3"
+  },
+  {
+   "id": "r2.l.note",
+   "speaker": "teo",
+   "text": "Jask's scrawl about the gear sums. That is the trick to this engine.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.l.note.mp3"
+  },
+  {
+   "id": "r2.i.plate",
+   "speaker": "kaiya",
+   "text": "A maker's plate. This harvester was built for Ashar Deep, then stolen.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.i.plate.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "kaiya",
+   "text": "It turns! The crawler is alive again!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r2.right.1.mp3"
+  },
+  {
+   "id": "r2.right.2",
+   "speaker": "jask",
+   "text": "Ha! Fine work. Mind if I ride along? For a fair share of course.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.right.2.mp3"
+  },
+  {
+   "id": "r2.right.3",
+   "speaker": "vrel",
+   "text": "Ride away, vermin. My ledger hall waits for you. Your traitor is inside.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.right.3.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "teo",
+   "text": "Vrel hinted at a traitor in the sietch. His ledger hall holds the proof.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r2.discuss.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "tally",
+   "text": "Bzzt. Each dashed number is two gears' teeth added. Match the sums, end on 24 teeth.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r2.hint.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "teo",
+   "text": "The teeth are grinding. Check the sums on the dashed links.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r2.wrong.1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "jask",
+   "text": "Careful! Break the gears and you break my profit too.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r2.wrong.2.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "vrel",
+   "text": "My ledger hall. Study the map, runners, and ask who sold you.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.enter.1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "kaiya",
+   "text": "One of our captains sold the water route. The ledgers name which one.",
+   "pausesTimer": true,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.enter.2.mp3"
+  },
+  {
+   "id": "r3.enter.3",
+   "speaker": "sabra",
+   "text": "Four captains, four docks. Read every report and clear the innocent.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.enter.3.mp3"
+  },
+  {
+   "id": "r3.f.seal",
+   "speaker": "teo",
+   "text": "A captain's seal. Heavy brass, with a dock mark scratched inside.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.seal.mp3"
+  },
+  {
+   "id": "r3.f.pass",
+   "speaker": "kaiya",
+   "text": "A docking pass stamped by Vrel's own clerks. That is proof.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.f.pass.mp3"
+  },
+  {
+   "id": "r3.f.lens",
+   "speaker": "teo",
+   "text": "A brass lens. Good for reading the tiny dock marks on that map.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.f.lens.mp3"
+  },
+  {
+   "id": "r3.l.manifest",
+   "speaker": "tally",
+   "text": "Dock manifest logged. Brisa, Cade and Orlan are named. Open your Field Notes.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.l.manifest.mp3"
+  },
+  {
+   "id": "r3.l.spy",
+   "speaker": "teo",
+   "text": "A spy report. Dessa and Orlan both appear in the clues.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.l.spy.mp3"
+  },
+  {
+   "id": "r3.use",
+   "speaker": "kaiya",
+   "text": "Through the lens: four red dock marks, one captain at each.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.use.mp3"
+  },
+  {
+   "id": "r3.i.holo",
+   "speaker": "teo",
+   "text": "Vrel's hologram log. The sietch convoy route ended at one dock.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.i.holo.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "kaiya",
+   "text": "Dessa! She sold the convoy route from Dock 4.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.right.1.mp3"
+  },
+  {
+   "id": "r3.right.2",
+   "speaker": "vrel",
+   "text": "A traitor is only a tool. Run, runners. My fleet sails at dusk.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.right.2.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "teo",
+   "text": "The fleet sails at dusk. We call a worm from the crest and cut it loose.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r3.discuss.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "tally",
+   "text": "Bzzt. Brisa is at Dock 3 or 4, and Orlan sits right beside her. Start there.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r3.hint.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "kaiya",
+   "text": "That seating breaks a clue. Check the manifest again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r3.wrong.1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "sabra",
+   "text": "Slowly, child. Say each clue aloud and test it against the board.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r3.wrong.2.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "vrel",
+   "text": "Watch my fleet leave, runners. Nothing in this desert can stop it.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.enter.1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "teo",
+   "text": "A worm trail! We call it with a thumper, and we ride it.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.enter.2.mp3"
+  },
+  {
+   "id": "r4.enter.3",
+   "speaker": "sabra",
+   "text": "Call it with rhythm, ride it with courage. The Deep trusts you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.3.mp3"
+  },
+  {
+   "id": "r4.enter.4",
+   "speaker": "jask",
+   "text": "I can't believe I'm cheering for you two. Ride hard, runners.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.enter.4.mp3"
+  },
+  {
+   "id": "r4.f.hook",
+   "speaker": "kaiya",
+   "text": "A grapple hook and line. Strong enough to hold a worm ride.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.f.hook.mp3"
+  },
+  {
+   "id": "r4.f.thumper",
+   "speaker": "teo",
+   "text": "A spare thumper rod. Its beat carries through the sand for miles.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.f.thumper.mp3"
+  },
+  {
+   "id": "r4.f.pouch",
+   "speaker": "kaiya",
+   "text": "A spice pouch. If this burns, a worm will smell it far away.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.f.pouch.mp3"
+  },
+  {
+   "id": "r4.f.flag",
+   "speaker": "teo",
+   "text": "A torn sietch flag. We fly it again once the fleet is gone.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.f.flag.mp3"
+  },
+  {
+   "id": "r4.l.sign",
+   "speaker": "sabra",
+   "text": "Walk like sand, not like men. Three slow beats, then two quick ones.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.l.sign.mp3"
+  },
+  {
+   "id": "r4.l.last",
+   "speaker": "sabra",
+   "text": "Cut the line that holds them together, not the ones that feed them.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.l.last.mp3"
+  },
+  {
+   "id": "r4.l.plan",
+   "speaker": "teo",
+   "text": "Vrel's fleet plan. Three lines, and only one of them matters.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.l.plan.mp3"
+  },
+  {
+   "id": "r4.i.orni",
+   "speaker": "kaiya",
+   "text": "This wreck carries Vrel's seal. He lost a ship here once.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.i.orni.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "kaiya",
+   "text": "The tether snaps! His fleet is drifting apart!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r4.right.1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "vrel",
+   "text": "Impossible! My fleet! Do you know what you have cost me?",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_r4.right.2.mp3"
+  },
+  {
+   "id": "r4.right.3",
+   "speaker": "teo",
+   "text": "Not much. Just the whole thing.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_r4.right.3.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "kaiya",
+   "text": "The ride is done. Now we see what the desert gives back.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.discuss.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "tally",
+   "text": "Bzzt. Call with the rhythm from the worm sign note. Then ride the dots, 1 to 5.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/d_r4.hint.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "teo",
+   "text": "The worm ignores us. Wrong rhythm. Read the worm sign again.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/d_r4.wrong.1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "jask",
+   "text": "Faster hands, runners. Dusk is coming and so is the fleet.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_r4.wrong.2.mp3"
+  },
+  {
+   "id": "end.v",
+   "speaker": "vrel",
+   "text": "This is not over. The spice is mine, and the desert remembers debts.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.v.mp3"
+  },
+  {
+   "id": "end.1",
+   "speaker": "kaiya",
+   "text": "The Deep drinks again. Nobody in Ashar will go thirsty tonight.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_end.1.mp3"
+  },
+  {
+   "id": "end.2",
+   "speaker": "teo",
+   "text": "And Vrel's fleet is sand and scrap. Not bad for two runners.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/d_end.2.mp3"
+  },
+  {
+   "id": "end.good",
+   "speaker": "sabra",
+   "text": "Ashar Deep will sing your names at every well, children of the sand.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.good.mp3"
+  },
+  {
+   "id": "end.ok",
+   "speaker": "sabra",
+   "text": "We are alive, and the water flows. That is a good day in the desert.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.ok.mp3"
+  },
+  {
+   "id": "end.rough",
+   "speaker": "sabra",
+   "text": "It cost us dearly, but the Deep still stands. Rest now.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/d_end.rough.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "vrel",
+   "text": "The last ship has called the second moon. Come find me, runners.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/d_end.hook.mp3"
+  }
+ ],
+ "items": {
+  "water_token": {
+   "name": "Water Ring Token",
+   "material": "Brass",
+   "text": "A brass ring token, the old currency of the sietch. A water ring is worth one measure of water.",
+   "icon": "box"
+  },
+  "dew_comb": {
+   "name": "Dew Comb",
+   "material": "Fibre",
+   "text": "A fibre comb for the dew-catcher cloths. Morning water drips from its teeth.",
+   "icon": "box"
+  },
+  "sealed_flask": {
+   "name": "Sealed Flask",
+   "material": "Leather",
+   "text": "A leather flask, sealed with wax. Water hidden for a desperate day.",
+   "icon": "box"
+  },
+  "spare_cog": {
+   "name": "Spare Cog",
+   "material": "Iron",
+   "text": "A worn iron cog from the harvester bench. It still has good teeth.",
+   "icon": "box"
+  },
+  "spice_vial": {
+   "name": "Spice Vial",
+   "material": "Glass",
+   "text": "A small vial of raw spice, glowing orange. The reason for every war on this world.",
+   "icon": "box"
+  },
+  "wrench": {
+   "name": "Heavy Wrench",
+   "material": "Steel",
+   "text": "A heavy wrench with the letters J.O. scratched into the handle.",
+   "icon": "box"
+  },
+  "captain_seal": {
+   "name": "Captain Seal",
+   "material": "Brass",
+   "text": "A brass captain seal with a dock mark scratched inside.",
+   "icon": "box"
+  },
+  "dock_pass": {
+   "name": "Dock Pass",
+   "material": "Paper",
+   "text": "A docking pass stamped by Vrel's clerks. It proves who used which dock.",
+   "icon": "box"
+  },
+  "brass_lens": {
+   "name": "Brass Lens",
+   "material": "Glass",
+   "text": "A brass reading lens. It shows the tiny red dock marks on the map table.",
+   "icon": "box",
+   "usable": true
+  },
+  "hook_line": {
+   "name": "Grapple Line",
+   "material": "Rope",
+   "text": "A grapple hook on a coil of strong rope. Made for worm rides.",
+   "icon": "box"
+  },
+  "thumper_rod": {
+   "name": "Thumper Rod",
+   "material": "Metal",
+   "text": "A spare thumper rod. Planted in sand, its beat travels for miles.",
+   "icon": "box"
+  },
+  "spice_pouch": {
+   "name": "Spice Pouch",
+   "material": "Cloth",
+   "text": "A pouch of spice. A worm can smell it from far away.",
+   "icon": "box"
+  },
+  "sietch_flag": {
+   "name": "Sietch Flag",
+   "material": "Cloth",
+   "text": "A torn flag of Ashar Deep. It will fly again.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "The Deep cistern still holds water, and it opens only for an exact measure.",
+  "Harvester Nine was built for Ashar Deep before Vrel seized it. Its engine answers to the right gears.",
+  "Captain Dessa sold the convoy route from Dock 4. The traitor is named.",
+  "A worm answers rhythm, and Vrel's fleet hangs on one black tether."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Measure exactly six measures. Fill, empty and pour between the vats, then confirm.",
+   "caps": [
+    4,
+    9
+   ],
+   "target": 6,
+   "names": [
+    "Small vat",
+    "Big vat"
+   ],
+   "movesLabel": "Pours",
+   "confirm": "Open the vault",
+   "wrongText": "That is not six measures. The door stays shut."
+  },
+  "r2": {
+   "help": "Each number on the dashed links is the two gears' tooth counts added together. Tap a spare gear, then a peg. Tap a placed gear to take it off.",
+   "goal": "Crank = 12 teeth. The spindle gear must turn the same way, once for every two crank turns.",
+   "pegs": [
+    [
+     0,
+     20.7
+    ],
+    [
+     19.6,
+     14.7
+    ],
+    [
+     6.8,
+     12.1
+    ],
+    [
+     30.3,
+     1.5
+    ],
+    [
+     51.3,
+     0
+    ]
+   ],
+   "crank": 12,
+   "spares": [
+    10,
+    12,
+    18,
+    24,
+    16
+   ],
+   "end": 4,
+   "target": {
+    "teeth": 24,
+    "dir": 1
+   },
+   "endLabel": "Spindle",
+   "showSums": true,
+   "sumLinks": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "r3": {
+   "title": "Who Sold the Route?",
+   "rows": [
+    "Captain Orlan",
+    "Captain Brisa",
+    "Captain Cade",
+    "Captain Dessa"
+   ],
+   "cols": [
+    "Dock 1",
+    "Dock 2",
+    "Dock 3",
+    "Dock 4"
+   ],
+   "icons": [
+    "O",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "rules": [
+    [
+     "in",
+     1,
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     "lt",
+     2,
+     0
+    ],
+    [
+     "not",
+     3,
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     "adj",
+     0,
+     1
+    ],
+    [
+     "not",
+     0,
+     [
+      0
+     ]
+    ]
+   ],
+   "help": "Tap a box to cycle empty, cross (no), tick (yes). Each captain used exactly one dock. Your Field Notes hold the clues.",
+   "confirm": "Seal the ledger",
+   "wrongText": "The seating breaks a clue. Check your Field Notes again.",
+   "okText": "Dock 4 holds Captain Dessa. She is the traitor who sold the convoy route."
+  },
+  "r4": {
+   "stages": [
+    {
+     "panel": "choice",
+     "title": "Call the worm",
+     "help": "How do you thump to call the worm? Use your Field Notes.",
+     "options": [
+      {
+       "label": "Three slow beats, then two quick ones"
+      },
+      {
+       "label": "Two quick beats, then three slow ones"
+      },
+      {
+       "label": "Five quick beats in a row"
+      },
+      {
+       "label": "One long steady drum"
+      }
+     ],
+     "answer": 0,
+     "cols": 1,
+     "wrong": {
+      "1": "That is backwards. The worm ignores it.",
+      "2": "Too fast. A worm hears that as rain.",
+      "3": "A steady drum only makes it dig deeper."
+     }
+    },
+    {
+     "panel": "trace",
+     "title": "Ride the ridge",
+     "help": "Drag along the dune ridge through the five marks in order. Do not lift your finger.",
+     "points": [
+      [
+       10,
+       72
+      ],
+      [
+       30,
+       28
+      ],
+      [
+       50,
+       60
+      ],
+      [
+       70,
+       24
+      ],
+      [
+       90,
+       52
+      ]
+     ],
+     "numbers": true,
+     "wrongText": "Wrong mark. Start again from 1."
+    },
+    {
+     "panel": "choice",
+     "title": "Cut the line",
+     "help": "Which of the fleet lines do you cut? Use your Field Notes.",
+     "options": [
+      {
+       "label": "The red pump hose"
+      },
+      {
+       "label": "The white signal line"
+      },
+      {
+       "label": "The black anchor tether"
+      }
+     ],
+     "answer": 2,
+     "wrong": {
+      "0": "The hose only feeds the pumps. Cutting it will not free the ships.",
+      "1": "Signals are spare lines. The ships stay bound together."
+     }
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "The Deep Cistern",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Open the vault with an exact measure of water.",
+   "objectiveReady": "Everything is read. Measure the water at the vault door.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2",
+    "r1.enter.3"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The vault door turns. A tunnel to the hangar opens."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.token",
+     "kind": "FIND",
+     "label": "Water ring",
+     "yaw": -43.9,
+     "pitch": -11.7,
+     "item": "water_token",
+     "line": "r1.f.token"
+    },
+    {
+     "id": "r1.f.comb",
+     "kind": "FIND",
+     "label": "Dew comb",
+     "yaw": -104.6,
+     "pitch": 37.8,
+     "item": "dew_comb",
+     "line": "r1.f.comb"
+    },
+    {
+     "id": "r1.f.flask",
+     "kind": "FIND",
+     "label": "Sealed flask",
+     "yaw": 147.4,
+     "pitch": -16.2,
+     "item": "sealed_flask",
+     "line": "r1.f.flask"
+    },
+    {
+     "id": "r1.l.ledger",
+     "kind": "LEARN",
+     "label": "Sabra's ledger",
+     "yaw": -99.0,
+     "pitch": -5.6,
+     "title": "Elder Sabra's ledger",
+     "text": "The vault opens for exactly six measures of water, no more and no less. Our small vat holds four measures. Our big vat holds nine. Fill, empty and pour between them until one vat shows six.",
+     "line": "r1.l.ledger"
+    },
+    {
+     "id": "r1.l.tally",
+     "kind": "LEARN",
+     "label": "Tally marks",
+     "yaw": 87.8,
+     "pitch": 11.2,
+     "title": "Tally marks in the niche",
+     "text": "Ten days of rationing are scratched here, the last three in red. After three more days the Deep runs dry.",
+     "line": "r1.l.tally"
+    },
+    {
+     "id": "r1.i.print",
+     "kind": "INSPECT",
+     "label": "Sooty pipe",
+     "yaw": 127.1,
+     "pitch": 21.4,
+     "title": "A handprint in the soot",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A small handprint in the soot of the old brass pipe.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Behind it, a hidden valve the elders once used to save the last drops.</div>"
+     ],
+     "secret": "A child once hid a valve behind the old pipe, so the Deep could never be drained completely.",
+     "line": "r1.i.print"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Vault door",
+     "yaw": 13.5,
+     "pitch": 3.4,
+     "panel": "pour",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.token",
+      "r1.f.comb",
+      "r1.f.flask",
+      "r1.l.ledger",
+      "r1.l.tally",
+      "r1.i.print"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 162.0,
+    "pitch": 2.7,
+    "label": "To the hangar"
+   }
+  },
+  {
+   "id": 2,
+   "name": "The Harvester Hangar",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Fit the right gears so the harvester engine turns.",
+   "objectiveReady": "Read the orders. Build the drive train.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2",
+    "r2.enter.3"
+   ],
+   "right": [
+    "r2.right.1",
+    "r2.right.2",
+    "r2.right.3"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The harvester roars. The way to the ledger hall opens."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.cog",
+     "kind": "FIND",
+     "label": "Spare cog",
+     "yaw": -108.0,
+     "pitch": -42.8,
+     "item": "spare_cog",
+     "line": "r2.f.cog"
+    },
+    {
+     "id": "r2.f.vial",
+     "kind": "FIND",
+     "label": "Spice vial",
+     "yaw": 171.0,
+     "pitch": -13.0,
+     "item": "spice_vial",
+     "line": "r2.f.vial"
+    },
+    {
+     "id": "r2.f.wrench",
+     "kind": "FIND",
+     "label": "Wrench",
+     "yaw": -70.9,
+     "pitch": -36.0,
+     "item": "wrench",
+     "line": "r2.f.wrench"
+    },
+    {
+     "id": "r2.l.order",
+     "kind": "LEARN",
+     "label": "Vrel's work order",
+     "yaw": 144.0,
+     "pitch": 11.2,
+     "title": "Vrel's work order",
+     "text": "Harvester Nine must run at half the crank's speed and turn the same way as the crank. The crank gear has 12 teeth, so the last gear on the line must have 24 teeth.",
+     "line": "r2.l.order"
+    },
+    {
+     "id": "r2.l.note",
+     "kind": "LEARN",
+     "label": "Jask's note",
+     "yaw": -148.5,
+     "pitch": -27.0,
+     "title": "Jask's scrawled note",
+     "text": "Every dashed link shows two gears' teeth added together. Gears that mesh turn in opposite directions. Match each sum and finish on the spindle.",
+     "line": "r2.l.note"
+    },
+    {
+     "id": "r2.i.plate",
+     "kind": "INSPECT",
+     "label": "Maker's plate",
+     "yaw": 22.5,
+     "pitch": 13.5,
+     "title": "The maker's plate",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A brass plate on the cab: Built for the sietch of Ashar Deep.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Under it, Vrel's clerks have stamped over the old mark with a new one.</div>"
+     ],
+     "secret": "The harvester was built by the people of Ashar Deep. Vrel only stamped his name on it.",
+     "line": "r2.i.plate"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Engine bay",
+     "yaw": -49.5,
+     "pitch": 30.4,
+     "panel": "gears",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.cog",
+      "r2.f.vial",
+      "r2.f.wrench",
+      "r2.l.order",
+      "r2.l.note",
+      "r2.i.plate"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 64.1,
+    "pitch": 22.5,
+    "label": "To the ledger hall"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Vrel's Ledger Hall",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Work out which captain sold the convoy route.",
+   "objectiveReady": "The map is clear. Seat the captains at their docks.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2",
+    "r3.enter.3"
+   ],
+   "right": [
+    "r3.right.1",
+    "r3.right.2"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "A hidden door slides open toward the dunes."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.seal",
+     "kind": "FIND",
+     "label": "Captain seal",
+     "yaw": -114.8,
+     "pitch": 5.0,
+     "item": "captain_seal",
+     "line": "r3.f.seal"
+    },
+    {
+     "id": "r3.f.pass",
+     "kind": "FIND",
+     "label": "Dock pass",
+     "yaw": 101.2,
+     "pitch": 2.7,
+     "item": "dock_pass",
+     "line": "r3.f.pass"
+    },
+    {
+     "id": "r3.f.lens",
+     "kind": "FIND",
+     "label": "Brass lens",
+     "yaw": -86.6,
+     "pitch": -6.8,
+     "item": "brass_lens",
+     "line": "r3.f.lens"
+    },
+    {
+     "id": "r3.l.manifest",
+     "kind": "LEARN",
+     "label": "Dock manifest",
+     "yaw": -105.8,
+     "pitch": 22.5,
+     "title": "Dock manifest",
+     "text": "Captain Brisa moored at one of the two far docks, Dock 3 or Dock 4. Captain Cade moored at an earlier dock than Captain Orlan. Captain Orlan did not use Dock 1.",
+     "line": "r3.l.manifest"
+    },
+    {
+     "id": "r3.l.spy",
+     "kind": "LEARN",
+     "label": "Spy report",
+     "yaw": 96.8,
+     "pitch": 22.5,
+     "title": "Spy report",
+     "text": "Captain Dessa never used Dock 1 or Dock 2. Captain Orlan moored directly beside Captain Brisa, one dock away.",
+     "line": "r3.l.spy"
+    },
+    {
+     "id": "r3.use",
+     "kind": "USE",
+     "label": "Map table",
+     "yaw": 0.0,
+     "pitch": -16.9,
+     "needs": "brass_lens",
+     "line": "r3.use"
+    },
+    {
+     "id": "r3.i.holo",
+     "kind": "INSPECT",
+     "label": "Hologram disc",
+     "yaw": 86.6,
+     "pitch": -9.5,
+     "title": "Vrel's hologram log",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A glowing disc replays a convoy of water carts crossing the dunes.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">The convoy ends at the far northern dock, where Vrel's ships were waiting.</div>"
+     ],
+     "secret": "The sietch convoy route ended at the far northern dock, where Vrel's ships already waited.",
+     "line": "r3.i.holo"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Captain seals",
+     "yaw": -2.2,
+     "pitch": 10.8,
+     "panel": "alibi",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.seal",
+      "r3.f.pass",
+      "r3.f.lens",
+      "r3.l.manifest",
+      "r3.l.spy",
+      "r3.use",
+      "r3.i.holo"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": -169.9,
+    "pitch": 24.8,
+    "label": "To the dunes"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Worm Crest",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Call the worm, ride it, and cut the fleet loose.",
+   "objectiveReady": "Everything is gathered. Start at the worm trail.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2",
+    "r4.enter.3",
+    "r4.enter.4"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2",
+    "r4.right.3"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.hook",
+     "kind": "FIND",
+     "label": "Grapple line",
+     "yaw": -110.2,
+     "pitch": -32.6,
+     "item": "hook_line",
+     "line": "r4.f.hook"
+    },
+    {
+     "id": "r4.f.thumper",
+     "kind": "FIND",
+     "label": "Thumper rod",
+     "yaw": -42.3,
+     "pitch": 28.8,
+     "item": "thumper_rod",
+     "line": "r4.f.thumper"
+    },
+    {
+     "id": "r4.f.pouch",
+     "kind": "FIND",
+     "label": "Spice pouch",
+     "yaw": -96.8,
+     "pitch": -68.6,
+     "item": "spice_pouch",
+     "line": "r4.f.pouch"
+    },
+    {
+     "id": "r4.f.flag",
+     "kind": "FIND",
+     "label": "Sietch flag",
+     "yaw": -59.6,
+     "pitch": -12.4,
+     "item": "sietch_flag",
+     "line": "r4.f.flag"
+    },
+    {
+     "id": "r4.l.sign",
+     "kind": "LEARN",
+     "label": "Worm sign",
+     "yaw": 22.5,
+     "pitch": -12.4,
+     "title": "Worm sign",
+     "text": "Walk like sand, not like men. A worm answers three slow beats, then two quick ones. Any other rhythm, it ignores.",
+     "line": "r4.l.sign"
+    },
+    {
+     "id": "r4.l.last",
+     "kind": "LEARN",
+     "label": "Sabra's message",
+     "yaw": -131.6,
+     "pitch": 22.5,
+     "title": "Sabra's last message",
+     "text": "Vrel's fleet hangs on three lines. Cut the line that holds the ships together, not the ones that feed them.",
+     "line": "r4.l.last"
+    },
+    {
+     "id": "r4.l.plan",
+     "kind": "LEARN",
+     "label": "Fleet plan",
+     "yaw": 104.6,
+     "pitch": 21.4,
+     "title": "Vrel's fleet plan",
+     "text": "The red hose feeds the spice pumps. The white line carries signals. The black tether holds every ship to the flagship.",
+     "line": "r4.l.plan"
+    },
+    {
+     "id": "r4.i.orni",
+     "kind": "INSPECT",
+     "label": "Wrecked ornithopter",
+     "yaw": -146.2,
+     "pitch": 20.2,
+     "title": "The wrecked ornithopter",
+     "views": [
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">A wing of the wreck, half buried in the dune.</div>",
+      "<div style=\"padding:30px;text-align:center;line-height:1.5\">Vrel's seal is burned into the cockpit frame.</div>"
+     ],
+     "secret": "Vrel himself once crashed here. A worm took his ship, and he has feared the desert since.",
+     "line": "r4.i.orni"
+    },
+    {
+     "id": "r4.panel",
+     "kind": "PANEL",
+     "label": "Worm trail",
+     "yaw": 67.5,
+     "pitch": 1.1,
+     "panel": "stages",
+     "puzzle": "r4",
+     "after": [
+      "r4.f.hook",
+      "r4.f.thumper",
+      "r4.f.pouch",
+      "r4.f.flag",
+      "r4.l.sign",
+      "r4.l.last",
+      "r4.l.plan",
+      "r4.i.orni"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "The black tether snaps. Vrel's fleet drifts apart across the dunes, ship against ship, spice pumps silent.",
+  {
+   "say": [
+    "end.v"
+   ]
+  },
+  {
+   "say": [
+    "end.1",
+    "end.2"
+   ]
+  },
+  {
+   "if": {
+    "scoreMin": 170,
+    "hintsMin": 2
+   },
+   "then": [
+    "Ashar Deep fills every cup and every cistern. The sietch sings the names of Kaiya and Teo at every well.",
+    {
+     "say": [
+      "end.good"
+     ]
+    },
+    "The last ship of the fleet calls toward the second moon, and a pale silhouette smiles in its window.",
+    {
+     "say": [
+      "end.hook"
+     ]
+    },
+    {
+     "fx": "sting"
+    },
+    {
+     "win": {
+      "title": "Masters of the Deep",
+      "text": "The cistern is full, the traitor is named and the fleet is scrap. But the last ship calls the second moon.",
+      "button": "Play Again"
+     }
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "scoreMin": 90
+     },
+     "then": [
+      "Ashar Deep has water again, though the sietch counts every drop it spent. The fleet is gone, but not forgotten.",
+      {
+       "say": [
+        "end.ok"
+       ]
+      },
+      "The last ship of the fleet calls toward the second moon, and a pale silhouette smiles in its window.",
+      {
+       "say": [
+        "end.hook"
+       ]
+      },
+      {
+       "fx": "sting"
+      },
+      {
+       "win": {
+        "title": "Water Returns",
+        "text": "The Deep survives and the fleet is scattered. But the last ship calls the second moon.",
+        "button": "Play Again"
+       }
+      }
+     ],
+     "else": [
+      "The Deep is saved by the barest margin. The runners are tired, thirsty and very much alive.",
+      {
+       "say": [
+        "end.rough"
+       ]
+      },
+      "The last ship of the fleet calls toward the second moon, and a pale silhouette smiles in its window.",
+      {
+       "say": [
+        "end.hook"
+       ]
+      },
+      {
+       "fx": "sting"
+      },
+      {
+       "win": {
+        "title": "A Narrow Win",
+        "text": "The Deep still stands. The last ship calls the second moon.",
+        "button": "Play Again"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Deep Is Free",
+   "text": "The cistern is safe.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Water Runs Out",
+   "text": "The five minutes are gone. Vrel's fleet sails at dusk, and Ashar Deep goes dry.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "kaiya_calm",
+   "kaiya_cheerful",
+   "kaiya_determined",
+   "kaiya_worried",
+   "teo_calm",
+   "teo_cheerful",
+   "teo_determined",
+   "teo_worried",
+   "vrel_calm",
+   "vrel_determined",
+   "sabra_calm",
+   "jask_calm",
+   "tally_calm",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "water_token",
+   "dew_comb",
+   "sealed_flask",
+   "spare_cog",
+   "spice_vial",
+   "wrench",
+   "captain_seal",
+   "dock_pass",
+   "brass_lens",
+   "hook_line",
+   "thumper_rod",
+   "spice_pouch",
+   "sietch_flag"
+  ],
+  "sheets": {
+   "kaiya_busts.png": "kaiya_calm kaiya_cheerful kaiya_determined kaiya_worried",
+   "teo_busts.png": "teo_calm teo_cheerful teo_determined teo_worried",
+   "vrel_busts.png": "vrel_calm vrel_determined",
+   "cast_busts.png": "sabra_calm jask_calm tally_calm",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "water_token dew_comb sealed_flask spare_cog",
+   "items2.png": "spice_vial wrench captain_seal dock_pass",
+   "items3.png": "brass_lens hook_line thumper_rod spice_pouch",
+   "items4.png": "sietch_flag"
+  },
+  "keepLight": [
+   "kaiya"
+  ],
+  "tightKey": [
+   "kaiya_busts.png"
+  ]
+ }
+}

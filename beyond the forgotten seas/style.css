@@ -172,3 +172,8 @@ ol.rules { margin: 0; padding-left: 22px; } .rule { width: 100%; text-align: lef
 /* Mission Info: let the painting show; text sits on its own panel */
 #s-info { background-image: linear-gradient(#0F223300 0, #0F223300 45%, #0F223399 100%), url(assets/sheets/briefing_bg.jpg), linear-gradient(#0b1a28, #123049); background-size: cover; background-position: center; }
 .info { background: #0b1a28c4; border: 1px solid #C9A24B66; border-radius: 14px; padding: 20px 22px 22px; margin-bottom: 4vh; box-shadow: 0 10px 30px #0008; }
+
+/* marker size fix: small markers on phones and desktop (x0.72 of the old sizes) */
+.hs { width: 35px; height: 35px; font-size: 16px; }
+.hs-find { width: 29px; height: 29px; }
+.hs-find.sprite { width: 37px; height: 37px; }

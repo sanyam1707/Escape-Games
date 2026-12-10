@@ -1,0 +1,40 @@
+.wkchip{display:inline-block;font:700 11px/1 var(--head,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#1b1410;padding:4px 8px;border-radius:99px;border:2px solid;margin:2px}
+.wkcard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2px solid var(--edge2);border-radius:14px;background:rgba(0,0,0,.28);text-align:center;font-size:13px}
+.wkcard.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,255,255,.12) inset}
+.wkcard.dim{opacity:.4}
+.wkbar{height:12px;border:2px solid var(--edge2);border-radius:99px;background:rgba(0,0,0,.45);overflow:hidden;width:100%}
+.wkbar u{display:block;height:100%;background:linear-gradient(90deg,#d94a4a,#ffb04a);transition:width .35s}
+.wkrow{display:grid;gap:8px;margin:8px 0}
+.wkpips{letter-spacing:2px;font-size:12px;color:var(--gold)}
+.wkpips i{opacity:.25;font-style:normal}
+@keyframes wkhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wkhop svg{animation:wkhop 1.6s ease-in-out infinite}
+@media (max-height:520px){.sqslot{min-height:72px!important}.wkcard svg{width:46px;height:46px}.wkcard{padding:4px}}
+.btl{display:flex;flex-direction:column;gap:8px}
+.btlscene{position:relative;height:clamp(190px,36vh,260px);border:3px solid var(--edge2);border-radius:14px;overflow:hidden}
+.btlplat{position:absolute;width:44%;height:16%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.4),transparent 70%)}
+.btlplat.foe{right:2%;top:42%}.btlplat.me{left:2%;bottom:3%}
+.btlsp{position:absolute;transition:transform .17s ease-out,opacity .6s,filter .2s}
+.btlsp.foe{right:7%;top:18%}.btlsp.me{left:6%;bottom:5%}
+.btlsp img,.btlsp svg{display:block;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+.btlsp.foe.lunge{transform:translate(-26px,16px)}.btlsp.me.lunge{transform:translate(26px,-16px)}
+.btlsp.hit{animation:btlblink .42s steps(2,jump-none) 1}
+@keyframes btlblink{0%{opacity:1;filter:brightness(2.2)}33%{opacity:.25}66%{opacity:1;filter:brightness(1.8)}100%{opacity:1;filter:none}}
+.btlsp.faint{transform:translateY(40px);opacity:0}
+.btlbox{position:absolute;background:rgba(14,10,8,.82);border:2px solid var(--edge2);border-radius:10px;padding:5px 8px;font-size:12px;min-width:118px;max-width:46%}
+.btlbox.foe{left:3%;top:5%}.btlbox.me{right:3%;bottom:6%}
+.btlbox small{display:block;font-size:11px;opacity:.85}
+.btlbar{height:9px;border:1.5px solid #000;border-radius:99px;background:#222;margin:3px 0;overflow:hidden}.btlbar u{display:block;height:100%;transition:width .5s}
+.btlfx{position:absolute;inset:0;pointer-events:none}
+.btlorb{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;transition:left .33s ease-in,top .33s ease-in}
+.btlring{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border:4px solid;border-radius:50%;animation:btlring .5s ease-out forwards}
+@keyframes btlring{to{width:110px;height:110px;margin:-55px 0 0 -55px;opacity:0}}
+.btlnum{position:absolute;font:700 24px var(--head);color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;animation:btlnum .9s ease-out forwards;transform:translateX(-50%)}
+@keyframes btlnum{to{transform:translate(-50%,-34px);opacity:0}}
+.btlmsg{min-height:44px;padding:8px 10px;border:2px solid var(--edge2);border-radius:10px;background:rgba(0,0,0,.45);font-size:15px;display:flex;align-items:center}
+.btlmoves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btlbtn.mv{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:6px 4px;font-size:14px}.btlbtn small{font-size:11px;opacity:.9}.btlbtn:disabled{opacity:.35}
+.btlrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}.btlrow .btlbtn{min-height:44px}
+.btlpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btlcard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-height:150px;font-size:13px}.btlcard small{font-size:11px;opacity:.85}
+@media (max-height:520px){.btl{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:6px 10px;align-items:start}.btlscene{grid-row:1/3;height:210px}.btlsp.foe img,.btlsp.foe svg{height:90px!important;width:auto}.btlsp.me img,.btlsp.me svg{height:84px!important;width:auto}.btlmsg{min-height:32px;padding:4px 8px;font-size:13px}.btlbtn.mv{min-height:46px;font-size:12px}.btlbtn.mv small{font-size:10px}.btlcard{min-height:110px}.btlpick{grid-template-columns:1fr 1fr}.btlbox{min-width:100px;font-size:11px}.btlrow .btlbtn{min-height:38px}}

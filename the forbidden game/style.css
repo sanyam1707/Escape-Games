@@ -311,3 +311,6 @@ body.quake #pano,body.quake #danger{animation:quake .12s infinite}
 .gcube .face i.p{width:calc(var(--s) * .2);height:calc(var(--s) * .2);background:radial-gradient(#ffe9a0,#d9a030);box-shadow:0 0 6px #ffcf5a}
 .gcube .f1{transform:translateZ(calc(var(--s) * .5))}.gcube .f6{transform:rotateY(180deg) translateZ(calc(var(--s) * .5))}.gcube .f3{transform:rotateY(90deg) translateZ(calc(var(--s) * .5))}
 .gcube .f4{transform:rotateY(-90deg) translateZ(calc(var(--s) * .5))}.gcube .f2{transform:rotateX(90deg) translateZ(calc(var(--s) * .5))}.gcube .f5{transform:rotateX(-90deg) translateZ(calc(var(--s) * .5))}
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs{width:33px;height:33px;font-size:14px}.hs-FIND img,.hs-FIND .fb{width:33px;height:33px}.hs-INSPECT,.hs-USE,.hs-PANEL,.hs-EXIT{border-width:2px}.hs-INSPECT{font-size:14px}.hs-INSPECT::before{width:12px;height:12px;border-width:2px;left:6px;top:5px}.hs-INSPECT::after{width:2px;height:8px;left:18px;top:18px}.hs-USE{font-size:14px}.hs-PANEL::after{width:10px;height:10px;box-shadow:0 0 0 2px #7a1218,0 0 0 4px #ffe0d4}.hs-EXIT{font-size:19px}

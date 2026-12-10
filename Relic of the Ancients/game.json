@@ -1,0 +1,1422 @@
+{
+ "id": "relicoftheancients",
+ "title": "Relic of the Ancients",
+ "tagline": "Four trapped chambers. One Sunstone. One rival ahead of you.",
+ "modules": [
+  "choice",
+  "connect",
+  "tower",
+  "letters",
+  "echo",
+  "strike"
+ ],
+ "config": {
+  "timerSeconds": 300,
+  "hintsTotal": 3,
+  "lockoutMs": 3000,
+  "idleSec": 40,
+  "particleCap": {
+   "phone": 60,
+   "desktop": 120
+  },
+  "pickup": "slot",
+  "toast": "pill",
+  "banner": "plaque",
+  "musicVol": 0.09,
+  "onePuzzle": false
+ },
+ "ui": {
+  "start": "Tap to Start",
+  "begin": "Begin",
+  "next": "Next",
+  "skip": "Skip",
+  "close": "Close",
+  "confirm": "Confirm",
+  "scoreName": "Fortune",
+  "hint": "Hint",
+  "casebook": "Journal",
+  "pause": "Pause",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restartPanel": "Restart this panel",
+  "soundOn": "Sound: On",
+  "soundOff": "Sound: Off",
+  "voiceOn": "Narration: On",
+  "voiceOff": "Narration: Off",
+  "tabItems": "Items",
+  "tabTruths": "Lessons",
+  "notes": "Clues you found",
+  "noItems": "Nothing yet. Look around the room.",
+  "noTruths": "No lessons yet. Finish a room to learn one.",
+  "findStrip": "Find in this room",
+  "hold": "Hold to use",
+  "holding": "Holding",
+  "stopHolding": "Put away",
+  "holdHelp": "Now tap the right spot in the room.",
+  "useNothing": "Nothing happens. Try somewhere else.",
+  "needItem": "Use something here.",
+  "savedItem": "Saved to your Items",
+  "savedNote": "Saved to your notes",
+  "secretFound": "Secret found!",
+  "reward": "Reward",
+  "objective": "Goal",
+  "hintNone": "No hints left.",
+  "hintDone": "Nothing left to solve here. Take the way out.",
+  "hintPoor": "Not enough {score} for a hint. You need {cost}.",
+  "hintUsed": "Hint used. -{cost} {score}",
+  "locked": "Wait {s}...",
+  "newTruth": "New lesson in the journal",
+  "takeExit": "The way is open. Go on.",
+  "usedUp": "Used up",
+  "inspectNext": "Next view",
+  "inspectPrev": "Back",
+  "tapSecret": "Something is hidden here. Tap the glowing spot.",
+  "pauseResumeHint": "",
+  "restarted": "Panel reset.",
+  "tapContinue": "Tap to continue",
+  "tabProgress": "Progress",
+  "newWay": "A new way is open.",
+  "progRooms": "Rooms cleared",
+  "progRoom": "Now in",
+  "progItems": "Items found",
+  "progClues": "Clues found",
+  "progHints": "Hints left"
+ },
+ "mission": {
+  "kicker": "The Temple of the Sun Serpent, 1936",
+  "heading": "Relic of the Ancients",
+  "paras": [
+   "You are Wren Calloway, archaeologist, and Teo Vance, field cartographer. Professor Finch's lost journal has led you to the buried Temple of the Sun Serpent.",
+   "Treasure hunter Ludo Harken is already inside. He wants the Sunstone, a relic said to bend light into fire, for a collector's war chest.",
+   "Pass four trapped chambers and reach the Sunstone before five minutes run out."
+  ],
+  "layout": "center",
+  "audioFile": "assets/audio/voice/mission_0.mp3"
+ },
+ "tutorial": [
+  {
+   "target": "stage",
+   "text": "Drag to look around. Small markers can be tapped.",
+   "audioFile": "assets/audio/voice/tut_0.mp3"
+  },
+  {
+   "target": "book",
+   "text": "Pick up items and read clues. Open the journal to see them.",
+   "audioFile": "assets/audio/voice/tut_1.mp3"
+  },
+  {
+   "target": "score",
+   "text": "Every room has a puzzle. Close it any time with the X. Wrong answers cost Fortune.",
+   "audioFile": "assets/audio/voice/tut_2.mp3"
+  },
+  {
+   "target": "hint",
+   "text": "You have 3 hints for the whole game, each costs 25 Fortune. Watch the clock.",
+   "audioFile": "assets/audio/voice/tut_3.mp3"
+  }
+ ],
+ "speakers": {
+  "wren": {
+   "name": "Wren",
+   "pitch": 1.1,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#e6a85c",
+   "initial": "W"
+  },
+  "teo": {
+   "name": "Teo",
+   "pitch": 0.9,
+   "rate": 1.05,
+   "gender": "m",
+   "color": "#9cc860",
+   "initial": "T"
+  },
+  "harken": {
+   "name": "Ludo Harken",
+   "pitch": 0.7,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#e8e2d0",
+   "initial": "H"
+  },
+  "finch": {
+   "name": "Professor Finch",
+   "pitch": 0.8,
+   "rate": 0.88,
+   "gender": "m",
+   "color": "#c9a66b",
+   "initial": "F"
+  },
+  "imani": {
+   "name": "Imani",
+   "pitch": 1.15,
+   "rate": 1.0,
+   "gender": "f",
+   "color": "#e07b5a",
+   "initial": "I"
+  },
+  "pip": {
+   "name": "Pip",
+   "pitch": 1.35,
+   "rate": 1.12,
+   "gender": "m",
+   "color": "#6fb7c9",
+   "initial": "P"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "pitch": 0.9,
+   "rate": 0.9,
+   "gender": "m",
+   "color": "#d4a017",
+   "initial": "!"
+  }
+ },
+ "opening": [
+  "open.1",
+  "open.2"
+ ],
+ "idle": "idle.1",
+ "dialogue": [
+  {
+   "id": "open.1",
+   "speaker": "wren",
+   "text": "Teo, this is it. The Gate of the Sun Serpent, exactly as Finch drew it.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_open_1.mp3"
+  },
+  {
+   "id": "open.2",
+   "speaker": "teo",
+   "text": "And fresh boot prints. Harken beat us here. We move fast and watch our step.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_open_2.mp3"
+  },
+  {
+   "id": "idle.1",
+   "speaker": "wren",
+   "text": "Look around again. The small markers are things worth a closer look.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_idle_1.mp3"
+  },
+  {
+   "id": "r1.enter.1",
+   "speaker": "harken",
+   "text": "Welcome, children. Do enjoy the ruins. I shall enjoy the Sunstone.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_1.mp3"
+  },
+  {
+   "id": "r1.enter.2",
+   "speaker": "imani",
+   "text": "The idols guard the gate. Offer each one what it loves, and nothing else.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_enter_2.mp3"
+  },
+  {
+   "id": "r1.f.compass",
+   "speaker": "wren",
+   "text": "A brass compass, still ticking. Someone dropped it running through the jungle.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_compass.mp3"
+  },
+  {
+   "id": "r1.f.tin",
+   "speaker": "teo",
+   "text": "Harken's cigarette tin, initials L.H. He stood on this very spot.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_tin.mp3"
+  },
+  {
+   "id": "r1.f.machete",
+   "speaker": "teo",
+   "text": "Rusty, but it cut this road once. Whoever built it wanted visitors.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_f_machete.mp3"
+  },
+  {
+   "id": "r1.l.journal",
+   "speaker": "finch",
+   "text": "Read my journal page closely, Wren. Every idol wants something different.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_l_journal.mp3"
+  },
+  {
+   "id": "r1.l.mural",
+   "speaker": "teo",
+   "text": "The mural shows who feeds on what. The serpent is circling something.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_l_mural.mp3"
+  },
+  {
+   "id": "r1.i.sun",
+   "speaker": "wren",
+   "text": "A tiny sun scratched in the stone, with one ray cut deeper. Interesting.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_i_sun.mp3"
+  },
+  {
+   "id": "r1.wrong.1",
+   "speaker": "wren",
+   "text": "The idol's stone eyes do not change. That offering is wrong.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_1.mp3"
+  },
+  {
+   "id": "r1.wrong.2",
+   "speaker": "imani",
+   "text": "Patience. Read what Finch wrote, then offer one gift at a time.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_wrong_2.mp3"
+  },
+  {
+   "id": "r1.hint",
+   "speaker": "finch",
+   "text": "Monkey wants sweetness, Heron wants what flies, Jaguar wants what gleams. The Serpent guards the harvest.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r1_hint.mp3"
+  },
+  {
+   "id": "r1.right.1",
+   "speaker": "teo",
+   "text": "The idols bow. The gate groans open like something waking up.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r1_right_1.mp3"
+  },
+  {
+   "id": "r1.right.2",
+   "speaker": "harken",
+   "text": "Clever. Do keep up. I am already three rooms ahead of you.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_right_2.mp3"
+  },
+  {
+   "id": "r1.discuss",
+   "speaker": "wren",
+   "text": "Offerings, not force. Whoever built this wanted respect, not a battering ram.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r1_discuss.mp3"
+  },
+  {
+   "id": "r2.enter.1",
+   "speaker": "harken",
+   "text": "Heavy discs and a very short ceiling. I do hope you are quick.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_1.mp3"
+  },
+  {
+   "id": "r2.enter.2",
+   "speaker": "pip",
+   "text": "Wren, it is Pip at base camp! The sand sensor just spiked. Hurry!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_enter_2.mp3"
+  },
+  {
+   "id": "r2.f.rope",
+   "speaker": "wren",
+   "text": "Fibre rope, still strong. Always take the rope, Teo.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_rope.mp3"
+  },
+  {
+   "id": "r2.f.watch",
+   "speaker": "teo",
+   "text": "Harken's watch, smashed. It stopped twelve minutes ago. He is close.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_watch.mp3"
+  },
+  {
+   "id": "r2.f.key",
+   "speaker": "wren",
+   "text": "A bronze peg key. The builders locked their own trap.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_f_key.mp3"
+  },
+  {
+   "id": "r2.l.relief",
+   "speaker": "teo",
+   "text": "Builders carrying discs one at a time. Small first, always.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_l_relief.mp3"
+  },
+  {
+   "id": "r2.l.cylinder",
+   "speaker": "finch",
+   "text": "Weight and order, my dear. The little discs must travel the most.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_l_cylinder.mp3"
+  },
+  {
+   "id": "r2.wrong.1",
+   "speaker": "teo",
+   "text": "A big disc on a small one? The pegs would snap.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_1.mp3"
+  },
+  {
+   "id": "r2.wrong.2",
+   "speaker": "pip",
+   "text": "The sand is falling faster! Try smaller moves first, Wren!",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r2_wrong_2.mp3"
+  },
+  {
+   "id": "r2.hint",
+   "speaker": "finch",
+   "text": "Move the smallest disc first. Then treat the rest as a smaller tower.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r2_hint.mp3"
+  },
+  {
+   "id": "r2.right.1",
+   "speaker": "wren",
+   "text": "The door lifts! Stone grinding on stone. Go, go!",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r2_right_1.mp3"
+  },
+  {
+   "id": "r2.discuss",
+   "speaker": "teo",
+   "text": "The builders loved order. Everything in here hides a rule.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r2_discuss.mp3"
+  },
+  {
+   "id": "r3.enter.1",
+   "speaker": "harken",
+   "text": "Step wrongly and the floor forgets you. I do hope you read carefully.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_1.mp3"
+  },
+  {
+   "id": "r3.enter.2",
+   "speaker": "pip",
+   "text": "Stay on the stones that spell it! I will keep the radio open.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_enter_2.mp3"
+  },
+  {
+   "id": "r3.f.torch",
+   "speaker": "teo",
+   "text": "A dry torch bundle. We will want light behind that door.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_torch.mp3"
+  },
+  {
+   "id": "r3.f.plan",
+   "speaker": "wren",
+   "text": "A floor plan. Every tile has a letter. One word crosses the pit.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_plan.mp3"
+  },
+  {
+   "id": "r3.f.cast",
+   "speaker": "teo",
+   "text": "Fresh boot prints. They stop at the pit. Even Harken is stuck.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_f_cast.mp3"
+  },
+  {
+   "id": "r3.l.riddle",
+   "speaker": "finch",
+   "text": "The wall speaks plainly, Wren. Read the pictures in order, then say them as one word.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_l_riddle.mp3"
+  },
+  {
+   "id": "r3.l.pip",
+   "speaker": "pip",
+   "text": "Teo, an old digger told me the guardian's name has seven letters.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r3_l_pip.mp3"
+  },
+  {
+   "id": "r3.wrong.1",
+   "speaker": "wren",
+   "text": "The tile trembled. That word is not the guardian's name.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_1.mp3"
+  },
+  {
+   "id": "r3.wrong.2",
+   "speaker": "harken",
+   "text": "Tut tut. The pit is hungry, and you are so close.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_wrong_2.mp3"
+  },
+  {
+   "id": "r3.hint",
+   "speaker": "finch",
+   "text": "The first picture lights the day. The second hunts on wings. Join them.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r3_hint.mp3"
+  },
+  {
+   "id": "r3.right.1",
+   "speaker": "teo",
+   "text": "Seven stones, seven steps. We are across, and the stone throat breathes open.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_r3_right_1.mp3"
+  },
+  {
+   "id": "r3.discuss",
+   "speaker": "wren",
+   "text": "Harken is only a few steps ahead, and now he knows we are coming.",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r3_discuss.mp3"
+  },
+  {
+   "id": "r4.enter.1",
+   "speaker": "harken",
+   "text": "Welcome to my vault, children. Do be careful on that bridge.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_1.mp3"
+  },
+  {
+   "id": "r4.enter.2",
+   "speaker": "imani",
+   "text": "I followed your tracks. The sun-discs ring in order. Copy them.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_enter_2.mp3"
+  },
+  {
+   "id": "r4.f.rubbing",
+   "speaker": "teo",
+   "text": "A rubbing of the four sun faces. The builders wanted four voices in harmony.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_rubbing.mp3"
+  },
+  {
+   "id": "r4.l.finch",
+   "speaker": "finch",
+   "text": "The Sunstone was never a weapon, Wren. Light is meant to be shared.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_l_finch.mp3"
+  },
+  {
+   "id": "r4.i.pedestal",
+   "speaker": "teo",
+   "text": "The sun is shared. Maybe the relic was never meant to be taken.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_i_pedestal.mp3"
+  },
+  {
+   "id": "r4.f.pouch",
+   "speaker": "wren",
+   "text": "A sand pouch, exactly the Sunstone's weight. The classic swap.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_pouch.mp3"
+  },
+  {
+   "id": "r4.f.wire",
+   "speaker": "teo",
+   "text": "Harken's trip wire. He rigged the bridge to drop whoever crosses first.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_f_wire.mp3"
+  },
+  {
+   "id": "r4.l.carving",
+   "speaker": "imani",
+   "text": "My grandmother told this warning. Take the light in greed, lose the ground.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_l_carving.mp3"
+  },
+  {
+   "id": "r4.wrong.1",
+   "speaker": "wren",
+   "text": "That is not the sun's song. Listen again, or watch his swing.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_1.mp3"
+  },
+  {
+   "id": "r4.wrong.2",
+   "speaker": "imani",
+   "text": "Slowly. Watch the light first. Then answer it.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_wrong_2.mp3"
+  },
+  {
+   "id": "r4.hint",
+   "speaker": "finch",
+   "text": "Ring the discs back in the order they glow. On the bridge, strike inside the glow.",
+   "pausesTimer": false,
+   "audioFile": "assets/audio/voice/dlg_r4_hint.mp3"
+  },
+  {
+   "id": "r4.right.1",
+   "speaker": "teo",
+   "text": "He is down! The bridge holds, barely. Wren, the Sunstone!",
+   "pausesTimer": true,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_r4_right_1.mp3"
+  },
+  {
+   "id": "r4.right.2",
+   "speaker": "harken",
+   "text": "Take it, then. You will find it does not make anyone rich.",
+   "pausesTimer": false,
+   "mood": "worried",
+   "audioFile": "assets/audio/voice/dlg_r4_right_2.mp3"
+  },
+  {
+   "id": "r4.discuss",
+   "speaker": "wren",
+   "text": "Finch was right. It was never a weapon. It is a gift.",
+   "pausesTimer": true,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_r4_discuss.mp3"
+  },
+  {
+   "id": "end.harken",
+   "speaker": "harken",
+   "text": "This is not over. Every relic has a buyer, and I always collect.",
+   "pausesTimer": false,
+   "mood": "determined",
+   "audioFile": "assets/audio/voice/dlg_end_harken.mp3"
+  },
+  {
+   "id": "end.gold",
+   "speaker": "imani",
+   "text": "The sun is shared. My village will guard it. Thank you both.",
+   "pausesTimer": false,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_gold.mp3"
+  },
+  {
+   "id": "end.gold2",
+   "speaker": "wren",
+   "text": "Light returned to the temple. That is the best fortune of all.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_gold2.mp3"
+  },
+  {
+   "id": "end.norm",
+   "speaker": "teo",
+   "text": "To the museum it goes, safe from collectors. Mostly.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_norm.mp3"
+  },
+  {
+   "id": "end.e1",
+   "speaker": "wren",
+   "text": "Four chambers, one rival, and Finch's journal never once let us down.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_e1.mp3"
+  },
+  {
+   "id": "end.e2",
+   "speaker": "teo",
+   "text": "And Harken got away with nothing. That counts as a win.",
+   "pausesTimer": true,
+   "mood": "cheerful",
+   "audioFile": "assets/audio/voice/dlg_end_e2.mp3"
+  },
+  {
+   "id": "end.hook",
+   "speaker": "finch",
+   "text": "Wren, my last cylinder. Look. A second sun map, glowing, pointing to the desert.",
+   "pausesTimer": false,
+   "mood": "calm",
+   "audioFile": "assets/audio/voice/dlg_end_hook.mp3"
+  }
+ ],
+ "items": {
+  "brass_compass": {
+   "name": "Brass Compass",
+   "material": "Brass",
+   "text": "A compass that points at the temple, not north.",
+   "icon": "box"
+  },
+  "cigarette_tin": {
+   "name": "Cigarette Tin",
+   "material": "Tin",
+   "text": "Harken's tin, engraved L.H. It still smells of smoke.",
+   "icon": "box"
+  },
+  "rusted_machete": {
+   "name": "Rusted Machete",
+   "material": "Iron",
+   "text": "An old machete that kept the jungle road open.",
+   "icon": "box"
+  },
+  "fibre_rope": {
+   "name": "Fibre Rope",
+   "material": "Fibre",
+   "text": "A coil of strong rope, left by someone who planned ahead.",
+   "icon": "box"
+  },
+  "broken_watch": {
+   "name": "Broken Watch",
+   "material": "Brass",
+   "text": "Harken's watch, stopped twelve minutes ago.",
+   "icon": "box"
+  },
+  "bronze_peg_key": {
+   "name": "Bronze Peg Key",
+   "material": "Bronze",
+   "text": "A bronze key shaped like a tiny peg and disc.",
+   "icon": "box"
+  },
+  "torch_bundle": {
+   "name": "Torch Bundle",
+   "material": "Wood",
+   "text": "Dry torches, ready for the dark behind the door.",
+   "icon": "box"
+  },
+  "floor_plan": {
+   "name": "Floor Plan",
+   "material": "Paper",
+   "text": "A map of the letter tiles over the pit.",
+   "icon": "box"
+  },
+  "plaster_cast": {
+   "name": "Boot Print Cast",
+   "material": "Plaster",
+   "text": "A plaster cast of Harken's boot. He wears a heavy heel.",
+   "icon": "box"
+  },
+  "sun_rubbing": {
+   "name": "Sun-Disc Rubbing",
+   "material": "Paper",
+   "text": "A charcoal rubbing of the four sun faces.",
+   "icon": "box"
+  },
+  "sand_pouch": {
+   "name": "Sand Pouch",
+   "material": "Leather",
+   "text": "A leather pouch of sand, weighed like the Sunstone.",
+   "icon": "box"
+  },
+  "trip_wire": {
+   "name": "Trip Wire",
+   "material": "Wire",
+   "text": "Harken's wire, meant to drop the first to cross.",
+   "icon": "box"
+  }
+ },
+ "truths": [
+  "Respect opens doors that force cannot. The idols took offerings, not blows.",
+  "The builders' rule: small first, never heavy on light. Order beats strength.",
+  "The guardian's name was in the pictures all along: the sun and the falcon.",
+  "The Sunstone is not a weapon. The temple's last words say the sun is shared."
+ ],
+ "puzzles": {
+  "r1": {
+   "help": "Join each idol to the offering it wants, then confirm.",
+   "left": [
+    {
+     "label": "Jaguar"
+    },
+    {
+     "label": "Heron"
+    },
+    {
+     "label": "Serpent"
+    },
+    {
+     "label": "Monkey"
+    }
+   ],
+   "right": [
+    {
+     "label": "Honey"
+    },
+    {
+     "label": "Jade"
+    },
+    {
+     "label": "Feather"
+    },
+    {
+     "label": "Maize"
+    }
+   ],
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "confirm": "Make the offerings",
+   "feedback": "{n} offerings are right",
+   "wrongText": "The idols do not stir."
+  },
+  "r2": {
+   "help": "Move all three discs to the right peg. Never a big disc on a small one.",
+   "discs": 3,
+   "pegs": [
+    "Left peg",
+    "Middle peg",
+    "Right peg"
+   ],
+   "names": [
+    "I",
+    "II",
+    "III"
+   ],
+   "goal": 2,
+   "maxMoves": 11,
+   "movesLabel": "Moves",
+   "wrongText": "Too many moves. The stack resets."
+  },
+  "r3": {
+   "help": "The wall riddle: \"My first lights the day. My second hunts on wings. Together I guard this hall.\" Spell the name from the tiles.",
+   "answers": [
+    "SUNBIRD"
+   ],
+   "decoys": "QKXZ",
+   "confirm": "Step the name",
+   "wrongText": "The tiles tremble. That is not the name."
+  },
+  "r4a": {
+   "help": "Watch the sun-discs ring, then ring them back in the same order.",
+   "pads": [
+    {
+     "label": "Dawn"
+    },
+    {
+     "label": "Noon"
+    },
+    {
+     "label": "Dusk"
+    },
+    {
+     "label": "Night"
+    }
+   ],
+   "sequence": [
+    0,
+    2,
+    1,
+    3,
+    2,
+    0
+   ],
+   "start": 2,
+   "speed": 600,
+   "watch": "Listen",
+   "roundLabel": "Chime",
+   "wrongText": "Not the sun's song. Listen again.",
+   "okText": "Yes. One more."
+  },
+  "r4b": {
+   "help": "Harken swings across the bridge. Strike when his blade crosses the bright zone.",
+   "foe": "Harken",
+   "hits": 4,
+   "hearts": 3,
+   "width": 28,
+   "shrink": 3,
+   "speed": 1.3,
+   "zones": [
+    50,
+    30,
+    70,
+    45
+   ],
+   "strike": "Counter",
+   "hitLabel": "Counters",
+   "hitText": "A clean counter!",
+   "missText": "His blade bites close!",
+   "wrongText": "Out of hearts. The duel starts over."
+  }
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "Gate of the Sun Serpent",
+   "accent": "#d4b249",
+   "pano": "assets/rooms/room1.webp",
+   "objective": "Feed each idol what it loves to open the serpent gate.",
+   "objectiveReady": "Use the journal and the mural: make the offerings.",
+   "enter": [
+    "r1.enter.1",
+    "r1.enter.2"
+   ],
+   "right": [
+    "r1.right.1",
+    "r1.right.2"
+   ],
+   "discuss": "r1.discuss",
+   "hint": "r1.hint",
+   "wrong": [
+    "r1.wrong.1",
+    "r1.wrong.2"
+   ],
+   "reward": {
+    "truth": 0,
+    "toast": "The serpent gate swings open."
+   },
+   "hotspots": [
+    {
+     "id": "r1.f.compass",
+     "kind": "FIND",
+     "label": "Brass compass",
+     "yaw": 141.8,
+     "pitch": -49.0,
+     "item": "brass_compass",
+     "line": "r1.f.compass"
+    },
+    {
+     "id": "r1.f.tin",
+     "kind": "FIND",
+     "label": "Cigarette tin",
+     "yaw": 98.6,
+     "pitch": -20.7,
+     "item": "cigarette_tin",
+     "line": "r1.f.tin"
+    },
+    {
+     "id": "r1.f.machete",
+     "kind": "FIND",
+     "label": "Rusted machete",
+     "yaw": 162.0,
+     "pitch": -29.2,
+     "item": "rusted_machete",
+     "line": "r1.f.machete"
+    },
+    {
+     "id": "r1.l.journal",
+     "kind": "LEARN",
+     "label": "Finch's journal page",
+     "yaw": -146.2,
+     "pitch": -41.6,
+     "title": "Finch's journal: the offerings",
+     "text": "Finch's journal, in a hurried hand: \"The idols are particular eaters. The <b>Monkey</b> wants something sweet. The <b>Heron</b> wants what flies. The <b>Jaguar</b> wants what gleams green. Offer wrongly and the gate sleeps on.\"",
+     "line": "r1.l.journal"
+    },
+    {
+     "id": "r1.l.mural",
+     "kind": "LEARN",
+     "label": "Carved mural",
+     "yaw": 93.4,
+     "pitch": 5.6,
+     "title": "The harvest mural",
+     "text": "A worn mural: a serpent coiled round a great heap of golden grain, guarding it. A jaguar wearing a green stone. A heron preening a single feather. A monkey clutching a honeycomb.",
+     "line": "r1.l.mural"
+    },
+    {
+     "id": "r1.i.sun",
+     "kind": "INSPECT",
+     "label": "Vine-covered pillar",
+     "yaw": 23.6,
+     "pitch": 22.5,
+     "title": "Vine-covered pillar",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">Thick vines hang over the gate pillar. Something is carved beneath them.</div>",
+      "<div style=\"padding:26px;text-align:center\">Pushed aside, the vines reveal a scratched sun. One ray is cut deeper than the rest.</div>"
+     ],
+     "secret": "A scratched sun with one deep ray pointing at the sky. The Sunstone cuts light.",
+     "line": "r1.i.sun"
+    },
+    {
+     "id": "r1.panel",
+     "kind": "PANEL",
+     "label": "Totem idols",
+     "yaw": -104.6,
+     "pitch": -15.3,
+     "panel": "connect",
+     "puzzle": "r1",
+     "after": [
+      "r1.f.compass",
+      "r1.f.tin",
+      "r1.f.machete",
+      "r1.l.journal",
+      "r1.l.mural",
+      "r1.i.sun"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 0.0,
+    "pitch": 15.8,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Hall of Counterweights",
+   "accent": "#d48349",
+   "pano": "assets/rooms/room2.webp",
+   "objective": "Move the counterweight discs to lift the stone door.",
+   "objectiveReady": "Everything you learned: move the discs to the right peg.",
+   "enter": [
+    "r2.enter.1",
+    "r2.enter.2"
+   ],
+   "right": [
+    "r2.right.1"
+   ],
+   "discuss": "r2.discuss",
+   "hint": "r2.hint",
+   "wrong": [
+    "r2.wrong.1",
+    "r2.wrong.2"
+   ],
+   "reward": {
+    "truth": 1,
+    "toast": "The great stone door lifts."
+   },
+   "hotspots": [
+    {
+     "id": "r2.f.rope",
+     "kind": "FIND",
+     "label": "Fibre rope",
+     "yaw": -155.2,
+     "pitch": -41.6,
+     "item": "fibre_rope",
+     "line": "r2.f.rope"
+    },
+    {
+     "id": "r2.f.watch",
+     "kind": "FIND",
+     "label": "Broken watch",
+     "yaw": 147.4,
+     "pitch": -52.9,
+     "item": "broken_watch",
+     "line": "r2.f.watch"
+    },
+    {
+     "id": "r2.f.key",
+     "kind": "FIND",
+     "label": "Bronze peg key",
+     "yaw": 127.8,
+     "pitch": -11.7,
+     "item": "bronze_peg_key",
+     "line": "r2.f.key"
+    },
+    {
+     "id": "r2.l.relief",
+     "kind": "LEARN",
+     "label": "Builders' relief",
+     "yaw": -105.8,
+     "pitch": 22.5,
+     "title": "The builders' relief",
+     "text": "Builders carry stone discs one at a time. \"Never a heavy disc on a light one, the pegs will snap.\" The great door lifts only when the whole stack stands on the far peg.",
+     "line": "r2.l.relief"
+    },
+    {
+     "id": "r2.l.cylinder",
+     "kind": "LEARN",
+     "label": "Finch's wax cylinder",
+     "yaw": 42.8,
+     "pitch": -16.2,
+     "title": "Finch's cylinder: weight and order",
+     "text": "Finch's wax cylinder: \"Weight and order, my dear. Think of the stack as a small tower on a big one. The smallest disc travels the most.\"",
+     "line": "r2.l.cylinder"
+    },
+    {
+     "id": "r2.panel",
+     "kind": "PANEL",
+     "label": "Counterweight discs",
+     "yaw": 4.5,
+     "pitch": -32.0,
+     "panel": "tower",
+     "puzzle": "r2",
+     "after": [
+      "r2.f.rope",
+      "r2.f.watch",
+      "r2.f.key",
+      "r2.l.relief",
+      "r2.l.cylinder"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 0.0,
+    "pitch": 18.0,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Hall of the Spoken Name",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room3.webp",
+   "objective": "Spell the guardian's name on the letter tiles.",
+   "objectiveReady": "Read the wall and spell the name.",
+   "enter": [
+    "r3.enter.1",
+    "r3.enter.2"
+   ],
+   "right": [
+    "r3.right.1"
+   ],
+   "discuss": "r3.discuss",
+   "hint": "r3.hint",
+   "wrong": [
+    "r3.wrong.1",
+    "r3.wrong.2"
+   ],
+   "reward": {
+    "truth": 2,
+    "toast": "The stone throat opens."
+   },
+   "hotspots": [
+    {
+     "id": "r3.f.torch",
+     "kind": "FIND",
+     "label": "Torch bundle",
+     "yaw": -158.6,
+     "pitch": -28.1,
+     "item": "torch_bundle",
+     "line": "r3.f.torch"
+    },
+    {
+     "id": "r3.f.plan",
+     "kind": "FIND",
+     "label": "Floor plan",
+     "yaw": -127.1,
+     "pitch": -33.8,
+     "item": "floor_plan",
+     "line": "r3.f.plan"
+    },
+    {
+     "id": "r3.f.cast",
+     "kind": "FIND",
+     "label": "Boot print cast",
+     "yaw": 153.0,
+     "pitch": -50.6,
+     "item": "plaster_cast",
+     "line": "r3.f.cast"
+    },
+    {
+     "id": "r3.l.riddle",
+     "kind": "LEARN",
+     "label": "Riddle wall",
+     "yaw": -129.4,
+     "pitch": 22.5,
+     "title": "The riddle wall",
+     "text": "Carved wall: a sun disc, a falcon, water, a serpent. Beneath them the riddle: \"My first lights the day. My second hunts on wings. Together I guard this hall.\"",
+     "line": "r3.l.riddle"
+    },
+    {
+     "id": "r3.l.pip",
+     "kind": "LEARN",
+     "label": "Pip's radio scrap",
+     "yaw": 169.2,
+     "pitch": 1.1,
+     "title": "Pip's radio scrap",
+     "text": "A scrap in Pip's scrawl: \"An old digger says the guardian's name is one word, seven letters, made of two short ones. Sun first.\"",
+     "line": "r3.l.pip"
+    },
+    {
+     "id": "r3.panel",
+     "kind": "PANEL",
+     "label": "Letter tiles",
+     "yaw": 0.0,
+     "pitch": -32.0,
+     "panel": "letters",
+     "puzzle": "r3",
+     "after": [
+      "r3.f.torch",
+      "r3.f.plan",
+      "r3.f.cast",
+      "r3.l.riddle",
+      "r3.l.pip"
+     ]
+    }
+   ],
+   "exit": {
+    "yaw": 0.0,
+    "pitch": 15.8,
+    "label": "Go on"
+   }
+  },
+  {
+   "id": 4,
+   "name": "The Sun Vault",
+   "accent": "#d49a49",
+   "pano": "assets/rooms/room4.webp",
+   "objective": "Wake the vault, learn the warnings and face Harken on the bridge.",
+   "objectiveReady": "Everything is known. Face Harken on the bridge.",
+   "enter": [
+    "r4.enter.1",
+    "r4.enter.2"
+   ],
+   "right": [
+    "r4.right.1",
+    "r4.right.2"
+   ],
+   "discuss": "r4.discuss",
+   "hint": "r4.hint",
+   "wrong": [
+    "r4.wrong.1",
+    "r4.wrong.2"
+   ],
+   "reward": {
+    "truth": 3
+   },
+   "hotspots": [
+    {
+     "id": "r4.f.rubbing",
+     "kind": "FIND",
+     "label": "Sun-disc rubbing",
+     "yaw": -128.2,
+     "pitch": -11.7,
+     "item": "sun_rubbing",
+     "line": "r4.f.rubbing"
+    },
+    {
+     "id": "r4.l.finch",
+     "kind": "LEARN",
+     "label": "Finch's last note",
+     "yaw": -166.9,
+     "pitch": -1.1,
+     "title": "Finch's last note",
+     "text": "Finch's last note: \"If Harken waits on the bridge, remember: the stone beneath you is older than his greed. And the pedestal remembers a rule the builders wrote in light.\"",
+     "line": "r4.l.finch"
+    },
+    {
+     "id": "r4.i.pedestal",
+     "kind": "INSPECT",
+     "label": "Carved pedestal",
+     "yaw": 0.0,
+     "pitch": -4.0,
+     "title": "Carved pedestal",
+     "views": [
+      "<div style=\"padding:26px;text-align:center\">A pedestal ringed with carved words. One band is worn smooth.</div>",
+      "<div style=\"padding:26px;text-align:center\">Pressed into the worn band: <b>THE SUN IS SHARED.</b> Light given back returns tenfold.</div>"
+     ],
+     "secret": "The pedestal says: THE SUN IS SHARED. Whoever returns the light keeps it for all.",
+     "line": "r4.i.pedestal"
+    },
+    {
+     "id": "r4.panelA",
+     "kind": "PANEL",
+     "label": "Sun-discs",
+     "yaw": -38.2,
+     "pitch": 16.9,
+     "panel": "echo",
+     "puzzle": "r4a",
+     "after": [
+      "r4.f.rubbing",
+      "r4.l.finch",
+      "r4.i.pedestal"
+     ]
+    },
+    {
+     "id": "r4.f.pouch",
+     "kind": "FIND",
+     "label": "Sand pouch",
+     "yaw": 20.2,
+     "pitch": -9.0,
+     "item": "sand_pouch",
+     "line": "r4.f.pouch",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.f.wire",
+     "kind": "FIND",
+     "label": "Trip wire",
+     "yaw": 97.2,
+     "pitch": -22.1,
+     "item": "trip_wire",
+     "line": "r4.f.wire",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.l.carving",
+     "kind": "LEARN",
+     "label": "Carved warning",
+     "yaw": 166.5,
+     "pitch": -2.2,
+     "title": "The carved warning",
+     "text": "A carving by the right pillar: a thief on the bridge, the stones falling away beneath. \"The sun does not forgive greed.\"",
+     "line": "r4.l.carving",
+     "after": [
+      "r4.panelA"
+     ]
+    },
+    {
+     "id": "r4.panelB",
+     "kind": "PANEL",
+     "label": "Bridge duel",
+     "yaw": 0.0,
+     "pitch": -49.9,
+     "panel": "strike",
+     "puzzle": "r4b",
+     "after": [
+      "r4.f.rubbing",
+      "r4.l.finch",
+      "r4.i.pedestal",
+      "r4.panelA",
+      "r4.f.pouch",
+      "r4.f.wire",
+      "r4.l.carving"
+     ]
+    }
+   ]
+  }
+ ],
+ "cinematic": [
+  "Harken's boots slip on the crumbling edge. His crew drags him back into the dark tunnel, cursing.",
+  {
+   "say": [
+    "end.harken"
+   ]
+  },
+  {
+   "if": {
+    "secret": "r4.i.pedestal"
+   },
+   "then": [
+    {
+     "fx": "gold"
+    },
+    "Wren reads the pedestal aloud and lifts the Sunstone back into the shaft of daylight. The whole vault blooms with warm gold.",
+    {
+     "say": [
+      "end.gold",
+      "end.gold2"
+     ]
+    }
+   ],
+   "else": [
+    {
+     "fx": "bloom"
+    },
+    "Wren lifts the Sunstone carefully into her satchel. It hums, bright and warm, all the way out of the vault.",
+    {
+     "say": [
+      "end.norm"
+     ]
+    }
+   ]
+  },
+  {
+   "say": [
+    "end.e1",
+    "end.e2"
+   ]
+  },
+  "Back at camp, the last wax cylinder crackles. A second map is glowing on its label.",
+  {
+   "say": [
+    "end.hook"
+   ]
+  },
+  {
+   "fx": "sting"
+  },
+  {
+   "win": {
+    "title": "The Sun Rises",
+    "text": "The Sunstone is safe and Harken goes home with nothing. But a second sun is calling from the desert.",
+    "button": "Play Again"
+   }
+  }
+ ],
+ "endScreens": {
+  "win": {
+   "title": "The Sun Rises",
+   "text": "The Sunstone is safe and Harken goes home with nothing.",
+   "button": "Play Again"
+  },
+  "timeup": {
+   "title": "The Temple Seals",
+   "text": "Five minutes are gone. The sand pours in and the Sun Serpent's gate closes behind you.",
+   "button": "Try Again"
+  }
+ },
+ "assets": {
+  "title": "assets/sheets/title_key_art.jpg",
+  "briefing": "assets/sheets/briefing_bg.jpg",
+  "music": "assets/audio/bgm.mp3",
+  "cut": [
+   "wren_calm",
+   "wren_cheerful",
+   "wren_determined",
+   "wren_worried",
+   "teo_calm",
+   "teo_cheerful",
+   "teo_determined",
+   "teo_worried",
+   "harken_calm",
+   "harken_determined",
+   "harken_worried",
+   "finch_calm",
+   "finch_worried",
+   "imani_calm",
+   "imani_cheerful",
+   "pip_calm",
+   "pip_worried",
+   "icon_score",
+   "icon_hint",
+   "icon_casebook",
+   "icon_pause",
+   "brass_compass",
+   "cigarette_tin",
+   "rusted_machete",
+   "fibre_rope",
+   "broken_watch",
+   "bronze_peg_key",
+   "torch_bundle",
+   "floor_plan",
+   "plaster_cast",
+   "sun_rubbing",
+   "sand_pouch",
+   "trip_wire"
+  ],
+  "sizes": {
+   "title_portrait": "1024x1792",
+   "briefing_portrait": "1024x1792"
+  },
+  "sheets": {
+   "wren_busts.png": "wren_calm wren_cheerful wren_determined wren_worried",
+   "teo_busts.png": "teo_calm teo_cheerful teo_determined teo_worried",
+   "harken_busts.png": "harken_calm harken_determined harken_worried",
+   "cast_busts.png": "finch_calm finch_worried imani_calm imani_cheerful",
+   "pip_busts.png": "pip_calm pip_worried",
+   "hud_icons.png": "icon_score icon_hint icon_casebook icon_pause",
+   "items1.png": "brass_compass cigarette_tin rusted_machete",
+   "items2.png": "fibre_rope broken_watch bronze_peg_key",
+   "items3.png": "torch_bundle floor_plan plaster_cast",
+   "items4.png": "sun_rubbing sand_pouch trip_wire"
+  },
+  "keepLight": [
+   "harken"
+  ],
+  "keyTol": {
+   "harken_busts.png": 26
+  },
+  "titlePortrait": "assets/sheets/title_portrait.jpg",
+  "briefingPortrait": "assets/sheets/briefing_portrait.jpg"
+ }
+}

@@ -1,0 +1,14 @@
+.rcrange{flex:1;accent-color:var(--gold);height:30px;min-width:0}.rcstep{min-height:44px;min-width:44px;padding:0;font-size:22px}
+.rcctl{display:flex;align-items:center;gap:8px;margin-top:10px;font:700 15px var(--head);color:var(--papyrus)}.rclab{min-width:62px;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--gold2)}
+.slwrap,.ttwrap{width:min(100%,560px);margin:0 auto;border:3px solid var(--edge2);border-radius:8px;background:#04070c;box-shadow:inset 0 0 30px #000,0 0 20px color-mix(in srgb,var(--turq) 30%,transparent);overflow:hidden}
+.ttsvg{display:block;width:100%;height:auto;max-height:42vh}.ttbg{fill:#050a12}
+.ttinfo{text-align:center;font:700 14px var(--head);letter-spacing:.06em;color:var(--gold2);margin:6px 0}.ttinfo.over{color:var(--bad2)}
+/* tide table */
+.ttbg{stroke:var(--edge2);stroke-width:.8}.ttlane{fill:rgba(255,255,255,.05);stroke:var(--edge2);stroke-width:.5}.ttgrid{stroke:var(--turq);stroke-width:.2;opacity:.2}.tttick{fill:var(--mute);font:600 5.5px var(--head)}
+.ttwave{fill:color-mix(in srgb,var(--bad2) 30%,transparent);stroke:var(--bad2);stroke-width:.5;stroke-dasharray:1.2 1}.ttwl{fill:var(--bad2);font:700 5.2px var(--head);letter-spacing:.02em}
+.ttwater{fill:color-mix(in srgb,var(--turq) 40%,transparent)}.ttline{fill:none;stroke:var(--turq);stroke-width:1;filter:drop-shadow(0 0 1.6px var(--turq))}.ttcur{stroke:var(--papyrus);stroke-width:.4;opacity:.5}
+.ttlimit{stroke:var(--bad2);stroke-width:.9;stroke-dasharray:3 1.6}.ttlt{fill:var(--bad2);font:700 5px var(--head);letter-spacing:.06em}
+.ttsvg.flood .ttline{stroke:var(--bad2)}.ttsvg.flood .ttwater{fill:color-mix(in srgb,var(--bad2) 40%,transparent)}
+.ttblk rect{fill:color-mix(in srgb,var(--gold) 40%,#101820);stroke:var(--gold2);stroke-width:.7}.ttblk text{fill:var(--papyrus);font:700 6px var(--head);pointer-events:none}.ttblk .ttp{font-size:4.4px;opacity:.9}
+.ttblk.sel rect{fill:color-mix(in srgb,var(--gold) 65%,#101820);filter:drop-shadow(0 0 2px var(--gold))}.ttblk.bad rect{fill:color-mix(in srgb,var(--bad2) 55%,#101820);stroke:var(--bad2)}.ttblk{touch-action:none}
+.ttctl{align-items:center;gap:8px;margin-top:6px;justify-content:center}.ttsel{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.ttpick{min-height:44px;padding:0 10px;min-width:0}

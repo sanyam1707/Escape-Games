@@ -1,0 +1,56 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#170b0b; --bg2:#241212; --bg3:#381e1c;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e5a58; --sand:#a2aac3; --papyrus:#e8eaf3;/* muted / secondary text / main text */
+  --turq:#4d82cb; --accent:#4d82cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#a2aac3;
+  --head:"Shippori Mincho",Georgia,serif; --body:"Noto Serif",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: rune box (Cursed Hunter). Dark boxed clock with a bronze rim, score as an engraved plate, buttons as small rune tablets. Good for: gothic, horror, hunts, witchcraft, dark fantasy. */
+:root{--r-btn:5px;--r-pill:3px;--r-timer:3px;--btn-bg:linear-gradient(180deg,#1a1410,#0c0908);--btn-bd:2px solid var(--edge2);--btn-sh:inset 0 0 10px rgba(0,0,0,.8),0 0 8px color-mix(in srgb,var(--gold) 25%,transparent);--bar-bg:linear-gradient(rgba(0,0,0,.8),transparent);--bar-bd:0}
+#timer{border:3px solid var(--edge2);background:#0b0807;font-size:26px;letter-spacing:.14em;color:var(--gold2)}
+.pill{background:#0b0807}
+
+/* TAPS: glyph discs (Paradox Academy / Forbidden Game). A small dark disc with a thin coloured edge and a tiny icon inside: gold = read, teal = look closer, green = use, diamond = puzzle. Good for: academy, adventure, anything that likes clear icons. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:color-mix(in srgb,var(--bg) 78%,transparent);border:2px solid var(--gold);color:var(--gold);opacity:.95;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hs .ico{width:15px;height:15px}
+.hs.inspect>i{border-color:var(--turq);color:var(--turq);border-style:solid}.hs.use>i{border-color:#7dff9a;color:#7dff9a;border-style:dashed}
+.hs.panel>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:6px;border:2px solid var(--gold2)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: INLINE NAME + FLOATING SKIP CHIP (Cursed Hunter / Paradox Academy / 13 Keys). No name tab: the name is the coloured first line of the text. Skip is a rounded chip floating above the top-right edge; the "tap" hint blinks bottom-right. Good for: gothic, academy, detective, dark fantasy. */
+#dName{position:static;display:block;margin:0 0 2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--gold);font:700 15px var(--head);letter-spacing:.09em;text-transform:uppercase}
+#dSkip{top:-44px;right:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--sand) 55%,transparent);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--sand);font:600 13px var(--head)}
+#dTap{animation:flick 1.8s infinite}
+
+/* BOOK: SIDE DRAWER + TILE GRID (Last Labyrinth). The book slides in from the RIGHT edge as a full-height drawer; Items are big-art TILES in a grid (art first, name under it); tabs are solid blocks. Good for: labs, machines, ruins, inventory-heavy games. */
+.back:has(.book){padding:calc(var(--hudh) + 8px) 0 0 0;justify-content:flex-end;align-items:stretch}
+.book{width:min(460px,94vw)!important;max-height:none!important;height:100%;border-radius:18px 0 0 0;border-right:0;background:linear-gradient(180deg,var(--bg3),var(--bg2));animation:slideR .28s ease-out}
+@keyframes slideR{from{transform:translateX(70px);opacity:0}}
+.tabs{padding-left:12px;gap:0}.tab{flex:1;border-radius:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--sand);font-size:15px}.tab.on{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold2);border-bottom-color:var(--gold);box-shadow:none}
+.bk{max-height:none!important;height:calc(100% - 56px)}
+.bk:has(.irow){display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;align-content:start}
+.bk:has(.irow) h5,.bk:has(.irow) .empty{grid-column:1/-1}
+.irow{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px}.irow .itemico{width:76px;height:76px}.irow h4{font-size:14px}.irow small{font-size:13px}.irow p{display:none}
+
+/* ==/PRESETS== */
+/* ==FONTS== */
+@font-face{font-family:"Shippori Mincho";font-weight:400;font-style:normal;src:url(assets/fonts/shippori-mincho-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Shippori Mincho";font-weight:700;font-style:normal;src:url(assets/fonts/shippori-mincho-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Serif";font-weight:400;font-style:normal;src:url(assets/fonts/noto-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Serif";font-weight:700;font-style:normal;src:url(assets/fonts/noto-serif-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Serif";font-weight:400;font-style:italic;src:url(assets/fonts/noto-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
+/* ==/FONTS== */

@@ -337,3 +337,6 @@ input[type=range] { flex: 1; height: 44px; accent-color: var(--brass); }
 .slots { margin-top: 12px; gap: 10px; } .tray { margin-top: 12px; }
 .puzzle-svg { max-height: 34vh; }
 .sig { gap: 6px; flex-wrap: nowrap; } .sig button { width: 48px; height: 48px; padding: 5px; flex: none; } .code .slot { width: 48px; height: 48px; }
+
+/* marker size fix: markers x0.72 (small on phones, no big taps) */
+.hs{zoom:.72}.hs.find{zoom:.62}

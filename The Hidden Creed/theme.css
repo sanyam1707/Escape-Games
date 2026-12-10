@@ -1,0 +1,54 @@
+/* PER-GAME LOOK. Everything in the HUD, panels, dialogue and menus reads these tokens.
+   Pick a palette from the story's world (NOT sand/gold by default) and ONE hud shape preset below.
+   Fonts must be LOCAL (assets/fonts, @font-face here). No CDN. */
+:root{
+  /* palette */
+  --bg:#18100a; --bg2:#251910; --bg3:#3a281a;      /* darkest -> lighter panel tones */
+  --gold:#d48349; --gold2:#f1ccb1;                  /* main accent + light accent */
+  --edge:#744c2f; --edge2:#b06c3b; --edge3:#5b3e29; /* borders */
+  --mute:#7e6858; --sand:#c3aaa2; --papyrus:#f3eae8;/* muted / secondary text / main text */
+  --turq:#4d82cb; --accent:#4d82cb;                 /* secondary accent, objective label */
+  --bad2:#f69f8e; --good2:#b0e8d5; --fx1:#f1ccb1; --fx2:#c3aaa2;
+  --head:Cinzel,Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+
+  /* HUD + TAP-MARKER LOOK comes from a PRESET (engine/presets), applied with tools/set_preset.py <Game> --hud <name> --mark <name>.
+     Do not hand-write HUD shapes here; only tweak tokens below the presets block if needed. */
+  /* optional: --btn-bg:...; --bar-bg:...; --btn:46px (button size); --icon-pad:11px (art inset) */
+}
+/* add rules below only if the world needs them (panel textures, title screen tint, etc.) */
+
+/* ==PRESETS== */
+/* HUD: TOP SQUARES (Beyond the Forgotten Seas). No boxes for the numbers: the score is small spaced lettering on the left, a BIG plain clock in the centre, three outlined square buttons top-right. The goal is a quiet line of text. Good for: pirates, maps, expeditions, old books and journals. */
+:root{--dock:0px;--r-btn:7px;--r-pill:0;--r-timer:0;--btn:42px;--icon-pad:8px;--btn-bg:rgba(10,14,22,.45);--btn-bd:2px solid var(--gold);--btn-sh:none;--bar-bg:linear-gradient(rgba(0,0,0,.55),transparent);--bar-bd:0}
+#bar{padding:4px 8px 0}
+#score{background:none;border:0;box-shadow:none;padding:0;color:var(--sand);font:700 17px var(--head);letter-spacing:.14em}
+#score .ico,#score .hudico{display:none}
+#score::before{content:attr(title);font-size:10px;letter-spacing:.2em;margin-right:6px;opacity:.8;text-transform:uppercase}
+#timer{background:none;border:0;box-shadow:none;font-size:38px;font-weight:700;letter-spacing:.04em;padding:0 8px;text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.9)}
+#btns{gap:5px}
+#objective{background:none;border:0;border-radius:0;text-align:left;margin:2px 10px 0;width:auto;max-width:none;font-weight:500;font-size:15px;letter-spacing:.03em;color:var(--sand);text-shadow:0 1px 4px #000,0 0 8px #000}
+#strip{margin-left:10px;margin-right:auto;background:none;border:0;padding:0}
+
+/* TAPS: glyph discs (Paradox Academy / Forbidden Game). A small dark disc with a thin coloured edge and a tiny icon inside: gold = read, teal = look closer, green = use, diamond = puzzle. Good for: academy, adventure, anything that likes clear icons. */
+.hs.learn>i,.hs.inspect>i,.hs.use>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:color-mix(in srgb,var(--bg) 78%,transparent);border:2px solid var(--gold);color:var(--gold);opacity:.95;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hs .ico{width:15px;height:15px}
+.hs.inspect>i{border-color:var(--turq);color:var(--turq);border-style:solid}.hs.use>i{border-color:#7dff9a;color:#7dff9a;border-style:dashed}
+.hs.panel>i{width:30px;height:30px;left:-15px;top:-15px;border-radius:6px;border:2px solid var(--gold2)}
+.hs.find>i{width:40px;height:40px;left:-20px;top:-20px}.hs.find>i .itemico{width:36px;height:36px}
+.hs.exit>i{width:42px;height:42px;left:-21px;top:-21px}
+
+/* DLG: POINTED STICKER NAME + ROUND SKIP (Throne / Enigma / Otherworld). The name is a pointed label stuck across the bottom of the bust; Skip is a round 44px button inside the top-right corner. Good for: comics, spy, sci-fi, adventure with big busts. */
+#dlg #dBody{padding-right:54px}
+#dName{left:6px;top:auto;bottom:-12px;padding:4px 20px 3px 12px;border:0;border-radius:0;background:var(--gold);color:var(--bg);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);box-shadow:none;font:700 12px var(--head);letter-spacing:.12em;z-index:2}
+#dSkip{top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--bg2);border:2px solid var(--gold);color:var(--gold2);font:700 10px var(--head);letter-spacing:.04em}
+
+/* BOOK: PAPER LEDGER (Cursed Hunter / Legacy of Olympus / Hollowmere). A light paper page with dark ink inside a double frame; tabs are dark leather tabs whose active one turns into the paper; notes have a coloured left edge. Good for: detective, gothic, myth, history. */
+.book{background:linear-gradient(180deg,color-mix(in srgb,var(--papyrus) 88%,var(--sand)),color-mix(in srgb,var(--papyrus) 70%,var(--sand)));color:var(--bg);border:3px solid var(--bg);outline:1px solid var(--gold);outline-offset:-8px;border-radius:6px}
+.tabs{background:var(--bg);border-bottom:0;padding-bottom:0}.tab{background:var(--bg3);color:var(--sand);border-color:var(--edge)}.tab.on{background:color-mix(in srgb,var(--papyrus) 88%,var(--sand));color:var(--bg);box-shadow:none}
+.book .irow,.book .truth,.book .note{background:rgba(255,255,255,.35);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);box-shadow:none}.book .irow{border-left:5px solid var(--turq)}.book .note,.book .truth{border-left:5px solid var(--gold)}
+.book .irow h4,.book .irow p,.book .truth span,.book .note{color:var(--bg)}.book .irow small,.book .note b,.book .truth b,.book .bk h5{color:color-mix(in srgb,var(--turq) 80%,var(--bg))}.book .prow{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}.book .prow b{color:var(--bg)}.book .empty{color:var(--bg)}
+
+/* ==/PRESETS== */
+
+/* title art: both heroes sit left of centre; keep them in frame when phones crop the sides */
+.scr.title{background-position:24% center !important}

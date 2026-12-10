@@ -264,7 +264,7 @@ window.G360 = {
     if (finds.length) { st.append(E('small', '', T('findStrip'))); finds.forEach((h) => { const got = S.done.has(h.id), c = E('div', 'sl' + (got ? ' got' : '')); if (got) c.append(itemIcon(h.item)); else c.textContent = '?'; c.title = got ? G.items[h.item].name : '?'; st.append(c); }); }
   }
   /* marker size follows the zoom; config.markScale {min,max} keeps markers small and steady on phones (default 0.5-0.8: small, never grows when zoomed out) */
-  const markScale = () => { const M = CFG.markScale || {}; return clamp(90 / cam.hfov, M.min != null ? M.min : 0.5, M.max != null ? M.max : 0.8); };
+  const markScale = () => { const M = CFG.markScale || {}; return clamp((M.base != null ? M.base : 0.72) * baseHfov() / cam.hfov, M.min != null ? M.min : 0.4, M.max != null ? M.max : 0.9); };
   function tapAt(x, y) {
     if (D.cur && D.cur.line.pausesTimer) { advance(); return; }
     const B = basis(), s = markScale(); let best = null, bd = 1e9;
